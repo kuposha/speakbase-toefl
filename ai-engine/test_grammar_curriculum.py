@@ -201,3 +201,53 @@ class CurriculumContract(unittest.TestCase):
         self.assertEqual(req["options"]["num_predict"],1100)
         self.assertLess(len(system),3000)
 
+
+
+    @patch.object(app.requests, "post")
+    def test_language_only_repair_preserves_grades_and_evidence(self, post):
+        answer = "I has __finished__ my homework."
+        payload = self.answer("A2-05", "W1", answer)
+        issue = dict(quote="I has", correction="I have", explanation="Согласование с I.",
+                     rule="have/has", severity="major")
+        initial = {**self.result(), "task_relevance":"partial", "task_fulfilment":2,
+                   "target_control":3, "grammar_accuracy":3, "naturalness":3,
+                   "issues":[issue], "overall_feedback":"Some requirements are missing.",
+                   "strengths":["The participle is correct."], "next_step":"Повтори have/has.",
+                   "improved_version":"I have __finished__ my homework."}
+        post.side_effect=[self.serve(initial),self.serve({"f1":"Не все требования выполнены.","f2":"Причастие верное."})]
+        actual=app.evaluate_curriculum(payload,"test")
+        for field in ("task_fulfilment","target_control","grammar_accuracy","naturalness",
+                      "issues","improved_version","next_step","task_relevance"):
+            self.assertEqual(actual[field],initial[field])
+        self.assertEqual(actual["overall_feedback"],"Не все требования выполнены.")
+        self.assertEqual(actual["strengths"],["Причастие верное."])
+        request=post.call_args.kwargs["json"]
+        self.assertEqual(set(request["format"]["required"]),{"f1","f2"})
+        self.assertEqual(json.loads(request["messages"][1]["content"]),
+                         {"f1":initial["overall_feedback"],"f2":initial["strengths"][0]})
+        self.assertNotIn(answer,request["messages"][1]["content"])
+        self.assertEqual(request["options"]["num_predict"],650)
+        self.assertEqual(post.call_count,2)
+
+    @patch.object(app.requests, "post")
+    def test_language_repair_refuses_tampered_or_non_russian_result(self,post):
+        payload=self.answer("A2-05","W1")
+        initial={**self.result(),"overall_feedback":"A valid sentence."}
+        for bad in ({"f1":"Valid."},{"f1":"Верно.","task_fulfilment":0},{"f2":"Верно."}):
+            post.side_effect=[self.serve(initial),self.serve(bad)]
+            with self.assertRaises(app.HTTPException) as error:
+                app.evaluate_curriculum(payload,"test")
+            self.assertEqual(error.exception.status_code,502)
+
+    @patch.object(app.requests, "post")
+    def test_english_issue_explanation_requires_full_reassessment(self,post):
+        payload=self.answer("A1-05","E5","My aunt cook.")
+        issue=dict(quote="cook", correction="cooks",explanation="Use third person singular.",
+                   rule="Present Simple",severity="major")
+        initial={**self.result(),"grammar_accuracy":3,"issues":[issue]}
+        corrected={**initial,"issues":[{**issue,"explanation":"Нужно окончание -s."}]}
+        post.side_effect=[self.serve(initial),self.serve(corrected)]
+        self.assertEqual(app.evaluate_curriculum(payload,"test")["issues"],corrected["issues"])
+        req=post.call_args.kwargs["json"]
+        self.assertIn("task_fulfilment",req["format"]["required"])
+        self.assertIn("Russian Cyrillic",req["messages"][0]["content"])
