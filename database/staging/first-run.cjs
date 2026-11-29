@@ -2,7 +2,7 @@
 // A host supplies an actual verified account-access adapter. This isolated
 // component never initializes progress or impersonates a role.
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SpeakBaseFirstRun=api})(typeof globalThis==='object'?globalThis:this,function(){
- function mount(container,{access,onReady,onLogin,onSignOut,model=globalThis.SpeakBaseOnboarding}){
+ function mount(container,{access,onReady,onLogin,onSignOut,model=globalThis.SpeakBaseOnboarding,planner=globalThis.SpeakBasePersonalPlan,curriculumIds=null}){
   let generation=0,disposed=false,settings={},identity=null;
   const labels={exam:'Подготовка к TOEFL',general:'Общий английский',study:'Учёба',work:'Работа'};
   const descriptions={exam:'Четыре навыка, формат экзамена и пробные варианты',general:'Английский для повседневной жизни',study:'Академический и университетский английский',work:'Профессиональное общение'};
@@ -111,7 +111,14 @@
   }
   function ready(saved){
    const screen=heading('Настройки сохранены','Начальная позиция: '+saved.level+'. Учебный прогресс не создаётся до первого занятия.');
-   screen.panel.append(button('Перейти к обучению',()=>{if(screen.valid()){++generation;onReady({identity,settings:saved})}},'sb-fr-primary'));
+   const plan=planner&&curriculumIds?planner.schedule(saved,curriculumIds):null;
+   if(plan){
+    const summary=node('div','','sb-fr-user'),s=plan.summary;
+    summary.append(node('strong','Твоя программа'),node('p',s.targetTopics+' тем · '+s.calendarDays+' календарных дней · '+saved.minutes+' мин. на занятие'),node('p','Запланировано до цели: '+s.scheduledTopics+' из '+s.targetTopics+' тем.'));
+    if(s.remainingTopics)summary.append(node('p','До экзамена не помещается '+s.remainingTopics+' тем. Измени нагрузку или срок после настройки программы.','sb-fr-status'));
+    summary.append(node('p','Оценка времени предварительная. Пройденными считаются только реальные завершённые уроки.','sb-fr-muted'));screen.panel.append(summary);
+   }
+   screen.panel.append(button('Перейти к обучению',()=>{if(screen.valid()){++generation;onReady({identity,settings:saved,plan})}},'sb-fr-primary'));
    if(identity.role==='admin')screen.panel.append(button('Управление доступом',admin,'sb-fr-link'));
   }
   async function admin(){
