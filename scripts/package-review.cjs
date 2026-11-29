@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+const root = path.resolve(__dirname, '..');
+const dir = path.join(root, 'review', 'parts');
+const names = ['01-00','01-01','01-02','01-03','01-04','01-05','01-06','01-07','02-00','02-01','03-00','03-01'].map(n=>n+'.part');
+const found = fs.readdirSync(dir).sort();
+if (JSON.stringify(found)!==JSON.stringify(names)) throw Error('Unexpected review part inventory');
+const data = Buffer.concat(names.map(n=>fs.readFileSync(path.join(dir,n))));
+if(data.length!==9165404 || createHash('sha256').update(data).digest('hex')!=='f933eb5e0055362c8acd192c291568a125ed3709838f2423b29bc96fcb4beb18') throw Error('Review HTML checksum mismatch');
+const output = path.join(root, '_site', 'preview');
+fs.mkdirSync(output, {recursive:true});
+fs.writeFileSync(path.join(output, 'index.html'),data);
+console.log('SpeakBase preview 42: verified exact HTML');

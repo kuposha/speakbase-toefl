@@ -12,3 +12,6 @@ for (const file of ['index.html', ...assets, 'audio', 'vendor/LICENSE-supabase']
   fs.mkdirSync(path.dirname(target), {recursive:true});
   fs.cpSync(path.join(root, file), target, {recursive:true});
 }
+
+// Append the isolated review demo; do not replace the production entry point.
+require('./package-review.cjs');
