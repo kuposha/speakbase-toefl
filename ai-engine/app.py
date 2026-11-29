@@ -494,6 +494,9 @@ def evaluate_speaking_text(payload: SpeakingTextPayload, x_speakbase_token: str 
     }
 
 
+# One active speech assessment per local service; do not queue unbounded recordings.
+SPEECH_SLOT = BoundedSemaphore(1)
+
 @app.post("/api/speaking")
 async def evaluate_speaking(
     file: UploadFile = File(...),
@@ -524,6 +527,8 @@ async def evaluate_speaking(
     suffix = Path(file.filename or "recording.webm").suffix.lower() or ".webm"
     if suffix not in {".webm", ".ogg", ".m4a", ".mp4", ".wav", ".mp3"}:
         raise HTTPException(415, "Unsupported recording format.")
+    if not SPEECH_SLOT.acquire(blocking=False):
+        raise HTTPException(429, "Речевой движок занят. Запись сохранена; повтори проверку после завершения текущей.")
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as temp:
@@ -545,6 +550,7 @@ async def evaluate_speaking(
                 os.unlink(temp_path)
             except OSError:
                 pass
+        SPEECH_SLOT.release()
 
     if not pronunciation["reliable"] or not tokens(pronunciation["transcript"]) or (task_type == "listen_repeat" and "accuracy" not in pronunciation["scores"]):
         pronunciation["reliable"] = False

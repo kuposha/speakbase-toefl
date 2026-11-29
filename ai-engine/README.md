@@ -85,3 +85,7 @@ Writing new results carry `writing-practice-2`: the estimate is the rounded mean
 ## Text-only availability and real-model screening
 
 Speech components load on the first audio assessment. Missing speech dependencies produce an explicit unavailable response without disabling Grammar, Writing or transcript-only Speaking. This is not a fallback pronunciation score. `screen_real_text.py` selects six existing synthetic contrasts and exercises the real localhost API with Ollama; it does not use any user answers. The integration CI job downloads the public Qwen model on a disposable runner. It records model digests and results for human review, never a personal token. Audio and full 112-case acceptance remain separate.
+
+## Real speech acceptance and concurrency
+
+The speech model has a single non-blocking inference slot; concurrent recordings receive an explicit retryable 429, rather than starting another model instance. The synthetic audio screening uses a versioned original recording, a mismatching reference, silence and corrupt WAV. `screen_real_speech.py` checks the real local service (not mocked), and does not establish accent calibration. The full real text workflow runs Grammar, Writing and Speaking text independently against the public local model and preserves synthetic evidence. Human review of scoring remains mandatory.

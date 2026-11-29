@@ -57,3 +57,7 @@
 ## 29 November — adaptive practice v1
 
 Implemented separate opt-in two-stage Reading/Listening in runner 32. Router 35/27, second stage 15/20 from distinct existing forms, same item-type counts, 70% local threshold, lexical-load proxy, independent timers (21/9; 18/7 or 11), saved immutable route and legacy fixed attempts retained. Official ETS confirms multistage design: https://www.in.ets.org/newsroom/toefl-transformation-announcement.html . Splits, threshold and difficulty proxy are SpeakBase design choices, not ETS calibration. Real browser and editorial difficulty acceptance pending. Do not equate results to ETS scores.
+
+## 29 November — real AI checkpoint
+
+Qwen text smoke 6/6 passed in run 46281394297. Launch independent full text acceptance and actual speech backend screening; results pending. A single speech inference slot protects the local service against concurrent speech-model loads. Writing prompt structure checks now reflect authored three-action email and two-viewpoint discussion format; observed lengths are reported rather than treating obsolete editorial ranges as ETS requirements. No account data or learner recordings involved.

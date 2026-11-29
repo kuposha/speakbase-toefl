@@ -67,7 +67,22 @@ for(const [i,q] of sentence.entries()){
  for(const a of accepted)assert.deepEqual(wordTokens(q.tokens.join(' ')),wordTokens(a),'Build a Sentence token pool mismatch at item '+(i+1)+': '+a);
 }
 const emails=writing.flat().filter(q=>q.type==='Write an Email'),discussions=writing.flat().filter(q=>q.type==='Write for an Academic Discussion');
-assert.equal(new Set(emails.map(q=>q.source)).size,24);assert.ok(emails.every(q=>words(q.source)>=25&&words(q.source)<=50),'Email scenario length');assert.equal(new Set(discussions.map(q=>q.source)).size,24);assert.ok(discussions.every(q=>words(q.source)>=80&&words(q.source)<=130),'Academic Discussion prompt length');
+assert.equal(new Set(emails.map(q=>q.source)).size,24);
+for(const [i,q] of emails.entries()){
+ const lines=q.source.split('\n'),bullets=lines.filter(x=>x.startsWith('• '));
+ assert.equal(bullets.length,3,'Email must include three distinct requested actions, form '+(i+1));
+ assert.equal(new Set(bullets).size,3);
+ assert.ok(lines[0].trim()&&/write an email/i.test(lines[1])&&bullets.every(x=>words(x)>=3),'Email missing scenario, audience or task instructions, form '+(i+1));
+ assert.ok(q.model&&q.why.includes(q.model),'Missing authored model response');
+}
+assert.equal(new Set(discussions.map(q=>q.source)).size,24);
+for(const [i,q] of discussions.entries()){
+ const parts=q.source.split(/\n\n/).filter(Boolean);
+ assert.equal(parts.length,4,'Discussion must include professor and two student posts, form '+(i+1));
+ assert.equal(parts[0],'Professor');assert.ok(parts[1].includes('?')&&parts[2].includes(':')&&parts[3].includes(':'),'Missing discussion question or student position');
+ assert.ok(q.ask.includes('100 words')&&q.model&&q.why.includes(q.model),'Missing response instruction or sample');
+}
+console.log('Writing prompt lengths (observed, not ETS limits): Email '+Math.min(...emails.map(q=>words(q.source)))+'–'+Math.max(...emails.map(q=>words(q.source)))+' words; Discussion '+Math.min(...discussions.map(q=>words(q.source)))+'–'+Math.max(...discussions.map(q=>words(q.source)))+' words. Three email actions and two discussion viewpoints checked.');
 const spoken=speaking.flatMap(f=>f.slice(1));
 assert.equal(spoken.length,264);assert.equal(new Set(spoken).size,264);
 let wav=0;const wavDurations=[];
