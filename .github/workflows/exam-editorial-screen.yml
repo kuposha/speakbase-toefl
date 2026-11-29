@@ -10,6 +10,7 @@ on:
       - 'qa/listening-balanced-selection.json'
       - 'exam-*.js'
       - 'qa/listening-distractor-*.json'
+      - 'qa/listening-semantic-exclusions.json'
   workflow_dispatch:
 permissions:
   contents: read

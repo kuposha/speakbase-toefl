@@ -13,10 +13,14 @@ function validOptions(answer,ds){
  const all=[answer,...ds];
  return ds.length===3&&all.every(x=>typeof x==='string'&&normalize(x))&&new Set(all.map(normalize)).size===4&&!all.some((s,i)=>all.slice(i+1).some(t=>overlap(s,t)>=.8));
 }
+function permitted(r,ds){
+ const banned=(r.excludedAlternatives||[]).map(normalize);
+ return !ds.some(x=>banned.includes(normalize(x)));
+}
 function candidates(r){
  return Array.from({length:8},(_,mask)=>{
   const selected=r.originalDistractors.map((s,i)=>mask&(1<<i)?r.distractors[i]:s);
-  return validOptions(r.answer,selected)?{mask,selected,rank:ranks(r,selected)}:null;
+  return validOptions(r.answer,selected)&&permitted(r,selected)?{mask,selected,rank:ranks(r,selected)}:null;
  }).filter(Boolean);
 }
 function inputRows(){
@@ -33,6 +37,17 @@ function inputRows(){
    assert.equal(row.originalDistractors.length,3);assert.equal(row.distractors.length,3);
    rows.push(row);
   }
+ }
+ const exclusions=JSON.parse(fs.readFileSync(path.join(qa,'listening-semantic-exclusions.json'),'utf8'));
+ assert.equal(exclusions.baseBankVersion,'20261128-speaking29');
+ const seen=new Set();
+ for(const entry of exclusions.items){
+  const row=rows.find(r=>r.form+1===entry.form&&r.pos===entry.pos);
+  assert.ok(row,'Semantic exclusion refers to an unknown question');
+  assert.ok(entry.reason.trim()&&row.originalDistractors.includes(entry.original),'Exclusion must identify an exact original alternative');
+  const id=entry.form+':'+entry.pos+':'+normalize(entry.original);
+  assert.ok(!seen.has(id),'Duplicate semantic exclusion');seen.add(id);
+  (row.excludedAlternatives??=[]).push(entry.original);
  }
  return rows.sort((a,b)=>a.form-b.form||a.pos-b.pos);
 }
@@ -83,6 +98,7 @@ function verify(rows,selection){
   assert.ok(Number.isInteger(row.mask)&&row.mask>=0&&row.mask<=7);
   assert.deepEqual(row.selectedDistractors,raw.originalDistractors.map((s,k)=>row.mask&(1<<k)?raw.distractors[k]:s));
   assert.ok(validOptions(raw.answer,row.selectedDistractors),'Duplicate options / '+i);
+ assert.ok(permitted(raw,row.selectedDistractors),'Excluded ambiguous alternative / '+i);
   for(const k of keys(raw)){
    if(!groups.has(k))groups.set(k,{total:0,before:[0,0,0,0],after:[0,0,0,0]});
    const b=groups.get(k);b.total++;
@@ -103,15 +119,20 @@ function selfTest(){
  assert.throws(()=>verify(rows,[{...pick[0],answer:'Changed'},pick[1]]));
  assert.throws(()=>verify(rows,[{...pick[0],selectedDistractors:['A','B','C']},pick[1]]));
  assert.equal(validOptions('An answer.',['An answer!','B','C']),false);
+ const excluded={...row,excludedAlternatives:[row.originalDistractors[0]]};
+ const adjusted=balance([excluded]);verify([excluded],adjusted);
+ assert.ok(!adjusted[0].selectedDistractors.includes(excluded.originalDistractors[0]));
+ assert.throws(()=>verify([excluded],[{...adjusted[0],mask:0,selectedDistractors:row.originalDistractors}]));
+
 }
 function main(){
  selfTest();const rows=inputRows(),selection=balance(rows),groups=verify(rows,selection);
- const report={baseBankVersion:'20261128-speaking29',forms:[...new Set(selection.map(r=>r.form))],items:selection.length,lengthScreenPass:Object.values(groups).every(g=>g.lengthScreenPass),semanticAcceptance:'pending',active:false,activationAllowed:false,groups,selection};
+ const report={baseBankVersion:'20261128-speaking29',forms:[...new Set(selection.map(r=>r.form))],items:selection.length,lengthScreenPass:Object.values(groups).every(g=>g.lengthScreenPass),semanticAcceptance:'pending',excludedAlternatives:rows.reduce((n,r)=>n+(r.excludedAlternatives||[]).length,0),active:false,activationAllowed:false,groups,selection};
  const dest=process.env.QA_LISTENING_BALANCED_REPORT;
  assert.ok(dest,'Set QA_LISTENING_BALANCED_REPORT to a review-only output path');
  assert.ok(path.resolve(dest)!==path.join(qa,'listening-balanced-selection.json'),'Historical six-form proposal is immutable');
  fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
- console.log(JSON.stringify({forms:report.forms,items:report.items,lengthScreenPass:report.lengthScreenPass,semanticAcceptance:report.semanticAcceptance,activationAllowed:false,groups},null,2));
+ console.log(JSON.stringify({forms:report.forms,items:report.items,lengthScreenPass:report.lengthScreenPass,semanticAcceptance:report.semanticAcceptance,excludedAlternatives:report.excludedAlternatives,activationAllowed:false,groups},null,2));
  if(!report.lengthScreenPass)process.exitCode=1;
 }
 if(require.main===module)main();
