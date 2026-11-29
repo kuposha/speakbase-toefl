@@ -264,7 +264,7 @@ async function finishPracticeUI(page,skill){
     if(await answer.evaluate(el=>el.tagName==='SELECT'))await answer.selectOption({index:1});
     else await answer.fill('A community garden can attract visitors. For example, people can grow vegetables together.');
     await page.locator('#answerForm button.primary').click();
-    await page.getByRole('heading',{name:'Разбор ответа',exact:true}).waitFor();
+    await page.getByRole('heading',{level:2,name:'Разбор ответа',exact:true}).waitFor();
   }
   assert.ok(await page.getByRole('heading',{name:'Тренировка завершена',exact:true}).isVisible());
   assert.equal(await page.evaluate(()=>db.draft),null);
