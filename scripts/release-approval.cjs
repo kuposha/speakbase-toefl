@@ -3,6 +3,14 @@
 // real evidence. This verifies completeness/identity, not authenticity.
 const gates=['hostedAuthStorage','smtpRecovery','aiFullSuite','actualMicrophone','methodologyAndAudio','visualOwnerAcceptance','backupRestore','cutoverApproved'];
 const validSha=s=>typeof s==='string'&&/^[a-f0-9]{40}$/.test(s);
+function validateAIOrigin(value){
+ // Exact HTTPS origin for mobile access, approved together with the build.
+ // No wildcard, userinfo, path, query, fragment or CSP metacharacters.
+ if(typeof value!=='string'||!/^https:\/\/[a-z0-9.-]+(?::[0-9]+)?$/i.test(value))throw Error('Exact approved HTTPS AI origin required');
+ let u;try{u=new URL(value)}catch{throw Error('Exact approved HTTPS AI origin required')}
+ if(u.origin!==value||u.protocol!=='https:'||['localhost','127.0.0.1'].includes(u.hostname))throw Error('Exact approved HTTPS AI origin required');
+ return u.origin;
+}
 function validateApproval(a,sourceSha){
  if(!validSha(sourceSha)||!a||a.sourceSha!==sourceSha||a.releaseApproved!==true)throw Error('Exact reviewed commit and explicit approval required');
  if(typeof a.ownerAcceptance!=='string'||a.ownerAcceptance.trim().length<10)throw Error('Owner acceptance record required');
@@ -11,6 +19,7 @@ function validateApproval(a,sourceSha){
   const item=a.gates?.[gate];
   if(item?.status!=='pass'||typeof item.evidence!=='string'||!item.evidence.trim())throw Error('Missing release evidence: '+gate);
  }
+ validateAIOrigin(a.aiOrigin);
  return true;
 }
-module.exports={validateApproval,gates};
+module.exports={validateApproval,validateAIOrigin,gates};

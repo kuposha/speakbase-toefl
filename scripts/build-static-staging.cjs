@@ -11,9 +11,13 @@ function build({url,key,output},base=root){
  return materialize(generate({url,key},base),output,base,'static-staging-rehearsal');
 }
 function buildApprovedRelease({url,key,output,approval,sourceSha},base=root){
- return materialize(generateRelease({url,key,approval,sourceSha},base),output,base,'static-approved-release');
+ return materialize(generateRelease({url,key,approval,sourceSha},base),output,base,'static-approved-release',approval.aiOrigin);
 }
-function materialize(candidate,output,base,mode){
+function staticPolicy(url,aiOrigin){
+ const mobile=aiOrigin?' '+require('./release-approval.cjs').validateAIOrigin(aiOrigin):'';
+ return "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src "+url+" http://127.0.0.1:8765"+mobile+"; object-src 'none'; base-uri 'none'; form-action 'none'";
+}
+function materialize(candidate,output,base,mode,aiOrigin){
  const proof=preflight(base);
  if(!proof.staticPackagingReady||proof.releaseApproved!==false)throw Error('Static rehearsal preflight failed');
  const target=path.resolve(output);
@@ -25,7 +29,7 @@ function materialize(candidate,output,base,mode){
  for(const name of [...entryAssets(base),...practiceAudio,...inventory(base).map(x=>x.path)])entries.set(name,{file:checkedFile(base,name)});
  for(const n of modules)entries.set('database/staging/'+n.replace(/\.cjs$/,'.js'),{file:checkedFile(base,'database/staging/'+n)});
  for(const name of ['database/staging/first-run.css','database/staging/v5-finish.css'])entries.set(name,{file:checkedFile(base,name)});
- const assets=['cloud.js','grammar-lesson-engine.js','editorial-candidate.js',...modules.map(n=>'database/staging/'+n.replace(/\.cjs$/,'.js')),'database/staging/first-run.css','database/staging/v5-finish.css'];
+ const assets=['cloud.js','grammar-lesson-engine.js','editorial-candidate.js','ai-review.js',...modules.map(n=>'database/staging/'+n.replace(/\.cjs$/,'.js')),'database/staging/first-run.css','database/staging/v5-finish.css'];
  entries.set('cloud.js',{text:candidate.cloud});
  entries.set('grammar-lesson-engine.js',{text:candidate.grammarEngine});
  entries.set('editorial-candidate.js',{text:'window.SpeakBaseEditorialCandidate=null;\n'});
@@ -41,7 +45,7 @@ function materialize(candidate,output,base,mode){
   // pinned assets keep their versioned source URLs.
   html=html.replace(/((?:src|href)=")([^"?]+)(?:\?[^"]*)?(")/g,(full,start,asset,end)=>asset===name?start+asset+'?v='+revision+end:full);
  }
- const policy="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src "+candidate.config.url+" http://127.0.0.1:8765; object-src 'none'; base-uri 'none'; form-action 'none'";
+ const policy=staticPolicy(candidate.config.url,aiOrigin);
  html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'"><meta name="referrer" content="no-referrer">');
  if(!html.includes('Content-Security-Policy')||html.includes('src="database/staging/cloud-entry.cjs'))throw Error('Static HTML invalid');
  for(const m of html.matchAll(/(?:src|href)="([^"?#]+)(?:[?#][^"]*)?"/g))if(!entries.has(m[1]))throw Error('Missing static HTML reference '+m[1]);
@@ -62,4 +66,4 @@ if(require.main===module){
  const b=build({url:process.env.SB_STAGING_URL,key:process.env.SB_STAGING_PUBLISHABLE_KEY,output:path.join(root,'_static-staging')});
  console.log('Prepared '+b.files.length+' ordinary static files; no deployment. No production authorization.');
 }
-module.exports={build,buildApprovedRelease};
+module.exports={build,buildApprovedRelease,staticPolicy};

@@ -22,7 +22,7 @@ const sandbox={
   examSections:[{skill:3},{skill:1},{skill:2},{skill:0}],
   examItems:()=>[{type:'Write an Email',source:'Write an email to the coordinator.',ask:'Explain the delay and request a new date.'}],
   fetch:async()=>({ok:true,json:async()=>writingResult}),
-  console,Blob,FormData,AbortController,setTimeout,clearTimeout,Date,Number,String,Math,Object,Array,Set,Map,JSON
+  console,Blob,FormData,URL,AbortController,setTimeout,clearTimeout,Date,Number,String,Math,Object,Array,Set,Map,JSON
 };
 sandbox.window=sandbox;
 sandbox.examAttemptItems=(attempt,section)=>sandbox.examItems(attempt.form,section); vm.createContext(sandbox);
@@ -43,6 +43,26 @@ assert.equal(localStorage.getItem('speakbase.ai.token'),'test-token');
   await sandbox.checkAIConnection();
   assert.equal(healthRequest.url,'http://127.0.0.1:8765/health');
   assert.equal(healthRequest.options.method,'GET');
+  assert.equal(healthRequest.options.redirect,'error');
+  assert.equal(healthRequest.options.credentials,'omit');
+  assert.equal(healthRequest.options.referrerPolicy,'no-referrer');
+  assert.equal(healthRequest.options.cache,'no-store');
+  const validHealth=healthRequest;
+  for(const endpoint of ['http://example.test:8765','http://192.168.1.2:8765','https://user:pass@example.test','https://example.test/path','https://example.test?x=1','https://example.test#x','https://example.test\\@localhost','ftp://localhost','https://*.example.test']){
+    fields.aiEndpoint.value=endpoint;
+    sandbox.saveAISettings();
+    assert.equal(localStorage.getItem('speakbase.ai.endpoint'),'http://127.0.0.1:8765',endpoint);
+    await sandbox.checkAIConnection();
+    assert.equal(healthRequest,validHealth,'Unsafe health request: '+endpoint);
+  }
+  fields.aiEndpoint.value='https://ai.example.test/';
+  sandbox.saveAISettings();
+  assert.equal(localStorage.getItem('speakbase.ai.endpoint'),'https://ai.example.test');
+  await sandbox.checkAIConnection();
+  assert.equal(healthRequest.url,'https://ai.example.test/health');
+  fields.aiEndpoint.value='http://127.0.0.1:8765';
+  sandbox.saveAISettings();
+  await sandbox.checkAIConnection();
   assert.equal(healthRequest.options.headers['X-Speakbase-Token'],'test-token');
   assert.ok(fields.aiConnectionStatus.textContent.includes('\u0421\u0435\u0440\u0432\u0438\u0441'));
 
@@ -57,6 +77,16 @@ assert.equal(localStorage.getItem('speakbase.ai.token'),'test-token');
   assert.equal(sandbox.persisted,1);
   assert.equal(sandbox.lastScheduledItem.skill,2);
   assert.equal(button.disabled,false);
+  // A previously stored insecure setting must not bypass the save guard.
+  const prior=sandbox.db.h[0].aiReview,priorWrites=sandbox.persisted;
+  let unsafeFetch=0;
+  sandbox.fetch=async()=>{unsafeFetch++;throw Error('unexpected network')};
+  localStorage.setItem('speakbase.ai.endpoint','http://remote.example.test');
+  await sandbox.runAutomaticReview(button);
+  assert.equal(unsafeFetch,0);assert.equal(sandbox.db.h[0].aiReview,prior);
+  assert.equal(sandbox.persisted,priorWrites);assert.match(output.innerHTML,/Ответ сохранён/);
+  localStorage.setItem('speakbase.ai.endpoint','http://127.0.0.1:8765');
+  sandbox.fetch=async()=>({ok:true,json:async()=>writingResult});
 
   const examOutput={innerHTML:''};
   const examForm={dataset:{source:'exam',record:'0',key:'2-0'},querySelector:selector=>selector==='.ai-review-output'?examOutput:null};

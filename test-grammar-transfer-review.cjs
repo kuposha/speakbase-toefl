@@ -6,8 +6,8 @@ const row={a:'The student revised her notes.',attemptId:'test'};
 const form={dataset:{source:'practice',record:'0'},querySelector:()=>null};
 const button={closest:()=>form};
 let calls=0;
-const ctx=vm.createContext({db:{h:[row]},AbortController,setTimeout,clearTimeout,Blob,FormData,blobGet:async()=>new Blob(["fixture"],{type:"audio/webm"}),
-  localStorage:{getItem:()=> 'test'},location:{protocol:'http:'},document:{},alert:assert.fail,
+const ctx=vm.createContext({db:{h:[row]},URL,AbortController,setTimeout,clearTimeout,Blob,FormData,blobGet:async()=>new Blob(["fixture"],{type:"audio/webm"}),
+  localStorage:{getItem:key=>key==='speakbase.ai.endpoint'?'http://127.0.0.1:8765':'test'},location:{protocol:'http:'},document:{},alert:assert.fail,
   fetch:async(url,options)=>{
     if(options.body instanceof FormData){
       const data=options.body,lesson=data.get('grammar_lesson'),item=catalog[lesson].items.interview;

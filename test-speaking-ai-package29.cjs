@@ -3,7 +3,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const storage=new Map([['speakbase.ai.endpoint','http://127.0.0.1:8765'],['speakbase.ai.token','synthetic-only']]);
 let forms=[],currentItem=null,expectedAudio=false,mode='ok',calls=0,saved=0,scheduled=new Set();
-const sandbox={console,Blob,FormData,AbortController,setTimeout,clearTimeout,Date,Number,String,Math,Object,Array,Set,Map,JSON,
+const sandbox={console,Blob,FormData,URL,AbortController,setTimeout,clearTimeout,Date,Number,String,Math,Object,Array,Set,Map,JSON,
  localStorage:{getItem:k=>storage.get(k)||null},location:{protocol:'http:'},document:{querySelectorAll:()=>forms,getElementById:()=>null},alert:()=>{},
  db:{h:[],examStudio:{history:[]}},activeProfile:'test-a',selfReviewMarkup:()=>'<form></form>',persist:()=>saved++,updateReviewSchedule:item=>scheduled.add(item.reviewKey),
  blobGet:async()=>new Blob(['synthetic test bytes'],{type:'audio/webm'})};

@@ -8,6 +8,20 @@
   };
   const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const config=()=>({url:(localStorage.getItem(URL_KEY)||'').replace(/\/+$/,''),token:localStorage.getItem(TOKEN_KEY)||''});
+  // A token and learner content may only be sent to a plain loopback origin
+  // or an explicitly configured encrypted origin. Never follow redirects.
+  function aiOrigin(value){
+    const raw=String(value||'').trim();
+    if(!/^https?:\/\/[^\s\\/?#@]+\/*$/i.test(raw))return null;
+    try{
+      const u=new URL(raw);
+      if(u.username||u.password||u.search||u.hash||u.pathname!=='/'||u.hostname.includes('*'))return null;
+      if(u.protocol==='https:')return u.origin;
+      if(u.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(u.hostname))return u.origin;
+    }catch{}
+    return null;
+  }
+  const invalidOriginMessage='Разрешён только HTTPS-адрес AI-сервиса или локальный HTTP (127.0.0.1, localhost). Укажи адрес без пути, параметров и логина.';
   const pendingRequests=new Set();
   const reviewing = new WeakSet();
   function newAIRequest(timeout){
@@ -24,26 +38,26 @@
   window.cancelAIRequests=()=>{for(const r of pendingRequests)r.cancel()};
   async function fetchAI(request,url,options){
     if(request.signal.aborted)throw Error('Проверка отменена.');
-    const response=await request.wait(fetch(url,{...options,signal:request.signal}));
+    const response=await request.wait(fetch(url,{...options,signal:request.signal,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}));
     const data=await request.wait(response.json());return {response,data};
   }
   function settingsMarkup(){
     const current=config();
-    return '<div class="ai-settings"><h2>Бесплатная локальная AI-проверка</h2><p>Оценка Writing и Speaking выполняется локальными моделями на компьютере. Платные API не используются.</p><label>Адрес AI-сервиса<input id="aiEndpoint" type="url" placeholder="https://...trycloudflare.com" value="'+escapeHTML(current.url)+'"></label><label>Локальный токен<input id="aiToken" type="password" autocomplete="off" placeholder="Скопируй из ai-engine/.env" value="'+escapeHTML(current.token)+'"></label><p class="note">Для локального preview адрес обычно http://127.0.0.1:8765. На GitHub Pages и телефоне нужен HTTPS-туннель. Не открывай порты 8765/11434 напрямую в интернет.</p><div class="ai-settings-actions"><button class="secondary" type="button" onclick="checkAIConnection()">Проверить соединение</button><button class="primary" type="button" onclick="saveAISettings()">Сохранить</button></div><p id="aiConnectionStatus" class="note" role="status"></p></div>';
+    return '<div class="ai-settings"><h2>Бесплатная локальная AI-проверка</h2><p>Оценка Grammar, Writing и Speaking выполняется локальными моделями на компьютере. Платные API не используются.</p><label>Адрес AI-сервиса<input id="aiEndpoint" type="url" placeholder="https://...trycloudflare.com" value="'+escapeHTML(current.url)+'"></label><label>Локальный токен<input id="aiToken" type="password" autocomplete="off" placeholder="Скопируй из ai-engine/.env" value="'+escapeHTML(current.token)+'"></label><p class="note">Для локального preview адрес обычно http://127.0.0.1:8765. На GitHub Pages и телефоне нужен согласованный HTTPS-адрес AI, разрешённый в сборке. Не открывай порты 8765/11434 напрямую в интернет.</p><div class="ai-settings-actions"><button class="secondary" type="button" onclick="checkAIConnection()">Проверить соединение</button><button class="primary" type="button" onclick="saveAISettings()">Сохранить</button></div><p id="aiConnectionStatus" class="note" role="status"></p></div>';
   }
   window.configureAI=function(){if(typeof modal==='function')modal(settingsMarkup());else alert('Настройка AI недоступна в этой версии интерфейса.');};
   window.saveAISettings=function(){
-    const url=(document.getElementById('aiEndpoint')?.value||'').trim().replace(/\/+$/,'');
+    const url=aiOrigin(document.getElementById('aiEndpoint')?.value);
     const token=(document.getElementById('aiToken')?.value||'').trim();
-    if(!url||!/^https?:\/\//i.test(url)){alert('Укажи корректный адрес AI-сервиса.');return}
+    if(!url){alert(invalidOriginMessage);return}
     if(!token){alert('Вставь локальный токен из файла ai-engine/.env.');return}
     localStorage.setItem(URL_KEY,url);localStorage.setItem(TOKEN_KEY,token);
     const status=document.getElementById('aiConnectionStatus');if(status)status.textContent='Настройки сохранены на этом устройстве.';
   };
   window.checkAIConnection=async function(){
-    const url=(document.getElementById('aiEndpoint')?.value||config().url).trim().replace(/\/+$/,'');
+    const url=aiOrigin(document.getElementById('aiEndpoint')?.value??config().url);
     const status=document.getElementById('aiConnectionStatus');
-    if(!url){if(status)status.textContent='Сначала укажи адрес сервиса.';return}
+    if(!url){if(status)status.textContent=invalidOriginMessage;return}
     if(location.protocol==='https:'&&url.startsWith('http://')){if(status)status.textContent='Страница открыта по HTTPS: браузер заблокирует HTTP-сервис. Нужен HTTPS-туннель.';return}
     if(status)status.textContent='Проверяю локальный сервис…';
     const token=(document.getElementById('aiToken')?.value||config().token).trim();
@@ -183,6 +197,8 @@
     if(!target){alert('Не удалось найти сохранённый ответ.');return}
     const settings=config();
     if(!settings.url||!settings.token){const output=form.querySelector('.ai-review-output');if(output)output.innerHTML='<p class="note">AI-сервис пока не настроен. Ответ сохранён и доступен в истории.</p><button class="btn" type="button" onclick="configureAI()">Настроить локальный AI</button>';return}
+    settings.url=aiOrigin(settings.url);
+    if(!settings.url){const output=form.querySelector('.ai-review-output');if(output)output.innerHTML='<div class="ai-review-warning">'+escapeHTML(invalidOriginMessage)+' Ответ сохранён.</div>'+renderAIResult(target.aiReview);return}
     if(location.protocol==='https:'&&settings.url.startsWith('http://')){alert('GitHub Pages блокирует HTTP-сервис. Укажи HTTPS-туннель в настройках AI.');return}
     const output=form.querySelector('.ai-review-output');
     reviewing.add(target);
