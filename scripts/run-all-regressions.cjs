@@ -10,7 +10,11 @@ for(const name of files){
   if(name==='test-cloud-browser.cjs'){results.push({name,status:'manual',reason:'Requires two disposable real accounts; never use personal accounts in CI'});continue;}
   console.log('\n=== '+name+' ===');
   const start=Date.now();
-  const r=cp.spawnSync(process.execPath,[name],{cwd:root,env:{...process.env,QA_ACCOUNTS:'[]'},stdio:'inherit',timeout:180000});
+  // This real-browser suite now finishes all 46 legacy units plus both
+  // profiles' multi-item practices. The per-step and transition limits in
+  // the test itself remain unchanged; budget enough wall time for all work.
+  const timeout=name==='test-browser.cjs'?420000:180000;
+  const r=cp.spawnSync(process.execPath,[name],{cwd:root,env:{...process.env,QA_ACCOUNTS:'[]'},stdio:'inherit',timeout});
   results.push({name,status:r.status===0?'passed':'failed',exitCode:r.status,signal:r.signal,error:r.error?.message,ms:Date.now()-start});
 }
 const summary={total:files.length,passed:results.filter(x=>x.status==='passed').length,failed:results.filter(x=>x.status==='failed').length,manual:results.filter(x=>x.status==='manual').length,results};
