@@ -293,6 +293,9 @@ function mergeProgress(base,localValue,remoteValue){
  try{const b=mapMaterials(base.materials||[]),l=mapMaterials(localValue.materials||[]),r=mapMaterials(remoteValue.materials||[]),merged=mergeMap(b,l,r,'Материалы');result.materials=[...new Set([...(localValue.materials||[]),...(remoteValue.materials||[])].map(m=>String(m.id)))].filter(k=>Object.hasOwn(merged,k)).map(k=>merged[k]);}catch{result.materials=choose(base.materials,localValue.materials,remoteValue.materials,'Материалы');}
  return {state:result,conflicts};
 }
+function conflictProgressBackup(id,profile,value){
+ return readProgressBackup(JSON.stringify(makeProgressBackup(id,profile,value)),id,profile);
+}
 function mergeCandidate(id,row,localValue){
  try{const ancestor=JSON.parse(local.getItem(baseSnapshotKey(id))||'null');if(!row||!ancestor||!ancestor.revision||ancestor.revision!==local.getItem(stampKey(id)))return null;return mergeProgress(parseAccountSnapshot(JSON.stringify(ancestor.snapshot)),localValue,parseAccountSnapshot(JSON.stringify(row.state)));}catch{return null;}
 }
@@ -311,20 +314,30 @@ switcher=function(){
    const raw=local.getItem(accountKey(id)),stamp=local.getItem(stampKey(id)),current=JSON.stringify(db),localValue=parseAccountSnapshot(current),remoteValue=parseAccountSnapshot(JSON.stringify(row.state));
    // A concurrent tab has a different local cache; do not merge against an unknown ancestor.
    const candidate=raw===cacheRead?mergeCandidate(id,row,localValue):null;
-   modal('<h2>Восстановление прогресса</h2><p>Облачная версия: '+esc(row.updated_at)+'</p><p>'+(candidate&&!candidate.conflicts.length?'Изменения независимы. Можно объединить их.':candidate?'Пересечения: '+esc(candidate.conflicts.join(', ')):'Общая исходная версия не подтверждена. Автоматическое объединение недоступно.')+'</p><button id="downloadBoth">Скачать обе версии и локальный кеш</button>'+(candidate&&!candidate.conflicts.length?'<button id="mergeBoth" class="primary">Объединить изменения</button>':'')+'<button id="keepLocal">Оставить текущую версию</button><button id="keepRemote">Оставить облачную версию</button><button onclick="switcher()">Назад</button><p id="resolutionStatus" role="status"></p>');
-   const backup={local:localValue,remote:remoteValue,localCache:raw,revision:row.updated_at};
-   document.querySelector('#downloadBoth').onclick=()=>exportProgress(backup,'speakbase-conflict-backup');
-   async function resolveWith(value){
-    const buttons=['#mergeBoth','#keepLocal','#keepRemote'].map(k=>document.querySelector(k)).filter(Boolean);buttons.forEach(b=>b.disabled=true);
-    try{
+   modal('<h2>Восстановление прогресса</h2><p>Облачная версия: '+esc(row.updated_at)+'</p><p>'+(candidate&&!candidate.conflicts.length?'Изменения независимы. Можно объединить их.':candidate?'Пересечения: '+esc(candidate.conflicts.join(', ')):'Общая исходная версия не подтверждена. Автоматическое объединение недоступно.')+'</p><button id="downloadBoth">Скачать диагностическую копию обеих версий</button><button id="downloadLocalVersion">Скачать текущую версию (для восстановления)</button><button id="downloadRemoteVersion">Скачать облачную версию (для восстановления)</button><button id="downloadTabVersion">Скачать версию другой вкладки (если доступна)</button><p class="note">Именные копии можно восстановить через меню профиля. Аудио и вложения не входят.</p><label><input id="conflictConsent" type="checkbox"> Я проверил(а) версии и понимаю, что выбранная копия заменит текущий прогресс.</label>'+(candidate&&!candidate.conflicts.length?'<button id="mergeBoth" class="primary">Объединить изменения</button>':'')+'<button id="keepLocal">Оставить текущую версию</button><button id="keepRemote">Оставить облачную версию</button><button onclick="switcher()">Назад</button><p id="resolutionStatus" role="status"></p>');
+   const profile=activeProfile,consent=document.querySelector('#conflictConsent'),detail=document.querySelector('#resolutionStatus');
+    const visible=()=>consent.isConnected&&document.querySelector('#modal')?.open&&cloudUser?.id===id&&activeProfile===profile;
+    const backup={local:localValue,remote:remoteValue,localCache:raw,revision:row.updated_at};
+    document.querySelector('#downloadBoth').onclick=()=>{if(visible())exportProgress(backup,'speakbase-conflict-backup')};
+    const exportSide=(selector,value,label)=>{const button=document.querySelector(selector);try{const named=conflictProgressBackup(id,profile,value);button.onclick=()=>{if(visible())exportProgress(named,label)}}catch{button.disabled=true;button.title='Эта версия не подходит для обычного восстановления; скачай диагностическую копию.'}};
+    exportSide('#downloadLocalVersion',localValue,'speakbase-conflict-local');
+    exportSide('#downloadRemoteVersion',remoteValue,'speakbase-conflict-cloud');
+    try{if(raw===null||raw===current)throw Error('No separate tab copy');exportSide('#downloadTabVersion',parseAccountSnapshot(raw),'speakbase-conflict-tab')}catch{document.querySelector('#downloadTabVersion').disabled=true}
+    const buttons=['#mergeBoth','#keepLocal','#keepRemote'].map(k=>document.querySelector(k)).filter(Boolean);
+    let busy=false;const updateButtons=()=>buttons.forEach(b=>b.disabled=busy||!consent.checked);consent.onchange=updateButtons;updateButtons();
+    async function resolveWith(value){
+     if(!visible()||!consent.checked||busy)return;
+     busy=true;updateButtons();
+     try{
      const latest=await remoteState(id);
-     if(id!==cloudUser?.id||latest?.updated_at!==row.updated_at||raw!==local.getItem(accountKey(id))||stamp!==local.getItem(stampKey(id))||current!==JSON.stringify(db))throw Error('Данные снова изменились. Открой сравнение заново.');
+     if(!visible()||!consent.checked||latest?.updated_at!==row.updated_at||raw!==local.getItem(accountKey(id))||stamp!==local.getItem(stampKey(id))||current!==JSON.stringify(db))throw Error('Данные снова изменились. Открой сравнение заново.');
      // Do not discard either side if a backup cannot be stored.
      local.setItem(accountKey(id)+'.conflict.'+Date.now(),JSON.stringify(backup));
      adopt(id,row);
      if(value!==remoteValue){db=value;persist();}
      closeModal();render();if(value!==remoteValue)await syncNow().catch(syncFailure);else status('Загружено из облака');
-    }catch(error){const el=document.querySelector('#resolutionStatus');if(el)el.textContent=error.message;else syncFailure(error);buttons.forEach(b=>b.disabled=false);}
+    }catch(error){if(visible())detail.textContent=error.message;else syncFailure(error);}
+     finally{busy=false;if(visible())updateButtons();}
    }
    document.querySelector('#keepLocal').onclick=()=>resolveWith(localValue);
    document.querySelector('#keepRemote').onclick=()=>resolveWith(remoteValue);
