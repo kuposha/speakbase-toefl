@@ -5,21 +5,36 @@ on:
     paths:
       - '.github/workflows/full-package42-qa.yml'
       - 'scripts/run-all-regressions.cjs'
+      - 'scripts/sync-package42-editable-sources.cjs'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   sources:
     if: github.ref == 'refs/heads/integration/package42'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Recover editable sources from exact runtime
+        run: node scripts/sync-package42-editable-sources.cjs
+      - name: Save review-only source candidate
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- materials/grammar-reviewed materials/grammar-lessons
+          if git diff --cached --name-only | grep -Ev '^materials/grammar-(reviewed|lessons)/'; then exit 1; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Recover editable grammar sources from exact package42 runtime'
+            git push origin HEAD:refs/heads/review/package42-source-recovery
+          fi
       - name: Confirm 91 editable snapshots and lectures
         run: |
           node test-grammar-reviewed.cjs
@@ -33,7 +48,7 @@ jobs:
           node test-grammar-reviewed.cjs
   regressions:
     if: github.ref == 'refs/heads/integration/package42'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
       run:
@@ -62,6 +77,8 @@ jobs:
           node scripts/check-original-audio.cjs
           node -e "const r=require('./audio/exam-speaking-29/generation-log.json');if(r.humanListeningReview!=='pending')process.exit(1)"
           node scripts/release-preflight.cjs > "$RUNNER_TEMP/candidate-preflight.json"
+      - name: Recover editable sources in disposable checkout
+        run: node scripts/sync-package42-editable-sources.cjs
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
