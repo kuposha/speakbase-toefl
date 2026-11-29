@@ -27,3 +27,8 @@ is not switched over yet.
 Next: registration and onboarding UI must use server access requests and verify
 the entitlement against current session user; no role selection in the UI.
 Legacy accounts remain usable until approved migration. No publish from staging.
+
+
+## Staging registration client
+
+`account-access.cjs` implements a testable SDK adapter for signup, email confirmation, access request, authenticated role/entitlement lookup, admin listing and lifetime grant. It is not loaded by the current production application. Test with `node database/staging/account-access-test.cjs`. The mocked SDK tests complement the actual database policy tests; they are not real email delivery or REST integration. The UI and initial plan are next. A first admin and its lifetime grant must be bootstrapped by the trusted operator, never by browser self-promotion.

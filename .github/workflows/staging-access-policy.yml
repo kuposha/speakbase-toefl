@@ -37,3 +37,6 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/auth-fixture.sql
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/access-contract.sql
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/access-policy-test.sql
+
+      - name: Verify registration client contract with mock SDK
+        run: node database/staging/account-access-test.cjs
