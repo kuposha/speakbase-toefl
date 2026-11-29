@@ -13,7 +13,7 @@ assert.match(html,/id="themeToggle"[^>]*onclick="toggleTheme\(\)"/);
 assert.ok(html.includes('style.css?v=20261124-vocabulary-bank'),'base style cache version');
 assert.ok(html.includes('mobile.css?v=20261124-visual-refresh'),'mobile style cache version');
 assert.ok(html.includes('app.js?v=20261129-package42'),'navigation and expanded vocabulary bank script cache version');
-assert.ok(html.includes('exam-studio.js?v=20261129-adaptive2'),'TOEFL 2026 exam studio must load the latest release-readiness build');
+assert.ok(html.includes('exam-studio.js?v=20261130-bank-versioning'),'TOEFL 2026 exam studio must load the latest release-readiness build');
 assert.ok(html.includes('exam-reading-data.js?v=20261128-package18'),'revised reading bank must not use stale cache');
 assert.ok(html.includes('exam-listening-init.js?v=20261128-package26'),'Listening evidence improvements must not use stale cache');
 assert.ok(html.includes('exam-writing-data.js?v=20261128-package23'),'revised writing bank must not use stale cache');

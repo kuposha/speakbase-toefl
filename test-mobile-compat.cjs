@@ -6,7 +6,7 @@ assert.ok(html.includes('href="mobile.css?v=20261124-visual-refresh"'),'responsi
 assert.ok(html.includes('src="course.js?v=20261129-package41"'),'daily lesson vocabulary action must not use a stale cached script');
 assert.ok(html.includes('src="grammar-toefl-topic-data.js?v=20261126-topic1"')&&html.includes('src="grammar-toefl-links.js?v=20261128-recovery1"'),'topic practice must load its data and current trainer');
 assert.ok(html.includes('src="app.js?v=20261129-package42"'),'mobile navigation and expanded vocabulary bank must not use a stale cached script');
-assert.ok(html.includes('src="exam-studio.js?v=20261129-adaptive2"'),'mobile TOEFL exam studio must load the latest release build');
+assert.ok(html.includes('src="exam-studio.js?v=20261130-bank-versioning"'),'mobile TOEFL exam studio must load the latest release build');
 assert.ok(html.includes('src="exam-reading-data.js?v=20261128-package18"'),'mobile reading bank must load the revised content');
 assert.ok(html.includes('src="exam-listening-init.js?v=20261128-package26"'),'mobile Listening evidence must load the reviewed script');
 assert.ok(html.includes('src="exam-writing-data.js?v=20261128-package23"'),'mobile writing bank must load the latest reviewed prompts');
