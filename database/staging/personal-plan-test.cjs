@@ -23,6 +23,14 @@ assert.ok(short.summary.remainingTopics>0);assert.equal(short.summary.completeSc
 assert.equal(short.entries.find(x=>x.date==='2027-01-13').kind,'readiness');assert.equal(short.entries.find(x=>x.date==='2027-01-14').kind,'rest');assert.equal(short.entries.find(x=>x.date==='2027-01-15').kind,'exam');
 assert.ok(short.entries.filter(x=>x.date>'2027-01-15').every(x=>x.kind==='after_exam'));
 const b=p.schedule({...base,level:'B1',targetLevel:'B2',startDate:'2027-03-05'},ids);assert.equal(b.summary.targetTopics,43);assert.equal(b.entries[0].grammarId,'B1-01');
-assert.throws(()=>p.catalog(ids.slice().reverse()));assert.throws(()=>p.schedule({...base,startDate:'2026-02-31'},ids));assert.throws(()=>p.revise(a,{...base,minutes:30},ids,{today:base.startDate}),/protected date/);
+assert.throws(()=>p.catalog(ids.slice().reverse()));assert.throws(()=>p.schedule({...base,startDate:'2026-02-31'},ids));const revised=p.revise(a,{...base,minutes:30,days:4},ids,{today:'2026-12-03',protectedDates:['2026-12-06']});
+assert.deepEqual(revised.entries.filter(x=>x.date<='2026-12-06'),a.entries.filter(x=>x.date<='2026-12-06'));
+assert.ok(revised.entries.filter(x=>x.date>'2026-12-06'&&x.minutes>0).every(x=>x.minutes===30));
+assert.equal(revised.summary.remainingTopics,0);assert.equal(new Set(revised.entries.filter(x=>x.kind==='lesson').map(x=>x.grammarId)).size,94);
+const slow=p.schedule({...base,minutes:15},ids),changed=p.revise(slow,{...base,minutes:60},ids,{today:base.startDate});
+assert.deepEqual(changed.entries[0],slow.entries[0]);assert.equal(changed.entries[1].grammarId,'A1-01');assert.equal(changed.entries[1].part,2);
+assert.equal(changed.summary.remainingTopics,0);
+const again=p.revise(changed,{...base,minutes:90},ids,{today:'2026-12-03'});assert.deepEqual(again.entries.slice(0,3),changed.entries.slice(0,3));assert.equal(again.summary.remainingTopics,0);
+assert.throws(()=>p.revise(short,{...short.settings,examDate:'2026-12-04'},ids,{today:'2026-12-03'}),/conflicts/);
 assert.deepEqual(p.revise(a,base,ids,{today:base.startDate}),a);
 console.log('PASS 150 combinations of actual 94-topic curriculum, 404-day baseline, independent dates, budget continuation, explicit exam shortfall, protected dates');
