@@ -68,3 +68,7 @@ The first-run component supports an optional host `onAdmin` callback; it re-veri
 ## Integrated staging host
 
 The host connects first-run, personal lesson engine and admin studio in the actual app shell. It requires an explicitly bound engine owner, rechecks entitlement on entry/return, hides the legacy account switcher and provides the admin route in the profile dialog. The end-to-end test shares synthetic entitlement records between isolated browser contexts. This is not a real Auth integration: the fixed QA engine profiles are still synthetic, and production UUID generalization, real Auth events, cloud storage, learning analytics and reviewed editorial publication are pending. Nothing is deployed.
+
+## UUID-bound engine candidate
+
+The integrated browser scenario now binds real-shaped independent synthetic UUIDs to the lesson engine, not the two legacy profile names. Snapshots must be explicitly owner-bound; a missing authoritative row is represented by null, not by an invalid or unrecognized response. Both synthetic browser contexts begin with the same legacy QA profile to verify that this is not used to select personal learning data. Display names are rendered as text, not HTML; profile switching requires a new session. This is a staged binding with synthetic storage and access adapter, not production cloud auth or migration. The existing public entry assets and account restore implementation remain unchanged.
