@@ -32,3 +32,8 @@ Legacy accounts remain usable until approved migration. No publish from staging.
 ## Staging registration client
 
 `account-access.cjs` implements a testable SDK adapter for signup, email confirmation, access request, authenticated role/entitlement lookup, admin listing and lifetime grant. It is not loaded by the current production application. Test with `node database/staging/account-access-test.cjs`. The mocked SDK tests complement the actual database policy tests; they are not real email delivery or REST integration. The UI and initial plan are next. A first admin and its lifetime grant must be bootstrapped by the trusted operator, never by browser self-promotion.
+
+
+## First-run screen (isolated)
+
+`first-run.cjs` and CSS implement registration, mail-confirmation notice, access request/pending, goal, level, real keyed placement screener, pace and initial configuration save, plus a first admin access-request screen. Mount with an account-access adapter and host callbacks for login, logout and entry. `onboarding.cjs` validates an original 15-item grammar/reading screener and configuration (date in selected timezone). This is not a full CEFR diagnosis. SQL stores one initial configuration separately from study history; concurrent writes cannot overwrite it. Settings editing and generation of the full 94-topic plan remain to be integrated; no production app or Supabase migration changed. CI tests real disposable Postgres RLS, mock SDK and isolated browser flow. No live email or real account test.

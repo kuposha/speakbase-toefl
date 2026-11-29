@@ -47,3 +47,9 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/initial-setup.sql
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/initial-setup-test.sql
           node database/staging/onboarding-test.cjs
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Exercise first-run UI with synthetic adapter
+        run: node database/staging/first-run-browser-test.cjs
