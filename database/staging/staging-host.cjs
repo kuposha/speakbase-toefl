@@ -39,6 +39,7 @@
    }catch(e){if(ticket===gen&&!disposed)error(e)}
   }
   async function resume(){
+   if(!entered||disposed){if(!disposed)setup();return}
    const ticket=++gen;cover();
    try{identity=await verified(ownerId);if(ticket!==gen||disposed)return;clear();reveal();render()}
    catch(e){if(ticket===gen&&!disposed)error(e)}
@@ -54,7 +55,7 @@
    if(!entered||disposed||engineOwner()!==ownerId)return;
    modal('<h2>Мой аккаунт</h2>'+profileStudySummary()+(identity?.role==='admin'?btn('Админ-панель','SpeakBaseStagingHost.admin()','primary'):'')+btn('Выйти','SpeakBaseStagingHost.signOut()'));
   };
-  window.SpeakBaseStagingHost={setup,admin,signOut,resume,dispose(){disposed=true;clear();cover();root.remove()}};
+  window.SpeakBaseStagingHost={setup,admin,signOut,dispose(){disposed=true;clear();cover();root.remove()}};
   cover();return window.SpeakBaseStagingHost;
  }
  window.mountSpeakBaseStagingHost=mount;
