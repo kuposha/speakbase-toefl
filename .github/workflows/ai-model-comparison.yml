@@ -4,7 +4,6 @@ on:
     branches: [integration/package42]
     paths:
       - '.github/workflows/ai-model-comparison.yml'
-      - 'ai-engine/app.py'
   workflow_dispatch:
 permissions:
   contents: read

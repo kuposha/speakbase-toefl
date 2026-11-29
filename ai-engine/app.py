@@ -180,6 +180,7 @@ def structured_assessment(payload, validator):
                     "ungrounded_quote": "Do not report a suspected issue unless you can copy an exact substring. If no real error, issues must be empty. Never quote the prompt.",
                     "feedback_language": "All feedback, rule, explanation, strengths and next-step strings must be in Russian Cyrillic, not English. English is only for exact quotations and corrections.",
                     "coverage": "For each numbered requirement use the actual learner evidence verbatim. Absent has no evidence. Partial and fulfilled require exact evidence.",
+                    "unchanged_correction": "An issue must describe a real error and supply a changed correction. Correct sentences and unchanged corrections belong in strengths or must be omitted. Do not penalize a valid alternative word order.",
                     "invalid_json": "Return compact valid JSON conforming exactly to the provided schema. Do not add Markdown fences or prose.",
                 }.get(reason, "Follow the schema exactly, and keep scores and reported issues consistent.")
                 request["messages"][0]["content"] += (
@@ -210,6 +211,8 @@ def structured_assessment(payload, validator):
                     reason = "ungrounded_quote"
                 elif str(exc) in ("Coverage does not quote the learner response exactly", "Contradictory task coverage"):
                     reason = "coverage"
+                elif str(exc) == "Correction repeats the quoted text":
+                    reason = "unchanged_correction"
                 elif str(exc) == "Expected Russian feedback":
                     reason = "feedback_language"
                 elif str(exc) in ("Expected an English correction", "Expected an English example"):
@@ -479,6 +482,11 @@ def assess_grammar_response(payload, lesson=None, item=None):
                    ". For text or transcripts, never score pronunciation, pace or delivery even if a rubric mentions them. Assess the specific instruction using these criteria: " + " / ".join(item["rubric"]) +
                    ". Major errors obscure meaning or break a required construction; minor errors are local slips. "
                    "Assess lexical meaning in context. Do not mark style preferences or valid dialect variants as errors. "
+                   "An issue must identify an actual error in the quoted substring and provide a changed correction. "
+                   "Never list correct sentences as minor issues to praise them, and never require a fixed word order when a temporal adjunct can occur initially or finally. "
+                   "For example, 'For several months they have been saving money' and 'They have been saving money for several months' both use for correctly with a duration. "
+                   "Do not require a more specific date or change a valid detail merely to make the answer longer. "
+                   "If the answer is correct, return no issues; optional alternatives may be discussed without reducing accuracy. "
                    "When a generic rubric mentions translation, focus or a model, the explicit task takes precedence. Do not require an unrequested translation. Use Russian for feedback, rule, explanation and next step. Give English corrections. "
                    "Use 5 for complete control, 3 for partial control, 1 for minimal evidence, 0 for none. "
                    "Classify task_relevance independently: none = no requested communicative content, partial = at least one requested point or action actually attempted, complete = all requested content attempted. "
@@ -508,6 +516,8 @@ def assess_grammar_response(payload, lesson=None, item=None):
             explanations = [parsed["overall_feedback"], parsed["next_step"]]
             for issue in parsed["issues"]:
                 explanations.append(issue["explanation"])
+                if " ".join(issue["quote"].split()) == " ".join(issue["correction"].split()):
+                    raise ValueError("Correction repeats the quoted text")
                 if not re.search("[a-zA-Z]", issue["correction"]):
                     raise ValueError("Expected an English correction")
             if not all(re.search("[А-Яа-яЁё]", value) for value in explanations):

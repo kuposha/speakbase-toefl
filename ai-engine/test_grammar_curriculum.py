@@ -66,6 +66,30 @@ class CurriculumContract(unittest.TestCase):
             self.assertEqual(error.exception.status_code, 502)
 
     @patch.object(app.requests, "post")
+    def test_unchanged_correction_requires_new_assessment(self, post):
+        answer = "For several months they have been saving money."
+        payload = self.answer("B1-01", "W1", answer)
+        incorrect = {**self.result(), "grammar_accuracy":4,
+                     "issues":[dict(quote=answer, correction=answer,
+                                    explanation="Предложение правильное.", rule="for + период", severity="minor")]}
+        post.side_effect = [self.serve(incorrect), self.serve({**self.result(), "improved_version":answer})]
+        result = app.evaluate_curriculum(payload, "test")
+        self.assertEqual(result["issues"], [])
+        self.assertEqual(post.call_count, 2)
+        self.assertIn("unchanged corrections belong", post.call_args.kwargs["json"]["messages"][0]["content"])
+
+    @patch.object(app.requests, "post")
+    def test_persistent_unchanged_correction_fails_closed(self, post):
+        answer = "They have been saving money."
+        payload = self.answer("B1-01", "W1", answer)
+        post.return_value = self.serve({**self.result(), "grammar_accuracy":4,
+            "issues":[dict(quote=answer, correction=answer, explanation="Правильно.", rule="Perfect Continuous", severity="minor")]})
+        with self.assertRaises(app.HTTPException) as e:
+            app.evaluate_curriculum(payload, "test")
+        self.assertEqual(e.exception.status_code,502)
+        self.assertEqual(post.call_count,2)
+
+    @patch.object(app.requests, "post")
     def test_unavailable_or_wrong_item(self, post):
         payload = self.answer("B2-05", "W1")
         post.side_effect = app.requests.ConnectionError("offline")
