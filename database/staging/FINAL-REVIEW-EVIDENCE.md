@@ -71,3 +71,10 @@ Full offline regression 46313093910 on 9d6700f had two failures: test-browser.cj
 ## Qwen3.5 stability correction (after a7fc335)
 
 46313472943 ended with 2/4 machine passes: B1 alternative and W16 partial passed; A1 alternative falsely penalized the grammatical noun phrase "my neighbour" and W14 blocked again after correction_language and ReadTimeout. Manual artifact review (15330763876, 15330981920) found W16 still labelled omitted communicative content as language errors. Reject explicitly self-acknowledged optional edits in grammar and Writing; broaden narrow content-only guard to clear communicative omissions (not missing articles or prepositions). Clarify the general third-person possessive determiner rule, using a distinct illustrative example, not acceptance answer matching. Compact Writing prompt and place required coverage first in schema. Same scores, deadline, model digest and 112 case corpus; no manufactured model scores. New tests include different valid examples and negative safeguards for true errors. Gate rerun required; no release qualification claimed.
+
+
+## Editorial screening of the active exam bank
+
+Full app regression at a7fc335: run 46313924146, 93 automated suites passed, zero failed, two manual; 46 compatibility lessons and 3126 transitions. Account policy and packaging also passed. cf4704d: offline AI 59/59 and static packaging passed; real diagnostic model still running. Staging cloud operator acceptance needs separate project's privileged server key supplied locally by operator; no secret has been retrieved or copied to CI. Do not equate local disposable API success with hosted SMTP or Storage acceptance.
+
+Added read-only screening of actual 24-form runtime bank for correct-option position patterns, relative option length, normalized duplicate options/items and near-duplicate options. Report is an editorial review queue, not proof of errors; no content, keys, audio, timings or historical snapshots changed. Each flagged item has a form/section/item locator. Automated structural integrity and semantic/audio acceptance remain separate.
