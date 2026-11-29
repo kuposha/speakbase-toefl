@@ -10,9 +10,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse incomplete integration
+        run: test ! -f INTEGRATION-PACKAGE42.md
       - uses: actions/setup-node@v4
         with:
           node-version: 22
