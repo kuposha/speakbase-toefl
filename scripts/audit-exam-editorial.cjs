@@ -22,7 +22,10 @@ function analyze(forms){
    if(new Set(canon).size!==4)flag('normalized_duplicate_option',loc,{options:opts});
    const lengths=opts.map(v=>words(v).length),others=lengths.filter((_,k)=>k!==key);
    if(lengths[key]>Math.max(...others))bucket.uniqueLongest++;
-   if(lengths[key]<Math.min(...others))bucket.uniqueShortest++;
+   if(lengths[key]<Math.min(...others)){
+    bucket.uniqueShortest++;
+    if(['Listen to a Conversation','Listen to an Announcement','Listen to an Academic Talk'].includes(item.type))flag('correct_option_uniquely_shortest',loc,{wordCounts:lengths,correctPosition:key+1});
+   }
    if(lengths[key]>=8&&lengths[key]>=2*Math.max(1,...others))flag('correct_option_length_outlier',loc,{wordCounts:lengths,correctPosition:key+1});
    for(let j=0;j<4;j++)for(let k=j+1;k<4;k++)if(canon[j]!==canon[k]&&words(opts[j]).length>=5&&words(opts[k]).length>=5&&overlap(opts[j],opts[k])>=.85)flag('near_duplicate_options',loc,{positions:[j+1,k+1],options:[opts[j],opts[k]]});
    const identity=JSON.stringify([item.type,normalize(item.source),normalize(item.ask)]);
@@ -36,6 +39,7 @@ function analyze(forms){
   const fractions=b.positions.map(n=>n/b.total);
   if(b.total>=40&&Math.max(...fractions)>.4)flag('answer_position_concentration',{type},{total:b.total,positions:b.positions});
   if(b.total>=40&&b.uniqueLongest/b.total>.55)flag('answer_length_concentration',{type},{total:b.total,uniqueLongest:b.uniqueLongest});
+  if(b.total>=40&&b.uniqueShortest/b.total>.55)flag('shortest_answer_concentration',{type},{total:b.total,uniqueShortest:b.uniqueShortest});
  }
  return {byType,byForm,queue,summary:Object.fromEntries([...new Set(queue.map(x=>x.kind))].sort().map(k=>[k,queue.filter(x=>x.kind===k).length]))};
 }
@@ -47,6 +51,25 @@ function selfTest(){
  assert.equal(analyze([[[mk(1),mk(1,1)]]]).summary.normalized_duplicate_item,1);
  assert.ok(!analyze([[Array.from({length:8},(_,i)=>mk(i,i%4))]]).queue.length);
 }
+function reviewPilot(forms){
+ const pilot=JSON.parse(fs.readFileSync(path.join(root,'qa/listening-distractor-pilot.json'),'utf8'));
+ assert.equal(pilot.baseBankVersion,'20261128-speaking29');assert.equal(pilot.items.length,30);
+ assert.deepEqual(pilot.items.map(r=>r.pos),Array.from({length:30},(_,i)=>i+17));
+ const before=forms[0][1].slice(17),after=pilot.items.map((row,i)=>{
+  const old=before[i];assert.equal(row.form,0);assert.equal(row.source,old.source);assert.equal(row.ask,old.ask);assert.equal(row.answer,old.answer);
+  assert.deepEqual([...row.originalDistractors].sort(),old.options.filter(x=>x!==old.answer).sort());
+  assert.equal(row.distractors.length,3);assert.ok(row.rationale.trim());
+  let n=0;const options=old.options.map(x=>x===old.answer?x:row.distractors[n++]);
+  assert.equal(new Set(options.map(normalize)).size,4);
+  return {...old,options};
+ });
+ const metric=items=>analyze([[items]]).byType;
+ const prev=metric(before),next=metric(after);
+ const total=(m,k)=>Object.values(m).reduce((a,b)=>a+b[k],0);
+ assert.ok(total(next,'uniqueShortest')<total(prev,'uniqueShortest'),'Pilot did not reduce shortest-answer cue');
+ for(const k of Object.keys(prev)){assert.deepEqual(next[k].positions,prev[k].positions);assert.equal(next[k].total,prev[k].total);}
+ return {status:pilot.status,items:30,before:prev,after:next,shortestBefore:total(prev,'uniqueShortest'),shortestAfter:total(next,'uniqueShortest'),longestBefore:total(prev,'uniqueLongest'),longestAfter:total(next,'uniqueLongest')};
+}
 function main(){
  selfTest();
  const c=vm.createContext({});
@@ -55,10 +78,11 @@ function main(){
  const forms=JSON.parse(vm.runInContext('JSON.stringify(Array.from({length:24},(_,f)=>Array.from({length:4},(_,s)=>examItems(f,s))))',c));
  assert.equal(forms.length,24);assert.equal(forms.flat(2).length,2880);
  const report={bankVersion:vm.runInContext('examBankVersion',c),forms:24,items:2880,scope:'Active fixed bank; adaptive tails reuse these items. Heuristic signals only, not verified errors or calibration.',...analyze(forms)};
+ report.pilot=reviewPilot(forms);
  report.choiceItems=Object.values(report.byType).reduce((n,b)=>n+b.total,0);
  const dest=process.env.QA_EXAM_REPORT||path.join(root,'qa-exam-editorial.json');
  fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');
- console.log(JSON.stringify({bankVersion:report.bankVersion,choiceItems:report.choiceItems,byType:report.byType,summary:report.summary,firstFlags:report.queue.slice(0,12)},null,2));
+ console.log(JSON.stringify({bankVersion:report.bankVersion,choiceItems:report.choiceItems,byType:report.byType,summary:report.summary,pilot:report.pilot,firstFlags:report.queue.filter(x=>x.kind!=='correct_option_uniquely_shortest').slice(0,12)},null,2));
 }
 if(require.main===module)main();
 module.exports={analyze,normalize,overlap,selfTest};
