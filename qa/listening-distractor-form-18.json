@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 18,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 17,
+      "pos": 17,
+      "source": "Student: I calculated the average from all the values, but one reading is much higher than the rest.\nSupervisor: Don't remove it just because it is unusual. First check whether the instrument or recording process failed. If it is a valid measurement, report it and explain how it affects the average.\nStudent: I'll review the original log.",
+      "ask": "What does the supervisor advise against?",
+      "answer": "Discarding an unusual result without investigation.",
+      "originalDistractors": [
+        "Keeping the reading before checking whether it is valid.",
+        "Recalculating the mean after reviewing the data log.",
+        "Noting the unusual measurement separately in the report."
+      ],
+      "distractors": [
+        "Keeping the result after validation.",
+        "Recalculating after checking the log.",
+        "Noting the unusual measurement separately in the report."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The supervisor warns against deleting a value solely because it is unusual; the instrument and recording process should first be investigated."
+    },
+    {
+      "form": 17,
+      "pos": 18,
+      "source": "Student: I calculated the average from all the values, but one reading is much higher than the rest.\nSupervisor: Don't remove it just because it is unusual. First check whether the instrument or recording process failed. If it is a valid measurement, report it and explain how it affects the average.\nStudent: I'll review the original log.",
+      "ask": "What should happen if the reading is valid?",
+      "answer": "Report it and explain its effect.",
+      "originalDistractors": [
+        "Report only the mean calculated without the unusual value.",
+        "Repeat the measurement and report only a more typical result.",
+        "Keep the value in the data but omit discussion of its effect."
+      ],
+      "distractors": [
+        "Report a typical reading.",
+        "Exclude it from the mean.",
+        "Keep the value in the data but omit discussion of its effect."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If the unusually high measurement is valid, the supervisor says to report it and explain its influence on the average rather than suppress it."
+    },
+    {
+      "form": 17,
+      "pos": 19,
+      "source": "A: The club is considering a cheaper venue, but it is farther from public transport.\nB: We should ask members how they would travel there before booking. A lower hire cost might not be worthwhile if attendance drops.\nA: I'll send a short survey.",
+      "ask": "What trade-off concerns B?",
+      "answer": "Lower venue cost versus accessibility.",
+      "originalDistractors": [
+        "Lower transport costs versus higher venue hire fees.",
+        "Convenient transport versus the cost of surveying members.",
+        "A more accessible venue versus fewer available dates."
+      ],
+      "distractors": [
+        "Transport costs versus hire fees.",
+        "Travel convenience versus survey cost.",
+        "A more accessible venue versus fewer available dates."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B worries that the cheaper venue is less accessible by public transport and that any savings may be offset by a fall in attendance."
+    },
+    {
+      "form": 17,
+      "pos": 20,
+      "source": "A: The club is considering a cheaper venue, but it is farther from public transport.\nB: We should ask members how they would travel there before booking. A lower hire cost might not be worthwhile if attendance drops.\nA: I'll send a short survey.",
+      "ask": "What will A do?",
+      "answer": "Survey members about travel.",
+      "originalDistractors": [
+        "Ask the venue to lower its hire fee before consulting members.",
+        "Survey members about the event's programme rather than travel.",
+        "Find out how much equipment the venue can supply."
+      ],
+      "distractors": [
+        "Negotiate the hire fee.",
+        "Check venue equipment.",
+        "Survey members about the event's programme rather than travel."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A agrees to send a short survey about how members would travel to the proposed venue, before a booking decision is made."
+    },
+    {
+      "form": 17,
+      "pos": 21,
+      "source": "Student: The application asks for evidence of English proficiency, but my test report uses a new scoring scale.\nOfficer: We accept that test, but the published requirement refers to the older scale. Send the official score report rather than converting it yourself; admissions will apply the approved comparison.\nStudent: I'll attach the original report.",
+      "ask": "What causes uncertainty?",
+      "answer": "The requirement uses an older scoring scale.",
+      "originalDistractors": [
+        "The score report has been converted into the older scale by the test provider.",
+        "The admissions office accepts only the newer version of the test.",
+        "The official report does not identify which test was taken."
+      ],
+      "distractors": [
+        "The report is already converted.",
+        "Only the newer test is accepted.",
+        "The official report does not identify which test was taken."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The test report uses a new scoring scale while the published requirement refers to the previous one; the officer confirms the test itself is accepted."
+    },
+    {
+      "form": 17,
+      "pos": 22,
+      "source": "Student: The application asks for evidence of English proficiency, but my test report uses a new scoring scale.\nOfficer: We accept that test, but the published requirement refers to the older scale. Send the official score report rather than converting it yourself; admissions will apply the approved comparison.\nStudent: I'll attach the original report.",
+      "ask": "What should the student submit?",
+      "answer": "The original official score report.",
+      "originalDistractors": [
+        "The original report together with a self-calculated replacement score.",
+        "A letter from the test centre estimating the old-scale result.",
+        "A summary of the requirement instead of the test report."
+      ],
+      "distractors": [
+        "A self-calculated replacement score.",
+        "An estimated old-scale result.",
+        "A summary of the requirement instead of the test report."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The officer asks for the original official score report and says admissions will perform its approved comparison rather than relying on a student's own conversion."
+    },
+    {
+      "form": 17,
+      "pos": 23,
+      "source": "A: Our test cases pass separately, but when we run them together the second one fails.\nB: One test may be leaving data that affects the next. Make sure each test starts with a clean environment and doesn't depend on previous results.\nA: I'll check the setup and cleanup steps.",
+      "ask": "What is the suspected problem?",
+      "answer": "State left by one test interferes with another.",
+      "originalDistractors": [
+        "One test takes too long even when it runs alone.",
+        "The second test uses an invalid expected result in every run.",
+        "The two tests require a different application version to run separately."
+      ],
+      "distractors": [
+        "A test is always slow.",
+        "The second key is always wrong.",
+        "The two tests require a different application version to run separately."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Because both tests pass alone but fail in sequence, B suspects that data left by one test changes the environment of the next."
+    },
+    {
+      "form": 17,
+      "pos": 24,
+      "source": "A: Our test cases pass separately, but when we run them together the second one fails.\nB: One test may be leaving data that affects the next. Make sure each test starts with a clean environment and doesn't depend on previous results.\nA: I'll check the setup and cleanup steps.",
+      "ask": "What does B recommend?",
+      "answer": "Isolate the test environments.",
+      "originalDistractors": [
+        "Run the tests in a fixed order so that they can share the previous state.",
+        "Save all data from the first test for the second one to reuse.",
+        "Check the test assertions but leave the setup unchanged."
+      ],
+      "distractors": [
+        "Use a fixed order.",
+        "Preserve shared test data.",
+        "Check the test assertions but leave the setup unchanged."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B recommends clean starting environments and independent test results; A will inspect both setup and cleanup to remove unwanted dependencies."
+    },
+    {
+      "form": 17,
+      "pos": 25,
+      "source": "Student: I tried to reserve an appointment for individual feedback, but the calendar has no free times.\nCoordinator: The lecturer has added a group feedback session tomorrow. You can attend that and request an individual follow-up if your question remains unresolved.\nStudent: I'll try the group session first.",
+      "ask": "Why is the student unable to book?",
+      "answer": "No individual times are available.",
+      "originalDistractors": [
+        "The lecturer requires students to attend group feedback before making a booking.",
+        "The student has missed the deadline for requesting all feedback.",
+        "The calendar lists only individual appointments for a different lecturer."
+      ],
+      "distractors": [
+        "The deadline passed.",
+        "Another lecturer is listed.",
+        "The lecturer requires students to attend group feedback before making a booking."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student wants individual feedback but finds no free times in the appointment calendar, prompting the coordinator to suggest another route."
+    },
+    {
+      "form": 17,
+      "pos": 26,
+      "source": "Student: I tried to reserve an appointment for individual feedback, but the calendar has no free times.\nCoordinator: The lecturer has added a group feedback session tomorrow. You can attend that and request an individual follow-up if your question remains unresolved.\nStudent: I'll try the group session first.",
+      "ask": "What option is offered first?",
+      "answer": "A group feedback session.",
+      "originalDistractors": [
+        "An individual appointment after attending a different course.",
+        "A written response instead of any feedback session.",
+        "A group session only if an individual follow-up has already taken place."
+      ],
+      "distractors": [
+        "An individual appointment.",
+        "A written response.",
+        "A group session only if an individual follow-up has already taken place."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The coordinator offers the newly added group feedback session tomorrow first, with a possible individual follow-up if the question is still unresolved."
+    },
+    {
+      "form": 17,
+      "pos": 27,
+      "source": "The research methods workshop scheduled for Friday will include a demonstration using anonymised sample data. Participants who want to work with their own data should first ensure that identifying information has been removed. The instructor will not accept files containing confidential participant details.",
+      "ask": "What kind of sample data will be used?",
+      "answer": "Anonymised data.",
+      "originalDistractors": [
+        "Confidential records from current participants.",
+        "Identified responses from the instructor's research.",
+        "Data submitted by students during the workshop."
+      ],
+      "distractors": [
+        "Confidential data.",
+        "Identified responses.",
+        "Data submitted by students during the workshop."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The demonstration uses anonymised sample data, which means identifying information is not included in the example."
+    },
+    {
+      "form": 17,
+      "pos": 28,
+      "source": "The research methods workshop scheduled for Friday will include a demonstration using anonymised sample data. Participants who want to work with their own data should first ensure that identifying information has been removed. The instructor will not accept files containing confidential participant details.",
+      "ask": "What should participants do before bringing their own data?",
+      "answer": "Remove identifying information.",
+      "originalDistractors": [
+        "Attach a list of the participants' contact details.",
+        "Ask the instructor to remove identifiers during the session.",
+        "Replace their data with the original confidential records."
+      ],
+      "distractors": [
+        "Attach contact details.",
+        "Wait for the instructor.",
+        "Replace their data with the original confidential records."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants bringing their own data must remove identifying information first; files with confidential participant details are not accepted."
+    },
+    {
+      "form": 17,
+      "pos": 29,
+      "source": "The accommodation office is collecting preferences for next year's housing. Submitting a preference form does not guarantee a particular room. Formal offers will be issued after eligibility and availability have been assessed, and students will have seven days to accept or decline.",
+      "ask": "What does the preference form not guarantee?",
+      "answer": "A particular room allocation.",
+      "originalDistractors": [
+        "The opportunity to state their preferences.",
+        "A seven-day period for considering an offer.",
+        "Consideration of eligibility and availability."
+      ],
+      "distractors": [
+        "A chance to state preferences.",
+        "A seven-day response period.",
+        "Consideration of eligibility and availability."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Submitting a preference form indicates what housing a student wants, but does not guarantee assignment to a specific room."
+    },
+    {
+      "form": 17,
+      "pos": 30,
+      "source": "The accommodation office is collecting preferences for next year's housing. Submitting a preference form does not guarantee a particular room. Formal offers will be issued after eligibility and availability have been assessed, and students will have seven days to accept or decline.",
+      "ask": "How long will students have to respond to offers?",
+      "answer": "Seven days.",
+      "originalDistractors": [
+        "Seven days from submitting the preference form.",
+        "Until the next year's housing period begins.",
+        "Seven working days before offers are issued."
+      ],
+      "distractors": [
+        "Until housing begins.",
+        "Seven days before offers.",
+        "Seven days from submitting the preference form."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: After the formal offer is issued, students have seven days to decide whether to accept or decline it."
+    },
+    {
+      "form": 17,
+      "pos": 31,
+      "source": "The campus maker space is updating its training records. Students who completed induction before September should bring their existing certificate to reception. They will not normally need to repeat the full course unless their certificate does not cover the equipment they wish to use.",
+      "ask": "What should earlier trainees bring?",
+      "answer": "Their existing certificate.",
+      "originalDistractors": [
+        "A new certificate issued after September.",
+        "A list of every tool in the maker space.",
+        "A completed application for the full induction course."
+      ],
+      "distractors": [
+        "A new certificate.",
+        "A tool inventory.",
+        "A completed application for the full induction course."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students trained before September should present the certificate they already hold so reception can update their training record."
+    },
+    {
+      "form": 17,
+      "pos": 32,
+      "source": "The campus maker space is updating its training records. Students who completed induction before September should bring their existing certificate to reception. They will not normally need to repeat the full course unless their certificate does not cover the equipment they wish to use.",
+      "ask": "When might someone need additional training?",
+      "answer": "If the certificate does not cover the intended equipment.",
+      "originalDistractors": [
+        "Whenever the original certificate was issued before September.",
+        "If they present the certificate at reception.",
+        "Whenever they want to use equipment already covered."
+      ],
+      "distractors": [
+        "The trainee has moved to another room.",
+        "A certificate is presented at reception.",
+        "Whenever they want to use equipment already covered."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Repeating the full course is not normally required; further training may be necessary if the desired equipment is outside the certificate's coverage."
+    },
+    {
+      "form": 17,
+      "pos": 33,
+      "source": "The student exhibition committee has released the final display schedule. Groups must set up their displays during the allocated hour because several events share the venue. If a group cannot meet its assigned time, it should contact the committee before making arrangements with another group.",
+      "ask": "Why must groups follow their allocated hour?",
+      "answer": "The venue is shared by several events.",
+      "originalDistractors": [
+        "Displays must all be completed before the venue opens.",
+        "Each group must attend every other group's setup.",
+        "The committee has allocated only one hour for all events."
+      ],
+      "distractors": [
+        "All displays must finish first.",
+        "Everyone must attend every setup.",
+        "The committee has allocated only one hour for all events."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Because multiple events use the venue, the committee has allocated specific setup times to avoid conflicts."
+    },
+    {
+      "form": 17,
+      "pos": 34,
+      "source": "The student exhibition committee has released the final display schedule. Groups must set up their displays during the allocated hour because several events share the venue. If a group cannot meet its assigned time, it should contact the committee before making arrangements with another group.",
+      "ask": "What should a group do if its time is unsuitable?",
+      "answer": "Contact the committee first.",
+      "originalDistractors": [
+        "Exchange hours directly with another group first.",
+        "Set up whenever the venue appears to be empty.",
+        "Wait until the exhibition opens to request a change."
+      ],
+      "distractors": [
+        "Swap directly.",
+        "Use an empty slot.",
+        "Wait until the exhibition opens to request a change."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Groups must contact the committee about an unsuitable time before negotiating an alternative with another group."
+    },
+    {
+      "form": 17,
+      "pos": 35,
+      "source": "When researchers describe a relationship between two variables, the direction of that relationship is only part of the interpretation. Suppose students who attend more tutorials tend to obtain higher grades. One possible explanation is that tutorials improve understanding. However, students who are already highly motivated may be more likely both to attend tutorials and to study independently. This third factor could influence both variables. To investigate causation, researchers may use controlled designs or collect additional information about plausible alternative explanations. An observed association can provide a useful starting point, but it does not automatically establish the mechanism responsible.",
+      "ask": "What is the main issue?",
+      "answer": "An association does not by itself establish causation.",
+      "originalDistractors": [
+        "A positive association establishes which variable caused the other.",
+        "Tutorial attendance can be assessed without considering students' motivation.",
+        "A causal mechanism can be identified by measuring only one variable."
+      ],
+      "distractors": [
+        "Association establishes direction of causation.",
+        "Only attendance matters.",
+        "A causal mechanism can be identified by measuring only one variable."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer distinguishes an observed association from causation and explains how another factor may account for the relationship."
+    },
+    {
+      "form": 17,
+      "pos": 36,
+      "source": "When researchers describe a relationship between two variables, the direction of that relationship is only part of the interpretation. Suppose students who attend more tutorials tend to obtain higher grades. One possible explanation is that tutorials improve understanding. However, students who are already highly motivated may be more likely both to attend tutorials and to study independently. This third factor could influence both variables. To investigate causation, researchers may use controlled designs or collect additional information about plausible alternative explanations. An observed association can provide a useful starting point, but it does not automatically establish the mechanism responsible.",
+      "ask": "Why mention highly motivated students?",
+      "answer": "Motivation might influence both attendance and grades.",
+      "originalDistractors": [
+        "Motivated students necessarily receive lower grades when they attend tutorials.",
+        "Motivation affects how researchers report grades but not how students study.",
+        "Motivation can be measured by tutorial attendance alone."
+      ],
+      "distractors": [
+        "Motivated students receive lower grades.",
+        "Motivation affects reporting only.",
+        "Motivation can be measured by tutorial attendance alone."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Highly motivated students may both attend tutorials and study independently, so motivation could help explain higher grades as well as attendance."
+    },
+    {
+      "form": 17,
+      "pos": 37,
+      "source": "When researchers describe a relationship between two variables, the direction of that relationship is only part of the interpretation. Suppose students who attend more tutorials tend to obtain higher grades. One possible explanation is that tutorials improve understanding. However, students who are already highly motivated may be more likely both to attend tutorials and to study independently. This third factor could influence both variables. To investigate causation, researchers may use controlled designs or collect additional information about plausible alternative explanations. An observed association can provide a useful starting point, but it does not automatically establish the mechanism responsible.",
+      "ask": "How can researchers investigate causation?",
+      "answer": "Use controlled designs or additional relevant information.",
+      "originalDistractors": [
+        "Compare tutorial attendance without measuring performance.",
+        "Select only students whose grades support the initial explanation.",
+        "Assume the most convenient explanation is correct."
+      ],
+      "distractors": [
+        "Measure attendance alone.",
+        "Select supporting cases.",
+        "Assume the most convenient explanation is correct."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Controlled designs or further information about alternative explanations can help researchers investigate whether an observed association reflects causation."
+    },
+    {
+      "form": 17,
+      "pos": 38,
+      "source": "When researchers describe a relationship between two variables, the direction of that relationship is only part of the interpretation. Suppose students who attend more tutorials tend to obtain higher grades. One possible explanation is that tutorials improve understanding. However, students who are already highly motivated may be more likely both to attend tutorials and to study independently. This third factor could influence both variables. To investigate causation, researchers may use controlled designs or collect additional information about plausible alternative explanations. An observed association can provide a useful starting point, but it does not automatically establish the mechanism responsible.",
+      "ask": "What can an association provide?",
+      "answer": "A starting point for further investigation.",
+      "originalDistractors": [
+        "Proof of the exact mechanism linking the two variables.",
+        "A reason to discard all alternative explanations.",
+        "A guarantee that the same relationship occurs in every population."
+      ],
+      "distractors": [
+        "Proof of a mechanism.",
+        "A reason to ignore alternatives.",
+        "A guarantee that the same relationship occurs in every population."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: An observed association suggests a relationship worth investigating, but further evidence is needed before establishing the responsible mechanism."
+    },
+    {
+      "form": 17,
+      "pos": 39,
+      "source": "The design of a storage system often involves a trade-off between the speed of access and the amount of space available. Frequently used items may be stored near the point where they are needed, even if the nearest area is relatively small. Less frequently used materials can be kept farther away in a larger storage area. However, patterns of use may change as a project develops. A storage arrangement that was efficient at the beginning of a semester may become inconvenient later. Monitoring actual use helps managers adjust locations rather than relying permanently on initial predictions.",
+      "ask": "What is the main topic?",
+      "answer": "Balancing accessibility and storage capacity.",
+      "originalDistractors": [
+        "How to maximise storage capacity without considering access.",
+        "How to predict the exact quantity of materials a project needs.",
+        "How to place every item at the same distance from its point of use."
+      ],
+      "distractors": [
+        "Maximising capacity alone.",
+        "Predicting quantities precisely.",
+        "How to place every item at the same distance from its point of use."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture explains the trade-off between storage space and convenient access, and why arrangements may need adjustment as usage changes."
+    },
+    {
+      "form": 17,
+      "pos": 40,
+      "source": "The design of a storage system often involves a trade-off between the speed of access and the amount of space available. Frequently used items may be stored near the point where they are needed, even if the nearest area is relatively small. Less frequently used materials can be kept farther away in a larger storage area. However, patterns of use may change as a project develops. A storage arrangement that was efficient at the beginning of a semester may become inconvenient later. Monitoring actual use helps managers adjust locations rather than relying permanently on initial predictions.",
+      "ask": "Where might frequently used items be stored?",
+      "answer": "Near where they are needed.",
+      "originalDistractors": [
+        "In the largest storage area regardless of its distance.",
+        "In a distant location reserved for materials used occasionally.",
+        "In locations chosen solely by the items' physical size."
+      ],
+      "distractors": [
+        "In the largest area.",
+        "Far from their users.",
+        "In locations chosen solely by the items' physical size."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Frequently used items may be kept near the point where they are needed even if that convenient space is relatively limited."
+    },
+    {
+      "form": 17,
+      "pos": 41,
+      "source": "The design of a storage system often involves a trade-off between the speed of access and the amount of space available. Frequently used items may be stored near the point where they are needed, even if the nearest area is relatively small. Less frequently used materials can be kept farther away in a larger storage area. However, patterns of use may change as a project develops. A storage arrangement that was efficient at the beginning of a semester may become inconvenient later. Monitoring actual use helps managers adjust locations rather than relying permanently on initial predictions.",
+      "ask": "Why might an efficient arrangement become inconvenient?",
+      "answer": "Patterns of use can change.",
+      "originalDistractors": [
+        "The nearest storage space necessarily becomes larger over time.",
+        "All projects use the same items with the same frequency.",
+        "The original arrangement guarantees convenient access throughout the project."
+      ],
+      "distractors": [
+        "Nearby space always expands.",
+        "Usage never changes.",
+        "The original arrangement guarantees convenient access throughout the project."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: As a project develops, patterns of item use may change, making a layout based on early usage less convenient."
+    },
+    {
+      "form": 17,
+      "pos": 42,
+      "source": "The design of a storage system often involves a trade-off between the speed of access and the amount of space available. Frequently used items may be stored near the point where they are needed, even if the nearest area is relatively small. Less frequently used materials can be kept farther away in a larger storage area. However, patterns of use may change as a project develops. A storage arrangement that was efficient at the beginning of a semester may become inconvenient later. Monitoring actual use helps managers adjust locations rather than relying permanently on initial predictions.",
+      "ask": "What can help managers improve the arrangement?",
+      "answer": "Monitor actual usage and adjust locations.",
+      "originalDistractors": [
+        "Keep the original arrangement regardless of changes in demand.",
+        "Move frequently used items farther away to increase walking distance.",
+        "Reorganise all storage at fixed dates without examining usage."
+      ],
+      "distractors": [
+        "Keep the initial arrangement.",
+        "Increase walking distance.",
+        "Reorganise all storage at fixed dates without examining usage."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Monitoring how items are actually used allows managers to adjust their locations as needs change rather than depend only on initial predictions."
+    },
+    {
+      "form": 17,
+      "pos": 43,
+      "source": "One challenge in interpreting historical accounts is that the author writes from a particular perspective. A report prepared by an institution may emphasise its achievements, while a personal diary may describe problems that the institution's report overlooks. Neither source should be accepted or rejected solely because of its form. Historians examine why it was created, who its intended audience was, and how its claims compare with other evidence. A difference between two accounts can itself be informative because it reveals how different participants understood an event. Historical interpretation often requires combining evidence rather than selecting one account as the entire story.",
+      "ask": "What is the main point?",
+      "answer": "Historical sources should be evaluated in relation to perspective and evidence.",
+      "originalDistractors": [
+        "Institutional reports should be accepted in preference to diaries.",
+        "Personal accounts are accurate because they were not written for institutions.",
+        "Different historical sources cannot be evaluated against the same evidence."
+      ],
+      "distractors": [
+        "Institutional reports are always preferable.",
+        "Diaries are necessarily accurate.",
+        "Different historical sources cannot be evaluated against the same evidence."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer recommends examining a source's purpose, audience and perspective and comparing its claims with other evidence."
+    },
+    {
+      "form": 17,
+      "pos": 44,
+      "source": "One challenge in interpreting historical accounts is that the author writes from a particular perspective. A report prepared by an institution may emphasise its achievements, while a personal diary may describe problems that the institution's report overlooks. Neither source should be accepted or rejected solely because of its form. Historians examine why it was created, who its intended audience was, and how its claims compare with other evidence. A difference between two accounts can itself be informative because it reveals how different participants understood an event. Historical interpretation often requires combining evidence rather than selecting one account as the entire story.",
+      "ask": "Why might an institutional report differ from a diary?",
+      "answer": "The authors have different perspectives and purposes.",
+      "originalDistractors": [
+        "The two documents necessarily describe unrelated events.",
+        "Institutional reports and diaries use the same audience and purpose.",
+        "A personal diary contains no author's perspective."
+      ],
+      "distractors": [
+        "They describe unrelated events.",
+        "Their audiences and purposes are identical.",
+        "A personal diary contains no author's perspective."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The institution may emphasise achievements while the diary describes problems, reflecting different purposes and viewpoints rather than necessarily incompatible facts."
+    },
+    {
+      "form": 17,
+      "pos": 45,
+      "source": "One challenge in interpreting historical accounts is that the author writes from a particular perspective. A report prepared by an institution may emphasise its achievements, while a personal diary may describe problems that the institution's report overlooks. Neither source should be accepted or rejected solely because of its form. Historians examine why it was created, who its intended audience was, and how its claims compare with other evidence. A difference between two accounts can itself be informative because it reveals how different participants understood an event. Historical interpretation often requires combining evidence rather than selecting one account as the entire story.",
+      "ask": "What should historians examine?",
+      "answer": "Purpose, audience and consistency with other evidence.",
+      "originalDistractors": [
+        "The length of the account and the author's handwriting.",
+        "Only the source's date, regardless of why it was written.",
+        "Whether the account is more entertaining than other documents."
+      ],
+      "distractors": [
+        "Length and handwriting.",
+        "Date alone.",
+        "Whether the account is more entertaining than other documents."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Historians investigate why an account was created, its intended audience and how well its claims fit other available evidence."
+    },
+    {
+      "form": 17,
+      "pos": 46,
+      "source": "One challenge in interpreting historical accounts is that the author writes from a particular perspective. A report prepared by an institution may emphasise its achievements, while a personal diary may describe problems that the institution's report overlooks. Neither source should be accepted or rejected solely because of its form. Historians examine why it was created, who its intended audience was, and how its claims compare with other evidence. A difference between two accounts can itself be informative because it reveals how different participants understood an event. Historical interpretation often requires combining evidence rather than selecting one account as the entire story.",
+      "ask": "Why can differences between accounts be informative?",
+      "answer": "They can reveal different understandings of an event.",
+      "originalDistractors": [
+        "They show that one source must be completely accurate.",
+        "They allow historians to discard both sources without further research.",
+        "They establish that historical events never have a shared interpretation."
+      ],
+      "distractors": [
+        "One source must be completely right.",
+        "Both sources can be discarded.",
+        "They establish that historical events never have a shared interpretation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Differences can show how participants understood the same event from distinct perspectives, which is itself useful historical information."
+    }
+  ]
+}
