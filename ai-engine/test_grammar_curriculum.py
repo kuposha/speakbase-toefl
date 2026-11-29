@@ -79,6 +79,22 @@ class CurriculumContract(unittest.TestCase):
         self.assertIn("unchanged corrections belong", post.call_args.kwargs["json"]["messages"][0]["content"])
 
     @patch.object(app.requests, "post")
+    def test_optional_subject_replacement_is_not_an_error(self, post):
+        answer = "Our coach cycles to work."
+        payload = self.answer("A1-05", "E5", answer)
+        wrong = {**self.result(), "task_relevance":"partial", "task_fulfilment":2,
+                 "grammar_accuracy":4, "issues":[dict(quote="Our coach", correction="He",
+                 explanation="Хотя грамматически верно, лучше использовать местоимение.", rule="Present Simple", severity="minor")]}
+        correct = {**self.result(), "improved_version":answer}
+        post.side_effect = [self.serve(wrong), self.serve(correct)]
+        result = app.evaluate_curriculum(payload, "test")
+        self.assertEqual(result["issues"], [])
+        self.assertEqual(result["task_fulfilment"], 5)
+        self.assertEqual(post.call_count, 2)
+        self.assertIn("acceptable English, not a mistake", post.call_args.kwargs["json"]["messages"][0]["content"])
+        self.assertIn("possessive determiner", post.call_args.kwargs["json"]["messages"][0]["content"])
+
+    @patch.object(app.requests, "post")
     def test_persistent_unchanged_correction_fails_closed(self, post):
         answer = "They have been saving money."
         payload = self.answer("B1-01", "W1", answer)

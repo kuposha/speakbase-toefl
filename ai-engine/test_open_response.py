@@ -132,6 +132,7 @@ class OpenResponseTests(unittest.TestCase):
             {'quote':answer,'issue':'Требование point2 не выполнено.','suggestion':'Mention the reason for the delay.'},
             {'quote':answer,'issue':'Отсутствует пункт задания.','suggestion':'I apologize for the delay.'},
             {'quote':answer,'issue':'Не хватает объяснения.','suggestion':'Add an explanation to your email.'},
+            {'quote':answer,'issue':'Отсутствует приглашение и конкретный пример.','suggestion':'Would you like to meet on Tuesday?'},
         ):
             post.reset_mock()
             post.return_value=self.mocked_reply({'practice_estimate':3,'criteria':{k:3 for k in fields},
@@ -143,6 +144,12 @@ class OpenResponseTests(unittest.TestCase):
             self.assertIn('Missing task requirements are not language errors',retry['messages'][0]['content'])
             self.assertEqual(retry['options']['num_predict'],900)
             self.assertEqual(post.call_count,2)
+
+    def test_narrow_optional_and_content_guards(self):
+        self.assertTrue(app.optional_language_edit("Фраза грамматически правильна, но лучше заменить её."))
+        self.assertFalse(app.optional_language_edit("Грамматически верно, но неверное значение глагола искажает смысл. Лучше выбрать другой глагол."))
+        self.assertFalse(app.writing_issue_is_content_advice({'issue':'Не хватает артикля перед существительным.','suggestion':'a book'}))
+        self.assertTrue(app.writing_issue_is_content_advice({'issue':'Отсутствует приглашение.','suggestion':'Would you like to meet?'}))
 
     @patch.object(app.requests, 'post')
     def test_genuine_imperative_correction_is_allowed(self,post):
