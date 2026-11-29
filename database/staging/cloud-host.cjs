@@ -1,0 +1,74 @@
+'use strict';
+// Inserted into a loopback-only candidate copy of cloud.js, before Auth boot.
+// Reuses the existing account cache, CAS sync, media queue, recovery and backups.
+const stagedAccess=SpeakBaseAccountAccess.create(cloud,APP_URL);
+let stagedComponent=null,stagedRole=null,stagedAdminGeneration=0;
+const originalForm=form,originalPersist=persist,originalSwitcher=switcher;
+function stageClear(){++stagedAdminGeneration;stagedComponent?.dispose();stagedComponent=null;gate.replaceChildren()}
+function stageLock(){if(document.querySelector('#modal')?.open)closeModal();endMediaView();lock()}
+function stageReveal(){stageClear();gate.remove();document.querySelector('main').inert=false;document.querySelector('aside').inert=false;render()}
+function stageError(error,retry){
+ stageLock();stageClear();gate.classList.add('sb-first-run');
+ const panel=document.createElement('section'),h=document.createElement('h1'),p=document.createElement('p'),b=document.createElement('button');
+ panel.className='sb-fr-panel';h.textContent='Не удалось открыть кабинет';p.textContent=error?.message||'Проверь доступ.';b.textContent='Повторить';b.onclick=retry;panel.append(h,p,b);gate.append(panel);
+}
+function stageLogin(){stageEntry.invalidate();stagedRole=null;form(false)}
+function stageSignOut(){if(cloudUser)return logoutCloud();cloud.auth.signOut({scope:'local'}).then(({error})=>{if(error)throw error;location.reload()}).catch(e=>stageError(e,stageSignOut))}
+function stageRegistration(){
+ ++authGeneration;stageEntry.invalidate();stageLock();gate.classList.add('sb-first-run');
+ stagedComponent=SpeakBaseFirstRun.mount(gate,{access:stagedAccess,onLogin:stageLogin,onSignOut:stageSignOut,onReady:()=>{}});
+ stagedComponent.registration();
+}
+form=function(recover=false){
+ stageClear();gate.classList.remove('sb-first-run');originalForm(recover);
+ if(!recover){const b=document.createElement('button');b.type='button';b.textContent='Создать аккаунт';b.onclick=stageRegistration;gate.querySelector('form').append(b)}
+};
+function stageActivate({user,identity,settings,loaded,current}){
+ if(!current()||user.id!==identity.id||loaded?.owner!==user.id||cloudUser)throw Error('Сессия изменилась.');
+ const id=user.id,row=loaded.row;
+ recoveryOwner=null;
+ try{if(local.getItem(accountKey(id))!==null||local.getItem(dirtyKey(id)))cached(id)}catch(e){recoveryOwner=id;throw e}
+ conflict=false;memoryUnsaved=false;cacheRead=local.getItem(accountKey(id));
+ if(local.getItem(dirtyKey(id))||(!row&&local.getItem(accountKey(id))))db=cached(id);else adopt(id,row);
+ SpeakBaseIdentity.bindEngine(identity,{owner:id,state:db},{write:owner=>{if(cloudUser?.id!==owner)throw Error('Сессия изменилась.');originalPersist()}});
+ cloudUser=user;stagedRole=identity.role;
+ try{
+  installSpeakBasePersonalCourse();
+  SpeakBasePersonalCourse.initialize(settings);
+  stageReveal();
+  if(!row||local.getItem(dirtyKey(id)))persist();else status('Сохранено');
+  retryUploads().catch(syncFailure);
+ }catch(e){stageLock();throw e}
+}
+const stageEntry=SpeakBaseCloudEntry.create({
+ auth:cloud.auth,access:stagedAccess,lock:stageLock,clear:stageClear,
+ loadProgress:async id=>({owner:id,row:await remoteState(id)}),
+ activate:stageActivate,
+ showEnrollment:({current,onReady})=>{
+  gate.classList.add('sb-first-run');
+  stagedComponent=SpeakBaseFirstRun.mount(gate,{access:stagedAccess,curriculumIds:grammarBulkCurriculumIds,onLogin:stageLogin,onSignOut:stageSignOut,onReady:payload=>{
+   Promise.resolve(onReady(payload)).catch(e=>{if(current())stageError(e,()=>location.reload())});
+  }});
+  stagedComponent.start();
+ }
+});
+enter=function(user,allowed=()=>true){return stageEntry.enter(user,allowed)};
+async function stageOpenAdmin(){
+ const id=cloudUser?.id;if(!id)return;
+ const generation=++stagedAdminGeneration;
+ try{
+  const verified=await stagedAccess.status();
+  if(generation!==stagedAdminGeneration||cloudUser?.id!==id)return;
+  if(verified.id!==id||verified.role!=='admin'||verified.access!=='lifetime')throw Error('Нет административного доступа.');
+  stageLock();stageClear();gate.classList.add('sb-first-run');
+  stagedComponent=SpeakBaseAdminStudio.mount(gate,{access:stagedAccess,catalog:SpeakBaseAdminStudio.actualCatalog({ids:grammarBulkCurriculumIds,grammar:dailyGrammarConfig,exam:examItems}),onExit:async()=>{
+   const ticket=++stagedAdminGeneration;
+   try{const info=await stagedAccess.status();if(ticket!==stagedAdminGeneration||cloudUser?.id!==id)return;if(info.id!==id||info.access!=='lifetime')throw Error('Доступ изменился.');stagedRole=info.role;stageReveal()}catch(e){stageError(e,()=>location.reload())}
+  }});
+  await stagedComponent.home();
+ }catch(e){if(cloudUser?.id===id)stageError(e,()=>location.reload())}
+}
+switcher=function(){
+ originalSwitcher();
+ if(stagedRole==='admin'&&cloudUser){const b=document.createElement('button');b.type='button';b.textContent='Админ-панель';b.onclick=stageOpenAdmin;document.querySelector('#box').append(b)}
+};

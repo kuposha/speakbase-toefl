@@ -80,3 +80,7 @@ Read-only production schema inspection found the existing owner-only RLS for lea
 ## Cloud entry orchestration (candidate)
 
 The cloud-entry module coordinates verified Auth identity, protected account-access adapter, first-run UI and owner-scoped progress activation. It never loads progress before lifetime entitlement and persisted setup, checks identity/access again after the asynchronous read, invalidates pending callbacks on logout, recovery or account change, and refuses foreign snapshots. The actual existing cloud persistence and Storage implementation is not replaced; the adapter still needs wiring into an isolated browser entry and real Supabase acceptance. No production changes.
+
+## Explicit cloud candidate entry
+
+`scripts/staging-cloud-entry.cjs` generates an isolated HTML/cloud.js pair from the current real app, refuses the production project URL and non-publishable keys, and fails on source-anchor drift. The hook keeps original CAS persistence, recovery, uploads, backup and profile dialog, adds new registration/onboarding/UUID activation, and inserts the admin route in the original profile dialog. Build tests compile the generated script; a browser acceptance with mock SDK and then a separate actual staging Supabase project are still necessary. The default Pages entry does not include these files. No staging project is provisioned automatically; do not activate against production.

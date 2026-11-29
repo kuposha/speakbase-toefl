@@ -1,0 +1,36 @@
+'use strict';
+// No build changes to the normal app or Pages. A candidate is explicitly
+// generated in memory from the real cloud client and served on loopback.
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const modules=['account-access.cjs','account-identity.cjs','onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs','first-run.cjs','admin-studio.cjs','cloud-entry.cjs'];
+const production='https://arkxkmeqrmtgzkbomdmd.supabase.co';
+function replaceOnce(s,from,to){if(!s.includes(from)||s.indexOf(from)!==s.lastIndexOf(from))throw Error('Candidate source anchor drift: '+from.slice(0,100));return s.replace(from,to)}
+function config(url,key){
+ const u=new URL(url);
+ if(u.origin===production||u.username||u.password||u.pathname!=='/'||u.search||u.hash||u.protocol!=='https:'||!u.hostname.endsWith('.supabase.co'))throw Error('Separate HTTPS Supabase staging project required.');
+ if(typeof key!=='string'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('Only a staging publishable key is accepted.');
+ return {url:u.origin,key};
+}
+function generate({url,key},base=root){
+ const c=config(url,key);
+ let cloud=fs.readFileSync(path.join(base,'cloud.js'),'utf8'),html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+ const client=cloud.split('\n').find(l=>l.startsWith('const cloud = supabase.createClient('));
+ if(!client)throw Error('Client anchor missing');
+ cloud=replaceOnce(cloud,client,'const cloud = supabase.createClient('+JSON.stringify(c.url)+','+JSON.stringify(c.key)+');');
+ cloud=replaceOnce(cloud,".select('state,updated_at').eq('user_id',id).maybeSingle()",".select('user_id,state,updated_at').eq('user_id',id).maybeSingle()");
+ cloud=replaceOnce(cloud,' if(error)throw error;\n return data;\n}\nfunction rememberBase',' if(error)throw error;\n if(data&&data.user_id!==id)throw Error("Wrong progress owner");\n return data;\n}\nfunction rememberBase');
+ cloud=replaceOnce(cloud,'data.user.app_metadata?.speakbase_profile!==profile','profile!==id');
+ cloud=replaceOnce(cloud,"for(const field of ['draft','exam','course','examStudio','reviewSchedule'])","for(const field of ['draft','exam','course','examStudio','reviewSchedule','personalPlan'])");
+ const hook=fs.readFileSync(path.join(base,'database/staging/cloud-host.cjs'),'utf8');
+ cloud=replaceOnce(cloud,'// Keep the app locked while restoring the existing session;',hook+'\n// Keep the app locked while restoring the existing session;');
+ cloud=replaceOnce(cloud,"cloud.auth.onAuthStateChange((event,session)=>{","cloud.auth.onAuthStateChange((event,session)=>{\n const stagedChanged=stageEntry.authEvent(event,session);\n if(stagedChanged&&!cloudUser&&event==='SIGNED_IN'){++authGeneration;location.reload();return}");
+ // Keep all engine modules available before the asynchronous cloud boot.
+ const cloudTag=html.match(/<script src="cloud\.js\?[^"]+"><\/script>/)?.[0];
+ if(!cloudTag)throw Error('Missing cloud entry');
+ html=replaceOnce(html,cloudTag,'');
+ html=replaceOnce(html,'</body>',modules.map(n=>'<script src="database/staging/'+n+'"></script>').join('')+'<script src="cloud.js"></script></body>');
+ html=replaceOnce(html,'<body>','<link rel="stylesheet" href="database/staging/first-run.css"><body>');
+ return {html,cloud,config:c};
+}
+module.exports={generate,config,modules};
