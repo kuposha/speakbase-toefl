@@ -1,3 +1,4 @@
+# Teacher-authored English task gloss; verify positive and negative examples before full qualification.
 # Evidence-first compact Writing prompt and explicit optional-edit rejection; same original gate and full catalog.
 # Re-test after separating missing content from language errors and compacting Writing retries.
 name: Qualify Qwen3.5 9B on full synthetic acceptance after diagnostic gate (no deployment)
@@ -19,7 +20,7 @@ jobs:
       matrix:
         include:
           - suite: grammar
-            cases: 'G-A1-05-E5-alternative G-B1-01-W1-alternative'
+            cases: 'G-A1-05-E5-correct G-A1-05-E5-alternative G-A1-05-E5-error G-A1-05-E5-nonsense G-A1-05-E5-off_topic G-B1-01-W1-alternative'
           - suite: writing
             cases: 'W14-email-model W16-email-partial'
     steps:

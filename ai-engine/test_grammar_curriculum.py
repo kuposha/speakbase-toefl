@@ -41,6 +41,31 @@ class CurriculumContract(unittest.TestCase):
         self.assertEqual(post.call_count, 378)
 
     @patch.object(app.requests, "post")
+    def test_teacher_gloss_clarifies_other_person_without_scoring(self, post):
+        task = self.answer("A1-05", "E5", "My aunt cooks on Fridays.")
+        gloss = app.grammar_task_gloss(task.lesson_id, task.item_id, task.prompt)
+        self.assertIn("person other than yourself", gloss)
+        self.assertIn("relative, friend", gloss)
+        self.assertFalse(app.grammar_task_gloss(task.lesson_id, task.item_id, "Different instruction"))
+        self.assertFalse(app.grammar_task_gloss("A1-05", "I8", task.prompt))
+        for answer, score in (("My aunt cooks on Fridays.", 5),
+                              ("My aunt cook on Fridays.", 2),
+                              ("I cook on Fridays.", 0)):
+            task.response = answer
+            model_result = {**self.result(), "improved_version":answer,
+                            "task_relevance":"complete" if score else "none",
+                            "task_fulfilment":score, "target_control":score}
+            post.return_value = self.serve(model_result)
+            result = app.evaluate_curriculum(task, "test")
+            self.assertEqual(result["task_fulfilment"], score)
+            self.assertEqual(result["target_control"], score)
+            messages = post.call_args.kwargs["json"]["messages"]
+            self.assertIn(gloss, messages[0]["content"])
+            self.assertIn(task.prompt, messages[1]["content"])
+            self.assertIn(gloss, messages[1]["content"])
+        self.assertEqual(post.call_count, 3)
+
+    @patch.object(app.requests, "post")
     def test_relevance_gate_preserves_language_grade(self, post):
         payload = self.answer("A1-05", "E5", "Water freezes at zero degrees.")
         post.return_value = self.serve({**self.result(), "task_relevance": "none",

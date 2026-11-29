@@ -507,6 +507,22 @@ class CurriculumAnswer(BaseModel):
     response: str = Field(min_length=1, max_length=6000)
 
 
+# Teacher-authored clarification of an ambiguous cross-language instruction.
+# No sample answers or learner text are matched. The original task and rubric
+# remain authoritative; an English gloss helps an English-language model.
+GRAMMAR_TASK_GLOSSES = {
+    ("A1-05", "E5"): {
+        "prompt": "Напиши одно новое предложение о привычке другого человека.",
+        "english": "Write one new sentence about the habit of a person other than yourself. A relative, friend, teacher, neighbour, acquaintance or stranger all count. No relationship restriction is part of the task. Assess the habitual action and Present Simple subject-verb agreement; do not require a stranger or a pronoun."
+    },
+}
+
+
+def grammar_task_gloss(lesson_id, item_id, prompt):
+    entry = GRAMMAR_TASK_GLOSSES.get((lesson_id, item_id))
+    return entry["english"] if entry and entry["prompt"] == prompt else ""
+
+
 def assess_grammar_response(payload, lesson=None, item=None):
     if not payload.prompt.strip() or not payload.response.strip():
         raise HTTPException(422, "A non-empty task and response are required.")
@@ -568,9 +584,13 @@ def assess_grammar_response(payload, lesson=None, item=None):
                    "For NONE set task_fulfilment to 0; grammar_accuracy may still be high. For PARTIAL, judge the actual evidence; do not reward unrelated language alone. "
                    "Keep overall_feedback and next_step to one or two short sentences each, strengths to at most two short observations. "
                    "For missing content explain the omission outside issues. Recommend a concrete rule from this lesson.")
+    gloss = grammar_task_gloss(payload.lesson_id, payload.item_id, payload.prompt) if item else ""
+    if gloss:
+        system += "\nTeacher's English clarification of the specific task (do not add other requirements): " + gloss
     user = (
         "LESSON: " + payload.lesson_id + " — " + (lesson["title"] if item else payload.topic) +
         "\nTASK:\n" + ((item.get("source", "") + "\n") if item else "") + payload.prompt +
+        ("\nENGLISH TASK GLOSS:\n" + gloss if gloss else "") +
         "\nLEARNER RESPONSE:\n" + payload.response +
         "\nReturn the complete structured review. In every issue, quote an exact substring from the response. "
         "If there are no errors, return an empty issues array. improved_version should preserve the learner's ideas "
