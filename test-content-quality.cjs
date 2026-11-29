@@ -5,7 +5,7 @@ for(const n of ['exam-reading-academic.js','exam-reading-data.js','exam-listenin
 const [reading,listening,writing,speaking]=vm.runInContext('[readingPracticeForms,listeningPracticeForms,writingPracticeForms,oralPracticeForms]',c);
 const typeCount=b=>b.flat().reduce((m,q)=>(m[q.type]=(m[q.type]||0)+1,m),{});
 const words=text=>(String(text||'').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).length;
-const wordTokens=text=>(String(text||'').match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(value=>value.toLowerCase()).sort();
+const wordTokens=text=>(String(text||'').replace(/[’‘]/g,"'").match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[]).map(value=>value.toLowerCase()).sort();
 function wavInfo(buffer){let offset=12,format={},dataOffset=0,dataSize=0;while(offset+8<=buffer.length){const id=buffer.toString('ascii',offset,offset+4),size=buffer.readUInt32LE(offset+4);if(id==='fmt ')format={codec:buffer.readUInt16LE(offset+8),channels:buffer.readUInt16LE(offset+10),sampleRate:buffer.readUInt32LE(offset+12),byteRate:buffer.readUInt32LE(offset+16),bits:buffer.readUInt16LE(offset+22)};if(id==='data'){dataOffset=offset+8;dataSize=size;}offset+=8+size+(size%2)}let sum=0,peak=0,count=0;for(let i=dataOffset;i+1<dataOffset+dataSize;i+=2){const sample=buffer.readInt16LE(i);sum+=sample*sample;peak=Math.max(peak,Math.abs(sample));count++;}return {...format,duration:dataSize/format.byteRate,rms:Math.sqrt(sum/count),peak};}
 function mp3Duration(file){const buffer=fs.readFileSync(file),bitrates={1:[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],2:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]};let offset=0;if(buffer.toString('ascii',0,3)==='ID3'){const size=((buffer[6]&127)<<21)|((buffer[7]&127)<<14)|((buffer[8]&127)<<7)|(buffer[9]&127);offset=10+size;}let duration=0,frames=0;while(offset+4<buffer.length){if(buffer[offset]!==255||(buffer[offset+1]&224)!==224){offset++;continue;}const version=(buffer[offset+1]>>3)&3,layer=(buffer[offset+1]>>1)&3,bitrateIndex=(buffer[offset+2]>>4)&15,sampleIndex=(buffer[offset+2]>>2)&3,padding=(buffer[offset+2]>>1)&1;if(version===1||layer!==1||bitrateIndex===0||bitrateIndex===15||sampleIndex===3){offset++;continue;}const family=version===3?1:2,bitrate=bitrates[family][bitrateIndex]*1000,baseRate=[44100,48000,32000][sampleIndex],sampleRate=version===3?baseRate:version===2?baseRate/2:baseRate/4,samples=version===3?1152:576,frameLength=Math.floor((version===3?144:72)*bitrate/sampleRate)+padding;if(frameLength<4||offset+frameLength>buffer.length){offset++;continue;}duration+=samples/sampleRate;frames++;offset+=frameLength;}return {duration,frames};}
 const groupBySource=items=>[...new Map(items.map(q=>[q.source,items.filter(x=>x.source===q.source)])).values()];
@@ -61,7 +61,11 @@ for(const [label,bank] of [['Reading',reading],['Listening',listening],['Writing
 }
 const sentence=writing.flat().filter(q=>q.tokens);
 assert.equal(sentence.length,240);assert.ok(sentence.every(q=>q.tokens.length>=4&&q.tokens.join(' ')!==q.answer));
-for(const [i,q] of sentence.entries())assert.deepEqual(wordTokens(q.tokens.join(' ')),wordTokens(q.answer),'Build a Sentence token pool mismatch at item '+(i+1));
+for(const [i,q] of sentence.entries()){
+ const accepted=[].concat(q.acceptedAnswers||q.answer);
+ assert.ok(accepted.length>0&&accepted.every(a=>typeof a==='string'&&a.trim()),'Missing sentence answer at item '+(i+1));
+ for(const a of accepted)assert.deepEqual(wordTokens(q.tokens.join(' ')),wordTokens(a),'Build a Sentence token pool mismatch at item '+(i+1)+': '+a);
+}
 const emails=writing.flat().filter(q=>q.type==='Write an Email'),discussions=writing.flat().filter(q=>q.type==='Write for an Academic Discussion');
 assert.equal(new Set(emails.map(q=>q.source)).size,24);assert.ok(emails.every(q=>words(q.source)>=25&&words(q.source)<=50),'Email scenario length');assert.equal(new Set(discussions.map(q=>q.source)).size,24);assert.ok(discussions.every(q=>words(q.source)>=80&&words(q.source)<=130),'Academic Discussion prompt length');
 const spoken=speaking.flatMap(f=>f.slice(1));
