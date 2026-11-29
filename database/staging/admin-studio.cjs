@@ -89,12 +89,24 @@
    await run(s,async()=>{const [rows,drafts]=await Promise.all([access.listRequests(),access.listEditorialDrafts()]);if(!s.valid())return;
     s.p.append(node('p','Заявки (до 100): '+rows.length),node('p','Бессрочные доступы в списке: '+rows.filter(r=>r.access==='lifetime').length),node('p','Редакторские черновики (до 100): '+drafts.length),node('p','Агрегированная учебная активность пока не подключена.','sb-fr-muted'));back(s)});
   }
+  async function reviewDraft(d){
+   try{
+    const live=await catalog.read(d.kind,d.target_key);
+    if(!Object.hasOwn(live.fields,d.field))return 'invalid_field';
+    if(live.base_revision!==d.base_revision||live.fields[d.field]!==d.original_text)return 'stale';
+    if(typeof d.proposed_text!=='string'||!d.proposed_text.trim()||d.original_text===d.proposed_text)return 'invalid_proposal';
+    return 'source_matches';
+   }catch{return 'missing_source'}
+  }
   async function release(){
    const s=render('Публикация','Черновики для ручной проверки. Выгрузка не публикует сайт и не применяет изменения.');
    await run(s,async()=>{const drafts=await access.listEditorialDrafts();if(!s.valid())return;
-    for(const d of drafts){const card=node('div','','sb-fr-user');card.append(node('strong',d.target_key+' · '+d.field),node('p',d.reason),node('p','Версия: '+d.base_revision.slice(0,12)));s.p.append(card)}
+    for(const d of drafts){
+     const result=await reviewDraft(d);if(!s.valid())return;
+     const card=node('div','','sb-fr-user');card.append(node('strong',d.target_key+' · '+d.field),node('p',d.reason),node('p','Версия: '+d.base_revision.slice(0,12)),node('p',({source_matches:'Исходный текст совпадает; нужна методическая проверка',stale:'Конфликт версий: требуется новая правка',invalid_field:'Поле больше недоступно',invalid_proposal:'Некорректная правка',missing_source:'Исходный материал отсутствует'})[result]));s.p.append(card)
+    }
     if(!drafts.length)s.p.append(node('p','Нет редакторских черновиков.'));
-    if(drafts.length)s.p.append(button('Скачать черновики JSON',()=>run(s,async()=>{const latest=await access.listEditorialDrafts();if(!s.valid())return;const blob=new Blob([JSON.stringify({kind:'speakbase-editorial-proposals',version:1,drafts:latest},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='speakbase-editorial-proposals.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})));
+    if(drafts.length)s.p.append(button('Скачать черновики JSON',()=>run(s,async()=>{const latest=await access.listEditorialDrafts();const sourceChecks=await Promise.all(latest.map(async d=>({id:d.id,status:await reviewDraft(d)})));if(!s.valid())return;const blob=new Blob([JSON.stringify({kind:'speakbase-editorial-proposals',version:1,drafts:latest,sourceChecks,publicationAuthorized:false},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='speakbase-editorial-proposals.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})));
     s.p.append(node('p','Проверка соответствия исходной версии, методическая приёмка и разрешение владельца обязательны. Кнопки автоматического релиза нет.'));back(s)
    });
   }

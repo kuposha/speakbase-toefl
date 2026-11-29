@@ -31,7 +31,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Выдать бессрочный доступ'}).click();await page.getByText('Бессрочный доступ',{exact:true}).waitFor();
   await page.getByRole('button',{name:'В админ-панель'}).click();await page.getByRole('button',{name:/Аналитика продукта/}).click();await page.getByText('Редакторские черновики (до 100): 2').waitFor();
   await page.getByRole('button',{name:'В админ-панель'}).click();await page.getByRole('button',{name:/Публикация/}).click();await page.getByRole('button',{name:'Скачать черновики JSON'}).waitFor();
-  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Скачать черновики JSON'}).click();assert.equal((await download).suggestedFilename(),'speakbase-editorial-proposals.json');
+  assert.equal(await page.getByText('Исходный текст совпадает; нужна методическая проверка',{exact:true}).count(),2);
+  await page.evaluate(()=>qaAdmin.drafts[0].base_revision='0'.repeat(64));
+  await page.evaluate(()=>studio.open('release'));await page.getByText('Конфликт версий: требуется новая правка').waitFor();
+  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Скачать черновики JSON'}).click();const artifact=await download;assert.equal(artifact.suggestedFilename(),'speakbase-editorial-proposals.json');const json=JSON.parse(fs.readFileSync(await artifact.path(),'utf8'));assert.equal(json.publicationAuthorized,false);assert.equal(json.sourceChecks[0].status,'stale');assert.equal(json.sourceChecks[1].status,'source_matches');
   await page.evaluate(()=>{qaAdmin.role='student';studio.open('grammar')});await page.getByRole('heading',{name:'Нет доступа'}).waitFor();
   assert.deepEqual(errors,[]);await page.close();
  }finally{await browser.close();await new Promise(ok=>server.close(ok))}

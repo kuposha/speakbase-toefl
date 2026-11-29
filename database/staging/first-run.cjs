@@ -2,7 +2,7 @@
 // A host supplies an actual verified account-access adapter. This isolated
 // component never initializes progress or impersonates a role.
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SpeakBaseFirstRun=api})(typeof globalThis==='object'?globalThis:this,function(){
- function mount(container,{access,onReady,onLogin,onSignOut,model=globalThis.SpeakBaseOnboarding,planner=globalThis.SpeakBasePersonalPlan,curriculumIds=null}){
+ function mount(container,{access,onReady,onLogin,onSignOut,onAdmin,model=globalThis.SpeakBaseOnboarding,planner=globalThis.SpeakBasePersonalPlan,curriculumIds=null}){
   let generation=0,disposed=false,settings={},identity=null;
   const labels={exam:'Подготовка к TOEFL',general:'Общий английский',study:'Учёба',work:'Работа'};
   const descriptions={exam:'Четыре навыка, формат экзамена и пробные варианты',general:'Английский для повседневной жизни',study:'Академический и университетский английский',work:'Профессиональное общение'};
@@ -119,7 +119,13 @@
     summary.append(node('p','Оценка времени предварительная. Пройденными считаются только реальные завершённые уроки.','sb-fr-muted'));screen.panel.append(summary);
    }
    screen.panel.append(button('Перейти к обучению',()=>{if(screen.valid()){++generation;onReady({identity,settings:saved,plan})}},'sb-fr-primary'));
-   if(identity.role==='admin')screen.panel.append(button('Управление доступом',admin,'sb-fr-link'));
+   if(identity.role==='admin'){
+    const b=button(typeof onAdmin==='function'?'Админ-панель':'Управление доступом',()=>run(screen,b,async()=>{
+     const verified=await access.status();if(!screen.valid())return;
+     if(verified.id!==identity.id||verified.role!=='admin'||verified.access!=='lifetime')throw Error('Нет административного доступа.');
+     if(typeof onAdmin==='function'){++generation;onAdmin({identity:verified,returnToSetup:()=>start()})}else await admin();
+    }),'sb-fr-link');screen.panel.append(b,screen.status);
+   }
   }
   async function admin(){
    const screen=heading('Управление пользователями','Бессрочный доступ без оплаты. Личные учебные данные других учеников недоступны.');
