@@ -47,7 +47,8 @@ const sdk=`window.supabase={createClient(){
   tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sb-static-test-'));
   const b=build({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',output:path.join(tmp,'site')});
   assert.equal(b.releaseApproved,false);assert.ok(b.files.includes('database/staging/cloud-entry.js')&&!b.files.includes('database/staging/cloud-entry.cjs'));
-  assert.ok(b.files.every(n=>!/(?:^|\\/)(?:scripts|ai-engine|\.env|\.git|staging-schema|generation-log\.json)(?:\\/|$)/.test(n)&&!n.endsWith('.sql')&&!n.endsWith('.cjs')));
+  const forbidden=new Set(['scripts','ai-engine','.env','.git','staging-schema','generation-log.json']);
+  assert.ok(b.files.every(n=>!n.split('/').some(part=>forbidden.has(part))&&!n.endsWith('.sql')&&!n.endsWith('.cjs')));
   const serve=handler(b.output,b.files,{policy:"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src https://example-staging.supabase.co http://127.0.0.1:8765; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"});
   server=http.createServer((req,res)=>{if(!req.url.startsWith(prefix+'/')){res.writeHead(404).end();return}req.url=req.url.slice(prefix.length);return serve(req,res)}).listen(0,'127.0.0.1');
  }else server=start({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',port:0});
