@@ -13,7 +13,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from openpronounce import assess, load_audio
+# Load speech dependencies only on audio assessment. A missing speech backend
+# must not disable text Grammar/Writing/Interview feedback.
+def load_audio(*args, **kwargs):
+    from openpronounce import load_audio as backend
+    return backend(*args, **kwargs)
+
+def assess(*args, **kwargs):
+    from openpronounce import assess as backend
+    return backend(*args, **kwargs)
 from scoring import repeat_practice_estimate, validate_assessment, tokens
 import math
 
@@ -527,6 +535,8 @@ async def evaluate_speaking(
         else:
             result = await run_in_threadpool(assess, audio)
         pronunciation = compact_pronunciation(result)
+    except ImportError as exc:
+        raise HTTPException(503, "Local speech components are unavailable. The recording is retained; text assessment remains available.") from exc
     except Exception as exc:
         raise HTTPException(422, "Could not assess this recording. Check the file and local speech models.") from exc
     finally:
