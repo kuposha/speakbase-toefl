@@ -120,3 +120,6 @@ Full regression 46316874029 found exactly two stale static assertions in test-in
 
 
 Listening editorial work: forms 10–12, 90 further transcript-based review-only comprehension proposals. Form 10: uniquely shortest 24→1, uniquely longest 0→1. Form 11: uniquely shortest 23→1, uniquely longest 0→1. Form 12: uniquely shortest 23→1, uniquely longest 0→0. Total 360/720 draft questions. CI regenerates full selection and checks provenance/rank distribution. No active bank change, independent semantic acceptance pending.
+
+
+Listening editorial work: forms 13–15, 90 further transcript-based review-only comprehension proposals. Form 13: uniquely shortest 23→0, uniquely longest 0→2. Form 14: uniquely shortest 26→0, uniquely longest 0→1. Form 15: uniquely shortest 22→1, uniquely longest 0→1. Total 450/720 draft questions. Semantic screening identified a concrete ambiguous original alternative in form 14 position 32 ('From ten, through the loading entrance.'), where the question asks time only. Must exclude that original string from every future balanced selection; draft itself replaces all three time alternatives. No activation or official calibration claim.
