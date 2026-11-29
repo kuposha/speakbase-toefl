@@ -1,3 +1,4 @@
+param([switch]$Gpu)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -24,23 +25,27 @@ if (-not (Test-Path ".env")) {
   $token = [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
   @(
     "SPEAKBASE_AI_TOKEN=$token"
-    "SPEAKBASE_CORS_ORIGINS=https://kuposha.github.io,http://localhost:4173,http://127.0.0.1:4173"
+    "SPEAKBASE_CORS_ORIGINS=https://kuposha.github.io,http://localhost:4173,http://127.0.0.1:4173,http://127.0.0.1:4174"
   ) | Set-Content -Encoding ascii ".env"
   Write-Host "Created a private local AI token in ai-engine/.env"
 }
 
-docker compose up -d --build
+# CPU is the portable default; GPU is explicit and uses the same Compose project/volumes.
+$compose = @("compose", "-f", "docker-compose.yml")
+if ($Gpu) { $compose += @("-f", "docker-compose.gpu.yml") }
+Write-Host $(if ($Gpu) { "GPU mode requested." } else { "CPU mode selected." })
+& docker @compose up -d --build ai-engine
 if ($LASTEXITCODE -ne 0) { throw "Could not start the local AI containers." }
 
 $ollamaReady = $false
 for ($i = 0; $i -lt 30; $i++) {
   Start-Sleep -Seconds 2
-  docker compose exec -T ollama ollama list *> $null
+  & docker @compose exec -T ollama ollama list *> $null
   if ($LASTEXITCODE -eq 0) { $ollamaReady = $true; break }
 }
 if (-not $ollamaReady) { throw "Ollama did not become ready." }
 
-docker compose exec ollama ollama pull qwen3:4b-instruct
+& docker @compose exec -T ollama ollama pull qwen3:4b-instruct
 if ($LASTEXITCODE -ne 0) { throw "Could not download qwen3:4b-instruct." }
 
 Write-Host "AI engine is starting at http://127.0.0.1:8765"

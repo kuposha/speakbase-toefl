@@ -1,0 +1,87 @@
+"""Curriculum contract tests use synthetic model output. No inference."""
+import json
+import unittest
+from unittest.mock import Mock, patch
+from test_grammar_pilot import app
+
+
+class CurriculumContract(unittest.TestCase):
+    def setUp(self):
+        self.auth = patch.object(app, "AI_TOKEN", "test")
+        self.auth.start()
+        self.addCleanup(self.auth.stop)
+
+    def answer(self, lesson, key, text="I study every day."):
+        item = app.GRAMMAR_CATALOG[lesson]["items"][key]
+        return app.CurriculumAnswer(lesson_id=lesson, item_id=key, prompt=item["prompt"], source=item.get("source",""), response=text)
+
+    def result(self):
+        return dict(task_fulfilment=5, grammar_accuracy=5, naturalness=5, target_control=5,
+                    strengths=[], issues=[], overall_feedback="Задание выполнено.",
+                    improved_version="I study every day.", next_step="Повтори правило.")
+
+    def serve(self, data):
+        mock = Mock()
+        mock.json.return_value = {"message": {"content": json.dumps(data)}}
+        return mock
+
+    @patch.object(app.requests, "post")
+    def test_all_curriculum_routes(self, post):
+        post.return_value = self.serve(self.result())
+        for lesson, entry in app.GRAMMAR_CATALOG.items():
+            for key, item in entry["items"].items():
+                with self.subTest(lesson=lesson, key=key):
+                    result = app.evaluate_curriculum(self.answer(lesson, key), "test")
+                    self.assertEqual((result["lesson_id"], result["item_id"]), (lesson, key))
+                    messages = post.call_args.kwargs["json"]["messages"]
+                    for text in [lesson[:2], entry["title"], *item["rubric"]]:
+                        self.assertIn(text, messages[0]["content"])
+                    self.assertIn(item["prompt"], messages[1]["content"])
+                    self.assertIn(item.get("source", ""), messages[1]["content"])
+        self.assertEqual(post.call_count, 378)
+
+    @patch.object(app.requests, "post")
+    def test_invalid_feedback(self, post):
+        payload = self.answer("A1-05", "E5")
+        issue = dict(quote="study", explanation="Нарушено согласование.", rule="Согласование", correction="studies", severity="major")
+        for update in [dict(target_control=True), dict(next_step=""), dict(overall_feedback="Good"),
+                       dict(issues=[dict(issue, quote="studiez")]), dict(issues=[dict(issue, severity="high")])]:
+            post.return_value = self.serve({**self.result(), **update})
+            with self.assertRaises(app.HTTPException) as error:
+                app.evaluate_curriculum(payload, "test")
+            self.assertEqual(error.exception.status_code, 502)
+
+    @patch.object(app.requests, "post")
+    def test_unavailable_or_wrong_item(self, post):
+        payload = self.answer("B2-05", "W1")
+        post.side_effect = app.requests.ConnectionError("offline")
+        with self.assertRaises(app.HTTPException) as error:
+            app.evaluate_curriculum(payload, "test")
+        self.assertEqual(error.exception.status_code, 503)
+        payload.prompt = "Previous edition"
+        with self.assertRaises(app.HTTPException) as error:
+            app.evaluate_curriculum(payload, "test")
+        self.assertEqual(error.exception.status_code, 422)
+        self.assertEqual(post.call_count, 1)
+
+    @patch.object(app.requests, "post")
+    @patch.object(app, "assess")
+    @patch.object(app, "load_audio")
+    def test_grammar_interview_uses_only_reliable_transcript(self, load, assess, post):
+        import asyncio
+        from io import BytesIO
+        from starlette.datastructures import UploadFile
+        lesson = "C1-12"
+        prompt = app.GRAMMAR_CATALOG[lesson]["items"]["interview"]["prompt"]
+        def run():
+            audio = UploadFile(file=BytesIO(b"synthetic fixture"), filename="test.wav")
+            return asyncio.run(app.evaluate_speaking(audio, "interview", prompt, "", lesson, "test"))
+        assess.return_value = {"reliable": False, "transcript": ""}
+        self.assertIsNone(run()["practice_estimate"])
+        post.assert_not_called()
+        assess.return_value = {"reliable": True, "transcript": "I remembered to call."}
+        post.return_value = self.serve(self.result())
+        result = run()
+        self.assertEqual(result["grammar"]["item_id"], "interview")
+        self.assertEqual(result["transcript"], "I remembered to call.")
+        post.assert_called_once()

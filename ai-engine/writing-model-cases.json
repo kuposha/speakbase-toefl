@@ -1,0 +1,533 @@
+{
+  "version": "writing-practice-2",
+  "cases": [
+    {
+      "id": "W01-email-model",
+      "form": 1,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You reserved an appointment at the university archive for Tuesday, but your research supervisor can only come with you on Thursday.\nWrite an email to the archivist. In your email, do the following:\n• Explain the scheduling conflict.\n• Request a new appointment.\n• Ask whether the materials you reserved can be held for you.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Archivist,\n\nI have an appointment to consult the local newspaper collection on Tuesday. Unfortunately, my research supervisor, who needs to help me assess the material, is available only on Thursday. Would it be possible to move our appointment to Thursday afternoon? We could arrive any time after one o'clock.\n\nI have already requested several newspaper volumes for Tuesday. Could you keep those materials reserved until our new appointment? If the volumes must be returned to storage, please let me know whether I should submit another request.\n\nThank you for helping us arrange the visit. I can send my booking reference if needed.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W01-discussion-model",
+      "form": 1,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nEllis: This week we are discussing how libraries should spend limited budgets. Should university libraries prioritise digital access or continue investing in printed collections? Readers study in different ways and do not all have the same access to technology.\n\nNina: I would put the money into digital resources. I can read articles from home late at night, and searching a file is much faster than turning pages.\n\nOmar: I still need printed books. They help me concentrate, and some of the material I use has never been digitised.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would prioritise digital access for frequently used research materials while protecting the library's distinctive printed collections. Nina is right that remote access matters: a commuter should not have to travel to campus simply to check a citation. However, Omar's point about undigitised material suggests a useful way to allocate the remaining budget. Instead of buying printed copies of resources already available online, libraries could preserve local newspapers and other collections that students cannot consult elsewhere. For example, digitising an index to a fragile newspaper collection could help students identify relevant issues before requesting the originals. This approach improves access while preserving the evidence that makes the library valuable."
+      }
+    },
+    {
+      "id": "W02-email-model",
+      "form": 2,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "The campus shuttle you take to your first class has repeatedly arrived after the class begins.\nWrite an email to the transport coordinator. In your email, do the following:\n• Describe the problem.\n• Explain how it affects students.\n• Suggest a practical change to the service.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Transport Team,\n\nThe 8:20 shuttle from West Hall reached campus after nine on three mornings this week. Several of us take the same chemistry class, and by the time we get to the lab we have missed the instructions for setting up our equipment.\n\nCould you try moving that departure fifteen minutes earlier for a week? I would be happy to record our arrival times so you can see whether the change helps before revising the printed timetable.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W02-discussion-model",
+      "form": 2,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nReed: Parking spaces are expensive to build and use land that could serve other purposes. Should universities provide free public transport passes instead of building more parking?\n\nMaya: Free passes would get more people out of their cars, so there would be less congestion around the lecture buildings.\n\nLeo: That would not help me. I live far from any transit route, and a pass is useless if the buses do not run when my classes begin.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "Before the university buys either parking spaces or passes, I would ask commuters to map the last leg of their journey. Leo's concern might have an inexpensive solution. Suppose several students drive twenty miles but all pass the same railway station. A free rail pass and a morning shuttle from the station could let them leave their cars there. A bus pass on its own would sit unused if the first bus arrived halfway through a lecture. I would try the station connection for one semester and count how many former drivers actually use it before committing money to a new car park."
+      }
+    },
+    {
+      "id": "W03-email-model",
+      "form": 3,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "A catering service delivered lunch for your workshop, but the meals do not match the dietary information you submitted.\nWrite an email to the event organiser. In your email, do the following:\n• Explain what was wrong with the order.\n• Request a replacement.\n• Ask how future orders can be corrected.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Ms Patel,\n\nThank you for arranging lunch for the workshop. Our order confirmation lists six dairy-free lunches, but the six boxes marked for our table all contain cheese sandwiches. We have set them aside with their labels attached.\n\nCould the caterer bring six suitable replacements to Room 12 before the lunch break ends at one? For our next workshop, should I confirm the dietary list directly with the caterer or send it to you for a final check?\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W03-discussion-model",
+      "form": 3,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nDiaz: Some colleges now sell meals at reduced prices to encourage healthier eating. Should colleges offer subsidised healthy meals?\n\nAva: Yes. When prices are low, students on tight budgets can eat a proper lunch instead of cheap snacks, and that helps them concentrate in the afternoon.\n\nBen: I am not sure. The money has to come from somewhere, and it might reduce funding for other student services. Colleges should check that the programme reaches the people who need it most.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would subsidise one filling lunch each day and make it available to anyone with a student card. A special queue for students who qualify for assistance might discourage the very people Ava wants to reach. Imagine having to explain your family's finances to a cashier while your classmates wait behind you. A single advertised price avoids that problem. Ben raises a fair question about cost, so I would start with one dish in the busiest dining hall. The college could track how many portions sell and how much food is left before deciding whether a second location is worth funding."
+      }
+    },
+    {
+      "id": "W04-email-model",
+      "form": 4,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "Your community garden’s recycling bins have disappeared while the entrance is being renovated.\nWrite an email to the project manager. In your email, do the following:\n• Explain why the bins are needed.\n• Suggest a temporary arrangement.\n• Ask when the permanent bins will return.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Mr Chen,\n\nSince the renovation crew fenced off the garden entrance, our recycling bins have been gone. Volunteers now have nowhere to put the cardboard trays from plant deliveries. Leaving them beside the shed makes it difficult to move wheelbarrows through the gate.\n\nCould we keep a covered collection bin by the side entrance while the work continues? Our Saturday volunteers can empty it. Do you know when the permanent bins will be accessible again?\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W04-discussion-model",
+      "form": 4,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nPark: A city has a limited budget for green space this year. Should cities invest in public gardens or focus on improving existing parks?\n\nAna: I would build new gardens. Several districts have almost no green space, and a community garden lets residents grow food and meet their neighbours.\n\nSam: I would improve the parks we already have. Many need safer paths or better equipment, and new sites without a maintenance plan could waste public money.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would give priority to neighbourhoods where residents cannot reach any usable green space on foot. That rule might sometimes favour an old park. A playground on the other side of a busy road may look close on a map, yet a safer entrance could make it available to dozens of families for the first time. Elsewhere, Ana's proposal for a small garden on an empty lot could be the better investment. I would ask residents to walk the suggested routes with planners before the city spends the money. Their experience could reveal barriers that a simple count of parks misses."
+      }
+    },
+    {
+      "id": "W05-email-model",
+      "form": 5,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You cannot enter an online course because its password-reset page fails.\nWrite an email to the technical support team. In your email, do the following:\n• Describe the error.\n• Explain why the problem is urgent.\n• Ask for a secure way to regain access.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Support Team,\n\nWhen I follow the reset link for my course account, I see a blank page as soon as I select a new password. I requested a fresh link and tried a second browser, with the same result.\n\nMy first assignment is due tonight, and the submission page is inside the course. Could you tell me how to verify my identity and obtain a working reset link? I can stop by the help desk this afternoon if verification needs to be done in person.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W05-discussion-model",
+      "form": 5,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nChen: Many students already use AI tools when they study. Should students be allowed to use AI tools when drafting coursework, and how should universities approach the issue?\n\nLina: I think they should, carefully. A tool can point out unclear sentences or suggest practice questions, and it gives me feedback between classes.\n\nTom: I worry about students relying on it. If they submit generated work, nobody can see what they actually understand. Universities should require students to explain their process and take responsibility for their final argument.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would allow an AI tool during revision if students first produce a draft that expresses their own argument. In my history class, for example, a tool could flag a paragraph where the connection between a quotation and my conclusion was hard to follow. I would still have to reread the source and decide what the quotation actually supports. That distinction matters to me because a polished paragraph can conceal an interpretation I cannot defend. To address Tom's concern, the instructor could ask us to submit one suggested change we rejected and explain why. That would make our judgment visible in the final assignment."
+      }
+    },
+    {
+      "id": "W06-email-model",
+      "form": 6,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "Your internship supervisor has scheduled two training sessions that overlap with your college classes.\nWrite an email to your supervisor. In your email, do the following:\n• Explain the overlap.\n• Propose alternatives.\n• Express your interest in attending the training.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Dr Lewis,\n\nI am looking forward to the training on equipment booking and lab records. Unfortunately, Tuesday's booking session overlaps with my statistics exam, and Thursday's records session falls during a compulsory lab.\n\nI saw that the booking demonstration runs again on Friday. Could I join that group? For the records session, I could come in early on Wednesday and work through a sample entry with a supervisor. I would like to practise both procedures before my first shift.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W06-discussion-model",
+      "form": 6,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nMorgan: Many students need an income while they study. Should students work part-time during their studies?\n\nAlex: Yes. A job teaches communication, teamwork and deadlines, and a relevant one can show you what your future profession is really like.\n\nMia: I am not convinced. Long shifts leave less time for reading, assignments and rest. Whether work helps depends on whether a student can keep a manageable schedule.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I think the most important feature of a student job is whether the hours are predictable. Two short shifts that finish at six can fit around a course much more easily than one shift that might end at six or at midnight. In the second case, even the evening before work becomes difficult to plan. Mia is right to worry about study time, but simply counting hours misses that uncertainty. If my university wanted to encourage part-time work, I would ask campus employers to publish shifts before students choose their lab groups. Students could then decide whether a particular job fits their actual week."
+      }
+    },
+    {
+      "id": "W07-email-model",
+      "form": 7,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You booked a beginner exercise class, but your confirmation lists an advanced session.\nWrite an email to the fitness centre. In your email, do the following:\n• Explain the mistake.\n• Ask to be moved to the correct group.\n• Ask whether your payment can be used for the new booking.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Fitness Centre Team,\n\nI selected the beginner swimming class on Saturday mornings, but my confirmation places me in the advanced group on Friday evening. I have only recently started swimming and still need help with basic breathing technique.\n\nCould you move my booking to the Saturday beginner group? The fee has already been charged to my card. Please let me know whether that payment can be transferred with the booking and whether I need to complete another form.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W07-discussion-model",
+      "form": 7,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nAllen: Some universities require every student to complete a physical education course before graduating. Should universities require students to take a physical education course?\n\nErin: I think they should. A shared course teaches basic health knowledge, and some students discover a type of exercise that they continue after graduation.\n\nKai: Not necessarily. A compulsory class may not suit students with health conditions, disabilities or demanding work schedules. Flexible alternatives would be fairer.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would require universities to offer a range of activity courses and leave participation voluntary. My concern is that a compulsory course could measure a student's timetable more accurately than their willingness to exercise. A commuter who cycles to campus and cares for a child after class might already be active but unable to attend a scheduled session. Erin's point about discovering an enjoyable activity still deserves attention. I would offer short introductory sessions during the first few weeks and allow students to borrow equipment afterwards. That would help a beginner turn a good first experience into a habit without adding a graduation requirement."
+      }
+    },
+    {
+      "id": "W08-email-model",
+      "form": 8,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You booked a guided city tour, but the organiser moved the departure time without telling you, and you missed the tour.\nWrite an email to the tour company. In your email, do the following:\n• Describe what happened.\n• Ask for an alternative tour.\n• Request confirmation of the new arrangements.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Tour Team,\n\nMy confirmation for yesterday's walking tour said to meet at the station at ten. When I arrived at 9:45, the guide had already left. The ticket office told me the departure had been moved to nine, but I could find no update in my email.\n\nWould it be possible to use my ticket for the Sunday tour instead? If there is space, please send me the confirmed departure time and meeting point so I can arrive before the group leaves.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W08-discussion-model",
+      "form": 8,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nBrooks: Travel can teach us a great deal, whether we travel alone or with a group. Is independent travel more educational than organised tours? Think about the traveller’s goals and how much time is available.\n\nJosh: Travelling alone forces you to solve problems when transport or plans change, and you meet residents and make your own discoveries.\n\nSara: A good guide explains historical details that visitors would otherwise overlook, and a tour helps people use limited time effectively.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "For a first visit to a historic city, I would choose a short guided walk followed by time on my own. A guide might show me how to recognise the outline of a former city wall in a modern street. The educational part would continue after the tour if I tried to trace the wall through another neighbourhood and checked my guess against a map. Sara's historical context would give me a question worth investigating, while independent travel would let me discover where my first explanation failed. With only a guided itinerary I might remember the route but never practise making that judgment myself."
+      }
+    },
+    {
+      "id": "W09-email-model",
+      "form": 9,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You missed a laboratory demonstration because the timetable changed after you last checked it.\nWrite an email to your instructor. In your email, do the following:\n• Explain the situation.\n• Ask how you can catch up.\n• Suggest a way for students to receive future changes.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Professor Hall,\n\nI missed the microscope demonstration on Monday. I had checked the timetable on Sunday evening and written down two o'clock. When I arrived, I learned the session had been moved to the morning.\n\nCould I attend the other lab group's demonstration or practise the setup during office hours? I want to be ready before we prepare our slides. Would it be possible to post future timetable changes as course announcements so students receive an alert?\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W09-discussion-model",
+      "form": 9,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nSingh: Introductory science courses usually combine lectures with practical work. Should universities devote more introductory science time to experiments rather than lectures?\n\nEva: Yes. When students run an experiment, they see the results themselves and notice unexpected patterns, and abstract ideas become easier to remember.\n\nRyan: I disagree. Lectures give students the theory they need to interpret results. Without it, they can complete an experiment and still not understand what it demonstrates.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would replace part of one lecture each week with a short experiment built around a prediction. Before seeing two paper shapes fall, students could write down which one they expect to reach the floor first and explain why. After the demonstration, the instructor could ask which part of their explanation still fits what they saw. That last step matters as much as handling the materials. Ryan is right that observations need interpretation, but a prediction gives students a reason to listen closely to the theory that follows. I would keep lecture time for that explanation and spend less of it presenting examples students never get to test."
+      }
+    },
+    {
+      "id": "W10-email-model",
+      "form": 10,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "Your student art group has been given an exhibition space that is too small for your planned works.\nWrite an email to the gallery coordinator. In your email, do the following:\n• Explain the problem.\n• Propose a different layout.\n• Request a meeting.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Gallery Team,\n\nOur group measured the wall assigned to us yesterday. The three framed landscapes fit, but the two sculptures would block the walkway if we placed them in front as planned.\n\nCould we hang the landscapes together and move the sculptures to the alcove beside the entrance? We can bring a scale drawing showing the space around each piece. Would you have fifteen minutes on Thursday afternoon to look at the layout with us before we start installing?\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W10-discussion-model",
+      "form": 10,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nJames: Some museums now publish photographs of their collections online. Should museums make their collections available online for free?\n\nRose: They should. People who live far away could explore objects without paying for travel, and teachers could use the images to prepare lessons.\n\nDaniel: It is not that simple. Digital collections need funding, staff time and technical support, and a screen cannot show an object’s scale or texture the way a gallery can.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I favour free online access, particularly to objects museums rarely have room to display. For a student researching household tools, six photographs of ordinary kitchen implements might be more useful than a virtual tour of the museum's most famous room. That student could compare wear marks and handles across objects that would otherwise stay in storage. Daniel's concern about cost suggests starting with small groups of related objects, each photographed beside a scale and accompanied by a brief description. A coherent group would let people investigate a question immediately while the museum learns how much staff time a larger collection would require."
+      }
+    },
+    {
+      "id": "W11-email-model",
+      "form": 11,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You volunteered for a community repair event, but the organiser assigned you a task you have not been trained to do.\nWrite an email to the organiser. In your email, do the following:\n• Describe your concern.\n• Offer a suitable alternative role.\n• Ask about training.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Repair Day Team,\n\nI noticed that the rota lists me at the electrical repair table. I volunteered to help with bicycle maintenance and have never been trained to assess electrical equipment. I would feel comfortable checking tyre pressure and helping visitors register their bikes instead.\n\nCould I move to the bicycle table for this event? I would also like to learn how the electrical team works. Is there a supervised training session volunteers can attend before taking on that assignment?\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W11-discussion-model",
+      "form": 11,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nPatel: Local governments sometimes give grants to groups of volunteers. Should local governments fund volunteer-led projects?\n\nFinn: Yes. Volunteers know what their neighbourhood needs and can respond quickly, and a small project can test a solution before the city commits to a larger programme.\n\nJune: Public money needs accountability. Budgets should be transparent and the benefits measurable, because even well-intentioned projects are hard to evaluate without oversight.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would fund volunteer projects in stages. A neighbourhood group that wants to repair bicycles could receive enough for tools and one trial afternoon. Before a second grant, the group could show how many bicycles were repaired, what kinds of repairs volunteers had to turn away and what the next grant would pay for. June is right that residents deserve an account of public spending. However, asking volunteers to predict a year's demand before they have held a single event could reward people who write convincing applications rather than people who understand the neighbourhood. A small first grant would give both sides better evidence."
+      }
+    },
+    {
+      "id": "W12-email-model",
+      "form": 12,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "The heating in your student accommodation has been unreliable for several days.\nWrite an email to the accommodation office. In your email, do the following:\n• Describe the problem.\n• Explain how it affects you.\n• Request a repair appointment.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Accommodation Team,\n\nThe radiator in Room 214 has stopped heating several evenings this week. It warms up briefly in the afternoon but is cold again by bedtime. My roommate and I have been studying in the common room because our desks are beside the cold window.\n\nCould someone inspect the radiator this week? One of us will be home on Wednesday between two and five. If that time is already booked, please suggest another appointment so we can arrange access.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W12-discussion-model",
+      "form": 12,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nWilson: Universities are redesigning their student residences. Should student residences offer more shared facilities or more private space?\n\nJulia: More shared space. Kitchens and lounges give residents chances to meet people outside class, share information and support one another.\n\nMark: I would choose private space. I need quiet to rest and study, and sometimes that happens at unusual hours when shared areas are busy.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would protect quiet sleeping space first and then spend the remaining budget on a shared kitchen that residents actually need to use. An elaborate lounge might stay empty because entering it can feel like announcing that you want company. Preparing dinner gives people a reason to be there even when they know nobody. Someone can ask to borrow a pan, have a short conversation and leave without feeling awkward. That seems a more reliable route to the friendships Julia describes. Keeping the kitchen away from bedroom doors would also allow someone coming off a late shift to cook without waking the whole floor."
+      }
+    },
+    {
+      "id": "W13-email-model",
+      "form": 13,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You received feedback on an essay but cannot understand two of the comments.\nWrite an email to your instructor. In your email, do the following:\n• Identify the comments that are unclear.\n• Describe what you have already tried.\n• Request a short meeting or a clarification.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Professor Reed,\n\nI am revising my essay and would appreciate help with two margin comments. Where you wrote “scope” beside my introduction, do you mean I should focus on one city? I tried narrowing the title, but the examples still cover three regions.\n\nI am also unsure what “link back” means after my second quotation. I added a sentence explaining the quotation, but I cannot tell whether it connects clearly to my claim. Could I bring both revisions to office hours on Friday?\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W13-discussion-model",
+      "form": 13,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nGrant: Writing is used in almost every subject, even when it is not the main learning objective. Should first-year courses emphasise writing across all subjects or leave writing instruction to specialised classes?\n\nAlice: I would teach it in every subject. Regular practice helps students explain evidence and organise complex ideas, and they can use feedback in different contexts.\n\nNoah: Specialist classes can teach detailed techniques that apply to any subject. Without guided practice, though, students may not transfer those skills to their other courses.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would teach writing in first-year subject courses, with a writing specialist helping instructors design the assignments. A biology student and a history student may both hear that a paragraph needs more evidence, yet the next step is quite different. One may need to report variation across measurements, while the other may need to ask who produced a letter and for what audience. A general writing class can introduce the principle, but it cannot anticipate every decision a beginner will face. I would have students revise a short passage after feedback from their subject instructor so they can see exactly how stronger evidence changes a conclusion."
+      }
+    },
+    {
+      "id": "W14-email-model",
+      "form": 14,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "A field trip was cancelled because of severe weather, but you have already paid for transport.\nWrite an email to the trip coordinator. In your email, do the following:\n• Ask whether the trip will be rescheduled.\n• Ask what will happen to your payment.\n• Ask how students will receive updates.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Field Trip Team,\n\nThank you for letting us know about the cancellation before we travelled to the station. Is the department considering a replacement date for the coastal survey? I work on weekends and would like to arrange cover if the trip moves to Saturday.\n\nI have already paid the transport fee. Will it carry over to the new date, and what should I do if I cannot attend? Please let me know whether updates will come by email or through the course page.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W14-discussion-model",
+      "form": 14,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nFoster: Severe weather forces universities to decide whether to hold classes. Should universities cancel classes more readily, and how would you balance safety and disruption?\n\nElla: Safety comes first. When reliable warnings are available, cancelling early keeps students and staff off dangerous roads.\n\nAdam: Frequent cancellations delay projects and are hard for students with inflexible schedules. Clear communication and online alternatives can reduce the disruption.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "A university should decide early enough to protect the people with the longest journeys. An announcement at eight might be timely for someone in a residence hall and arrive an hour too late for a commuter. I would set an evening review time when severe weather is forecast and publish the next decision time even if conditions remain uncertain. Adam's concern about disruption matters especially for labs, where an online worksheet cannot replace using the equipment. Departments could reserve a make-up period for those sessions. That way the university could suspend travel promptly without asking students to choose between a safe journey and essential practical work."
+      }
+    },
+    {
+      "id": "W15-email-model",
+      "form": 15,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "A student organisation charged you twice for the same event.\nWrite an email to its treasurer. In your email, do the following:\n• Explain what you noticed.\n• Mention the evidence you can provide.\n• Ask when you can expect a refund.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Treasurer,\n\nI bought one ticket for Friday's student concert. My bank statement now shows two completed charges of twelve pounds from the society on the same day, although I received only one ticket confirmation.\n\nI can send the booking reference and a copy of the two entries with unrelated details covered. Could you check the payment record and let me know when I should expect the extra charge to be refunded? Please tell me where to send the supporting documents.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W15-discussion-model",
+      "form": 15,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nWright: Many new students handle rent, bills and irregular income for the first time. Should colleges teach personal budgeting as part of orientation?\n\nLily: Yes. A budgeting session can explain recurring costs and help students avoid common mistakes, especially if it uses practical examples.\n\nEric: Students’ financial situations differ, so not everyone needs the same advice. Orientation time is limited, and optional workshops might suit people better.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would include a brief budgeting exercise in orientation and make follow-up advice optional. The exercise I would have liked as a new student is a calendar showing when money arrives and when bills are due. A month's income can cover a month's costs on paper and still leave you unable to pay rent on the first day if your wages arrive on the fifth. Working through that example would take little time and would apply to students with very different incomes. Eric's concern becomes more important when people discuss their own circumstances. Private appointments would let them do that without sharing personal numbers with strangers."
+      }
+    },
+    {
+      "id": "W16-email-model",
+      "form": 16,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "A classmate, Priya, spent an evening helping you prepare for a presentation, and the presentation went well.\nWrite an email to Priya. In your email, do the following:\n• Thank her and mention one specific way she helped.\n• Tell her how the presentation went.\n• Invite her to have lunch with you.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Hi Priya,\n\nThank you again for spending Tuesday evening with me. When you asked me to explain my second slide without reading it, I realised that I did not really understand my own graph. After I rewrote that explanation, I felt much calmer.\n\nThe presentation went well this morning. Dr Moss asked about the graph, and I could answer without checking my notes.\n\nWould you like to have lunch with me on Friday? I would like to buy you a sandwich at the café by the library.\n\nBest wishes,\nAlex"
+      }
+    },
+    {
+      "id": "W16-discussion-model",
+      "form": 16,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nHall: Group projects are usually graded on the final product. Should group projects assess communication skills separately from the final product?\n\nZoe: Yes. Communication decides whether a group shares information, solves problems and meets deadlines, and assessing it would make students reflect on how they work together.\n\nMax: I am worried about fairness. Communication scores can become subjective unless instructors use observable criteria. Otherwise, confident speakers are rewarded automatically.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would assess communication separately, using decisions the team can document. A classmate of mine rarely spoke first in meetings, but she noticed that two people were analysing different versions of the same dataset. Her short message saved the group from combining incompatible results. If an instructor judged communication by time spent speaking, her contribution would almost disappear. I would ask each team to submit one example of a misunderstanding it resolved and identify what each member did to resolve it. That gives the instructor something concrete to evaluate while leaving room for effective communication through writing, listening or asking one well-timed question."
+      }
+    },
+    {
+      "id": "W17-email-model",
+      "form": 17,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You received a survey invitation that does not explain how your responses will be stored.\nWrite an email to the research coordinator. In your email, do the following:\n• Ask whether the survey is anonymous.\n• Ask how long responses will be kept.\n• Ask whether you can withdraw your answers later.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Research Team,\n\nI am interested in your student travel survey. Before I decide whether to take part, could you clarify whether the survey records my university login or any other identifier alongside my answers?\n\nI would also like to know how long individual responses will be kept. If I change my mind after submitting the survey, is there a way to withdraw my response, and is there a deadline for doing so? Knowing this will help me decide what information I am comfortable sharing.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W17-discussion-model",
+      "form": 17,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nAhmed: Research involving people depends on trust, even when the questions seem simple. Should universities require students to complete a research ethics module before collecting any participant data?\n\nRita: They should. A short module on consent, confidentiality and the right to withdraw helps students spot problems before they collect information.\n\nLuke: The amount of training should match the risk. A brief survey does not need the same preparation as sensitive interviews.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would require a short common module before students contact participants. The hardest part for a beginner may be realising that a seemingly ordinary question could identify someone. For example, a class survey might omit names but ask for both degree programme and year of study. In a small department, one combination could point to a single person. Students should encounter that possibility while they can still change their questions. Luke's proposal makes sense for the next stage. A class counting anonymous preferences might proceed after a brief check, while a project collecting personal accounts would need further preparation tailored to the interviews."
+      }
+    },
+    {
+      "id": "W18-email-model",
+      "form": 18,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "A class you enrolled in has moved from the evening to the morning.\nWrite an email to the academic office. In your email, do the following:\n• Explain your scheduling conflict.\n• Ask about another group.\n• Ask whether your registration can be transferred.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Academic Office,\n\nI registered for evening statistics because I work at the campus café until noon. The updated timetable places my class at nine in the morning, when I am scheduled to open the café.\n\nIs there another statistics group meeting after one o'clock that still has space? If so, could you confirm whether my existing registration can be moved to it and whether the coursework I have submitted will follow me? I can provide my current group number if needed.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W18-discussion-model",
+      "form": 18,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nScott: Students are still deciding what to study in their first year. Should students be allowed to choose more elective courses in their first year?\n\nHelen: Yes. Electives let us explore subjects before choosing a specialisation, and our motivation grows when we see a link to our goals.\n\nJack: A common foundation matters. It makes sure that everyone develops essential knowledge, and too many early options can leave gaps that are hard to fill later.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would reserve one place in a first-year timetable for an elective and protect that place from being filled by extra compulsory work. A student considering engineering might try drawing and discover an interest in communicating how a machine fits together. That experience could help the student choose a later design course without delaying mathematics or physics. Jack's concern would persuade me to limit particular combinations if they block a prerequisite, but it would not persuade me to postpone all exploration. Asking students to choose a specialisation before they have tried anything outside the core makes that decision depend too heavily on what they happened to study at school."
+      }
+    },
+    {
+      "id": "W19-email-model",
+      "form": 19,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "The materials delivered for your engineering project do not match the specification you ordered.\nWrite an email to the workshop manager. In your email, do the following:\n• Describe the mismatch.\n• Explain how it affects your testing.\n• Ask how replacements can be arranged.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Workshop Team,\n\nThe aluminium strips delivered for our project are two millimetres thick. Our order specifies three millimetres, and our test compares strips of the same thickness under different loads. Using this batch would introduce a second difference and make the comparison hard to interpret.\n\nCould you tell us how to exchange the unopened pack for the specified stock? We can bring the delivery label and order sheet to the workshop tomorrow. Please let us know whether replacement strips are available before Friday's test.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W19-discussion-model",
+      "form": 19,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nLee: Engineering students can test ideas by building physical prototypes or by running computer simulations. Should engineering courses focus on physical prototypes or computer simulations?\n\nNina: Prototypes. Building something exposes problems with materials, assembly and handling that are hard to represent on a screen.\n\nVictor: Simulations let a team test many alternatives quickly and safely, which matters when physical models are expensive or slow to make.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would organise a design course around a disagreement between a simulation and a prototype. Students could simulate several shelf brackets and build the one their model predicts will bend least. If the bracket twists at its mounting point, the interesting question is which assumption allowed the model to overlook that movement. Students could revise the model and compare its new prediction with another measurement. Victor's rapid iteration then serves a precise purpose, and the workshop session does more than confirm a result already shown on screen. I would assess the explanation of the discrepancy because it reveals what students understand about both methods."
+      }
+    },
+    {
+      "id": "W20-email-model",
+      "form": 20,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You registered as a volunteer for an academic conference but have not received your assignment.\nWrite an email to the organiser. In your email, do the following:\n• Mention your availability.\n• Ask what your duties will be.\n• Request arrival instructions.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Conference Team,\n\nI registered to volunteer at the education conference and am available on Saturday from eight in the morning until two. I received the registration receipt but have yet to receive a shift assignment.\n\nCould you tell me which duties I should prepare for? I would be happy to help with check-in or guide visitors between sessions. Please also confirm which entrance volunteers should use, when I should arrive and whom I should report to when I get there.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W20-discussion-model",
+      "form": 20,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nYoung: Universities sometimes open their lectures and exhibitions to the public. Should universities host more public academic events?\n\nCarla: Yes. Residents learn how research affects everyday decisions, and researchers get feedback from people outside their own field.\n\nPeter: Events take staff time, suitable spaces and accessible communication. The expected benefit for the public should justify those costs.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would support more public events if community groups helped choose the questions. A lecture on urban heat might attract specialists, while a session built around a neighbourhood association's question about an unshaded bus stop could bring in residents who seldom visit campus. Researchers could explain what their temperature measurements show, and residents could point out that the stop is busiest after the measurement team leaves. Both groups would have something to contribute. To address Peter's concern about staff time, I would try one partnership for a semester and ask whether the participants used anything they learned before adding more events."
+      }
+    },
+    {
+      "id": "W21-email-model",
+      "form": 21,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You are applying for a summer research scholarship and need a recommendation letter from a professor who taught you last year.\nWrite an email to Professor Okafor. In your email, do the following:\n• Ask whether she is willing to write the letter.\n• Give her the deadline and explain how the letter is submitted.\n• Offer to send materials that will help her.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Professor Okafor,\n\nI am applying for the summer research scholarship in environmental science, and I would be grateful if you would consider writing a recommendation letter for me. I enjoyed your hydrology course last spring, especially the river-sampling project that I completed with a partner.\n\nThe letter is due on 14 March. After I enter your email address, the scholarship office will send you a link for uploading it.\n\nI can send you my CV, a draft of my personal statement and my project report so that you can refer to them. Please let me know if you need anything else.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W21-discussion-model",
+      "form": 21,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nGreen: Many first-semester students must manage several deadlines without the structure of school. Should students be taught time management explicitly during their first semester?\n\nRosa: Yes. Planning strategies help students break large assignments into smaller steps, which reduces last-minute stress and makes progress easier to track.\n\nIan: People organise their time in different ways, and no single system suits everyone. Teaching should offer practical options rather than a rigid schedule.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would teach time management once students have received their first real assignments. During orientation, a sample calendar can look perfectly sensible because none of its deadlines feel urgent yet. Two weeks later, a student might have a lab report and an essay due on consecutive days. Working backwards from those dates could reveal that the library visit for the essay needs to happen before the lab results are available. Ian is right that students need their own methods. I would let them use paper, a phone or a spreadsheet and ask only that they identify one conflict and schedule a realistic first step."
+      }
+    },
+    {
+      "id": "W22-email-model",
+      "form": 22,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "A lecture recording is missing captions and has distorted audio.\nWrite an email to the media support team. In your email, do the following:\n• Describe the problem.\n• Explain why access matters.\n• Request a corrected version or a transcript.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Media Support Team,\n\nIn the recording of Monday's economics lecture, the sound breaks up during the explanation of the demand graph, and the caption menu has no English track. I can see the lines move but cannot work out which change the lecturer is describing.\n\nCould you upload a corrected recording with captions? If that will take time, a transcript of the graph explanation would help me complete this week's problem set. I can send the time stamps for the affected section.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W22-discussion-model",
+      "form": 22,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nKing: Recording lectures raises questions about access and attendance. Should universities record every lecture, and how could recordings be used responsibly?\n\nBea: Recordings help students who are ill, studying in another language or reviewing difficult explanations, especially when captions and transcripts are included.\n\nChris: Some students may stop coming to class and rely on the recording instead of joining discussions. Teachers could explain how recordings support revision while keeping live participation meaningful.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would record the explanation portion of most lectures and give instructors a clear way to pause recording during sensitive discussions. A student reviewing a complicated proof could replay the moment a new assumption is introduced. That benefit does not require permanently capturing a classmate's personal example in the conversation afterwards. Bea's point about access also matters when recording is paused. I would ask the instructor to post a short summary of the concepts raised in discussion without attributing comments to individuals. Students who miss the session could follow the reasoning, while those in the room could participate without worrying about where their words might circulate."
+      }
+    },
+    {
+      "id": "W23-email-model",
+      "form": 23,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "A friend who leads a student photography club has invited you to help at an exhibition on Saturday morning, but you have an exam that afternoon.\nWrite an email to your friend Marco. In your email, do the following:\n• Thank him and explain why you cannot take the morning shift.\n• Suggest another way to help.\n• Ask how he would like to arrange it.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Hi Marco,\n\nThank you for inviting me to help at the exhibition. Unfortunately, I cannot work the Saturday morning shift because my chemistry exam is that afternoon, and I need the morning to review my notes.\n\nI would still like to contribute. I could design the printed labels for the photographs this week, or I could help take the frames down on Sunday evening. Which would be more useful?\n\nIf you send me the photo titles by Wednesday, I can have the labels ready on Thursday.\n\nBest wishes,\nAlex"
+      }
+    },
+    {
+      "id": "W23-discussion-model",
+      "form": 23,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nStone: The way a group is formed affects how ideas are shared and how responsibilities are divided. Should students choose their own project groups or be assigned to mixed groups?\n\nFiona: I would choose my own group. Friends already understand each other’s working habits, so we communicate quickly and start a project with confidence.\n\nRaj: Mixed groups expose students to different perspectives and approaches. Clear roles and agreed deadlines can prevent unequal participation.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would assign groups after asking students when they can meet and which skills they want to practise. A mixed group has little chance to benefit from its differences if its members never share an available hour. Once schedules are compatible, an instructor could put an experienced editor with someone who wants to learn editing and have them exchange roles halfway through the project. That would give Raj's argument about different working styles a practical consequence. I understand why friends might start faster, but a group that always relies on the same friend to edit every report can finish efficiently while only one person learns the skill."
+      }
+    },
+    {
+      "id": "W24-email-model",
+      "form": 24,
+      "position": 10,
+      "expectation": "model",
+      "payload": {
+        "task_type": "write_email",
+        "prompt": "You plan to apply for a university programme, but the admissions page gives unclear information about a required document.\nWrite an email to the admissions office. In your email, do the following:\n• Describe your situation.\n• Ask for clarification.\n• Request the relevant deadline.\n\nWrite your email. Complete all three tasks, use complete sentences and write as much as you can.",
+        "response": "Dear Admissions Team,\n\nI am finishing a technical college diploma in June and would like to apply for your computing programme. The application page asks for a final transcript, but my college can issue only a current transcript until my course ends.\n\nMay I upload the current transcript with a letter stating my expected graduation date? If that is acceptable, please confirm the deadline for sending the final document and whether it should be uploaded through the same portal. I would like to request the correct paperwork from my college in time.\n\nBest regards,\nAlex"
+      }
+    },
+    {
+      "id": "W24-discussion-model",
+      "form": 24,
+      "position": 11,
+      "expectation": "model",
+      "payload": {
+        "task_type": "academic_discussion",
+        "prompt": "Professor\n\nMartin: Choosing a degree can shape both your opportunities and your willingness to keep developing in a field. Should students choose a degree primarily for career prospects or personal interest?\n\nIris: Career prospects matter. Graduates need stable work and often have financial responsibilities, and researching employment outcomes makes a choice more realistic.\n\nDan: Interest keeps you going when a subject becomes difficult. A programme that matches your curiosity can support deeper learning over time.\n\nWrite a post responding to the professor’s question. Express and support your opinion and make a contribution to the discussion. Write at least 100 words.",
+        "response": "I would use career prospects to identify several financially realistic options and then let interest guide my final choice. A salary figure tells me little about whether I can tolerate the work required to qualify for a job. If I were choosing between two computing degrees, I would try a small task from each, such as debugging a program or analysing survey data. The task I willingly returned to after getting stuck would tell me something a programme brochure could not. Iris is right that employment matters, but curiosity can affect whether I build the skills and portfolio that make those employment opportunities attainable."
+      }
+    }
+  ]
+}
