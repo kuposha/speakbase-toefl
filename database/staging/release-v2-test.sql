@@ -45,7 +45,21 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002'
 select set_config('request.jwt.claims','{"is_anonymous":true}',true);
 do $$begin if public.speakbase_release_access() or exists(select from public.learning_progress_v2) or exists(select from storage.objects) then raise exception 'Anonymous release bypass';end if;end$$;
 reset role;
+-- Owner subsequently approved resetting all existing accounts at release.
+-- A separate rehearsal marks the remaining existing identities without
+-- granting Premium or admin access to them. It must not delete archived rows.
+insert into public.speakbase_release_cutover(user_id) values ('00000000-0000-4000-8000-000000000003'),('00000000-0000-4000-8000-000000000004');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000003',true);
+select set_config('request.jwt.claims','{"is_anonymous":false}',true);
 do $$begin
+ if exists(select from public.learning_progress) or exists(select from storage.objects) then raise exception 'Reset legacy account still sees old data';end if;
+ if public.speakbase_release_access() or exists(select from public.speakbase_admin_memberships) then raise exception 'Reset unexpectedly promoted account';end if;
+ begin insert into public.learning_progress(user_id,state) values(auth.uid(),'{"h":[]}');raise exception 'Reset legacy account can recreate old state';exception when insufficient_privilege then null;end;
+end$$;
+reset role;
+do $$begin
+ if (select count(*) from public.speakbase_release_cutover)<>4 then raise exception 'Not all fixture accounts fenced';end if;
  if (select count(*) from public.learning_progress where user_id in ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002'))<>2 then raise exception 'Old progress lost';end if;
  if (select count(*) from storage.objects where bucket_id='user-files')<>3 then raise exception 'Old files lost';end if;
 end$$;

@@ -3,6 +3,11 @@ begin;
 insert into public.speakbase_admin_memberships(user_id) values ('00000000-0000-4000-8000-000000000001');
 insert into public.speakbase_access_requests(user_id,display_name) values ('00000000-0000-4000-8000-000000000001','Admin fixture'),('00000000-0000-4000-8000-000000000002','Student fixture'),('00000000-0000-4000-8000-000000000003','Other fixture'),('00000000-0000-4000-8000-000000000004','Pending fixture');
 insert into public.speakbase_lifetime_grants(user_id,granted_by) values ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000001'),('00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000001');
+insert into public.learning_progress_v2(user_id,state) values
+ ('00000000-0000-4000-8000-000000000001','{"h":[]}'),
+ ('00000000-0000-4000-8000-000000000002','{"h":[]}');
+-- These old answers must not count in release analytics.
+update public.learning_progress set state='{"h":[{"legacy":true},{"legacy":true},{"legacy":true}]}' where user_id in ('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002');
 update public.learning_progress_v2 set state=jsonb_build_object('h',jsonb_build_array(jsonb_build_object('day',current_date::text,'a','PRIVATE_ANSWER')),'course',jsonb_build_object('reports',jsonb_build_array(jsonb_build_object('date',current_date::text,'name','PRIVATE_LESSON'),jsonb_build_object('diag',true),jsonb_build_object('practice',true))),'examStudio',jsonb_build_object('history',jsonb_build_array(jsonb_build_object('finishedAt',current_date::text||'T12:00:00Z','text','PRIVATE_EXAM')))) where user_id='00000000-0000-4000-8000-000000000002';
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',true);

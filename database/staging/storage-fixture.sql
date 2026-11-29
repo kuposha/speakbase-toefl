@@ -2,7 +2,7 @@
 create schema storage;
 create table storage.buckets(id text primary key,name text not null,public boolean not null default false);
 insert into storage.buckets(id,name,public) values('user-files','user-files',false);
-create function storage.foldername(name text) returns text[] language sql immutable as $select (string_to_array(name,'/'))[1:greatest(cardinality(string_to_array(name,'/'))-1,0)]$;
+create function storage.foldername(name text) returns text[] language sql immutable as $$select (string_to_array(name,'/'))[1:greatest(cardinality(string_to_array(name,'/'))-1,0)]$$;
 grant usage on schema storage to authenticated;
 create table storage.objects(id bigint generated always as identity primary key,bucket_id text not null,name text not null, unique(bucket_id,name));
 alter table storage.objects enable row level security;
