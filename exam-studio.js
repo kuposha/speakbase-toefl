@@ -6,7 +6,7 @@ const examSections = [
   {name:'Writing', minutes:23, size:12, skill:2},
   {name:'Speaking', minutes:8, size:11, skill:0}
 ];
-function examItems(form, sectionIndex, legacySpeaking=false) {
+function examSpeaking29Items(form, sectionIndex, legacySpeaking=false) {
   if(sectionIndex===3) return (oralPracticeForms[form]||[]).slice(1).map((sentence,index)=>{
     const base={
     type:index<7?'Listen and Repeat':'Take an Interview',
@@ -34,7 +34,22 @@ function examItems(form, sectionIndex, legacySpeaking=false) {
   ];
   return banks[sectionIndex][form]||[];
 }
-const examBankVersion='20261128-speaking29';
+// The first adaptive-capable bank is a historical contract, not an alias
+// to the newest bank. Future editorial revisions MUST add an immutable
+// resolver based on these snapshots; never mutate the original source arrays.
+const examSpeaking29BankVersion='20261128-speaking29';
+const examBankVersion=examSpeaking29BankVersion;
+const examVersionedBanks=Object.freeze({
+ [examSpeaking29BankVersion]:examSpeaking29Items
+});
+function examHasVersionedBank(version){return typeof version==='string'&&Object.hasOwn(examVersionedBanks,version);}
+function examVersionedItems(version,form,section){
+ if(!examHasVersionedBank(version))throw examBankUnavailable(version,section);
+ return examVersionedBanks[version](form,section);
+}
+function examItems(form,sectionIndex,legacySpeaking=false){
+ return legacySpeaking?examSpeaking29Items(form,sectionIndex,legacySpeaking):examVersionedItems(examBankVersion,form,sectionIndex);
+}
 function examBankUnavailable(version,section){const error=new Error('Unsupported exam bank version: '+String(version)+' / '+section);error.code='EXAM_BANK_UNAVAILABLE';return error}
 function examOverlay(items,slots){const restored=items.slice();for(const [pos,item] of Object.entries(slots||{}))restored[Number(pos)]=item;return restored}
 // SpeakBase adaptive practice v1. The bank is unchanged; stage-2 source form is frozen
@@ -49,15 +64,16 @@ function examAdaptiveLoad(items){
  const load=groups.map(t=>{const w=tokens(t);return w.length/40+4*w.filter(x=>x.length>=8).length/Math.max(1,w.length)+2*new Set(w).size/Math.max(1,w.length)});
  return Math.round(1000*(load.reduce((a,b)=>a+b,0)/Math.max(1,load.length)+items.filter(x=>/infer|imply|suggest|purpose|most likely|why does|reasonably conclude/i.test(x.ask)).length/items.length));
 }
-function examAdaptiveTail(form,s){return examItems(form,s).slice(examRouterSize(s))}
+function examAdaptiveTail(form,s,version=examBankVersion){return examVersionedItems(version,form,s).slice(examRouterSize(s))}
 function examAdaptiveSelect(a,s){
  if(!examAdaptiveEnabled(a,s))throw Error('Not adaptive');
- if(a.bankVersion!==examBankVersion)throw examBankUnavailable(a.bankVersion,s);
- const existing=examAdaptiveRoute(a,s);if(existing)return existing;
+ if(!examHasVersionedBank(a.bankVersion))throw examBankUnavailable(a.bankVersion,s);
+ const existing=examAdaptiveRoute(a,s);
+ if(existing){examAdaptiveItems(a,s,examVersionedItems(a.bankVersion,a.form,s));return existing;}
  const size=examRouterSize(s),right=Array.from({length:size},(_,p)=>a.answers?.[s+'-'+p]?.correct===true).filter(Boolean).length;
  const band=right*100>=size*70?'upper':'lower';
- const router=examItems(a.form,s).slice(0,size);
- const candidates=Array.from({length:24},(_,f)=>f).filter(f=>f!==a.form).map(form=>({form,items:examAdaptiveTail(form,s)})).filter(({items})=>items.length===examSections[s].size-size&&!items.some(x=>router.some(r=>r.source===x.source||(r.audio&&r.audio===x.audio))));
+ const router=examVersionedItems(a.bankVersion,a.form,s).slice(0,size);
+ const candidates=Array.from({length:24},(_,f)=>f).filter(f=>f!==a.form).map(form=>({form,items:examAdaptiveTail(form,s,a.bankVersion)})).filter(({items})=>items.length===examSections[s].size-size&&!items.some(x=>router.some(r=>r.source===x.source||(r.audio&&r.audio===x.audio))));
  const ranked=candidates.map(({form,items})=>({form,load:examAdaptiveLoad(items)})).sort((x,y)=>x.load-y.load||x.form-y.form);
  if(ranked.length<2||ranked[0].load===ranked.at(-1).load)throw Error('No distinct adaptive modules');
  const n=Math.min(4,Math.floor(ranked.length/2)),pool=band==='upper'?ranked.slice(-n).reverse():ranked.slice(0,n);
@@ -72,8 +88,8 @@ function examAdaptiveItems(a,s,base){
   return base.slice(0,size);
  }
  if(route.version!==examAdaptiveVersion||!['upper','lower'].includes(route.band)||!Number.isInteger(route.form)||route.form<0||route.form>=24||route.form===a.form||route.total!==size||!Number.isInteger(route.right)||route.right<0||route.right>size||(route.right*100>=size*70)!==(route.band==='upper'))throw examBankUnavailable('adaptive route invalid',s);
- const tail=examAdaptiveTail(route.form,s);
- if(tail.length!==examSections[s].size-size||examAdaptiveLoad(tail)!==route.load)throw examBankUnavailable('adaptive module changed',s);
+ const tail=examAdaptiveTail(route.form,s,a.bankVersion);
+ if(tail.length!==examSections[s].size-size||examAdaptiveLoad(tail)!==route.load||tail.some(x=>base.slice(0,size).some(r=>r.source===x.source||(r.audio&&r.audio===x.audio))))throw examBankUnavailable('adaptive module changed',s);
  return base.slice(0,size).concat(tail);
 }
 function examAdaptiveMinutes(a,s){if(!examAdaptiveEnabled(a,s))return null;const route=examAdaptiveRoute(a,s);return s===0?(route?9:21):(route?(route.band==='upper'?11:7):18)}
@@ -84,7 +100,7 @@ function examAdaptiveLabel(a,s){
 }
 function examAttemptItems(attempt,section){
   const version=attempt.bankVersion;
-  if(version===examBankVersion){const base=examItems(attempt.form,section);return examAdaptiveEnabled(attempt,section)?examAdaptiveItems(attempt,section,base):base;}
+  if(examHasVersionedBank(version)){const base=examVersionedItems(version,attempt.form,section);return examAdaptiveEnabled(attempt,section)?examAdaptiveItems(attempt,section,base):base;}
   if(examAdaptiveEnabled(attempt,section))throw examBankUnavailable(version,section);
   if(version==='20261128-speaking28')return examItems(attempt.form,section,'package28');
   const previousItems=()=>examItems(attempt.form,section,true);
