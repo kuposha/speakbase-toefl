@@ -164,7 +164,7 @@ def response_schema(criteria: list[str]):
 LANGUAGE_SLOT = BoundedSemaphore(1)
 LANGUAGE_LOG = logging.getLogger("speakbase.inference")
 
-def structured_assessment(payload, validator):
+def structured_assessment(payload, validator, *, compact_retry=False):
     if not LANGUAGE_SLOT.acquire(blocking=False):
         raise HTTPException(429, "Локальная языковая модель занята. Ответ сохранён; повтори проверку.")
     deadline = time.monotonic() + 230
@@ -181,7 +181,8 @@ def structured_assessment(payload, validator):
                     "feedback_language": "All feedback, rule, explanation, strengths and next-step strings must be in Russian Cyrillic, not English. English is only for exact quotations and corrections.",
                     "coverage": "For each numbered requirement use the actual learner evidence verbatim. Absent has no evidence. Partial and fulfilled require exact evidence.",
                     "unchanged_correction": "An issue must describe a real error and supply a changed correction. Correct sentences and unchanged corrections belong in strengths or must be omitted. Do not penalize a valid alternative word order.",
-                    "correction_language": "Issue suggestions must be actual corrected English text, not instructions in Russian. Discuss missing task content only in next_steps; do not report correct language as an error.",
+                    "correction_language": "Issue suggestions must be actual corrected English text, not coaching instructions in any language. Discuss missing task content only in next_steps; do not report correct language as an error.",
+                    "task_content_issue": "Missing task requirements are not language errors. Remove content-only issues and put that advice in Russian next_steps. Preserve genuine grammar, spelling and word-choice issues; their suggestions are literal English replacements.",
                     "invalid_json": "Return compact valid JSON conforming exactly to the provided schema. Do not add Markdown fences or prose.",
                 }.get(reason, "Follow the schema exactly, and keep scores and reported issues consistent.")
                 request["messages"][0]["content"] += (
@@ -190,7 +191,11 @@ def structured_assessment(payload, validator):
                     "Use concise Russian feedback, English corrections, and only the required fields. "
                     "Never invent a quote, error, or score."
                 )
-                request["options"]["num_predict"] = max(1500, request["options"].get("num_predict", 0))
+                # Writing corrections need a shorter fresh answer, not more
+                # generation. Keep the existing deadline/resource limits.
+                # Truncated JSON may still need the original longer retry.
+                if not compact_retry or reason == "invalid_json":
+                    request["options"]["num_predict"] = max(1500, request["options"].get("num_predict", 0))
             try:
                 reply = requests.post(f"{OLLAMA_URL}/api/chat", json=request, timeout=min(remaining, 220))
                 reply.raise_for_status()
@@ -218,6 +223,8 @@ def structured_assessment(payload, validator):
                     reason = "feedback_language"
                 elif str(exc) in ("Expected an English correction", "Expected an English example"):
                     reason = "correction_language"
+                elif str(exc) == "Task content advice is not a language issue":
+                    reason = "task_content_issue"
                 elif str(exc) == "Perfect scores conflict with reported errors":
                     reason = "contradictory_scores"
                 LANGUAGE_LOG.warning("Structured assessment rejected, attempt %s/2, reason %s", attempt+1, reason)
@@ -282,6 +289,25 @@ def email_coverage_score(coverage, response):
     return (0, 1, 2, 2, 3, 4, 5)[total]
 
 
+def writing_issue_is_content_advice(issue):
+    """Reject clearly labelled missing-content advice in the error list.
+
+    This narrow structural safeguard is not a grammar checker or a semantic
+    oracle. A genuine correction may mention an assignment point; only
+    explicit omissions or coaching about task content are rejected.
+    """
+    explanation = issue["issue"]
+    suggestion = issue["suggestion"]
+    point = re.search(r"\bpoint[1-3]\b|(?:пункт\w*|требован\w*)\s+(?:задани\w*|письм\w*|ответ\w*|\d+)", explanation, re.I)
+    absent = re.search(r"отсутств\w*|не\s+(?:выполн\w*|указа\w*|упомян\w*|раскры\w*|описан\w*|содерж\w*|привед\w*)|не\s+хватает", explanation, re.I)
+    if point and absent:
+        return True
+    # Only detect explicitly metalinguistic coaching, not every imperative.
+    return bool(re.match(r"^(?:please\s+)?(?:add|include|mention|provide|insert|write|expand|explain|describe|specify|clarify)\b", suggestion.strip(), re.I)
+                and re.search(r"\b(?:to|in|into)\s+your\s+(?:email|response|answer|paragraph)\b|\b(?:a|an|more)\s+(?:invitation|request|detail[s]?|example[s]?|explanation|greeting|closing)\b", suggestion, re.I)
+                and re.search(r"отсутств|не\s+(?:выполн|указ|раскры|упомян|хватает)|добав|недоста|неполн", explanation, re.I))
+
+
 def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=None, rubric_version: str = ""):
     if not prompt.strip() or not tokens(response):
         raise HTTPException(422, "A non-empty task and an English response are required.")
@@ -315,7 +341,10 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
                    "In issues, report actual language errors only, not optional embellishments or missing task points. "
                    "If an answer lacks a request or a detail, mention it only in next_steps without inventing personal information. "
                    "A relevant explanation of practical circumstances is useful context, not an error merely because it was not expressly requested. "
-                   "Each issue suggestion must be an actual corrected English replacement, not a Russian instruction to remove/add content. "
+                   "Each issue suggestion must be literal corrected English that can replace the quote in the response, not an instruction in any language. "
+                   "For example, if an apology is missing, put advice to apologize only in next_steps; if the response says 'She work here', quote 'She work' and suggest 'She works'. "
+                   "For a fully correct response use an empty issues array. Choose at most three meaningful language issues, no filler. "
+                   "Use one or two short strengths and at most three short next steps. Keep each comment to one concise sentence. "
                    "Write all commentary in Russian, without English translations of the feedback. Keep feedback short. ")
         if points:
             system += ("\nFor the three numbered requirements return coverage.point1, point2, point3. "
@@ -363,12 +392,14 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
                 if not all(re.search("[А-Яа-яЁё]", t) for t in comments):
                     raise ValueError("Expected Russian feedback")
                 for issue in value["issues"]:
+                    if writing_issue_is_content_advice(issue):
+                        raise ValueError("Task content advice is not a language issue")
                     correction=issue["suggestion"]
                     if not re.search("[A-Za-z]", correction) or re.search("[А-Яа-яЁё]", correction):
                         raise ValueError("Expected an English correction")
                     if " ".join(issue["quote"].split()) == " ".join(correction.split()):
                         raise ValueError("Correction repeats the quoted text")
-        parsed = structured_assessment(payload, validate)
+        parsed = structured_assessment(payload, validate, compact_retry=task_type in {"write_email", "academic_discussion"})
 
     task_criterion = criteria[0]
     if (rubric_version == "speaking-practice-2" and task_type in {"interview", "interview_text"}) or task_type in {"write_email", "academic_discussion"}:

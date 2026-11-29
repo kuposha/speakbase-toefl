@@ -1,3 +1,4 @@
+# Re-test after separating missing content from language errors and compacting Writing retries.
 name: Qualify Qwen3.5 9B on full synthetic acceptance after diagnostic gate (no deployment)
 on:
   push:

@@ -123,4 +123,35 @@ class OpenResponseTests(unittest.TestCase):
             app.call_ollama('write_email','Write to the trip coordinator.',answer)
         self.assertEqual(e.exception.status_code,502)
 
+    @patch.object(app.requests, 'post')
+    def test_missing_task_content_is_not_a_grammar_error(self,post):
+        _,fields=app.rubric_for('write_email')
+        answer="Hello, the workshop went well."
+        prompt="Write an email about a workshop."
+        for issue in (
+            {'quote':answer,'issue':'Требование point2 не выполнено.','suggestion':'Mention the reason for the delay.'},
+            {'quote':answer,'issue':'Отсутствует пункт задания.','suggestion':'I apologize for the delay.'},
+            {'quote':answer,'issue':'Не хватает объяснения.','suggestion':'Add an explanation to your email.'},
+        ):
+            post.reset_mock()
+            post.return_value=self.mocked_reply({'practice_estimate':3,'criteria':{k:3 for k in fields},
+                'strengths':['Ясно.'],'issues':[issue],'next_steps':['Добавь детали.']})
+            with self.assertRaises(HTTPException) as e:
+                app.call_ollama('write_email',prompt,answer)
+            self.assertEqual(e.exception.status_code,502)
+            retry=post.call_args.kwargs['json']
+            self.assertIn('Missing task requirements are not language errors',retry['messages'][0]['content'])
+            self.assertEqual(retry['options']['num_predict'],900)
+            self.assertEqual(post.call_count,2)
+
+    @patch.object(app.requests, 'post')
+    def test_genuine_imperative_correction_is_allowed(self,post):
+        _,fields=app.rubric_for('write_email')
+        issue={'quote':'Please returns','issue':'После please нужна начальная форма глагола.','suggestion':'Please return'}
+        post.return_value=self.mocked_reply({'practice_estimate':3,'criteria':{k:3 for k in fields},
+            'strengths':['Ясная просьба.'],'issues':[issue],'next_steps':['Проверь форму глагола.']})
+        result=app.call_ollama('write_email','Write to the library.','Please returns the book.')
+        self.assertEqual(result['issues'],[issue])
+        post.assert_called_once()
+
 if __name__=='__main__':unittest.main()

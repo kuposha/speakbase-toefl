@@ -52,5 +52,6 @@ for p in sorted(root.glob('*.jsonl')):
 lines=pathlib.Path(sys.argv[1]).read_text(encoding='utf-8',errors='replace').splitlines()
 safe=[line.strip() for line in lines if re.fullmatch(r'Structured assessment rejected, attempt [12]/2, reason [a-z_]+|Model transport failed: [A-Za-z]+',line.strip())]
 (root/'safe-diagnostics.txt').write_text('\n'.join(safe),encoding='utf-8')
+for line in safe: print(line)
 PY
 exit "$failed"
