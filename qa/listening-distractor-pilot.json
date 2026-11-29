@@ -3,7 +3,7 @@
   "form": 1,
   "section": "Listening",
   "status": "review-only; not active",
-  "scope": "All 30 comprehension items of form 1. Correct answers, prompts, recordings and explanations are unchanged. Revisions are author-reviewed against transcripts, not independently calibrated.",
+  "scope": "All 30 comprehension items of form 1. Correct answers, prompts, recordings and explanations are unchanged. Revisions are author-reviewed against transcripts, not independently calibrated. Length check covers both extremes; it is not a substitute for plausibility review.",
   "items": [
     {
       "form": 0,
@@ -17,7 +17,7 @@
         "She has not received a booking confirmation."
       ],
       "distractors": [
-        "She needs a projector.",
+        "She needs a projector for the rehearsal.",
         "She wants a larger group.",
         "She never received confirmation."
       ],
@@ -36,7 +36,7 @@
       ],
       "distractors": [
         "It closes at noon.",
-        "It is for individual study.",
+        "It is reserved for individual study.",
         "It costs extra."
       ],
       "rationale": "Afternoon availability contradicts closing at noon; individual-only access and fees are unsupported."
@@ -72,8 +72,8 @@
       ],
       "distractors": [
         "It can rewrite the survey.",
-        "It can verify responses.",
-        "It can remove biased responses."
+        "It can confirm the identities of the first respondents.",
+        "It can decide which responses should be excluded."
       ],
       "rationale": "Association reaches several departments; it does not edit or remove responses."
     },
@@ -91,7 +91,7 @@
       "distractors": [
         "He missed the online module.",
         "His booking starts at eleven.",
-        "The camera needs inspection."
+        "The camera needs to be inspected before use."
       ],
       "rationale": "The online module is completed; only the in-person induction is missing."
     },
@@ -108,8 +108,8 @@
       ],
       "distractors": [
         "His module is unfinished.",
-        "He needs the camera at two.",
-        "He wants a longer session."
+        "He needs more time to complete the online module.",
+        "He wants to attend a longer demonstration."
       ],
       "rationale": "Class ends at 11:20; the demonstration is at eleven."
     },
@@ -127,7 +127,7 @@
       "distractors": [
         "He wants private tuition.",
         "He has no discussion topic.",
-        "He cannot stay for both sessions."
+        "He thinks the event requires everyone to stay for both parts."
       ],
       "rationale": "Mateo doubts his English; other concerns are not his stated reason."
     },
@@ -144,8 +144,8 @@
       ],
       "distractors": [
         "They assign conversation partners.",
-        "They set the discussion time.",
-        "They assess language proficiency."
+        "They indicate when participants should change partners.",
+        "They let the host select participants by proficiency."
       ],
       "rationale": "Cards supply topics, not pairing, timing or assessment."
     },
@@ -180,7 +180,7 @@
       ],
       "distractors": [
         "Reprint the existing record.",
-        "Refer the student to their department.",
+        "Ask the student to request an update from the former department.",
         "Reserve a later session."
       ],
       "rationale": "Assistant changes the record before printing; no referral or rescheduling."
@@ -198,7 +198,7 @@
       ],
       "distractors": [
         "A revised laboratory timetable.",
-        "A relocation of reception.",
+        "A permanent relocation of the science building's reception.",
         "New laboratory safety rules."
       ],
       "rationale": "Timetable unchanged; main entrance temporarily closed."
@@ -215,9 +215,9 @@
         "The door beside the building's reception desk."
       ],
       "distractors": [
-        "The accessible side entrance.",
+        "The accessible side entrance after contacting reception.",
         "The original main entrance.",
-        "The reception entrance."
+        "The door beside the building's reception desk."
       ],
       "rationale": "Courtyard is general route; accessible side entrance is specifically for step-free access."
     },
@@ -233,9 +233,9 @@
         "To convert every presentation into a poster."
       ],
       "distractors": [
-        "To assess the research findings.",
-        "To schedule extra setup time.",
-        "To convert slides into posters."
+        "The organisers want to assess the research findings.",
+        "The organisers need to schedule extra setup time.",
+        "The organisers plan to convert slides into posters."
       ],
       "rationale": "They are checking files on venue computers, not judging content."
     },
@@ -252,7 +252,7 @@
       ],
       "distractors": [
         "On Wednesday evening.",
-        "On Thursday morning.",
+        "On Thursday after requesting early access.",
         "After the opening presentation."
       ],
       "rationale": "Slide deadline Wednesday; poster delivery begins Friday at eight."
@@ -288,8 +288,8 @@
       ],
       "distractors": [
         "Prepare soil for seedlings.",
-        "Practise using gardening tools.",
-        "Plant seedlings in containers."
+        "Learn to use gardening gloves and outdoor equipment.",
+        "Design a planting area and transplant seedlings immediately."
       ],
       "rationale": "Indoor activities are planning and labels; planting postponed."
     },
@@ -306,7 +306,7 @@
       ],
       "distractors": [
         "A purchase receipt.",
-        "The finder's name.",
+        "A description and the name of the person who found it.",
         "A collection appointment."
       ],
       "rationale": "Description and identification are both required; none of these are required."
@@ -341,9 +341,9 @@
         "To compare the advantages of different street paving materials."
       ],
       "distractors": [
-        "To explain long-term warming trends in cities.",
+        "To explain why average city temperatures rise over decades.",
         "To describe building-site selection.",
-        "To compare street paving materials."
+        "To compare the advantages of different street paving materials."
       ],
       "rationale": "Talk focuses on intra-city differences, not temporal trends or paving alone."
     },
@@ -359,9 +359,9 @@
         "They prevent warm air from moving between buildings."
       ],
       "distractors": [
-        "They receive sunlight at night.",
+        "They receive direct sunlight throughout the night.",
         "They retain moisture from plants.",
-        "They block airflow between buildings."
+        "They prevent warm air from moving between buildings."
       ],
       "rationale": "Stored energy is released after sunset; no night sunlight or moisture mechanism stated for paving."
     },
@@ -395,9 +395,9 @@
         "To choose the street with the most accurate existing thermometer."
       ],
       "distractors": [
-        "To estimate regional temperatures.",
-        "To track building construction.",
-        "To locate a central thermometer."
+        "To estimate temperatures across the region.",
+        "To measure the same street at different stages of construction.",
+        "To choose the street with the most accurate existing thermometer."
       ],
       "rationale": "Multiple streets permit comparison of local influences."
     },
@@ -414,7 +414,7 @@
       ],
       "distractors": [
         "Reading and understanding.",
-        "Copying and repeating.",
+        "Memorising a page and repeating it while looking at the text.",
         "Classroom and independent learning."
       ],
       "rationale": "Recognition versus unaided recall is the lecturer's explicit distinction."
@@ -431,7 +431,7 @@
         "Highlighting the information that seems most likely to appear on an exam."
       ],
       "distractors": [
-        "Copying an explanation while reading.",
+        "Copying a familiar explanation into a notebook while reading it.",
         "Rereading until the text feels familiar.",
         "Highlighting likely exam material."
       ],
@@ -449,9 +449,9 @@
         "It allows students to skip material they cannot remember."
       ],
       "distractors": [
-        "It reduces recognition.",
-        "It replaces initial reading.",
-        "It identifies the easiest topics."
+        "It makes the original passage look less familiar.",
+        "It eliminates the need for initial reading.",
+        "It allows students to skip material they cannot remember."
       ],
       "rationale": "Checking prevents familiarization with errors; it does not replace reading."
     },
@@ -469,7 +469,7 @@
       "distractors": [
         "It makes recall easier.",
         "It removes the need for feedback.",
-        "It concentrates practice in one sitting."
+        "It makes several repetitions in one sitting equally effective."
       ],
       "rationale": "Spacing increases effort and may strengthen memory; other choices contradict the mechanism."
     },
@@ -486,7 +486,7 @@
       ],
       "distractors": [
         "How straight channels support drainage.",
-        "How historical river courses are identified.",
+        "How researchers identify the original course of a river.",
         "How organisms compete in pools."
       ],
       "rationale": "Restoration and assessment are broad focus; other topics are peripheral or absent."
@@ -503,9 +503,9 @@
         "All newly planted vegetation remains above floodwater."
       ],
       "distractors": [
-        "Water moves faster downstream.",
+        "Water flows faster through a narrower channel.",
         "Upstream sediment stops entering.",
-        "Floodwater cannot reach plants."
+        "All newly planted vegetation remains above floodwater."
       ],
       "rationale": "High flows spread across a wider area; sediment and plant changes remain possible."
     },
@@ -523,7 +523,7 @@
       "distractors": [
         "They improve channel navigation.",
         "They replace water monitoring.",
-        "They reproduce the historical course."
+        "They demonstrate how to reproduce a river's exact historical course."
       ],
       "rationale": "Gravel beds and pools illustrate varied habitats; monitoring remains important."
     },

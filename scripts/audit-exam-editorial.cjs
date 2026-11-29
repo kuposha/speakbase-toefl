@@ -67,6 +67,7 @@ function reviewPilot(forms){
  const prev=metric(before),next=metric(after);
  const total=(m,k)=>Object.values(m).reduce((a,b)=>a+b[k],0);
  assert.ok(total(next,'uniqueShortest')<total(prev,'uniqueShortest'),'Pilot did not reduce shortest-answer cue');
+ assert.ok(total(next,'uniqueShortest')<=9&&total(next,'uniqueLongest')<=9,'Pilot must not exchange a shortest cue for a longest cue');
  for(const k of Object.keys(prev)){assert.deepEqual(next[k].positions,prev[k].positions);assert.equal(next[k].total,prev[k].total);}
  return {status:pilot.status,items:30,before:prev,after:next,shortestBefore:total(prev,'uniqueShortest'),shortestAfter:total(next,'uniqueShortest'),longestBefore:total(prev,'uniqueLongest'),longestAfter:total(next,'uniqueLongest')};
 }
