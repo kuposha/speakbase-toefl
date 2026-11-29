@@ -52,7 +52,13 @@ const stageEntry=SpeakBaseCloudEntry.create({
   stagedComponent.start();
  }
 });
-enter=function(user,allowed=()=>true){return stageEntry.enter(user,allowed)};
+enter=function(user,allowed=()=>true){
+ // The old form's guard includes f.isConnected. Check it before replacing
+ // the form, then carry forward the auth generation (logout/recovery/login).
+ if(!allowed())return Promise.resolve(false);
+ const generation=authGeneration;
+ return stageEntry.enter(user,()=>generation===authGeneration&&!recovery);
+};
 async function stageOpenAdmin(){
  const id=cloudUser?.id;if(!id)return;
  const generation=++stagedAdminGeneration;
