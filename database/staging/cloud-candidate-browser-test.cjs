@@ -67,7 +67,8 @@ const sdk=`window.supabase={createClient(){
   if(artifactDir)fs.mkdirSync(artifactDir,{recursive:true});
   for(const [p,owner] of [[a,A],[b,B]])for(const width of [320,360,390,430,768,1024,1280,1440])for(const theme of ['light','dark']){
    await p.setViewportSize({width,height:900});
-   await p.evaluate(theme=>applyTheme(theme),theme);
+   if(await p.locator('html').getAttribute('data-theme')!==theme)await p.locator('#themeToggle').click();
+   assert.equal(await p.evaluate(()=>localStorage.getItem('sb.theme')),theme,'theme preference persisted');
    assert.equal(await p.locator('html').getAttribute('data-theme'),theme);
    for(let route=0;route<11;route++){
     const menu=p.locator('#mobileMenuToggle');if(await menu.isVisible()&&await menu.getAttribute('aria-expanded')!=='true')await menu.click();

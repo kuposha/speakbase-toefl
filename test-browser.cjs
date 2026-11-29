@@ -222,15 +222,17 @@ async function run() {
         await click('#close');await nav(6);await page.locator('#app .task').last().click();
         assert.match(await page.locator('#box').innerText(),/weekly schedule/);
         await click('#close');
+        // Speaking is a multi-item practice set. Resume the saved review,
+        // finish every remaining exercise, and preserve its recorded answer.
+        await nav(0);await click('[onclick="openDrafts()"]');
+        await page.locator('#box .panel').filter({hasText:'Текущая тренировка'}).getByRole('button',{name:'Продолжить',exact:true}).click();
+        await finishPracticeUI(page,0);
+        await click('#close');
         await nav(2);
         for(let skill=1;skill<5;skill++){
           await click('[onclick="config('+skill+')"]');await click('#form button.primary');
-          if(skill===1){await page.locator('#box button[onclick^="speak"]').first().click();await click('#unlock');}
-          const answer=page.locator('#answer');
-          if(await answer.evaluate(el=>el.tagName==='SELECT'))await answer.selectOption({index:1});
-          else await answer.fill('A community garden can attract visitors. For example, people can grow vegetables together.');
-          await click('#answerForm button.primary');
-        assert.match(await page.locator('#box').innerText(),/\u0420\u0430\u0437\u0431\u043e\u0440 \u043e\u0442\u0432\u0435\u0442\u0430/);await click('#close');
+          await finishPracticeUI(page,skill);
+          await click('#close');
         }
         if(profile==='marina') await testLessons(page,nav);
         assert.deepEqual(errors,[]);
@@ -238,6 +240,35 @@ async function run() {
       } finally { await context.close(); }
     }
   } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+}
+// Complete a real multi-item practice via visible controls. Do not clear
+// drafts or bypass feedback, timers, or choice validation to make tests pass.
+async function finishPracticeUI(page,skill){
+  let transitions=0;
+  while(await page.evaluate(()=>!!db.draft)){
+    assert.ok(++transitions<200,'practice did not terminate for skill '+skill);
+    assert.equal(await page.evaluate(()=>db.draft.q.skill),skill);
+    const notice=page.getByRole('button',{name:'Начать тренировку',exact:true});
+    if(await notice.isVisible()){await notice.click();continue;}
+    const advance=page.locator('#box button[onclick="advancePractice()"]');
+    if(await advance.isVisible()){
+      assert.ok(await page.locator('#box h2').filter({hasText:'Разбор ответа'}).isVisible());
+      await advance.click();continue;
+    }
+    const unlock=page.locator('#unlock');
+    if(await unlock.isVisible()){
+      await page.getByRole('button',{name:'Прослушать',exact:true}).click();await unlock.click();
+    }
+    const answer=page.locator('#answer');
+    await answer.waitFor({state:'visible'});
+    if(await answer.evaluate(el=>el.tagName==='SELECT'))await answer.selectOption({index:1});
+    else await answer.fill('A community garden can attract visitors. For example, people can grow vegetables together.');
+    await page.locator('#answerForm button.primary').click();
+    await page.getByRole('heading',{name:'Разбор ответа',exact:true}).waitFor();
+  }
+  assert.ok(await page.getByRole('heading',{name:'Тренировка завершена',exact:true}).isVisible());
+  assert.equal(await page.evaluate(()=>db.draft),null);
+  console.log('Practice set completed',skill,'transitions',transitions);
 }
 async function testLessons(page,nav) {
   await nav(0);
