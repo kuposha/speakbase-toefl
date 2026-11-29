@@ -22,7 +22,7 @@ const http=require('node:http');
     const page=await context.newPage();
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.route('**/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(e=>e.inert=false)"}));
+    await page.route('**/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
     await page.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'text/javascript',body:''}));
     await page.goto('http://127.0.0.1:'+server.address().port);
     const banks=await page.evaluate(()=>{

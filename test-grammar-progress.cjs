@@ -15,7 +15,7 @@ const {chromium}=require('playwright-core');
   try{
     const page=await browser.newPage({viewport:{width:390,height:844}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(el=>el.inert=false)"}));
+    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
     await page.goto(origin);
     await page.evaluate(()=>{localStorage.clear();localStorage.setItem('sb.active','marina')});
     await page.reload();

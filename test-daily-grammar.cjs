@@ -21,7 +21,7 @@ async function run() {
     const page = await browser.newPage({viewport:{width:390,height:844}});
     const errors = [];
     page.on('pageerror',e => errors.push(e.message));
-    await page.route(origin+'/cloud.js*',route => route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(el=>el.inert=false)"}));
+    await page.route(origin+'/cloud.js*',route => route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
     await page.goto(origin);
     for(const profile of ['marina','vladlen']){
       await page.evaluate(p=>localStorage.setItem('sb.active',p),profile);
@@ -48,7 +48,7 @@ async function run() {
       assert.equal(result.before,null,'a previous profile session leaked');
       await page.evaluate(date=>{pick(date);startScheduledLesson()},result.date);
       assert.equal(await page.locator('#modal.lesson-fullscreen article.a105-theory').count(),1);
-      await page.getByRole('button',{name:'К упражнениям',exact:true}).click();
+      await page.locator('.lesson-theory-footer').getByRole('button',{name:'К упражнениям',exact:true}).click();
       await page.locator('#lessonAnswer').selectOption({label:'a semicolon'});
       await page.getByRole('button',{name:'Вернуться к конспекту'}).click();
       await page.getByRole('button',{name:'Вернуться к заданию'}).click();

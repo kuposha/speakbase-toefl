@@ -14,10 +14,10 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
  try{
   for(const profile of ['marina','vladlen']) for(const width of [320,360,375,390,414,430]){
    const page=await browser.newPage({viewport:{width,height:844}});
-   await page.route('**/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(e=>e.inert=false)"}));
+   await page.route('**/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
    await page.addInitScript(p=>localStorage.setItem('sb.active',p),profile);
    await page.goto('http://127.0.0.1:'+server.address().port);
-   assert.deepEqual(await page.locator('#nav .navlabel').allTextContents(),['Старт','Изучение','TOEFL Studio','Аналитика'],'navigation keeps learning and TOEFL areas distinct '+profile+' '+width);
+   assert.deepEqual(await page.locator('#nav .navlabel').allTextContents(),['Старт','Изучение','Подготовка к TOEFL','Аналитика'],'navigation keeps learning and TOEFL areas distinct '+profile+' '+width);
    const geometry=()=>page.evaluate(()=>{
     const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
     return {viewport:innerWidth,document:document.documentElement.scrollWidth,aside:rect('aside'),brand:rect('.brand'),nav:rect('#nav'),header:rect('header'),breadcrumb:rect('header>span'),profile:rect('#profileSelect'),theme:rect('#themeToggle'),navWidth:document.querySelector('#nav').scrollWidth};
@@ -36,7 +36,7 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
    await page.locator('#nav').getByRole('button',{name:'Изучение',exact:true}).click();
    assert.equal(await menu.getAttribute('aria-expanded'),'false','navigation closes after selecting a section '+profile+' '+width);
    assert.equal(await page.locator('#nav button[aria-current="page"]').count(),1,'one active navigation item '+profile+' '+width);
-   assert.equal(await page.locator('#nav button').count(),10,'dictionary is available in both profiles '+profile+' '+width);
+   assert.equal(await page.locator('#nav button').count(),11,'dictionary is available in both profiles '+profile+' '+width);
    await menu.click();
    await page.locator('#nav').getByRole('button',{name:'Мой словарь',exact:true}).click();
    if(profile==='marina'){
@@ -66,6 +66,7 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
    assert.equal(await page.locator('.vocab-filters button.selected').count(),1,'review preserves active filter');
    assert.equal(await page.locator('#vocabList .vocab-word').count(),0,'future mastered review disappears from due list');
    assert.equal(await page.evaluate(profile=>db.vocabulary.find(w=>w.en==='test expression '+profile).interval,profile),60,'mastered word advances to 60 days');
+   await page.evaluate(()=>{localStorage.setItem('sb.theme','dark');applyTheme('dark')});
    await page.locator('#themeToggle').click();
    assert.equal(await page.locator('html').getAttribute('data-theme'),'light','light theme toggle '+profile+' '+width);
    g=await geometry();

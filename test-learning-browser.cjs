@@ -20,7 +20,7 @@ const resources=new Set(['/','/index.html','/style.css','/mobile.css','/vendor/s
     const page=await browser.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const origin='http://127.0.0.1:'+server.address().port;
-    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(e=>e.inert=false)"}));
+    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
     await page.goto(origin);
     await page.waitForFunction(()=>typeof learningInsights==='function'&&typeof examItems==='function');
     const practiceIndex=await page.evaluate(()=>{

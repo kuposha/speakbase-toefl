@@ -9,6 +9,8 @@ on:
       - 'build-grammar-curriculum.cjs'
       - 'materials/grammar-reviewed/**'
       - 'materials/grammar-lessons/**'
+      - 'test-*.cjs'
+      - 'scripts/browser-cloud-fixture.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -89,7 +91,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
           npx playwright-core install --with-deps chromium
-      - name: Run 71 non-production Node suites with no external network
+      - name: Run all offline Node suites with no external network
         run: |
           node_path="$(command -v node)"
           edge_path="$(node -p "require('playwright-core').chromium.executablePath()")"

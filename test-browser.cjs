@@ -7,7 +7,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const http = require('node:http');
 const root = __dirname;
-const resources = new Set(['/', '/index.html', '/style.css', '/mobile.css', '/grammar-a1-05.css', '/vendor/supabase.js', '/favicon.ico', '/favicon.svg', '/project-audio.mp3', '/project-image.png', '/toefl-structure.pdf']);
+const resources = new Set([' /design-v5.css'.trim(),'/', '/index.html', '/style.css', '/mobile.css', '/grammar-a1-05.css', '/vendor/supabase.js', '/favicon.ico', '/favicon.svg', '/project-audio.mp3', '/project-image.png', '/toefl-structure.pdf']);
 async function run() {
   for (const name of await fs.readdir(root)) if (/^[\w.-]+\.js$/.test(name)) resources.add('/' + name);
   for (const name of await fs.readdir(path.join(root, 'audio'))) if (/^[\w.-]+\.mp3$/.test(name)) resources.add('/audio/' + name);
@@ -34,26 +34,26 @@ async function run() {
         page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
         page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
         // A local-only fixture permits cumulative course tests without modifying a student's data.
-        await page.route(origin+'/cloud.js*',r=>r.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(e=>e.inert=false)"}));
+        await page.route(origin+'/cloud.js*',r=>r.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
         await page.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'text/javascript',body:''}));
-        await page.addInitScript(p=>localStorage.setItem('sb.active',p), profile);
+        await page.addInitScript(p=>{localStorage.setItem('sb.active',p);if(!localStorage.getItem('sb.theme'))localStorage.setItem('sb.theme','dark')}, profile);
         await page.goto(origin);
         const nav = async i=>{const menu=page.locator('#mobileMenuToggle');if(await menu.isVisible())await menu.click();await page.evaluate(i=>document.querySelector('#nav button[onclick="go('+i+')"]').click(),i);};
         const click = sel=>page.locator(sel).click();
         await click('#themeToggle');
         assert.equal(await page.locator('html').getAttribute('data-theme'),'light','theme button should enable light mode');
-        assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--page').trim()),'#f1f3ef','light theme should apply its light surface token');
-        await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(241, 243, 239)');
+        assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--page').trim()),'#f0f7ff','light theme should apply its light surface token');
+        await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(240, 247, 255)');
         await page.reload();
         assert.equal(await page.locator('html').getAttribute('data-theme'),'light','theme choice should survive reload');
-        for(let i=0; i<10; i++) {
+        for(let i=0; i<11; i++) {
           await nav(i);
           assert.ok(await page.locator('#app h1,#app h2').count());
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'light theme overflow on page '+i+' '+profile);
         }
         await click('#themeToggle');
         assert.equal(await page.locator('html').getAttribute('data-theme'),'dark','theme button should restore dark mode');
-        for(let i=0; i<10; i++) {
+        for(let i=0; i<11; i++) {
           await nav(i);
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dark theme overflow on page '+i+' '+profile);
         }

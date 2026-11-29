@@ -86,7 +86,7 @@ const root=__dirname;
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const pageErrors=[];page.on('pageerror',error=>pageErrors.push(error.message));
   const origin='http://127.0.0.1:'+server.address().port;
-  await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(e=>e.inert=false)"}));
+  await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
   await page.goto(origin);
   await page.waitForFunction(()=>window.GrammarLessonEngine?.has('A1-03')&&window.GrammarLessonEngine?.has('C1-14'));
   await page.evaluate(()=>{page=8;render()});
@@ -153,7 +153,7 @@ const root=__dirname;
   await page.evaluate(()=>grammarLessonEngineBack('C1-14'));
   assert.equal(await page.locator('.a105-launch').filter({hasText:'Sentence building and basic word order'}).count(),1);
   assert.equal(await page.locator('.a105-launch').filter({hasText:'Subject pronouns and verb be — affirmative'}).count(),1);
-  assert.equal(await page.locator('.a105-launch').filter({hasText:'A1-05 · Present Simple'}).count(),1);
+  assert.equal(await page.locator('.a105-launch').filter({hasText:'Present Simple — affirmative'}).count(),1);
 
   const stored=await page.evaluate(()=>{
    const marina=JSON.parse(localStorage.getItem('speakbase.v1')||'{}').course?.grammarLessons?.['A1-03'];

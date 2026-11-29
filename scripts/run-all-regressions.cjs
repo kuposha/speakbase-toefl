@@ -1,11 +1,12 @@
 'use strict';
-// Run every repository regression except the explicitly real-account scenario.
+// Run every repository regression except the explicitly external acceptance scenarios.
 // Intended for an isolated CI network namespace with loopback only.
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const files=fs.readdirSync(root).filter(n=>/^test-.*\.cjs$/.test(n)).sort();
 const results=[];
 for(const name of files){
+  if(name==='test-public.cjs'){results.push({name,status:'manual',reason:'Checks the published website, not this offline candidate; run only after release approval'});continue;}
   if(name==='test-cloud-browser.cjs'){results.push({name,status:'manual',reason:'Requires two disposable real accounts; never use personal accounts in CI'});continue;}
   console.log('\n=== '+name+' ===');
   const start=Date.now();
@@ -15,4 +16,4 @@ for(const name of files){
 const summary={total:files.length,passed:results.filter(x=>x.status==='passed').length,failed:results.filter(x=>x.status==='failed').length,manual:results.filter(x=>x.status==='manual').length,results};
 fs.writeFileSync(process.env.QA_REPORT||path.join(root,'qa-full-regression.json'),JSON.stringify(summary,null,2)+'\n');
 console.log(JSON.stringify(summary,null,2));
-if(summary.failed||summary.total!==72||summary.manual!==1)process.exitCode=1;
+if(summary.failed||summary.total<88||summary.manual!==2)process.exitCode=1;
