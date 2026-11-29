@@ -16,5 +16,16 @@ assert.ok(!files.some(x=>/(?:^|\/)(?:\.env|\.git|generation-log\.json|qa|materia
 fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify({commit:process.env.GITHUB_SHA||'local',releaseApproved:false,staticPackagingReady:true,files},null,2)+'\n');
 fs.copyFileSync(path.join(root,'scripts','serve-account-candidate.cjs'),path.join(out,'serve.cjs'));
 fs.copyFileSync(path.join(root,'RELEASE-ACCEPTANCE.md'),path.join(out,'README.md'));
+// Include the complete local AI service, never private configuration or model/cache files.
+const aiNames=['.env.example','.gitignore','.dockerignore','Dockerfile','LICENSE','README.md','THIRD_PARTY_NOTICES.md','app.py','docker-compose.gpu.yml','docker-compose.preview.yml','docker-compose.yml','grammar-catalog.json','grammar_acceptance.py','requirements.txt','run-acceptance.ps1','run_acceptance.py','scoring.py','setup-ai.ps1','speaking29-acceptance-cases.json','speaking_acceptance.py','test_acceptance33.py','test_assessment.py','test_grammar_curriculum.py','test_grammar_pilot.py','test_open_response.py','test_scoring.py','test_speaking_audio29.py','test_speaking_practice29.py','writing-model-cases.json','writing_acceptance.py'];
+fs.mkdirSync(path.join(out,'ai-engine'));
+for(const name of aiNames){
+ const from=path.join(root,'ai-engine',name);const stat=fs.lstatSync(from);assert.ok(stat.isFile()&&!stat.isSymbolicLink(),name);
+ fs.copyFileSync(from,path.join(out,'ai-engine',name));
+}
+assert.ok(!fs.existsSync(path.join(out,'ai-engine','.env')));
+fs.writeFileSync(path.join(out,'START-AI.cmd'),'@echo off\r\ncd /d "%~dp0ai-engine"\r\npowershell -NoProfile -File setup-ai.ps1\r\npause\r\n');
+console.log('Bundled '+aiNames.length+' explicitly allowlisted AI source/setup files; no tokens or model weights.');
+
 fs.writeFileSync(path.join(out,'START.cmd'),'@echo off\r\ncd /d "%~dp0"\r\nnode serve.cjs\r\npause\r\n');
 console.log(JSON.stringify({assets:files.length,audio:files.filter(x=>x.path.startsWith('audio/')).length,bytes:files.reduce((n,x)=>n+x.bytes,0),releaseApproved:false}));

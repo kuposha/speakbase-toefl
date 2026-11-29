@@ -8,6 +8,7 @@ on:
       - 'scripts/serve-account-candidate.cjs'
       - 'RELEASE-ACCEPTANCE.md'
       - 'test-content-quality.cjs'
+      - 'ai-engine/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -54,5 +55,6 @@ jobs:
           path: candidate-bundle/
           if-no-files-found: error
           retention-days: 14
+          include-hidden-files: true
       - name: Content quality release gate (report separately from candidate packaging)
         run: node test-content-quality.cjs
