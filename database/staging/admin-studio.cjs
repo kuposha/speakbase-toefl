@@ -86,8 +86,18 @@
   }
   async function stats(){
    const s=render('Аналитика продукта','Сводка административных записей, без доступа к персональному учебному прогрессу.');
-   await run(s,async()=>{const [rows,drafts]=await Promise.all([access.listRequests(),access.listEditorialDrafts()]);if(!s.valid())return;
-    s.p.append(node('p','Заявки (до 100): '+rows.length),node('p','Бессрочные доступы в списке: '+rows.filter(r=>r.access==='lifetime').length),node('p','Редакторские черновики (до 100): '+drafts.length),node('p','Агрегированная учебная активность пока не подключена.','sb-fr-muted'));back(s)});
+   await run(s,async()=>{
+    if(typeof access.productMetrics!=='function'){
+     const [rows,drafts]=await Promise.all([access.listRequests(),access.listEditorialDrafts()]);if(!s.valid())return;
+     s.p.append(node('p','Заявки (до 100): '+rows.length),node('p','Бессрочные доступы в списке: '+rows.filter(r=>r.access==='lifetime').length),node('p','Редакторские черновики (до 100): '+drafts.length),node('p','Агрегированная учебная активность пока не подключена.','sb-fr-muted'));back(s);return
+    }
+    const m=await access.productMetrics();if(!s.valid())return;
+    const card=(title,value)=>{const c=node('div','','sb-fr-user');c.append(node('strong',String(value)),node('p',title));return c};
+    const grid=node('div','','sb-fr-choices');grid.append(card('Заявки',m.requests),card('Бессрочные доступы',m.lifetime),card('Ожидают подтверждения',m.pending),card('Настроили обучение',m.configured),card('Редакторские черновики',m.editorialDrafts));s.p.append(grid);
+    if(m.learningSuppressed)s.p.append(node('p','Учебные агрегаты скрыты для группы менее 3 аккаунтов с бессрочным доступом.','sb-fr-muted'));
+    else {const learn=node('div','','sb-fr-choices');learn.append(card('Сохранённые ответы',m.learning.answers),card('Завершённые уроки',m.learning.lessons),card('Завершённые попытки пробников',m.learning.examAttempts),card('Активны за 7 дней',m.learning.active7d));s.p.append(learn,node('p','По сохранённому прогрессу, не статистика посещений или оценки ETS. Учитываются данные аккаунтов с бессрочным доступом.','sb-fr-muted'))}
+    back(s)
+   });
   }
   async function reviewDraft(d){
    try{

@@ -61,6 +61,12 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/storage-fixture.sql
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/learning-entitlement-contract.sql
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/learning-entitlement-test.sql
+      - name: Test fixed administrative aggregates on disposable PostgreSQL
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/product-metrics-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/product-metrics-test.sql
       - name: Install isolated browser test dependency
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.51.1

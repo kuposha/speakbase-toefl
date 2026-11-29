@@ -121,7 +121,19 @@
     return saved;
    });
   }
-  return {register,status,requestAccess,listRequests,grantLifetime,readSetup,saveSetup,listEditorialDrafts,saveEditorialDraft};
+  async function productMetrics(){
+   const before=await adminIdentity(),data=checked(await client.rpc('speakbase_product_metrics'));
+   await adminIdentity(before.id);
+   const count=v=>Number.isSafeInteger(v)&&v>=0;
+   const keys=['requests','lifetime','pending','configured','editorialDrafts'];
+   if(!data||data.version!==1||keys.some(k=>!count(data[k]))||typeof data.learningSuppressed!=='boolean')throw Error('Некорректный ответ аналитики.');
+   const metrics=Object.fromEntries(keys.map(k=>[k,data[k]]));
+   const learningKeys=['answers','lessons','examAttempts','active7d'];
+   if(data.learningSuppressed){if(data.learning!==null)throw Error('Некорректное ограничение аналитики.');return {...metrics,learningSuppressed:true,learning:null}}
+   if(!data.learning||learningKeys.some(k=>!count(data.learning[k])))throw Error('Некорректные учебные показатели.');
+   return {...metrics,learningSuppressed:false,learning:Object.fromEntries(learningKeys.map(k=>[k,data.learning[k]]))};
+  }
+  return {register,status,requestAccess,listRequests,grantLifetime,readSetup,saveSetup,listEditorialDrafts,saveEditorialDraft,productMetrics};
  }
  return {create};
 });
