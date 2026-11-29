@@ -141,3 +141,8 @@ A2-01–03: all 72 closed items and three open rubrics reread; selected GR-01/02
 ## Final manual acceptance, A2 package 2
 
 A2-04–06: all 72 closed prompts/options/keys/rationales and three open rubrics reread; selected GR-01/02/05 theory text and GR-03 rendered theory PDF pp. 30,36,40,42,44 visually reopened. Clarified future-plan overlap, will in embedded questions, perfect contraction ambiguity, been/gone/in, positions of already/yet, regional usage, open-time perspective and since-clause options. Six future, two perfect and six contrast distractors replaced with valid alternatives distinguished by requested form/context, two participle items contextualized, keys unchanged. Final text/item pass 25/94, A2 6/18. Full source exercise/visual/audio/learner acceptance pending; archive retained; real sync user-deferred. Next A2-07 onward.
+
+
+## 29.11.2026 — Original spec reconciliation
+
+Оригинальные ТЗ и V5 предоставлены заново. Матрица из 39 требований: SPEC-ACCEPTANCE-MATRIX.md. Приоритеты R15/R16/R23/R30/R49 (регистрация, серверные роли, чистый старт, индивидуальная программа, админ-панель). Марина — админ; Владлен — ученик; оба полный бессрочный доступ; Маша — UX-приёмка. Реальные данные не сбрасывать. 87/95 наборов общего аудита пройдены, 6 ошибок, 2 ручные проверки. Не повторять тотальный аудит 94 грамматических лекций; коммерческий блок исключён. Публикация только после явного разрешения владельца. Сверка скриншотов в локальном Chromium заблокирована, требуется отдельная визуальная приёмка.
