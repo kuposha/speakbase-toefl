@@ -9,7 +9,7 @@ const {chromium}=require('playwright-core'),{start}=require('./scripts/qa-previe
  const dir=process.env.QA_VISUAL_DIR||path.join(__dirname,'qa-visual-local');fs.mkdirSync(dir,{recursive:true});
  const findings=[],errors=[],states=[];
  try{
-  for(const profile of ['marina','vladlen'])for(const width of [360,390,768,1024,1440]){
+  for(const profile of ['marina','vladlen'])for(const width of [320,360,390,430,768,1024,1280,1440]){
    const page=await browser.newPage({viewport:{width,height:900}});
    page.on('pageerror',e=>errors.push({profile,width,error:e.message}));
    await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
@@ -31,5 +31,5 @@ const {chromium}=require('playwright-core'),{start}=require('./scripts/qa-previe
     }
    }catch(error){errors.push({profile,width,error:error.message})}finally{await page.close()}
   }
- }finally{await browser.close();await new Promise(ok=>server.close(ok));const report={states:states.length,expected:220,findings,errors,measurements:states};fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({states:states.length,findings,errors},null,2));if(findings.length||errors.length||states.length!==220)process.exitCode=1;}
+ }finally{await browser.close();await new Promise(ok=>server.close(ok));const report={states:states.length,expected:352,findings,errors,measurements:states};fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({states:states.length,findings,errors},null,2));if(findings.length||errors.length||states.length!==352)process.exitCode=1;}
 })().catch(e=>{console.error(e);process.exitCode=1});

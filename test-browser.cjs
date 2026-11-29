@@ -135,29 +135,46 @@ async function run() {
         console.log(profile,JSON.stringify(calendar));
         // Verify daily lesson label, four-option MCQ, red/green feedback, and grammar lecture.
         await nav(1);
-        const lessonDate=new Date().toISOString().slice(0,10);
+        const lessonDate=await page.evaluate(()=>Array.from({length:404},(_,i)=>shift('2026-11-23',i)).find(d=>dayProgram(d).grammarId==='A2-01'));
+        assert.ok(lessonDate,'Past Simple exists on the calendar');
         await page.evaluate(date=>pick(date),lessonDate);
         await click('[onclick="startScheduledLesson()"]');
         assert.match(await page.locator('#box .eyebrow').first().innerText(),/[0-9]+.*[\u0400-\u04FFa-z]+/i);
-        assert.ok(await page.locator('.grammar-lecture').isVisible(),'daily lesson must begin with the full grammar lecture');
-        await click('#box button.primary');
+        const theory=page.locator('#modal.lesson-fullscreen .lesson-theory-body');assert.ok(await theory.isVisible(),'daily lesson must begin with the full grammar lecture');
+        assert.match(await theory.innerText(),/Past Simple/);assert.ok((await theory.innerText()).length>1000);assert.ok(await page.locator('#lessonTocItems button').count()>0);
+        assert.equal(await page.locator('#lessonForm').count(),0,'practice remains gated by theory');
+        await page.locator('.lesson-theory-footer').getByRole('button',{name:'К упражнениям',exact:true}).click();
         const lessonStep=await page.evaluate(()=>courseState().session.pos);
         await click('[onclick="addVocabularyWord(\'lesson\')"]');
         await page.locator('#newVocabEn').fill('lesson vocabulary '+profile);
         await page.locator('#newVocabRu').fill('\u0441\u043b\u043e\u0432\u043e \u0438\u0437 \u0443\u0440\u043e\u043a\u0430');
+        await page.locator('#newVocabCategory').selectOption('__custom__');await page.locator('#newVocabCustomCategory').fill('Synthetic lesson category');
         await click('#vocabAddForm button.primary');
         await page.locator('#lessonForm').waitFor();
+        assert.ok(await page.evaluate(p=>db.vocabulary.some(w=>w.en==='lesson vocabulary '+p&&w.category==='Synthetic lesson category'),profile),'add vocabulary and custom category during lesson');
         assert.equal(await page.evaluate(()=>courseState().session.pos),lessonStep,'adding vocabulary must return to the same daily lesson step');
-        for(let n=0;n<5;n++){
-          const choices=await page.locator('#lessonAnswer option').count();
-          assert.equal(choices,5,'four answer choices plus placeholder');
-          const wrong=await page.evaluate(()=>{const item=courseState().session.items[courseState().session.pos];return item.choices.find(x=>x!==item.model)});
-          await page.locator('#lessonAnswer').selectOption(wrong);
-          await click('#lessonForm button.primary');
-          assert.ok(await page.locator('#box .wrong-answer').isVisible(),'wrong response should be red');
-          assert.ok(await page.locator('#box .correct-model').isVisible(),'correct answer should be shown');
-          await click('#box button.primary');
+        // Exercise real mixed input types; ensure both typed and choice
+        // answers use the item's key, not an obsolete fixed choice count.
+        let testedChoices=0,testedTyped=0;
+        for(let n=0;n<8;n++){
+          const item=await page.evaluate(()=>courseState().session.items[courseState().session.pos]);
+          const field=page.locator('#lessonAnswer');
+          assert.ok(item.model&&item.exact,'early Past Simple practice must have a key');
+          const correct=n%2===1;
+          if(item.choices){
+            assert.equal(await field.locator('option').count(),item.choices.length+1);
+            await field.selectOption(correct?item.model:item.choices.find(x=>x!==item.model));testedChoices++;
+          }else{
+            await field.fill(correct?item.model:'unrelated incorrect answer');testedTyped++;
+          }
+          await page.getByRole('button',{name:'Проверить',exact:true}).click();
+          const fb=correct?'.correct-answer':'.wrong-answer';
+          assert.ok(await page.locator('#box '+fb).isVisible());
+          if(!correct)assert.match(await page.locator('#box .correct-model').innerText(),/Правильный ответ/);
+          assert.equal(await page.evaluate(()=>courseState().session.feedback.ok),correct);
+          await page.getByRole('button',{name:'Дальше',exact:true}).click();
         }
+        assert.ok(testedChoices>0&&testedTyped>0,'Past Simple includes typed and multiple-choice exercises');
         // The full lecture is asserted before the exercises above.
 
         assert.match(await page.locator('#box').innerText(),/\u0421\u0435\u0433\u043e\u0434\u043d\u044f \u0438\u0437\u0443\u0447\u0430\u0435\u043c:|\u0442\u0440\u0435\u043d\u0438\u0440\u0443\u0435\u043c:/);
