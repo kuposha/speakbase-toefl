@@ -11,9 +11,32 @@ fs.mkdirSync(out);fs.renameSync(path.join(root,'_site'),path.join(out,'site'));
 const files=[];
 function walk(dir,base=''){for(const name of fs.readdirSync(dir).sort()){const abs=path.join(dir,name),rel=base+name,stat=fs.lstatSync(abs);assert.ok(!stat.isSymbolicLink());if(stat.isDirectory())walk(abs,rel+'/');else{assert.ok(stat.isFile());const b=fs.readFileSync(abs);files.push({path:rel,bytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex')});}}}
 walk(path.join(out,'site'));assert.equal(files.length,count);
+// Keep original entry bytes, but bundle the exact generated candidate's
+// modules and server dependencies. Only the server allowlist is HTTP-visible.
+const {modules}=require('./staging-cloud-entry.cjs');
+const stagingSources=[
+ ...modules.map(n=>'database/staging/'+n),'database/staging/cloud-host.cjs',
+ 'database/staging/first-run.css','database/staging/v5-finish.css',
+ ...['staging-cloud-entry.cjs','staging-cloud-preview.cjs','account-preview.cjs','public-assets.cjs','exam-audio-inventory.cjs'].map(n=>'scripts/'+n)
+];
+const {checkedFile}=require('./public-assets.cjs');
+for(const name of stagingSources){
+ const dest=path.join(out,'site',name);fs.mkdirSync(path.dirname(dest),{recursive:true});
+ fs.copyFileSync(checkedFile(root,name),dest,fs.constants.COPYFILE_EXCL);
+}
+const sqlNames=['access-contract.sql','initial-setup.sql','editorial-contract.sql','learning-entitlement-contract.sql','product-metrics-contract.sql'];
+fs.mkdirSync(path.join(out,'staging-schema'));
+for(const n of sqlNames)fs.copyFileSync(checkedFile(root,'database/staging/'+n),path.join(out,'staging-schema',n));
+fs.copyFileSync(checkedFile(root,'database/staging/README.md'),path.join(out,'staging-schema','README.md'));
+files.length=0;walk(path.join(out,'site'));assert.equal(files.length,count+stagingSources.length);
+const generated=require(path.join(out,'site','scripts','staging-cloud-entry.cjs')).generate({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only'});
+new (require('node:vm').Script)(generated.cloud);
+new (require('node:vm').Script)(generated.grammarEngine);
+assert.ok(generated.html.includes('database/staging/v5-finish.css')&&generated.html.includes('database/staging/admin-studio.cjs'));
+assert.ok(!generated.cloud.includes('arkxkmeqrmtgzkbomdmd.supabase.co'));
 assert.ok(files.some(x=>x.path==='cloud.js')&&files.filter(x=>x.path.startsWith('audio/exam-speaking-29/')).length===96);
 assert.ok(!files.some(x=>/(?:^|\/)(?:\.env|\.git|generation-log\.json|qa|materials)(?:\/|$)/.test(x.path)));
-fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify({commit:process.env.GITHUB_SHA||'local',releaseApproved:false,staticPackagingReady:true,files},null,2)+'\n');
+fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify({commit:process.env.GITHUB_SHA||'local',releaseApproved:false,staticPackagingReady:true,mode:'isolated-staging',originalPublicAssetCount:count,stagingSourceCount:stagingSources.length,files},null,2)+'\n');
 fs.copyFileSync(path.join(root,'scripts','serve-account-candidate.cjs'),path.join(out,'serve.cjs'));
 fs.copyFileSync(path.join(root,'RELEASE-ACCEPTANCE.md'),path.join(out,'README.md'));
 // Include the complete local AI service, never private configuration or model/cache files.
@@ -27,5 +50,5 @@ assert.ok(!fs.existsSync(path.join(out,'ai-engine','.env')));
 fs.writeFileSync(path.join(out,'START-AI.cmd'),'@echo off\r\ncd /d "%~dp0ai-engine"\r\npowershell -NoProfile -File setup-ai.ps1\r\npause\r\n');
 console.log('Bundled '+aiNames.length+' explicitly allowlisted AI source/setup files; no tokens or model weights.');
 
-fs.writeFileSync(path.join(out,'START.cmd'),'@echo off\r\ncd /d "%~dp0"\r\nnode serve.cjs\r\npause\r\n');
+fs.writeFileSync(path.join(out,'START.cmd'),'@echo off\r\ncd /d "%~dp0"\r\nnode serve.cjs --isolated-staging\r\npause\r\n');
 console.log(JSON.stringify({assets:files.length,audio:files.filter(x=>x.path.startsWith('audio/')).length,bytes:files.reduce((n,x)=>n+x.bytes,0),releaseApproved:false}));

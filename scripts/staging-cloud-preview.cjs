@@ -13,7 +13,7 @@ function start({url,key,port=4175,editorialCandidate=null}){
  const editorial=editorialCandidate===null?'null':JSON.stringify(editorialCandidate);
  if(Buffer.byteLength(editorial)>1024*1024)throw Error('Editorial candidate too large');
  const editorialScript='window.SpeakBaseEditorialCandidate=JSON.parse('+JSON.stringify(editorial)+');';
- const policy="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src "+candidate.config.url+"; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+ const policy="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src "+candidate.config.url+" http://127.0.0.1:8765; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
  const names=[...entryAssets(root),...practiceAudio,...inventory(root).map(r=>r.path),...modules.map(n=>'database/staging/'+n),'database/staging/first-run.css','database/staging/v5-finish.css'];
  const serve=staticHandler(root,names,{policy,mimeTypes:mime});
  return http.createServer((req,res)=>{
