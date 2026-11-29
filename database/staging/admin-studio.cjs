@@ -109,12 +109,24 @@
    }catch{return 'missing_source'}
   }
   async function release(){
-   const s=render('Публикация','Черновики для ручной проверки. Выгрузка не публикует сайт и не применяет изменения.');
+   const s=render('Публикация','Черновики для ручной проверки и подготовка кандидата. Сайт не публикуется.');
    await run(s,async()=>{const drafts=await access.listEditorialDrafts();if(!s.valid())return;
+    const selections=[];
     for(const d of drafts){
      const result=await reviewDraft(d);if(!s.valid())return;
-     const card=node('div','','sb-fr-user');card.append(node('strong',d.target_key+' · '+d.field),node('p',d.reason),node('p','Версия: '+d.base_revision.slice(0,12)),node('p',({source_matches:'Исходный текст совпадает; нужна методическая проверка',stale:'Конфликт версий: требуется новая правка',invalid_field:'Поле больше недоступно',invalid_proposal:'Некорректная правка',missing_source:'Исходный материал отсутствует'})[result]));s.p.append(card)
+     const card=node('div','','sb-fr-user');card.append(node('strong',d.target_key+' · '+d.field),node('p',d.reason),node('p','Версия: '+d.base_revision.slice(0,12)),node('p',({source_matches:'Исходный текст совпадает; нужна методическая проверка',stale:'Конфликт версий: требуется новая правка',invalid_field:'Поле больше недоступно',invalid_proposal:'Некорректная правка',missing_source:'Исходный материал отсутствует'})[result]));
+     if(result==='source_matches'&&root.SpeakBaseReviewedContent?.supported(d)){
+      const label=node('label','Методически проверено: '+d.target_key),check=node('input');check.type='checkbox';label.prepend(check);
+      const note=node('textarea');note.setAttribute('aria-label','Обоснование проверки '+d.target_key);note.placeholder='Почему пояснение корректно по исходному заданию и ключу';
+      card.append(label,note);selections.push({d,check,note});
+     }else if(result==='source_matches')card.append(node('p','Эта правка требует отдельной сборки и проверки зависимых заданий.','sb-fr-muted'));
+     s.p.append(card)
     }
+    if(selections.length)s.p.append(button('Собрать проверенный кандидат',()=>run(s,async()=>{
+     const selected=selections.filter(x=>x.check.checked).map(x=>({draft:x.d,reviewed:true,reviewNote:x.note.value}));
+     const bundle=await root.SpeakBaseReviewedContent.compile(catalog,selected);if(!s.valid())return;
+     const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='speakbase-reviewed-explanations.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);s.status.textContent='Кандидат '+bundle.releaseId.slice(0,12)+' подготовлен. Разрешение на публикацию не выдано.';
+    })));
     if(!drafts.length)s.p.append(node('p','Нет редакторских черновиков.'));
     if(drafts.length)s.p.append(button('Скачать черновики JSON',()=>run(s,async()=>{const latest=await access.listEditorialDrafts();const sourceChecks=await Promise.all(latest.map(async d=>({id:d.id,status:await reviewDraft(d)})));if(!s.valid())return;const blob=new Blob([JSON.stringify({kind:'speakbase-editorial-proposals',version:1,drafts:latest,sourceChecks,publicationAuthorized:false},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='speakbase-editorial-proposals.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})));
     s.p.append(node('p','Проверка соответствия исходной версии, методическая приёмка и разрешение владельца обязательны. Кнопки автоматического релиза нет.'));back(s)

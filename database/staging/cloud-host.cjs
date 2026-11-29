@@ -1,6 +1,16 @@
 'use strict';
 // Inserted into a loopback-only candidate copy of cloud.js, before Auth boot.
 // Reuses the existing account cache, CAS sync, media queue, recovery and backups.
+// Bind the reviewed candidate before the first attempt. The original bank
+// and historic attempts remain unchanged even when a newer bundle is supplied.
+SpeakBaseReviewedContent.install({
+ catalog:SpeakBaseAdminStudio.actualCatalog({ids:grammarBulkCurriculumIds,grammar:dailyGrammarConfig,exam:examItems}),
+ bundle:window.SpeakBaseEditorialCandidate||null,
+ engine:{start:examStart,read:examAttemptItems,begin:examBeginSection,
+  setStart:f=>examStart=f,setRead:f=>examAttemptItems=f,setBegin:f=>examBeginSection=f,
+  active:()=>examStudioState().active,route:(a,s)=>({adaptive:examAdaptiveEnabled(a,s),routerSize:examRouterSize(s),route:examAdaptiveRoute(a,s)}),
+  notice:message=>alert(message)}
+});
 const stagedAccess=SpeakBaseAccountAccess.create(cloud,APP_URL);
 let stagedComponent=null,stagedRole=null,stagedAdminGeneration=0;
 const originalForm=form,originalPersist=persist,originalSwitcher=switcher;

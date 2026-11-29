@@ -79,6 +79,8 @@ jobs:
         run: node database/staging/admin-studio-browser-test.cjs
       - name: Verify cloud enrollment and stale-session guards
         run: node database/staging/cloud-entry-test.cjs
+      - name: Verify reviewed editorial candidate and frozen attempt explanations
+        run: node database/staging/reviewed-content-test.cjs
       - name: Verify isolated cloud candidate entry build
         run: node database/staging/cloud-candidate-build-test.cjs
       - name: Exercise generated cloud candidate with synthetic SDK and real sync client

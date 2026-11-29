@@ -1,0 +1,83 @@
+'use strict';
+// A reviewed package is a local release candidate, NOT a signature, a database
+// grant or permission to publish. The operator must independently approve it.
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SpeakBaseReviewedContent=api})(globalThis,function(){
+ const skills=['reading','listening','writing','speaking'];
+ const target=/^form-([1-9]|1[0-9]|2[0-4])-(reading|listening|writing|speaking)-([1-9][0-9]{0,2})$/;
+ const text=v=>typeof v==='string'&&v.trim().length>0&&new TextEncoder().encode(v).length<=100000;
+ const hash=async v=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v))))).map(n=>n.toString(16).padStart(2,'0')).join('');
+ function supported(d){return d?.kind==='exam'&&d.field==='explanation'&&target.test(d.target_key)}
+ async function compile(catalog,selected){
+  if(!Array.isArray(selected)||selected.length<1||selected.length>100)throw Error('Выбери от 1 до 100 проверенных пояснений.');
+  const patches=[],keys=new Set(),ids=new Set();
+  for(const entry of selected){
+   const d=entry?.draft,note=entry?.reviewNote;
+   if(!supported(d)||entry.reviewed!==true||!text(note)||note.length>2000)throw Error('Нужна методическая проверка поддерживаемой правки.');
+   if(typeof d.id!=='string'||!d.id||d.id.length>128||ids.has(d.id)||keys.has(d.target_key))throw Error('Дублирующая или конфликтующая правка.');
+   if(!text(d.original_text)||!text(d.proposed_text)||d.original_text===d.proposed_text||!text(d.reason))throw Error('Некорректный текст правки.');
+   const live=await catalog.read('exam',d.target_key);
+   if(live.base_revision!==d.base_revision||live.fields.explanation!==d.original_text)throw Error('Конфликт исходной версии: '+d.target_key);
+   keys.add(d.target_key);ids.add(d.id);
+   patches.push({draftId:d.id,targetKey:d.target_key,baseRevision:d.base_revision,original:d.original_text,replacement:d.proposed_text,reason:d.reason,reviewNote:note});
+  }
+  patches.sort((a,b)=>a.targetKey.localeCompare(b.targetKey));
+  if(new TextEncoder().encode(JSON.stringify(patches)).length>512000)throw Error('Пакет слишком большой.');
+  const releaseId=await hash({version:1,patches});
+  return {kind:'speakbase-reviewed-explanations',version:1,releaseId,patches,publicationAuthorized:false};
+ }
+ async function verify(catalog,bundle){
+  if(!bundle||bundle.kind!=='speakbase-reviewed-explanations'||bundle.version!==1||bundle.publicationAuthorized!==false||!Array.isArray(bundle.patches)||bundle.patches.length>100)throw Error('Некорректный пакет кандидата.');
+  const rebuilt=await compile(catalog,bundle.patches.map(p=>({reviewed:true,reviewNote:p.reviewNote,draft:{id:p.draftId,kind:'exam',target_key:p.targetKey,field:'explanation',base_revision:p.baseRevision,original_text:p.original,proposed_text:p.replacement,reason:p.reason}})));
+  if(rebuilt.releaseId!==bundle.releaseId)throw Error('Контрольная сумма пакета не совпадает.');
+  return rebuilt;
+ }
+ function stamp(attempt,bundle){
+  if(!bundle)return;
+  if(Object.hasOwn(attempt,'editorialSnapshot'))throw Error('Редакция попытки уже закреплена.');
+  if(Object.keys(attempt.answers||{}).length)throw Error('Нельзя изменить начатую попытку.');
+  // Freeze relevant forms for ordinary attempts, all potential route forms
+  // for adaptive Reading/Listening. Only explanatory text is captured.
+  const relevant=bundle.patches.filter(p=>{
+   const m=target.exec(p.targetKey),s=skills.indexOf(m[2]),form=Number(m[1])-1;
+   return attempt.sections.includes(s)&&(form===attempt.form||(attempt.runnerVersion===32&&s<2));
+  }).map(p=>({key:p.targetKey,original:p.original,replacement:p.replacement}));
+  attempt.editorialSnapshot={version:1,releaseId:bundle.releaseId,patches:relevant};
+ }
+ function apply(attempt,section,items,{adaptive=false,routerSize=0,route=null}={}){
+  const snapshot=attempt.editorialSnapshot;
+  if(snapshot===undefined)return items; // all historic attempts untouched
+  if(snapshot?.version!==1||!Array.isArray(snapshot.patches)||snapshot.patches.length>100||!/^[a-f0-9]{64}$/.test(snapshot.releaseId)||new TextEncoder().encode(JSON.stringify(snapshot)).length>512000)throw Error('Повреждена редакция попытки.');
+  const map=new Map();
+  for(const p of snapshot.patches){if(!target.test(p.key)||!text(p.original)||!text(p.replacement)||map.has(p.key))throw Error('Повреждена редакция попытки.');map.set(p.key,p)}
+  return items.map((item,i)=>{
+   const form=adaptive&&route&&i>=routerSize?route.form:attempt.form;
+   const key='form-'+(form+1)+'-'+skills[section]+'-'+(i+1),p=map.get(key);
+   if(!p)return item;
+   if(item.why!==p.original)throw Error('Исходное пояснение редакции недоступно.');
+   return {...item,why:p.replacement};
+  });
+ }
+ // Existing bank remains authoritative for questions, answers, audio and
+ // routing. Only versioned explanation text is overlaid on attempt reads.
+ function install({catalog,bundle,engine}){
+  let ready=false,verified=null,failure=null;
+  const start=engine.start,read=engine.read,begin=engine.begin;
+  let starting=false;
+  engine.setRead((attempt,s)=>{
+   const items=read(attempt,s);
+   try{return apply(attempt,s,items,engine.route(attempt,s))}
+   catch(error){error.code='EXAM_BANK_UNAVAILABLE';throw error}
+  });
+  engine.setBegin(function(...args){
+   if(starting){const a=engine.active();if(a&&verified)stamp(a,verified)}
+   return begin(...args);
+  });
+  engine.setStart(function(...args){
+   if(!ready){engine.notice(failure||'Редакция проверяется.');return}
+   starting=true;try{return start(...args)}finally{starting=false}
+  });
+  const result=bundle?verify(catalog,bundle):Promise.resolve(null);
+  return result.then(b=>{verified=b;ready=true;return b},e=>{failure=e?.message||'Проверка редакции не пройдена.';return null});
+ }
+ return {supported,compile,verify,stamp,apply,install};
+});

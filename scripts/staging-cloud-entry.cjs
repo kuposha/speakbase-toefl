@@ -3,7 +3,7 @@
 // generated in memory from the real cloud client and served on loopback.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const modules=['account-access.cjs','account-identity.cjs','onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs','first-run.cjs','admin-studio.cjs','cloud-entry.cjs'];
+const modules=['account-access.cjs','account-identity.cjs','onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs','first-run.cjs','reviewed-content.cjs','admin-studio.cjs','cloud-entry.cjs'];
 const production='https://arkxkmeqrmtgzkbomdmd.supabase.co';
 function replaceOnce(s,from,to){if(!s.includes(from)||s.indexOf(from)!==s.lastIndexOf(from))throw Error('Candidate source anchor drift: '+from.slice(0,100));return s.replace(from,to)}
 function config(url,key){
@@ -29,7 +29,7 @@ function generate({url,key},base=root){
  const cloudTag=html.match(/<script src="cloud\.js\?[^"]+"><\/script>/)?.[0];
  if(!cloudTag)throw Error('Missing cloud entry');
  html=replaceOnce(html,cloudTag,'');
- html=replaceOnce(html,'</body>',modules.map(n=>'<script src="database/staging/'+n+'"></script>').join('')+'<script src="cloud.js"></script></body>');
+ html=replaceOnce(html,'</body>',modules.map(n=>'<script src="database/staging/'+n+'"></script>').join('')+'<script src="editorial-candidate.js"></script><script src="cloud.js"></script></body>');
  html=replaceOnce(html,'<body>','<link rel="stylesheet" href="database/staging/first-run.css"><body>');
  return {html,cloud,config:c};
 }
