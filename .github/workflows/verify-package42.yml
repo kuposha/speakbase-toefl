@@ -17,7 +17,7 @@ jobs:
       - name: Run offline application regressions
         run: |
           set -e
-          for test in test-cloud-races-package32.cjs test-cloud-recovery.cjs test-cloud-stability.cjs test-progress-backup.cjs test-stability.cjs test-exam-history-fingerprints.cjs test-acceptance-package41.cjs test-vocabulary-package42.cjs test-exam-history.cjs test-exam-adaptive32.cjs test-adaptive-topic-practice.cjs; do
+          for test in test-cloud-races-package32.cjs test-cloud-recovery.cjs test-cloud-stability.cjs test-progress-backup.cjs test-stability.cjs test-exam-history-fingerprints.cjs test-acceptance-package41.cjs test-vocabulary-package42.cjs test-exam-history.cjs test-exam-adaptive32.cjs test-adaptive-topic-practice.cjs test-grammar-lesson-evidence.cjs; do
             node "$test"
           done
       - name: Verify original 968 audio files against approved tree
