@@ -115,7 +115,7 @@ const root=__dirname;
   await page.evaluate(()=>{page=8;render()});
   assert.equal(await page.getByRole('heading',{name:'Практика завершена'}).count(),1,'completed lesson must restore after reload');
   await page.getByRole('button',{name:'Вернуться в каталог'}).click();
-  await page.locator('.a105-launch').filter({hasText:'Sentence building and basic word order'}).getByRole('button',{name:'Повторить урок',exact:true}).click();
+  await page.locator('.a105-launch').filter({hasText:'Sentence building and basic word order'}).getByRole('button',{name:'Продолжить (27/27)',exact:true}).click();
   assert.equal(await page.getByRole('heading',{name:'Sentence building and basic word order'}).count(),1,'theory must remain revisitable after completion');
 
   const isolation=await page.evaluate(()=>{

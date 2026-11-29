@@ -80,3 +80,6 @@ G0–G4 **не закрыты полностью**. Все критически�
 
 
 Повтор [46296160625](https://github.com/kuposha/speakbase-toefl/actions/runs/46296160625) воспроизвёл шесть падений: старая кнопка resume (теперь отдельные черновики), старое имя cache-bust V5, старые метрики словаря (второе поле теперь «новые»), два старых селектора обратной связи открытых ответов (AI-only, correct:null), отсутствие 96 WAV Speaking29 в integration. Ветка review/speaking29-audio содержит оригинальный комплект кандидатов; 96 WAV и журнал перенесены по идентификаторам Git-объектов без пересинтеза. Не означает утверждения озвучки. Исправленные assertions проверяют фактические подписи, числа, сохранение/открытие черновика и отсутствие выдуманной оценки, а не удаляют сценарии. Повторный запуск обязателен.
+
+
+Повтор [46297810378](https://github.com/kuposha/speakbase-toefl/actions/runs/46297810378): V5 static test passed, remaining five progressed to newer UI expectations (calendar shortcut, completed lesson re-entry, next-review text, grouped cloze and tiles). Full QA stopped before regression execution because it expected the candidate WAV directory to be absent; now checks exact equality against the pinned review branch, rather than copying over integrated files. Updated checks retain real user actions and count each answer, not each screen. No new audio approval or deployment.

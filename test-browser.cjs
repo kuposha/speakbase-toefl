@@ -103,9 +103,10 @@ async function run() {
         assert.equal(calendarUi.day,calendarUi.month.slice(0,7)+'-05','clicking a calendar date should select it');
         assert.equal(calendarUi.active,'5','selected date should be highlighted');
         await nav(0);
-        assert.ok(await page.locator('.calendar-collapsed').isVisible(),'dashboard calendar should start collapsed');
-        await click('.calendar-toggle');
-        assert.equal(await page.evaluate(()=>calendarMonth),calendarUi.month,'dashboard and plan must share the calendar month');
+        assert.ok(await page.getByRole('button',{name:'Открыть календарь',exact:true}).isVisible(),'dashboard exposes calendar shortcut');
+        assert.match(await page.locator('.plan-teaser-copy').innerText(),/5/);
+        await page.getByRole('button',{name:'Открыть календарь',exact:true}).click();
+        assert.equal(await page.evaluate(()=>calendarMonth),calendarUi.month,'dashboard shortcut preserves the calendar month');
         assert.equal(await page.locator('.calendar-day.active').innerText(),'5','dashboard should reflect the same selected date');
         await nav(1);
         if(await page.locator('.calendar-collapsed').isVisible())await click('.calendar-toggle');
@@ -118,7 +119,7 @@ async function run() {
             const heading=document.querySelector('#app h3').textContent;
             document.querySelector('[onclick="startScheduledLesson()"]').click();
             const session=courseState().session;
-            const title=units[session.unit][0];
+            const title=dayProgram(key).grammarTitle||units[session.unit][0];
             if(session.lessonDate!==key||!heading.includes(title)||!document.querySelector('#box .eyebrow').textContent.includes(title))throw Error(key+' / '+title);
             seen.add(title);dates++;
             document.querySelector('#close').click();
@@ -129,7 +130,8 @@ async function run() {
           return {dates,topics:seen.size};
         });
         assert.equal(calendar.dates,404);
-        assert.equal(calendar.topics,46,'calendar should cover all 46 grammar topics');
+        const expectedTopics=await page.evaluate(()=>new Set(Array.from({length:404},(_,i)=>dayProgram(shift('2026-11-23',i)).grammarTitle||units[scheduledUnit(shift('2026-11-23',i))][0])).size);
+        assert.equal(calendar.topics,expectedTopics,'calendar opens every scheduled topic from the active plan');assert.ok(expectedTopics>=46);
         console.log(profile,JSON.stringify(calendar));
         // Verify daily lesson label, four-option MCQ, red/green feedback, and grammar lecture.
         await nav(1);

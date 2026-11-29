@@ -87,18 +87,50 @@ const server=http.createServer((req,res)=>{
      const finished=await page.evaluate(async()=>{
        let completed=0;let expectedCorrect=0,expectedWrong=0;
        while(examStudioState().active){
-         const a=examStudioState().active,s=a.sections[a.section],item=examItems(a.form,s)[a.pos];
+         const a=examStudioState().active,s=a.sections[a.section],items=examAttemptItems(a,s),item=items[a.pos],key=a.section+':'+a.pos;
          if(!document.querySelector('#examClock'))throw Error('Missing timer at '+a.pos);
          const input=document.querySelector('#examAnswer'), answer=Array.isArray(item.answer)?item.answer[0]:item.answer;
-         const correct=completed%4!==0;
-         if(input){input.value=answer?(correct?answer:'unrelated'):('Sample answer '+completed);input.dispatchEvent(new Event('input',{bubbles:true}))}
-         else {
-           const pick=item.options.findIndex(v=>correct?v===answer:v!==answer);
-           const radio=document.querySelectorAll('[name=examAnswer]')[pick];if(!radio)throw Error('No valid option: '+JSON.stringify(item));radio.click();
+         const correct=completed%4!==0,group=examClozeGroup(a,items);
+         let count=1;
+         const fill=(el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))};
+         if(group){
+           count=group.items.length;
+           for(let j=0;j<count;j++){
+             const gap=document.querySelector('[data-exam-gap="'+j+'"]'),expected=group.items[j].answer;
+             if(!gap)throw Error('Missing grouped gap '+j);
+             const right=(completed+j)%4!==0;
+             fill(gap,right?expected:(expected[0].toLowerCase()==='z'?'x':'z')+expected.slice(1));
+             if(right)expectedCorrect++;else expectedWrong++;
+           }
+         }else if(item.tokens&&examUsesTiles(a)){
+           const plan=examSentencePlan(item),remaining=plan.available.slice(),words=String(answer).trim().split(/\s+/);
+           if(plan.first)words.shift();if(plan.last)words.pop();
+           const ordered=words.map(word=>{const i=remaining.findIndex(t=>examTileWord(t.word)===examTileWord(word));if(i<0)throw Error('Missing tile '+word);return remaining.splice(i,1)[0]});
+           if(remaining.length)throw Error('Unused tiles');
+           let arranged=ordered;
+           if(!correct){
+             const normalized=v=>String(v).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,]+$/,'').trim().replace(/\s+/g,' ');
+             const keys=[].concat(item.acceptedAnswers||item.answer).map(normalized);
+             outer:for(let i=0;i<ordered.length;i++)for(let j=i+1;j<ordered.length;j++){
+               const swapped=ordered.slice();[swapped[i],swapped[j]]=[swapped[j],swapped[i]];
+               if(!keys.includes(normalized(examSentenceText(plan,swapped.map(t=>t.id))))){arranged=swapped;break outer}
+             }
+             if(arranged===ordered)throw Error('No incorrect tile permutation');
+           }
+           for(const tile of arranged)document.querySelector('[data-exam-token="'+tile.id+'"]').click();
+           if(correct)expectedCorrect++;else expectedWrong++;
+         }else{
+           if(input)fill(input,answer?(correct?answer:'unrelated'):('Sample answer '+completed));
+           else {
+             const pick=item.options?.findIndex(v=>correct?v===answer:v!==answer);
+             const radio=document.querySelectorAll('[name=examAnswer]')[pick];if(!radio)throw Error('No valid option: '+JSON.stringify(item));radio.click();
+           }
+           if(answer){if(correct)expectedCorrect++;else expectedWrong++}
          }
-         if(answer){if(correct)expectedCorrect++;else expectedWrong++}
-         const done=[...document.querySelectorAll('#box button')].find(b=>b.textContent==='Сохранить и продолжить');done.click();
-         await new Promise(resolve=>setTimeout(resolve,0));completed++;
+         const done=[...document.querySelectorAll('#box button')].find(b=>b.textContent==='Сохранить и продолжить');if(!done)throw Error('Missing advance control');done.click();
+         for(let wait=0;wait<100&&examStudioState().active&&key===a.section+':'+a.pos;wait++)await new Promise(resolve=>setTimeout(resolve,10));
+         if(examStudioState().active&&key===a.section+':'+a.pos)throw Error('No advance: '+key+' '+document.querySelector('#examMessage')?.textContent);
+         completed+=count;
          if(completed>120)throw Error('Did not terminate');
        }
        const last=examStudioState().history.at(-1),results=Object.values(last.answers);

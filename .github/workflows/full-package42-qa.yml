@@ -89,8 +89,8 @@ jobs:
           node-version: 22
       - name: Validate candidate audio in disposable checkout only
         run: |
-          test ! -e audio/exam-speaking-29
-          cp -a ../candidate/audio/exam-speaking-29 audio/
+          # Exact candidate now lives in integration. Do not silently overwrite it.
+          diff -qr audio/exam-speaking-29 ../candidate/audio/exam-speaking-29
           node scripts/check-speaking29-audio.cjs
           node scripts/check-original-audio.cjs
           node -e "const r=require('./audio/exam-speaking-29/generation-log.json');if(r.humanListeningReview!=='pending')process.exit(1)"

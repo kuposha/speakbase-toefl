@@ -57,8 +57,9 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
    await page.locator('#vocabSearch').fill('test expression '+profile);
    await page.locator('.vocab-filters button').nth(1).click();
    assert.equal(await page.locator('#vocabList .vocab-word').count(),1,'mastered scheduled word is due');
-   assert.equal(await page.locator('#vocabList .vocab-next').count(),1,'mastered card displays next review');
-   await page.locator('#vocabList button[onclick$=",true)"]').click();
+   const reviewDate=await page.evaluate(()=>db.vocabulary.find(w=>w.en.startsWith('test expression ')).nextReview);
+   assert.ok(reviewDate);assert.ok((await page.locator('#vocabList .vocab-meta').innerText()).includes('Повторить: '+reviewDate),'mastered card displays actual next review date');
+   await page.locator('#vocabList').getByRole('button',{name:'Знаю',exact:true}).click();
    assert.equal(await page.locator('#vocabSearch').inputValue(),'test expression '+profile,'review preserves search');
    assert.equal(await page.locator('.vocab-filters button.selected').count(),1,'review preserves active filter');
    assert.equal(await page.locator('#vocabList .vocab-word').count(),0,'future mastered review disappears from due list');

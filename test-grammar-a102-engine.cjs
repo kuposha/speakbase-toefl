@@ -147,7 +147,7 @@ const root=__dirname;
   await page.getByRole('button',{name:'К каталогу грамматики'}).click();
   await page.setViewportSize({width:1440,height:900});
   const desktopLaunch=page.locator('.a105-launch').filter({hasText:'Subject pronouns and verb be — affirmative'});
-  await desktopLaunch.getByRole('button',{name:'Повторить урок',exact:true}).click();
+  await desktopLaunch.getByRole('button',{name:'Продолжить (27/27)',exact:true}).click();
   assert.equal(await page.getByRole('heading',{name:'Subject pronouns and verb be — affirmative'}).count(),1,'A1-02 must also open on desktop');
   const desktopWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(desktopWidth.scroll<=desktopWidth.client+1,'A1-02 must not cause horizontal overflow at desktop width');
