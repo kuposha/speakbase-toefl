@@ -35,7 +35,22 @@ jobs:
           curl --fail --location --retry 2 --max-time 60 "$url/en_US-ljspeech-high.onnx.json" -o "$voice.json"
           curl --fail --location --retry 2 --max-time 60 "$url/MODEL_CARD" -o "$RUNNER_TEMP/LJSPEECH-MODEL-CARD"
           echo "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a  $voice" | sha256sum -c -
-          echo "1f93986f7c39647383f2a0b1471f30aa  $voice.json" | md5sum -c -
+          # The historical voices.json MD5 disagrees with the immutable file. Verify
+          # the config against the actual pinned revision's Git tree object instead.
+          curl --fail --location --retry 2 --max-time 60 "https://huggingface.co/api/models/rhasspy/piper-voices/tree/0c9c5d340496a47205a799eb046aab69334a88e9/en/en_US/ljspeech/high" -o "$RUNNER_TEMP/voice-tree.json"
+          python - "$voice.json" "$RUNNER_TEMP/voice-tree.json" <<'PY'
+          import hashlib, json, pathlib, sys
+          config=pathlib.Path(sys.argv[1]).read_bytes()
+          tree=json.loads(pathlib.Path(sys.argv[2]).read_text())
+          entry=next(x for x in tree if x["path"]=="en/en_US/ljspeech/high/en_US-ljspeech-high.onnx.json")
+          assert entry["type"]=="file" and "lfs" not in entry
+          digest=hashlib.sha1(f"blob {len(config)}\0".encode()+config).hexdigest()
+          assert len(config)==entry["size"] and digest==entry["oid"], (len(config),digest,entry)
+          cfg=json.loads(config)
+          assert cfg["language"]["code"].lower().startswith("en") and cfg["audio"]["sample_rate"]==22050
+          print("Pinned revision config Git blob verified:",digest)
+          print("Config SHA-256:",hashlib.sha256(config).hexdigest())
+          PY
           grep -i 'License: public domain' "$RUNNER_TEMP/LJSPEECH-MODEL-CARD"
       - name: Synthesize and validate 96 new prompts
         shell: bash
