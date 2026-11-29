@@ -97,8 +97,40 @@ function historicalExamItem(attempt,section,pos){
  if(!attempt||attempt.incompleteVersion)return null;
  try{return examAttemptItems(attempt,section)[pos]||null}catch(error){if(error.code==='EXAM_BANK_UNAVAILABLE')return null;throw error}
 }
+// Closed library lesson answers already update reviewSchedule, but historically
+// were absent from db.h. Read the latest verified schedule snapshot without
+// manufacturing historical attempts or mutating the profile.
+function grammarLessonEvidence(history=db.h||[]){
+ const practice=new Map();
+ for(const row of history){
+  const q=row?.q;
+  if(q?.skill!==4||!q.grammarId||!q.grammarItemId||typeof row.correct!=='boolean')continue;
+  const key=learningQuestionKey(q);
+  const eventAt=Number(row.reviewEvent?.at);
+  const at=Number.isFinite(eventAt)&&eventAt>0?eventAt:Date.parse(row.day||'');
+  const previous=practice.get(key);
+  if(!previous||(!Number.isFinite(previous.at)&&Number.isFinite(at))||at>=previous.at)practice.set(key,{at,eventId:row.reviewEvent?.id,dated:!!row.reviewEvent?.at,day:row.day});
+ }
+ const rows=[];
+ for(const entry of scheduledReviewEntries()){
+  const q=entry.question,at=Number(entry.eventAt);
+  if(q?.skill!==4||!q.grammarId||!q.grammarItemId||typeof entry.lastCorrect!=='boolean'||!Number.isFinite(at)||at<=0||at>8640000000000000)continue;
+  const config=window.GrammarLessonEngine?.config?.(q.grammarId)||window.grammarPilotLessons?.[q.grammarId];
+  const item=config?.items?.find(x=>x.id===q.grammarItemId);
+  if(!item||item.open||item.prompt!==q.ask||item.answer!==q.model)continue;
+  const options=x=>JSON.stringify([].concat(x||[]).slice().sort());
+  if(options(item.options)!==options(q.opts)||options(item.accepted||[item.answer])!==options(q.accepted||[q.model]))continue;
+  const previous=practice.get(entry.key),date=new Date(at).toISOString().slice(0,10);
+  // Same event = a practice/daily answer already counted. For legacy history
+  // with day-only timestamps, same-day ordering is unknowable: omit rather
+  // than risk double counting or overriding that answer.
+  if(previous&&(previous.eventId&&previous.eventId===entry.eventId||!Number.isFinite(previous.at)||previous.dated&&previous.at>=at||!previous.dated&&date<=String(previous.day||'')))continue;
+  rows.push({source:'grammar-lesson',record:entry.key,skill:4,item:q,result:{correct:entry.lastCorrect,issues:[],reviewEvent:{id:entry.eventId,at}},date,at});
+ }
+ return rows;
+}
 function learningRecords(){
- const practice=(db.h||[]).map((item,index)=>({source:'practice',record:index,skill:item.q?.skill,item:item.q||{},result:item,date:item.day||''}));
+ const practice=(db.h||[]).map((item,index)=>({source:'practice',record:index,skill:item.q?.skill,item:item.q||{},result:item,date:item.day||'',at:Number(item.reviewEvent?.at)||0}));
  const sectionSkills=[3,1,2,0],catalogCache=new Map();
  const exams=(db.examStudio?.history||[]).flatMap((attempt,attemptIndex)=>{
   if(attempt.incompleteVersion)return [];
@@ -116,7 +148,7 @@ function learningRecords(){
    return [{source:'exam',record:attemptIndex,key,skill,item:{...item,skill},result,date:attempt.date||''}];
   });
  });
- return [...practice,...exams].filter(row=>Number.isInteger(row.skill)&&row.skill>=0&&row.skill<5).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ return [...practice,...exams,...grammarLessonEvidence()].filter(row=>Number.isInteger(row.skill)&&row.skill>=0&&row.skill<5).sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.at||0)-(b.at||0));
 }
 function mistakeQuestionKey(q){
  // The same generic Listening/Reading prompt can refer to completely different texts.
@@ -184,11 +216,12 @@ function learningInsights(){
     const aiScores=rows.map(row=>validAiScore(row.result)).filter(value=>value!==null);
     const aiAverage=aiScores.length?aiScores.reduce((sum,value)=>sum+value,0)/aiScores.length:null;
     // Compare like with like; unanswered/unrated items and mixed measures cannot create a trend.
-    const comparable=objective.length>=10?objective.map(row=>Number(row.result.correct)):aiScores.length>=10?aiScores.map(x=>x/5):reviews.length>=10?reviews.map(x=>x/2):[];
+    const historyObjective=objective.filter(row=>row.source!=='grammar-lesson');
+    const comparable=historyObjective.length>=10?historyObjective.map(row=>Number(row.result.correct)):aiScores.length>=10?aiScores.map(x=>x/5):reviews.length>=10?reviews.map(x=>x/2):[];
     const mean=group=>group.reduce((sum,value)=>sum+value,0)/group.length;
     const current=comparable.length>=10?mean(comparable.slice(-5)):null,before=comparable.length>=10?mean(comparable.slice(-10,-5)):null;
-    const trendBasis=objective.length>=10?'по ключам':aiScores.length>=10?'AI':reviews.length>=10?'исторические самооценки':null;
-    return {skill,label,count:rows.length,objectiveCount:objective.length,selfReviewCount:reviews.length,aiReviewCount:aiScores.length,accuracy,selfScore,aiAverage,priorityEvidence:learningPriorityEvidence(rows),trendBasis,trend:current!==null&&before!==null?Math.round((current-before)*100):null,rows};
+    const trendBasis=historyObjective.length>=10?'по ключам':aiScores.length>=10?'AI':reviews.length>=10?'исторические самооценки':null;
+    return {skill,label,count:rows.length,lessonEvidenceCount:rows.filter(row=>row.source==='grammar-lesson').length,objectiveCount:objective.length,selfReviewCount:reviews.length,aiReviewCount:aiScores.length,accuracy,selfScore,aiAverage,priorityEvidence:learningPriorityEvidence(rows),trendBasis,trend:current!==null&&before!==null?Math.round((current-before)*100):null,rows};
   });
   const weak=skills.filter(row=>row.priorityEvidence).sort((a,b)=>a.priorityEvidence.score-b.priorityEvidence.score);
   const activeMistakes=new Set(activePracticeMistakes().map(entry=>entry.index));
@@ -205,12 +238,14 @@ function learningInsights(){
     if(reviewed?.lastCorrect===true&&Number.isFinite(finished)&&Number(reviewed.eventAt)>finished)examMistakes.delete(key);
   }
   const activeExamRows=new Set(examMistakes.values());
-  const recentErrors=records.filter(row=>row.source==='practice'?activeMistakes.has(row.record):activeExamRows.has(row)).slice(-30);
+  const lessonEvidence=new Map(records.filter(row=>row.source==='grammar-lesson').map(row=>[learningQuestionKey(row.item),row]));
+  const isActive=row=>row.source==='practice'?activeMistakes.has(row.record)&&!(row.skill===4&&lessonEvidence.has(learningQuestionKey(row.item))):row.source==='grammar-lesson'?row.result.correct===false:activeExamRows.has(row);
+  const recentErrors=records.filter(isActive).slice(-30);
   const topics=[...new Set(recentErrors.map(row=>row.item.topic||row.item.title).filter(Boolean))].slice(-4).reverse();
   const issueCounts=new Map();records.slice(-30).forEach(row=>{const labels=[...(row.result.issues||[]).map(issue=>String(issue).split(' → ')[0].split(' — ')[0].trim()),...(validAiScore(row.result)!==null?(row.result.aiReview?.issues||[]):[]).map(issue=>String(issue.issue||issue.quote||'').trim())];labels.forEach(label=>{if(label)issueCounts.set(label,(issueCounts.get(label)||0)+1)})});
   const commonIssues=[...issueCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3);
   const openExamPending=records.filter(row=>row.source==='exam'&&row.result.correct==null&&validAiScore(row.result)===null);
-  return {skills,weak,recentErrors,topics,commonIssues,records,topicEvidence:learningTopicEvidence(records),examMistakeCount:examMistakes.size,openExamPending,activeErrorRows:records.filter(row=>row.source==='practice'?activeMistakes.has(row.record):activeExamRows.has(row))};
+  return {skills,weak,recentErrors,topics,commonIssues,records,topicEvidence:learningTopicEvidence(records),examMistakeCount:examMistakes.size,openExamPending,activeErrorRows:records.filter(isActive)};
 }
 // Fresh adaptive practice: separate from due reviews and immutable exam attempts.
 function adaptivePracticeEvidence(topicKey,records=learningRecords()){
@@ -299,6 +334,8 @@ function startLearningReview(topicKey=null){
 }
 function learningPlanMarkup(){
   const insights=learningInsights(),top=insights.weak[0],trends=insights.skills.filter(row=>row.trend!==null&&row.trend>0&&row.count>=10).sort((a,b)=>b.trend-a.trend);
+  const lessonCount=insights.skills[4].lessonEvidenceCount;
+  const lessonNote=lessonCount?'<p class="note">Дополнительно учтено '+lessonCount+' последних проверенных заданий из уроков грамматики. Это текущие результаты, а не восстановленная история всех попыток.</p>':'';
   const summary=insights.skills.map(row=>{
     const trend=row.trend===null?'':row.trend>0?' · рост +'+row.trend+' п.п. ('+row.trendBasis+')':row.trend<0?' · снижение '+row.trend+' п.п. ('+row.trendBasis+')':' · без изменений ('+row.trendBasis+')';
     const accuracy=row.objectiveCount>=3?Math.round(row.accuracy*100)+'% \u043f\u043e \u0437\u0430\u043a\u0440\u044b\u0442\u044b\u043c \u0437\u0430\u0434\u0430\u043d\u0438\u044f\u043c':row.objectiveCount?row.objectiveCount+' \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432; \u043c\u0430\u043b\u043e \u0434\u0430\u043d\u043d\u044b\u0445':'';
@@ -315,7 +352,7 @@ function learningPlanMarkup(){
   const dueNote=due?'<p><b>Пора повторить:</b> '+due+' заданий по твоему расписанию интервального повторения.</p>':'';
   const issueNote=insights.commonIssues.length?'<p class="note">Повторяющиеся ошибки: '+insights.commonIssues.map(([issue,count])=>esc(issue)+' ('+count+')').join(' · ')+'.</p>':'';
   const trendNote=trends.length?'<p class="note">Лучше всего растёт: '+trends[0].label+' ('+(trends[0].trend>0?'+':'')+trends[0].trend+' п.п., '+trends[0].trendBasis+', последние пять оценённых ответов против предыдущих пяти).</p>':'';
-  return '<section class="learning-plan"><div class="head"><h3>Персональный план повторения</h3><span class="chip">по твоим ответам</span></div>'+recommendation+(top?'<p class="note">Основание приоритета: '+top.priorityEvidence.count+' разных заданий; '+Math.round(top.priorityEvidence.score*100)+'% ('+esc(top.priorityEvidence.basis)+'). Ниже — статистика всех сохранённых попыток.</p>':'')+'<div class="learning-skills">'+summary+'</div>'+dueNote+topics+topicDetails+challenge+issueNote+trendNote+'<button class="primary" type="button" onclick="startLearningReview()">Повторить слабые места</button><button class="secondary" type="button" onclick="configureAI()">Настроить бесплатную AI-проверку</button><p class="note">Динамика учитывает закрытые ответы, исторические самооценки и доступные локальные AI-разборы; это учебная аналитика, не прогноз результата ETS.</p></section>';
+  return '<section class="learning-plan"><div class="head"><h3>Персональный план повторения</h3><span class="chip">по твоим ответам</span></div>'+recommendation+(top?'<p class="note">Основание приоритета: '+top.priorityEvidence.count+' разных заданий; '+Math.round(top.priorityEvidence.score*100)+'% ('+esc(top.priorityEvidence.basis)+'). Ниже — статистика сохранённых ответов и последних проверок уроков.</p>':'')+'<div class="learning-skills">'+summary+'</div>'+lessonNote+dueNote+topics+topicDetails+challenge+issueNote+trendNote+'<button class="primary" type="button" onclick="startLearningReview()">Повторить слабые места</button><button class="secondary" type="button" onclick="configureAI()">Настроить бесплатную AI-проверку</button><p class="note">Динамика учитывает закрытые ответы, исторические самооценки и доступные локальные AI-разборы; это учебная аналитика, не прогноз результата ETS.</p></section>';
 }
 const originalProgress=progress;
 progress=function(){return originalProgress()+learningPlanMarkup()};

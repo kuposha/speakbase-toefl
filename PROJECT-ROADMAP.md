@@ -65,3 +65,7 @@ Qwen text smoke 6/6 passed in run 46281394297. Launch independent full text acce
 ## 29 November — adaptive learning practice
 
 New targeted practice is separate from error repetition. It selects unseen same-type closed questions from existing exam banks or the exact grammar lesson, avoids repeated sources, and selects an editorial workload band from recent distinct objective responses. At least 3 checked items are needed: below 50% foundation, from 80% challenge, otherwise mixed. No CEFR or ETS calibration is claimed; Listening review uses browser synthesis. Unrated and AI-only answers are excluded from this difficulty decision. Existing draft protection and profile-local persistence remain in place. Real speech screening passed 4/4 (46282305974); first real full grammar run passed 4 and was blocked after one request, with 20 not run (46282305969).
+
+## 29 November — grammar lesson evidence in adaptive analytics
+
+Read current closed library-lesson evidence from existing reviewSchedule snapshots, with exact current prompt/key/options/alternatives validation. Skip duplicate practice events, newer practice rows and ambiguous same-day legacy records. Integrate latest snapshots into grammar weak-topic/next-task selection and error review, but exclude snapshots from longitudinal trends; no historic attempts invented, no migration, no writes. Open answers continue to use existing AI-linked history. Tests pending.
