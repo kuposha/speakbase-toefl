@@ -214,7 +214,7 @@ function learningInsights(){
 }
 // Fresh adaptive practice: separate from due reviews and immutable exam attempts.
 function adaptivePracticeEvidence(topicKey,records=learningRecords()){
- const rows=records.filter(row=>learningTopicKey(row.item)===topicKey);
+ const rows=records.filter(row=>learningTopicKey(row.item)===topicKey&&(!topicKey.startsWith('grammar:')||row.skill===4));
  const sample=recentDistinctEvidence(rows,r=>typeof r.correct==='boolean'?Number(r.correct):null,10);
  const count=sample.length,score=count?sample.reduce((n,x)=>n+x.score,0)/count:null;
  return {count,score,band:count<3?'mixed':score<.5?'foundation':score>=.8?'challenge':'mixed'};
@@ -223,7 +223,7 @@ function adaptivePracticeCandidates(topicKey){
  const grammar=/^grammar:([ABC][12]-\d{2})$/.exec(topicKey);
  if(grammar){
   const id=grammar[1],config=window.GrammarLessonEngine?.config?.(id)||window.grammarPilotLessons?.[id];
-  return (config?.items||[]).filter(x=>!x.open&&typeof x.answer==='string').map(x=>({skill:4,grammarId:id,grammarItemId:x.id,topic:config.title||id,ask:x.prompt,source:x.source||'',model:x.answer,opts:x.options,accepted:x.accepted,exact:true,tip:x.why||'',level:config.level||id.split('-')[0],levelSource:'marked',adaptiveLoad:({prerequisite:0,guided:1,independent:2,exit:3}[String(x.group||'').toLowerCase()]??1)*100+(String(x.prompt).split(/\s+/).length)}));
+  return (config?.items||[]).filter(x=>!x.open&&typeof x.answer==='string').map(x=>({skill:4,grammarId:id,grammarItemId:x.id,topic:config.title||id,ask:x.prompt,source:x.source||'',model:x.answer,opts:x.options,accepted:x.accepted,exact:true,tip:x.why||'',level:config.level||id.split('-')[0],levelSource:'marked',adaptiveLoad:({D:0,G:1,I:2,E:3}[String(x.id||'').charAt(0)]??1)*100+(String(x.prompt).split(/\s+/).length)}));
  }
  const exam=/^exam:([123]):([A-Za-z][A-Za-z ]{2,55})$/.exec(topicKey);
  if(!exam||typeof examItems!=='function')return [];
@@ -250,8 +250,9 @@ function adaptivePracticePlan(topicKey,records=learningRecords()){
  }
  const ranked=[...unique.values()].sort((a,b)=>a.adaptiveLoad-b.adaptiveLoad||learningQuestionKey(a).localeCompare(learningQuestionKey(b)));
  const size=ranked.length,items=[],sources=new Set();
- const middle=Math.floor(size/2);
- const order=evidence.band==='foundation'?ranked:evidence.band==='challenge'?ranked.slice().reverse():ranked.slice(middle).concat(ranked.slice(0,middle).reverse());
+ const middle=(size-1)/2;
+ const mixed=ranked.map((q,i)=>({q,i})).sort((a,b)=>Math.abs(a.i-middle)-Math.abs(b.i-middle)||a.i-b.i).map(x=>x.q);
+ const order=evidence.band==='foundation'?ranked:evidence.band==='challenge'?ranked.slice().reverse():mixed;
  for(const q of order){
   const source=q.grammarId?'':q.source;
   if(source&&sources.has(source))continue;

@@ -10,7 +10,7 @@ assert.ok(html.includes('src="exam-studio.js?v=20261129-adaptive2"'),'mobile TOE
 assert.ok(html.includes('src="exam-reading-data.js?v=20261128-package18"'),'mobile reading bank must load the revised content');
 assert.ok(html.includes('src="exam-listening-init.js?v=20261128-package26"'),'mobile Listening evidence must load the reviewed script');
 assert.ok(html.includes('src="exam-writing-data.js?v=20261128-package23"'),'mobile writing bank must load the latest reviewed prompts');
-assert.ok(html.includes('src="learning.js?v=20261129-adaptive-practice"'),'mobile learning analytics and vocabulary updates must load the latest build');
+assert.ok(html.includes('src="learning.js?v=20261129-adaptive-practice2"'),'mobile learning analytics and vocabulary updates must load the latest build');
 assert.ok(html.includes('src="ai-review.js?v=20261128-package33"'),'mobile AI review interface must load');
 assert.ok(mobile.includes('header #themeToggle{position:fixed'),'theme control must share the compact mobile brand row');
 assert.ok(mobile.includes('header>span{flex:0 1 48%;max-width:48%}'),'mobile breadcrumb must have a predictable width');

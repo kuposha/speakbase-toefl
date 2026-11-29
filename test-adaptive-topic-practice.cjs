@@ -31,4 +31,12 @@ c.startAdaptiveTopic(key);assert.equal(c.db.draft.adaptivePractice.topicKey,key)
 const draft=c.db.draft;c.startAdaptiveTopic('exam:3:Complete the Words');assert.equal(c.db.draft,draft);
 c.db.draft=null;c.db.examStudio.active={id:'active'};c.startAdaptiveTopic(key);assert.equal(c.db.draft,null);
 assert.deepEqual(JSON.parse(JSON.stringify(c.adaptivePracticePlan('invalid').items)),[]);
+c.GrammarLessonEngine={config:id=>({id,title:'Synthetic grammar',level:'A2',items:['D','G','I','E'].flatMap(prefix=>Array.from({length:6},(_,i)=>({id:prefix+(i+1),prompt:'Question '+prefix+i,answer:'answer '+i})))})};
+const gkey='grammar:A2-01',g=c.adaptivePracticeCandidates(gkey);
+assert.equal(g.length,24);
+const gr=g.slice(0,3).map(item=>({item,skill:4,result:{correct:false}}));
+const lowg=c.adaptivePracticePlan(gkey,gr),highg=c.adaptivePracticePlan(gkey,gr.map(x=>({...x,result:{correct:true}})));
+assert.equal(lowg.evidence.band,'foundation');assert.equal(highg.evidence.band,'challenge');assert.ok(highg.items.every(x=>x.grammarItemId.startsWith('E')));
+assert.equal(c.adaptivePracticeEvidence(gkey,gr.map(x=>({...x,skill:3}))).band,'mixed');
+console.log('PASS grammar stage selection and separation of cross-skill evidence');
 console.log('PASS '+cases+' task types; distinct objective evidence; lower/higher load; unseen source selection; no forced repeat; protected drafts.');
