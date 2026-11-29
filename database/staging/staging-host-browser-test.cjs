@@ -25,7 +25,7 @@ const files=['onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs','
    }
   });
   async function load(register=false){
-   await page.goto(origin);await page.waitForFunction(()=>!document.querySelector('main').inert);
+   await page.goto(origin);await page.locator('main:not([inert])').waitFor({state:'attached'});
    await page.addStyleTag({content:fs.readFileSync(path.join(__dirname,'first-run.css'),'utf8')});
    for(const content of files)await page.addScriptTag({content});
    await page.evaluate(({id,profile,register})=>{
@@ -43,7 +43,7 @@ const files=['onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs','
   await p.getByRole('button',{name:'C1',exact:true}).click();await p.getByRole('button',{name:'90 мин',exact:true}).click();await p.getByRole('button',{name:'6 дн.',exact:true}).click();
   await p.getByLabel('Часовой пояс').fill('UTC');await p.getByRole('button',{name:'Сохранить настройки'}).click();
   await p.getByRole('heading',{name:'Настройки сохранены'}).waitFor();
-  await p.getByRole('button',{name:'Перейти к обучению'}).click();await p.waitForFunction(()=>!document.querySelector('main').inert);
+  await p.getByRole('button',{name:'Перейти к обучению'}).click();await p.locator('main:not([inert])').waitFor({state:'attached'});
  }
  try{
   const a=await pageFor('A','marina',1440),b=await pageFor('B','vladlen',390);
@@ -54,7 +54,7 @@ const files=['onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs','
   await configure(a.page,'A1');
   await a.page.locator('#profileSelect').click();await a.page.getByRole('button',{name:'Админ-панель',exact:true}).click();
   await a.page.getByRole('button',{name:/Пользователи/}).click();a.page.once('dialog',d=>d.accept());await a.page.getByRole('button',{name:'Выдать бессрочный доступ'}).click();await a.page.getByText('Бессрочный доступ',{exact:true}).waitFor();
-  await a.page.getByRole('button',{name:'В админ-панель'}).click();await a.page.getByRole('button',{name:'В учебный кабинет'}).click();await a.page.waitForFunction(()=>!document.querySelector('main').inert);
+  await a.page.getByRole('button',{name:'В админ-панель'}).click();await a.page.getByRole('button',{name:'В учебный кабинет'}).click();await a.page.locator('main:not([inert])').waitFor({state:'attached'});
   await b.page.getByRole('button',{name:'Проверить доступ'}).click();await configure(b.page,'B1');
   for(const [p,level] of [[a.page,'A1'],[b.page,'B1']]){
    const state=await p.evaluate(()=>({id:db.personalPlan.entries[0].grammarId,h:db.h.length,lessons:goalProgress().lessons}));
@@ -62,11 +62,11 @@ const files=['onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs','
   }
   await b.page.locator('#profileSelect').click();assert.equal(await b.page.getByRole('button',{name:'Админ-панель',exact:true}).count(),0);
   await b.page.evaluate(()=>SpeakBaseStagingHost.admin());await b.page.getByRole('heading',{name:'Не удалось открыть кабинет'}).waitFor();
-  await b.page.getByRole('button',{name:'Повторить'}).click();await b.page.getByRole('button',{name:'Перейти к обучению'}).click();await b.page.waitForFunction(()=>!document.querySelector('main').inert);
+  await b.page.getByRole('button',{name:'Повторить'}).click();await b.page.getByRole('button',{name:'Перейти к обучению'}).click();await b.page.locator('main:not([inert])').waitFor({state:'attached'});
   await a.page.getByRole('button',{name:'Начать урок',exact:true}).click();await a.page.locator('.lesson-theory-footer').getByRole('button',{name:'К упражнениям',exact:true}).click();
   const attempt=await a.page.evaluate(()=>{const s=courseState().session;return s.id});
   assert.equal(await b.page.evaluate(()=>courseState().session),null);
-  await a.load();await a.page.getByRole('button',{name:'Перейти к обучению'}).click();await a.page.waitForFunction(()=>!document.querySelector('main').inert);
+  await a.load();await a.page.getByRole('button',{name:'Перейти к обучению'}).click();await a.page.locator('main:not([inert])').waitFor({state:'attached'});
   assert.equal(await a.page.evaluate(()=>courseState().session.id),attempt);
   assert.deepEqual(errors,[]);
  }finally{await browser.close();await new Promise(ok=>server.close(ok))}
