@@ -10,10 +10,15 @@
   function button(txt,action,cls=''){const b=node('button',txt,cls);b.type='button';b.addEventListener('click',action);return b}
   function heading(title,desc,step){
    const gen=++generation;container.replaceChildren();container.classList.add('sb-first-run');
-   const layout=node('div','','sb-fr-layout'),art=node('aside','','sb-fr-art'),panel=node('section','','sb-fr-panel');
-   art.append(node('span','SPEAKBASE','sb-fr-eyebrow'),node('h2','Твой английский. Твой путь.'),node('p','Один шаг каждый день.'),node('div','Aa','sb-fr-illustration'));
-   if(step)panel.append(node('p','Настройка обучения · '+step+' из 3','sb-fr-eyebrow'));
-   const h=node('h1',title);h.tabIndex=-1;panel.append(h,node('p',desc,'sb-fr-muted'));layout.append(art,panel);container.append(layout);h.focus();
+   container.dataset.frScreen=step?'onboard':'auth';
+   const layout=node('div','','sb-fr-layout'),art=node('div','','sb-fr-art'),panel=node('section','','sb-fr-panel');
+   art.append(node('span','ENGLISH FOR YOUR FUTURE','sb-fr-eyebrow'),node('h2','Твой английский. Твой путь.'),node('p','Готовься к экзамену и развивай языковые навыки в своём темпе.'));
+   const illustration=node('div','','sb-fr-illustration');illustration.setAttribute('aria-hidden','true');illustration.append(node('span','Aa','sb-fr-art-letter'),node('span','You can!','sb-fr-art-note'));art.append(illustration,node('p','Один шаг каждый день.','sb-fr-art-footer'));
+   if(step){
+    panel.append(node('p','Настройка обучения · '+step+' из 3','sb-fr-eyebrow'));
+    const progress=node('div','','sb-fr-steps');progress.setAttribute('aria-hidden','true');for(let i=1;i<=3;i++)progress.append(node('span','','sb-fr-step'+(i<=Number(step)?' filled':'')));panel.append(progress);
+   }
+   const h=node('h1',title);h.tabIndex=-1;panel.append(h,node('p',desc,'sb-fr-muted'));if(!step)layout.append(art);layout.append(panel);container.append(chrome(),layout);h.focus();
    const status=node('p','','sb-fr-status');status.setAttribute('role','status');
    return {gen,panel,status,valid:()=>!disposed&&gen===generation&&container.isConnected};
   }
@@ -156,5 +161,17 @@
   }
   return {registration,start,dispose(){disposed=true;++generation;container.replaceChildren()}};
  }
- return {mount};
+ function chrome(){
+  const bar=document.createElement('div');bar.className='sb-fr-top';
+  const brand=document.createElement('div');brand.className='sb-fr-brand';
+  const mark=document.createElement('span');mark.className='sb-fr-mark';mark.setAttribute('aria-hidden','true');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 32 32');
+  for(const [d,fill,stroke] of [['M5 6h22v16H15l-7 5v-5H5z','white','none'],['M10 12h12m-12 5h8','none','#215bd5']]){const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',d);p.setAttribute('fill',fill);p.setAttribute('stroke',stroke);p.setAttribute('stroke-width','2.7');p.setAttribute('stroke-linecap','round');svg.append(p)}
+  mark.append(svg);const text=document.createElement('span');text.textContent='Speak';const accent=document.createElement('em');accent.textContent='Base';text.append(accent);brand.append(mark,text);
+  const theme=document.createElement('button');theme.type='button';theme.className='sb-fr-theme';
+  const update=()=>{const dark=document.documentElement.dataset.theme==='dark';theme.textContent=dark?'☀ Светлая тема':'☾ Тёмная тема';theme.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему')};
+  theme.onclick=()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sb.theme',value)}catch{}if(typeof root.applyTheme==='function')root.applyTheme(value);else document.documentElement.dataset.theme=value;update()};update();
+  bar.append(brand,theme);return bar;
+ }
+ return {mount,chrome};
 });

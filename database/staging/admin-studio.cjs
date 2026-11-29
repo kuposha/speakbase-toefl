@@ -30,8 +30,8 @@
   const node=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
   const button=(label,fn)=>{const b=node('button',label,'sb-fr-primary');b.type='button';b.onclick=fn;return b};
   function render(title,desc){
-   const gen=++generation;container.replaceChildren();container.classList.add('sb-first-run');
-   const p=node('section','','sb-fr-panel');p.style.maxWidth='1000px';p.style.margin='auto';const h=node('h1',title);h.tabIndex=-1;p.append(h,node('p',desc,'sb-fr-muted'));container.append(p);h.focus();
+   const gen=++generation;container.replaceChildren();container.classList.add('sb-first-run');container.dataset.frScreen='admin';
+   const p=node('section','','sb-fr-panel sb-fr-admin-panel');const h=node('h1',title);h.tabIndex=-1;p.append(h,node('p',desc,'sb-fr-muted'));if(root.SpeakBaseFirstRun?.chrome)container.append(root.SpeakBaseFirstRun.chrome());container.append(p);h.focus();
    const status=node('p','','sb-fr-status');status.setAttribute('role','status');
    return {p,status,valid:()=>!disposed&&generation===gen&&container.isConnected};
   }
@@ -44,7 +44,7 @@
   function back(s){s.p.append(s.status,button('В админ-панель',home))}
   async function home(){
    const s=render('Админ-панель','Управление общим контентом и доступом. Релиз только после отдельного разрешения.');
-   await run(s,async()=>{const grid=node('div','','sb-fr-choices');for(const [id,title,desc] of sections){const b=button(title,()=>open(id));b.className='sb-fr-choice';b.append(node('small',desc));grid.append(b)}s.p.append(grid,button('В учебный кабинет',onExit))});
+   await run(s,async()=>{const grid=node('div','','sb-fr-admin-grid');for(const [id,title,desc] of sections){const card=node('section','','sb-fr-admin-card');const symbol=node('span',({grammar:'Aa',exam:'✓',users:'◎',access:'∞',stats:'▥',release:'↗'})[id]||'◇','sb-fr-admin-icon');symbol.setAttribute('aria-hidden','true');card.append(symbol,node('h2',title),node('p',desc,'sb-fr-muted'));const b=button(title,()=>open(id));b.className='sb-fr-choice sb-fr-admin-action';b.setAttribute('aria-label',title);card.append(b);grid.append(card)}s.p.append(grid,button('В учебный кабинет',onExit))});
   }
   function select(parent,label,values){
    const l=node('label',label),el=node('select');el.setAttribute('aria-label',label);

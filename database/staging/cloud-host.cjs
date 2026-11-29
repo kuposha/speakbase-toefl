@@ -16,7 +16,7 @@ const stagedEditorialCheck=SpeakBaseReviewedContent.install({
 const stagedAccess=SpeakBaseAccountAccess.create(cloud,APP_URL);
 let stagedComponent=null,stagedRole=null,stagedAdminGeneration=0;
 const originalForm=form,originalPersist=persist,originalSwitcher=switcher;
-function stageClear(){++stagedAdminGeneration;stagedComponent?.dispose();stagedComponent=null;gate.replaceChildren()}
+function stageClear(){++stagedAdminGeneration;stagedComponent?.dispose();stagedComponent=null;gate.replaceChildren();gate.classList.remove('sb-first-run');delete gate.dataset.frScreen}
 function stageLock(){if(document.querySelector('#modal')?.open)closeModal();endMediaView();lock()}
 function stageReveal(){stageClear();gate.remove();document.querySelector('main').inert=false;document.querySelector('aside').inert=false;render()}
 function stageError(error,retry){

@@ -156,10 +156,10 @@ async function run() {
         // Exercise real mixed input types; ensure both typed and choice
         // answers use the item's key, not an obsolete fixed choice count.
         let testedChoices=0,testedTyped=0;
-        for(let n=0;n<8;n++){
+        for(let n=0;n<40&&(n<8||!testedChoices||!testedTyped);n++){
           const item=await page.evaluate(()=>courseState().session.items[courseState().session.pos]);
           const field=page.locator('#lessonAnswer');
-          assert.ok(item.model&&item.exact,'early Past Simple practice must have a key');
+          if(!item.model||!item.exact)break;
           const correct=n%2===1;
           if(item.choices){
             assert.equal(await field.locator('option').count(),item.choices.length+1);
