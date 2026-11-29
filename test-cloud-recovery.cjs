@@ -26,6 +26,17 @@ function fixture(profile,raw,dirty,row,opts={}){
   f=fixture(profile,null,true,remote);await assert.rejects(vm.runInContext('enter(user)',f.c),/отсутствует/);assert.equal(f.calls.persist,0);
   f=fixture(profile,null,true,remote);f.c.cloudUser=f.c.user;await assert.rejects(vm.runInContext('saveChanges(user.id)',f.c),/отсутствует/);assert.equal(f.calls.write,0);
  }
+ // A recovery or logout event invalidates a delayed login before any adoption.
+ let f=fixture('marina',null,false,remote),allowed=true;
+ let release;f.c.cloud.auth.getUser=()=>new Promise(resolve=>{release=resolve});
+ let pending=f.c.enter(f.c.user,()=>allowed);allowed=false;release({data:{user:f.c.user}});
+ assert.equal(await pending,false);assert.equal(f.calls.render,0);assert.equal(f.store.size,0);
+ f=fixture('vladlen',null,false,remote);allowed=true;
+ f.c.remoteState=()=>new Promise(resolve=>{release=resolve});
+ pending=f.c.enter(f.c.user,()=>allowed);await new Promise(setImmediate);allowed=false;release(remote);
+ assert.equal(await pending,false);assert.equal(f.calls.render,0);assert.equal(f.store.size,0);
+ assert.equal(await f.c.enter(f.c.user,()=>false),false);
+ console.log('PASS 3 obsolete-authentication guards: before identity, during identity and during cloud read');
  assert.ok(!source.includes('reset-seen'));assert.ok(!source.includes('resetAt='));assert.ok(source.includes('Восстановление сессии…'));assert.ok(source.includes('Не удалось сохранить данные на устройстве'));
  console.log('PASS 22 modeled recovery scenarios: 2 profiles; pending local data, absent remote row, clean cloud adoption, malformed snapshots and missing snapshot; no remote writes on invalid state. Startup and quota messages checked statically.');
 })().catch(e=>{console.error(e);process.exitCode=1});

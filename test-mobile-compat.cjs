@@ -16,7 +16,7 @@ assert.ok(mobile.includes('header #themeToggle{position:fixed'),'theme control m
 assert.ok(mobile.includes('header>span{flex:0 1 48%;max-width:48%}'),'mobile breadcrumb must have a predictable width');
 assert.ok(mobile.includes('header #profileSelect{width:100%;max-width:100%'),'profile selector must fill its mobile column');
 assert.ok(mobile.includes('scrollbar-gutter:auto'),'mobile viewport must not reserve desktop scrollbar width');
-assert.ok(html.includes('src="cloud.js?v=20261129-safe-recovery"'),'auth script cache must be refreshed on phones');
+assert.ok(html.includes('src="cloud.js?v=20261129-safe-conflict"'),'auth script cache must be refreshed on phones');
 assert.ok(css.includes('@media(max-width:810px)'),'base tablet/mobile breakpoint missing');
 assert.ok(mobile.includes('@media(max-width:810px)'),'responsive phone breakpoint missing');
 assert.ok(mobile.includes('position:sticky;top:0'),'mobile navigation must remain accessible while scrolling');

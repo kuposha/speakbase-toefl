@@ -21,6 +21,12 @@ function fixture(){
  assert.throws(()=>f.c.readProgressBackup('{broken',id,profile),/JSON/);
  assert.throws(()=>f.c.readProgressBackup(JSON.stringify(f.incoming).replace('"state":{','"state":{"__proto__":{},'),id,profile),/JSON/);
  for(const change of [s=>s.h[0].day='<bad>',s=>s.plans['2026-11-29']={},s=>s.draft.answers=[99],s=>s.course.session.pos=99,s=>s.vocabulary=[null],s=>s.examStudio.history={}]){const bad=clone(f.incoming);change(bad.state);assert.throws(()=>f.c.readProgressBackup(JSON.stringify(bad),id,profile),/Структура/);}
+ vm.runInContext(part('function conflictProgressBackup','function mergeCandidate'),f.c);
+ const named=f.c.conflictProgressBackup(id,profile,base);
+ assert.equal(f.c.readProgressBackup(JSON.stringify(named),id,profile).state.h[0].a,'worked');
+ assert.throws(()=>f.c.readProgressBackup(JSON.stringify(named),'account-B',profile),/другому/);
+ assert.throws(()=>f.c.conflictProgressBackup(id,profile,{...base,h:[null]}),/Структура/);
+ console.log('PASS owner-bound conflict export is importable; foreign and invalid copies rejected');
  await f.restore();assert.equal(f.c.db.h[0].a,'restored answer');assert.equal(f.store.get(key+'.pending'),'1');assert.equal(f.store.get(key+'.base'),stamp);assert.deepEqual(JSON.parse(f.store.get(key+'.beforeRestore')).state,base);assert.equal(JSON.parse(f.store.get(key)).materials[0].file,'private-file');
  // Reverse by importing saved pre-restore copy after simulated successful sync.
  f=fixture();const old=f.c.makeProgressBackup(id,profile,base);assert.equal(f.c.readProgressBackup(JSON.stringify(old),id,profile).state.h[0].a,'worked');
