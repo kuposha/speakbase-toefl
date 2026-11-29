@@ -29,6 +29,7 @@ fs.mkdirSync(path.join(out,'staging-schema'));
 for(const n of sqlNames)fs.copyFileSync(checkedFile(root,'database/staging/'+n),path.join(out,'staging-schema',n));
 fs.copyFileSync(checkedFile(root,'database/staging/README.md'),path.join(out,'staging-schema','README.md'));
 fs.copyFileSync(checkedFile(root,'database/staging/LIVE-ACCEPTANCE-RUNBOOK.md'),path.join(out,'staging-schema','LIVE-ACCEPTANCE-RUNBOOK.md'));
+fs.copyFileSync(checkedFile(root,'database/staging/EXISTING-ACCOUNT-CUTOVER.md'),path.join(out,'staging-schema','EXISTING-ACCOUNT-CUTOVER.md'));
 fs.copyFileSync(checkedFile(root,'database/staging/live-rest-smoke.cjs'),path.join(out,'site/database/staging/live-rest-smoke.cjs'));
 files.length=0;walk(path.join(out,'site'));assert.equal(files.length,count+stagingSources.length+1);
 const generated=require(path.join(out,'site','scripts','staging-cloud-entry.cjs')).generate({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only'});

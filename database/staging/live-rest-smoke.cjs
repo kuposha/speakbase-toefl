@@ -12,9 +12,17 @@ function denied(result,label){check(result&&result.error&&String(result.error.co
 function empty(result,label){const rows=checked(result,label);check(Array.isArray(rows)&&rows.length===0,label);}
 function configuration(url,key){const c=config(url,key);check(c.url===pinnedOrigin,'Only the provisioned staging project is allowed');return c;}
 function sdk(){
- // The existing vendored UMD build refers to self before checking CommonJS.
+ // The browser UMD bundle's webpack runtime needs its script URL even in
+ // CommonJS. Supply it only during module initialization; no fake window,
+ // SDK responses, dynamic downloads, or changes to the pinned vendor bytes.
  globalThis.self??=globalThis;
- const lib=require('../../vendor/supabase.js');check(typeof lib.createClient==='function','Vendored SDK unavailable');return lib;
+ const previous=globalThis.document;
+ if(previous===undefined)globalThis.document={currentScript:{tagName:'SCRIPT',src:pinnedOrigin+'/vendor/supabase.js'}};
+ try{
+  const lib=require('../../vendor/supabase.js');check(typeof lib.createClient==='function','Vendored SDK unavailable');return lib;
+ }catch(error){throw Error('Vendored SDK initialization failed ('+String(error?.name||'Error').replace(/[^A-Za-z]/g,'').slice(0,40)+')');}
+ finally{if(previous===undefined)delete globalThis.document;}
+
 }
 function makeClient(c,fetcher=globalThis.fetch){
  return sdk().createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:async(url,options)=>{

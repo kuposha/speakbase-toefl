@@ -44,7 +44,17 @@ const sdk=`window.supabase={createClient(){
  async function login(email,width){
   const page=await browser.newPage({viewport:{width,height:900}});pages.push(page);page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('fixtureRpc',rpc);
   await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/'))return route.abort();if(new URL(url).pathname==='/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
-  await page.goto(origin);await page.locator('input[name=email]').fill(email);await page.locator('input[name=password]').fill('fixture-only-password');await page.getByRole('button',{name:'Войти',exact:true}).click();
+  await page.goto(origin);
+  const oldId=email.startsWith('admin')?A:B;
+  // A pre-release dirty cache and upload queue must remain preserved but never
+  // be adopted or retried under the existing UUID in the new release.
+  await page.evaluate(async id=>{
+   const old='speakbase.account.'+id;
+   localStorage.setItem(old,JSON.stringify({h:[{synthetic:'old progress'}],plans:{},topics:['old progress must never return'],materials:[],tests:[],draft:null,exam:null}));
+   localStorage.setItem(old+'.pending','1');localStorage.setItem(old+'.uploads',JSON.stringify(['old-audio.wav']));
+   const store=await blobStore();try{await new Promise((ok,no)=>{const tx=store.transaction('files','readwrite');tx.objectStore('files').put(new Blob(['old synthetic recording']),id+'/old-audio.wav');tx.oncomplete=ok;tx.onerror=no;})}finally{store.close()}
+  },oldId);
+  await page.locator('input[name=email]').fill(email);await page.locator('input[name=password]').fill('fixture-only-password');await page.getByRole('button',{name:'Войти',exact:true}).click();
   return page;
  }
  async function enter(page){
@@ -61,6 +71,16 @@ const sdk=`window.supabase={createClient(){
   await a.getByRole('button',{name:'В админ-панель'}).click();await a.getByRole('button',{name:'В учебный кабинет'}).click();await a.locator('main:not([inert])').waitFor({state:'attached'});
   await b.getByRole('button',{name:'Проверить доступ'}).click();await enter(b);
   for(const [p,id,level] of [[a,A,'A1'],[b,B,'B1']])assert.deepEqual(await p.evaluate(()=>({id:activeProfile,topic:db.personalPlan.entries[0].grammarId,h:db.h.length})),{id,topic:level+'-01',h:0});
+  for(const [p,id] of [[a,A],[b,B]])assert.deepEqual(await p.evaluate(async id=>{
+   const old='speakbase.account.'+id;
+   const preserved=JSON.parse(localStorage.getItem(old));
+   const previousBlob=await localReleaseBlobGet(id+'/old-audio.wav');
+   return {oldPreserved:preserved.h[0].synthetic==='old progress'&&localStorage.getItem(old+'.pending')==='1',
+    oldQueuePreserved:JSON.parse(localStorage.getItem(old+'.uploads')).length===1,
+    newQueue:uploads(id).length,oldBlobPreserved:!!previousBlob,newBlob:!!await loadLocalBlob(id+'/old-audio.wav'),
+    oldTopicInNew:db.topics.includes('old progress must never return'),namespace:accountKey(id).startsWith('speakbase.release-v2.example-staging.account.')};
+  },id),{oldPreserved:true,oldQueuePreserved:true,newQueue:0,oldBlobPreserved:true,newBlob:false,oldTopicInNew:false,namespace:true});
+  console.log('PASS old dirty progress and queued audio retained locally, new generation starts clean under same UUID');
   // Run the actual generated candidate after verified enrollment. Both
   // identities are synthetic; use the real navigation for all 11 routes.
   const visual=[],fs=require('node:fs'),path=require('node:path'),artifactDir=process.env.QA_CANDIDATE_VISUAL_DIR;

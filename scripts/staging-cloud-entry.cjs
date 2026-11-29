@@ -25,6 +25,12 @@ function generate({url,key},base=root){
  const client=cloud.split('\n').find(l=>l.startsWith('const cloud = supabase.createClient('));
  if(!client)throw Error('Client anchor missing');
  cloud=replaceOnce(cloud,client,'const cloud = supabase.createClient('+JSON.stringify(c.url)+','+JSON.stringify(c.key)+');');
+ // Never import a dirty pre-release cache for the same Auth UUID. Old bytes
+ // remain untouched for explicit recovery; separate projects cannot collide.
+ const namespace='speakbase.release-v2.'+new URL(c.url).hostname.split('.')[0]+'.';
+ cloud=replaceOnce(cloud,"const accountKey=id=>'speakbase.account.'+id;","const releaseNamespace="+JSON.stringify(namespace)+";\\nconst accountKey=id=>releaseNamespace+'account.'+id;".replace('\\n','\n'));
+ cloud=replaceOnce(cloud,"const recoveryMarker='speakbase.password-recovery-owner';","const recoveryMarker=releaseNamespace+'password-recovery-owner';");
+ cloud=replaceOnce(cloud,'const saveLocalBlob=blobPut,loadLocalBlob=blobGet;', "const localReleaseBlobPut=blobPut,localReleaseBlobGet=blobGet; const saveLocalBlob=(path,blob)=>localReleaseBlobPut(releaseNamespace+path,blob),loadLocalBlob=path=>localReleaseBlobGet(releaseNamespace+path);");
  cloud=replaceOnce(cloud,".select('state,updated_at').eq('user_id',id).maybeSingle()",".select('user_id,state,updated_at').eq('user_id',id).maybeSingle()");
  cloud=replaceOnce(cloud,' if(error)throw error;\n return data;\n}\nfunction rememberBase',' if(error)throw error;\n if(data&&data.user_id!==id)throw Error("Wrong progress owner");\n return data;\n}\nfunction rememberBase');
  cloud=replaceOnce(cloud,'data.user.app_metadata?.speakbase_profile!==profile','profile!==id');
