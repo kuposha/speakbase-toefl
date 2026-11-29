@@ -110,6 +110,12 @@ const sdk=`window.supabase={createClient(){
     assert.ok(g.scroll<=width+1&&g.heading&&!g.clipped.length,JSON.stringify({owner,width,theme,route,...g}));
     assert.ok(g.scrollY<=1&&g.headingTop>=g.headerBottom-1,'Heading hidden by navigation: '+JSON.stringify({owner,width,theme,route,...g}));
     if(route===0)assert.ok(g.hero>=288,'V5 hero geometry');
+    if(route===0||route===1)assert.equal(await p.locator('#app .study-hero .hero-art').count(),1,'Original V5 hero illustration');
+    if(route===1){
+     assert.equal(await p.locator('#app .calendar-weekdays span').count(),7,'Full week labels');
+     const dates=await p.locator('#app .calendar-grid .calendar-day').count();
+     assert.ok([35,42].includes(dates),'Complete month grid');
+    }
     visual.push({width,theme,route,...g});
     if(artifactDir&&owner===A&&[390,1440].includes(width)&&[0,1,2,3,8,9].includes(route))await p.screenshot({path:path.join(artifactDir,theme+'-'+width+'-route'+route+'.png')});
    }
