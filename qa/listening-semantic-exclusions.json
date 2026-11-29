@@ -12,6 +12,78 @@
       "pos": 31,
       "original": "The east car park only with a new permit.",
       "reason": "Same location as the answer to a where question, with an extra false requirement."
+    },
+    {
+      "form": 3,
+      "pos": 33,
+      "original": "A reference from both a teacher and an employer.",
+      "reason": "The alternatives also specify a reference, but the question asks what to include, not how many or when."
+    },
+    {
+      "form": 3,
+      "pos": 33,
+      "original": "A separate reference submitted five days before applying.",
+      "reason": "The alternatives also specify a reference, but the question asks what to include, not how many or when."
+    },
+    {
+      "form": 6,
+      "pos": 21,
+      "original": "Building B until noon, then building D.",
+      "reason": "Original alternatives mix locations with timing or repeat the old location; the question asks for one location."
+    },
+    {
+      "form": 6,
+      "pos": 21,
+      "original": "Building D until the map is updated.",
+      "reason": "Original alternatives mix locations with timing or repeat the old location; the question asks for one location."
+    },
+    {
+      "form": 6,
+      "pos": 21,
+      "original": "The location that appeared on the map before the move.",
+      "reason": "Original alternatives mix locations with timing or repeat the old location; the question asks for one location."
+    },
+    {
+      "form": 8,
+      "pos": 46,
+      "original": "No, because participants need not listen to opposing reasoning.",
+      "reason": "The original third alternative begins with the correct No but appends a different rationale to a yes/no question."
+    },
+    {
+      "form": 17,
+      "pos": 31,
+      "original": "No, the document will not be available until afterwards.",
+      "reason": "The original third alternative begins with the correct No but adds an unsupported reason."
+    },
+    {
+      "form": 18,
+      "pos": 30,
+      "original": "Seven days from submitting the preference form.",
+      "reason": "The original gives the same seven-day duration as the key with a different starting event; the question asks duration."
+    },
+    {
+      "form": 19,
+      "pos": 21,
+      "original": "No, because the speaker will distribute the entire paper during the session.",
+      "reason": "The original third alternative begins with the correct No but attaches an unsupported reason to the yes/no question."
+    },
+    {
+      "form": 19,
+      "pos": 29,
+      "original": "Access to materials downloaded before maintenance.",
+      "reason": "The original choices repeat the downloaded-reading distractor or conflate retention and availability. Replace with three distinct claims."
+    },
+    {
+      "form": 19,
+      "pos": 29,
+      "original": "Work submitted before the maintenance begins.",
+      "reason": "The original choices repeat the downloaded-reading distractor or conflate retention and availability. Replace with three distinct claims."
+    },
+    {
+      "form": 19,
+      "pos": 29,
+      "original": "The ability to read an already downloaded document.",
+      "reason": "The original choices repeat the downloaded-reading distractor or conflate retention and availability. Replace with three distinct claims."
     }
   ]
 }
