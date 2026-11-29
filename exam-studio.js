@@ -6,13 +6,27 @@ const examSections = [
   {name:'Writing', minutes:23, size:12, skill:2},
   {name:'Speaking', minutes:8, size:11, skill:0}
 ];
-function examItems(form, sectionIndex) {
-  if(sectionIndex===3) return (oralPracticeForms[form]||[]).slice(1).map((sentence,index)=>({
+function examItems(form, sectionIndex, legacySpeaking=false) {
+  if(sectionIndex===3) return (oralPracticeForms[form]||[]).slice(1).map((sentence,index)=>{
+    const base={
     type:index<7?'Listen and Repeat':'Take an Interview',
     source:sentence, ask:index<7?'Repeat what you heard.':'Answer the interviewer.',
     audio:'audio/exam-speaking/'+(form+1)+'-'+(index+1)+'.wav',
     why:index<7?'Сравни запись с исходной фразой. Проверь порядок слов, окончания и смысловые ударения.':'Проверь, есть ли прямой ответ, причина и конкретный пример. Объясни, как пример подтверждает твою мысль.'
-  }));
+    };
+    if(legacySpeaking===true)return base;
+    if(index<7){
+      const words=sentence.trim().split(/\s+/);
+      const tail=words.slice(-Math.min(4,words.length)).join(' ');
+      const focus=['Сохрани короткую фразу целиком, не добавляй слова.','Проверь служебные слова и окончания.','Сохрани порядок слов и смысловые группы.','Проверь все слова, включая короткие предлоги и артикли.','Произнеси обе части фразы без перестановок.','Не пропускай слова при переходе между смысловыми группами.','Сохрани длинную фразу целиком, включая её заключительную часть.'][index];
+      const review={...base,why:focus+' Особое внимание окончанию: «'+tail+'». Сравни запись с исходным текстом: полнота, точность слов и разборчивость речи. Это учебная самопроверка, не оценка ETS.'};
+      return legacySpeaking==='package28'?review:{...review,difficulty:{band:words.length<=7?1:words.length<=12?2:3,wordCount:words.length,basis:'editorial_sentence_length'},speakingRubricVersion:'speaking-practice-2'};
+    }
+    const historical=legacySpeaking==='package28';
+    const guide=(historical?speakingInterviewPackage28:speakingInterviewPackage29)[form][index-7];
+    const review={...base,sampleAnswer:guide.sampleAnswer,why:guide.focus+' Проверь, соответствует ли ответ вопросу, связно ли развита мысль, понятны ли речь, грамматика и лексика. Пример — один из возможных ответов, а не ключ или оценка ETS.'};
+    return historical?review:{...review,source:guide.source,audio:guide.audio,difficulty:guide.difficulty,interviewFunction:guide.function,assessmentFocus:guide.focus,speakingRubricVersion:'speaking-practice-2'};
+  });
   const banks=[
     typeof readingPracticeForms==='undefined'?[]:readingPracticeForms,
     typeof listeningPracticeForms==='undefined'?[]:listeningPracticeForms,
@@ -20,17 +34,71 @@ function examItems(form, sectionIndex) {
   ];
   return banks[sectionIndex][form]||[];
 }
+const examBankVersion='20261128-speaking29';
+function examBankUnavailable(version,section){const error=new Error('Unsupported exam bank version: '+String(version)+' / '+section);error.code='EXAM_BANK_UNAVAILABLE';return error}
+function examOverlay(items,slots){const restored=items.slice();for(const [pos,item] of Object.entries(slots||{}))restored[Number(pos)]=item;return restored}
+function examAttemptItems(attempt,section){
+  const version=attempt.bankVersion;
+  if(version===examBankVersion)return examItems(attempt.form,section);
+  if(version==='20261128-speaking28')return examItems(attempt.form,section,'package28');
+  const previousItems=()=>examItems(attempt.form,section,true);
+  if(version==='20261128-listening26')return previousItems();
+  if(version==='20261128-conversation25')return section===1?listeningPracticeFormsConversation25[attempt.form]:previousItems();
+  if(version==='20261128-response24')return section===1?listeningPracticeFormsResponse24[attempt.form]:previousItems();
+  const writing23Items=()=>section===1?listeningPracticeFormsWriting23[attempt.form]:previousItems();
+  if(version==='20261128-writing23')return writing23Items();
+  const priorItems=()=>section===2?writingPracticeFormsResponse22[attempt.form]:writing23Items();
+  const historicalItems=()=>section===1?listeningPracticeFormsDaily18[attempt.form]:priorItems();
+  if(version==='20261128-response22')return priorItems();
+  if(version==='20261128-response21')return section===1?listeningPracticeFormsResponse21[attempt.form]:priorItems();
+  if(version==='20261128-response20')return section===1?listeningPracticeFormsResponse20[attempt.form]:priorItems();
+  if(version==='20261128-response19')return section===1?listeningPracticeFormsResponse19[attempt.form]:priorItems();
+  if(version==='20261128-daily18')return historicalItems();
+  if(version==='20261128-academic16')return section===0?readingPracticeFormsAcademic16[attempt.form]:historicalItems();
+  if(version==='20261128-academic15')return section===0?readingPracticeFormsAcademic15[attempt.form]:historicalItems();
+  if(version==='20261128-academic14')return section===0?readingPracticeFormsAcademic14[attempt.form]:historicalItems();
+  if(version==='20261128-cloze13')return section===0?readingPracticeFormsCloze13[attempt.form]:historicalItems();
+  const items=section===0?readingPracticeFormsAcademic8[attempt.form]:historicalItems();
+  if(version==='20261126-academic8')return items;
+  const revisions=[readingRevision20261126Packet2,readingRevision20261126Packet3,
+    readingRevision20261126Packet4,readingRevision20261126Packet5,
+    readingRevision20261126Packet6,readingRevision20261126Packet7,readingRevision20261126Packet8];
+  const legacy=version==null||version==='';
+  const target=legacy?0:revisions.findIndex(r=>r.previousBankVersion===version);
+  if(target<0)throw examBankUnavailable(version,section);
+  if(section===1)return legacy?examOverlay(items,examHistoricalSlots.legacyListening.slots[attempt.form]):items;
+  if(section===2){
+    if(legacy)return examOverlay(items,examHistoricalSlots.legacyWriting.slots[attempt.form]);
+    if(target===0)return examOverlay(items,examHistoricalSlots.academic1Writing.slots[attempt.form]);
+    // Intermediate Reading labels do not identify the exact Writing revisions.
+    throw examBankUnavailable(version,section);
+  }
+  if(section!==0)return items;
+  const restored=items.slice();
+  for(let i=revisions.length-1;i>=target;i--){
+    const slots=revisions[i].slots[attempt.form]||{};
+    for(const [pos,item] of Object.entries(slots))restored[Number(pos)]=item;
+  }
+  if(legacy){
+    const slots=legacyReading20261126.slots[attempt.form]||{};
+    for(const [pos,item] of Object.entries(slots)){
+      const {sourceIndex,...fields}=item;
+      restored[Number(pos)]={...fields,source:legacyReading20261126.sources[sourceIndex]};
+    }
+  }
+  return restored;
+}
 function examCounts(form){return examSections.map((section,i)=>examItems(form,i).length)}
 function examStudioState(){return db.examStudio||(db.examStudio={active:null,history:[]})}
 const oldExamView=extended;
 extended=function(){
   if(page!==3) return oldExamView();
   const state=examStudioState();
-  const history=state.history.map((attempt,i)=>btn(esc(attempt.date)+' · '+esc(attempt.title),'examReview('+i+')')).reverse().join('');
-  return intro('Экзаменационная практика','24 самостоятельных варианта по типам заданий TOEFL iBT 2026. Неофициальный фиксированный маршрут.')+
-    section('Варианты по секциям','<label>Вариант<select id="examVariant">'+oralPracticeForms.map((row,i)=>'<option value="'+i+'">'+(i+1)+' · '+esc(row[0])+'</option>').join('')+'</select></label><div id="examChoices">'+examChoices(0)+'</div>'+
+  const history=state.history.map((attempt,i)=>'<div class="exam-history-row"><div><h3>'+esc(attempt.title)+'</h3><small>'+esc(attempt.date)+' · '+Object.keys(attempt.answers||{}).length+' ответов</small></div><span class="chip exam-status">'+esc(examStatusLabel(attempt))+'</span>'+btn('Разбор','examReview('+i+')')+'</div>').reverse().join('');
+  return intro('Полноценные пробники TOEFL iBT 2026','24 тренировочных варианта полного TOEFL iBT 2026. Выбирай отдельную секцию или проходи все четыре подряд в экзаменационном режиме.')+
+    section('Экзаменационные варианты','<label>Вариант<select id="examVariant">'+oralPracticeForms.map((row,i)=>'<option value="'+i+'">'+(i+1)+' · '+esc(row[0])+'</option>').join('')+'</select></label><div id="examChoices">'+examChoices(0)+'</div>'+
     (state.active?btn('Продолжить сохранённую попытку','examShow()','primary'):'')+
-    '<p class="note">В полном варианте запись звучит один раз; в отдельных секциях доступно повторное прослушивание. Аудио синтезировано. Время ориентировочное, маршруты неадаптивные. Проверка по ключам — тренировочная; устные и развёрнутые письменные ответы оцениваются самостоятельно по критериям. Это не баллы ETS.</p>')+
+    '<p class="note">Полный шаблон содержит 50 заданий Reading, 47 Listening, 12 Writing и 11 Speaking; ориентировочное время секций — 30, 29, 23 и 8 минут. Reading и Listening в реальном TOEFL адаптивны, а эти тренировочные варианты используют фиксированный маршрут и не воспроизводят алгоритм ETS. В новых попытках Writing разделён на блоки 6/7/10 минут (6 минут — учебный остаток общего времени). Для Speaking в полном варианте после записи вопроса включается учебный таймер ответа 8–12 или 45 секунд, запись голоса запускается вручную. В полном варианте аудиозапись звучит один раз; в отдельных секциях доступно повторное прослушивание. Проверка по ключам и разбор открытых ответов — учебные, не официальные баллы ETS.</p>')+
     (history?section('Результаты вариантов',history):'');
 };
 document.addEventListener('change',e=>{
@@ -38,8 +106,8 @@ document.addEventListener('change',e=>{
 });
 function examChoices(form){
   const counts=examCounts(form);
-  let html=examSections.map((section,i)=>counts[i]?btn(section.name+' · '+counts[i]+' заданий','examStart('+form+','+i+')'):'').join(' ');
-  if(counts.every((count,i)=>count===examSections[i].size)) html+=' '+btn('Все четыре секции · 120 заданий','examStart('+form+',-1)','primary');
+  let html='<div class="v5-exam-grid">'+examSections.map((section,i)=>counts[i]?'<div class="v5-exam-card"><div class="v5-card-top">'+tile(section.skill)+'<h3>'+section.name+'</h3></div><p class="note">'+counts[i]+' заданий · '+section.minutes+' мин</p>'+btn(section.name+' — начать','examStart('+form+','+i+')')+'</div>':'').join('')+'</div>';
+  if(counts.every((count,i)=>count===examSections[i].size)) html+='<div class="v5-exam-full"><div><h3>Полный пробник</h3><p class="note">120 заданий · 90 мин · четыре секции</p></div>'+btn('Все четыре секции · 120 заданий','examStart('+form+',-1)','primary')+'</div>';
   return html;
 }
 function examStart(form,section){
@@ -48,144 +116,233 @@ function examStart(form,section){
   if(state.active){modal('<h2>Сохранённая попытка</h2><p>Сначала заверши текущую попытку. Все ответы уже сохранены.</p>'+btn('Продолжить','examShow()','primary')+btn('Завершить с текущими ответами','examConfirmFinish()'));return}
   const sections=section===-1?[0,1,2,3]:[section];
   if(sections.some(i=>!examSections[i]||!examItems(form,i).length) || section===-1&&examCounts(form).some((n,i)=>n!==examSections[i].size))return;
-  state.active={id:crypto.randomUUID(),form,sections,section:0,pos:0,answers:{},playedAudio:{},draft:'',audioId:null,date:today,title:'Вариант '+(form+1)+' · '+(section===-1?'Все секции':examSections[section].name)};
+  state.active={id:crypto.randomUUID(),bankVersion:examBankVersion,runnerVersion:31,form,sections,section:0,pos:0,answers:{},playedAudio:{},draft:'',audioId:null,date:today,title:'Вариант '+(form+1)+' · '+(section===-1?'Все секции':examSections[section].name)};
   examBeginSection();
 }
 function examBeginSection(){
   const a=examStudioState().active, s=a.sections[a.section];
-  a.pos=0; a.draft=''; a.audioId=null; a.deadline=Date.now()+examSections[s].minutes*60000;
+  a.pos=0; a.draft=''; a.audioId=null; a.sentenceTiles=null; a.clozeDraft=null; a.responseDeadline=null; examSetDeadline(a);
   persist();examShow();
 }
-let examCapture=null, examMicRequest=0, examClock=null, examPlaybackUrl=null, examAdvancing=false;
-function examStopPlayback(){
-  document.querySelector('#examPromptAudio')?.pause();
-  if(examPlaybackUrl){URL.revokeObjectURL(examPlaybackUrl);examPlaybackUrl=null}
-  window.speechSynthesis?.cancel();
-}
-async function examStopRecording(){
-  examMicRequest++;
-  const capture=examCapture;
-  if(!capture)return;
-  if(capture.recorder.state!=='inactive')capture.recorder.stop();
-  await capture.done;
-}
+let examClock=null, examAdvancing=false;
+function examStopPlayback(){releaseMediaPlayback()}
+async function examStopRecording(){return finishMediaCapture()}
 function examAttemptMatches(id,section,pos){const a=examStudioState().active;return a?.id===id&&a.section===section&&a.pos===pos}
 async function examMicrophone(){
-  if(examCapture){await examStopRecording();return}
-  const {id,section,pos}=examStudioState().active;
-  const request=++examMicRequest;
-  let tracks;
-  try{
-    const mic=$('#examMic'),player=$('#examOwnAudio'),message=$('#examMessage');
-    mic.disabled=true; tracks=await navigator.mediaDevices.getUserMedia({audio:true});
-    if(request!==examMicRequest||!examAttemptMatches(id,section,pos)||!mic.isConnected){tracks.getTracks().forEach(t=>t.stop());return}
-    const recorder=new MediaRecorder(tracks),chunks=[];
-    let finish;const done=new Promise(resolve=>finish=resolve);
-    examCapture={recorder,done};recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-    recorder.onstop=async()=>{
-      tracks.getTracks().forEach(t=>t.stop());
-      try{
-        const blob=new Blob(chunks,{type:recorder.mimeType});
-        if(blob.size&&examAttemptMatches(id,section,pos)){
-          const key=crypto.randomUUID();await blobPut(key,blob);
-          if(examAttemptMatches(id,section,pos)){
-            examStudioState().active.audioId=key;persist();examStopPlayback();
-            examPlaybackUrl=URL.createObjectURL(blob);player.src=examPlaybackUrl;player.hidden=false;message.textContent='Запись сохранена.';
-          }
-        }
-      }catch{message.textContent='Запись сохранить не удалось. Попробуй ещё раз.'}
-      finally{examCapture=null;mic.disabled=false;mic.textContent='Записать ещё раз';finish()}
-    };
-    recorder.start();mic.disabled=false;mic.textContent='Остановить запись';message.textContent='Идёт запись.';
-  }catch{tracks?.getTracks().forEach(t=>t.stop());if($('#examMic')){$('#examMic').disabled=false;$('#examMessage').textContent='Микрофон недоступен. Проверь разрешение браузера или введи ответ текстом.'}}
+ const a=examStudioState().active;if(!a)return;
+ if(examResponseSeconds(a)&&(!a.responseDeadline||Date.now()>=a.responseDeadline))return;
+ const {id,section,pos}=a,button=$('#examMic'),player=$('#examOwnAudio'),message=$('#examMessage');
+ const owner=mediaOwner(button,()=>examStudioState().active===a&&examAttemptMatches(id,section,pos));
+ return beginMediaCapture({button,player,message,owner,save:key=>{a.audioId=key}});
 }
+// Runner version is separate from the immutable content bank version.
+function examWritingStage(a){
+  if(!examUsesTiles(a)||a.sections[a.section]!==2)return null;
+  return a.pos<10?{name:'Build a Sentence',minutes:6,end:10}:a.pos===10?{name:'Write an Email',minutes:7,end:11}:{name:'Academic Discussion',minutes:10,end:12};
+}
+function examUsesTiles(a){return a.runnerVersion===30||a.runnerVersion===31}
+// Group ten existing immutable keys into one passage, without changing history IDs.
+function examClozeGroup(a,items){
+  if(a.runnerVersion!==31||a.sections[a.section]!==0)return null;
+  const item=items[a.pos];if(item?.type!=='Complete the Words')return null;
+  const start=a.pos-a.pos%10,group=items.slice(start,start+10);
+  if(group.length!==10||group.some(x=>x.type!==item.type||x.source!==item.source))return null;
+  const masks=[...item.source.matchAll(/\((\d+)\) ([A-Za-z]+)(_+)/g)];
+  if(masks.length!==10||masks.some((m,i)=>Number(m[1])!==i+1||typeof group[i].answer!=='string'||group[i].answer.length!==m[3].length))return null;
+  return {start,end:start+10,source:item.source,masks,items:group};
+}
+function examClozeValues(a,group){
+  const saved=a.clozeDraft?.start===group.start?a.clozeDraft.values:null;
+  return group.items.map((item,i)=>String(saved?.[i]??a.answers?.[examKey(0,group.start+i)]?.text??'').slice(0,item.answer.length));
+}
+function examClozeMarkup(a,group){
+  const values=examClozeValues(a,group);a.clozeDraft={start:group.start,values};
+  let end=0,html='';group.masks.forEach((m,i)=>{html+=esc(group.source.slice(end,m.index))+'<span class="exam-cloze-word"><span>'+esc(m[2])+'</span><input type="text" lang="en" data-exam-gap="'+i+'" aria-label="Пропуск '+(i+1)+', '+m[3].length+' букв, начало '+esc(m[2])+'" size="'+m[3].length+'" maxlength="'+m[3].length+'" style="width:'+Math.max(3,m[3].length+1)+'ch" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" value="'+esc(values[i])+'"></span>';end=m.index+m[0].length});
+  return '<p class="note">Введи только недостающие буквы. Можно оставить отдельные пропуски пустыми.</p><div class="exam-cloze-passage" lang="en">'+html+esc(group.source.slice(end))+'</div><p class="note" role="status">Заполнено: <b id="examClozeCount">'+values.filter(v=>v.trim()).length+'</b> / 10</p>';
+}
+function examResponseSeconds(a){return examUsesTiles(a)&&a.sections.length===4&&a.sections[a.section]===3?(a.pos<7?[8,8,10,10,10,12,12][a.pos]:45):0}
+function examSetDeadline(a,now=Date.now()){
+  const stage=examWritingStage(a);
+  a.deadline=now+(stage?.minutes||examSections[a.sections[a.section]].minutes)*60000;
+}
+function examTileWord(value){return String(value).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,;:]+$/,'')}
+function examSentencePlan(item){
+  const answers=[].concat(item.acceptedAnswers||item.answer||[]).map(x=>String(x).trim().split(/\s+/));
+  const available=item.tokens.map((word,id)=>({word,id}));
+  const anchors={first:null,last:null};
+  if(answers.length&&available.length>=4){
+    for(const [side,index] of [['first',0],['last',-1]]){
+      const word=answers[0].at(index);
+      if(answers.every(a=>examTileWord(a.at(index))===examTileWord(word))){
+        const n=available.findIndex(t=>examTileWord(t.word)===examTileWord(word));
+        if(n>=0){anchors[side]={...available[n],word};available.splice(n,1)}
+      }
+    }
+  }
+  return {...anchors,available};
+}
+function examSentenceState(a,plan){
+  const ids=new Set(plan.available.map(t=>t.id)),old=Array.isArray(a.sentenceTiles)?a.sentenceTiles:[],seen=new Set();
+  return plan.available.map((_,i)=>{const id=old[i];if(!ids.has(id)||seen.has(id))return null;seen.add(id);return id});
+}
+function examSentenceText(plan,slots){
+  if(!slots.some(id=>id!==null))return '';
+  const middle=slots.filter(id=>id!==null).map(id=>plan.available.find(t=>t.id===id).word);
+  return [plan.first?.word,...middle,plan.last?.word].filter(Boolean).join(' ');
+}
+function examSentenceMarkup(item,a){
+  const plan=examSentencePlan(item);a.sentenceTiles=examSentenceState(a,plan);
+  return '<div class="exam-sentence" lang="en"><p class="note">Нажимай на слова, чтобы заполнить пропуски. Нажми на заполненный пропуск, чтобы вернуть слово.</p><div class="exam-sentence-target" aria-label="Собираемое предложение">'+(plan.first?'<span class="exam-fixed-word">'+esc(plan.first.word)+'</span>':'')+plan.available.map((_,i)=>'<button type="button" class="btn exam-slot" data-exam-slot="'+i+'" aria-label="Пропуск '+(i+1)+'">…</button>').join('')+(plan.last?'<span class="exam-fixed-word">'+esc(plan.last.word)+'</span>':'')+'</div><div class="exam-word-bank" aria-label="Доступные слова">'+plan.available.map(t=>'<button type="button" class="btn" data-exam-token="'+t.id+'">'+esc(t.word)+'</button>').join('')+'</div><div class="row"><button type="button" class="btn" id="examClearWords">Очистить</button><span id="examTileCount" class="note" role="status"></span></div><input id="examAnswer" type="hidden" value="'+esc(a.draft||'')+'"></div>';
+}
+function examWordCount(text){return (String(text).match(/[\p{L}\p{N}]+(?:[’'‑-][\p{L}\p{N}]+)*/gu)||[]).length}
+function examSectionSummary(a,s){
+  const items=examAttemptItems(a,s),results=items.map((_,i)=>a.answers?.[examKey(s,i)]);
+  return {total:items.length,answered:results.filter(Boolean).length,closed:items.filter(i=>i.answer!=null).length,right:results.filter(r=>r?.correct===true).length,openAnswered:results.filter(r=>r&&r.correct===null).length,reviewed:results.filter(r=>r?.correct===null&&r.aiReview).length};
+}
+function examSummaryMarkup(a){return '<div class="exam-result-grid">'+a.sections.map(s=>{const x=examSectionSummary(a,s);return '<div class="exam-result-card"><h3>'+esc(examSections[s].name)+'</h3><b>'+x.answered+' / '+x.total+'</b><small>Сохранено ответов</small>'+(x.closed?'<p>По ключам: '+x.right+' / '+x.closed+'</p>':'')+(x.openAnswered?'<p>Открытых: '+x.openAnswered+' · AI-разборов: '+x.reviewed+'</p>':'')+'<p>Пропущено: '+(x.total-x.answered)+'</p></div>'}).join('')+'</div>'}
 function examInput(item,a){
+  if(item.tokens&&examUsesTiles(a))return examSentenceMarkup(item,a);
   if(item.tokens) return '<div class="exam-word-bank">'+item.tokens.map((word,i)=>'<button type="button" class="btn" data-exam-token="'+i+'">'+esc(word)+'</button>').join(' ')+' <button type="button" class="btn" id="examClearWords">Очистить</button></div><label>Составь предложение, используя слова выше, или введи его вручную.<textarea id="examAnswer" lang="en">'+esc(a.draft)+'</textarea></label>';
   if(item.options) return '<fieldset><legend>Выбери ответ</legend>'+item.options.map((value,i)=>'<label><input name="examAnswer" type="radio" value="'+i+'" '+(a.draft===value?'checked':'')+'> '+esc(value)+'</label>').join('')+'</fieldset>';
-  return '<label>'+ (a.sections[a.section]===3?'Расшифровка по желанию':'Твой ответ')+'<textarea id="examAnswer" lang="en">'+esc(a.draft)+'</textarea></label>';
+  return '<label>'+ (a.sections[a.section]===3?'Расшифровка по желанию':'Твой ответ')+'<textarea id="examAnswer" lang="en" '+(a.sections[a.section]===2?'spellcheck="false" autocorrect="off" autocomplete="off"':'')+'>'+esc(a.draft)+'</textarea></label>'+(a.sections[a.section]===2?'<p class="exam-word-count" role="status">Слов: <b id="examWordCount">'+examWordCount(a.draft)+'</b></p>':'');
 }
 function examShow(){
   const a=examStudioState().active;if(!a)return;
   clearInterval(examClock);examStopPlayback();
-  const s=a.sections[a.section],items=examItems(a.form,s),item=items[a.pos];
+  const s=a.sections[a.section];let items;try{items=examAttemptItems(a,s)}catch(error){if(error.code!=='EXAM_BANK_UNAVAILABLE')throw error;examUnavailableActive();return}const item=items[a.pos];
   if(Date.now()>=a.deadline){examAdvance(true);return}
-  const listening=s===1||s===3, full=a.sections.length===4;
+  const listening=s===1||s===3, full=a.sections.length===4, stage=examWritingStage(a),cloze=examClozeGroup(a,items);
   a.playedAudio??={};
-  const heard=!!a.playedAudio[item.audio];
-  const audio=item.audio?(full?'<audio id="examPromptAudio" preload="none" src="'+esc(item.audio)+'" hidden></audio><button class="btn" id="examPlayOnce" '+(heard?'disabled':'')+'>'+(heard?'Запись уже звучала':'Прослушать один раз')+'</button><p class="note" id="examAudioStatus"></p>':'<audio id="examPromptAudio" controls preload="metadata" src="'+esc(item.audio)+'"></audio>'):listening?btn('Прослушать','examSpeak()'):'';
-  const oral=s===3?'<button class="btn" id="examMic" onclick="examMicrophone()">Записать голос</button><audio id="examOwnAudio" controls hidden></audio>':'';
-  modal('<div class="row"><span class="eyebrow">'+esc(a.title)+'</span><b id="examClock" class="mono"></b></div><h2>'+esc(item.type)+'</h2><div>'+examSections[s].name+' · '+(a.pos+1)+' / '+items.length+'</div>'+
-    (listening?audio:'<blockquote lang="en" style="white-space:pre-line">'+esc(item.source||'')+'</blockquote>')+
-    '<h3 lang="en">'+esc(item.ask)+'</h3>'+oral+examInput(item,a)+'<p role="status" id="examMessage"></p>'+
-    btn('Сохранить и продолжить','examAdvance(false)','primary')+btn('Завершить попытку досрочно','examConfirmFinish()'));
-  const owner=()=>examAttemptMatches(a.id,a.section,a.pos);
+  const heard=!!a.playedAudio[item.audio],responseSeconds=examResponseSeconds(a);
+  // Reopening an already played prompt cannot replay it. Resume the response window,
+  // or start it if the previous view was closed during the prompt itself.
+  if(responseSeconds&&heard&&!a.responseDeadline){a.responseDeadline=Date.now()+responseSeconds*1000;persist()}
+  if(responseSeconds&&a.responseDeadline&&Date.now()>=a.responseDeadline){examAdvance(false,true,true);return}
+  const audio=item.audio?(full?'<audio id="examPromptAudio" preload="none" src="'+esc(item.audio)+'" hidden></audio><button class="btn" id="examPlayOnce" '+(heard?'disabled':'')+'>'+(heard?'Запись уже звучала':'Прослушать один раз')+'</button><p class="note" id="examAudioStatus"></p>':'<audio id="examPromptAudio" controls preload="metadata" src="'+esc(item.audio)+'"></audio><p class="note" id="examAudioStatus" role="status"></p>'):listening?btn('Прослушать','examSpeak()'):'';
+  const oral=s===3?(responseSeconds?'<p class="exam-response-timer">Время ответа: <b id="examResponseClock" class="mono">'+(a.responseDeadline?'':'после записи')+'</b> · до '+responseSeconds+' сек. Нажми запись после окончания вопроса.</p>':'')+'<button class="btn" id="examMic" onclick="examMicrophone()" '+(responseSeconds&&!a.responseDeadline?'disabled':'')+'>Записать голос</button><audio id="examOwnAudio" controls hidden></audio>':'';
+  modal('<div class="row"><span class="eyebrow">'+esc(a.title)+'</span><b id="examClock" class="mono"></b></div><h2>'+esc(item.type)+'</h2><div>'+examSections[s].name+' · '+(cloze?(cloze.start+1)+'–'+cloze.end:a.pos+1)+' / '+items.length+(stage?' · '+stage.minutes+' мин на блок':'')+'</div><progress class="exam-progress" value="'+(cloze?cloze.end:a.pos+1)+'" max="'+items.length+'" aria-label="Позиция в секции"></progress>'+
+    (cloze?'':listening?audio:'<blockquote lang="en" style="white-space:pre-line">'+esc(item.source||'')+'</blockquote>')+
+    '<h3 lang="en">'+esc(cloze?'Complete the missing letters in the text.':item.ask)+'</h3>'+oral+(cloze?examClozeMarkup(a,cloze):examInput(item,a))+'<p role="status" id="examMessage"></p>'+
+    '<div class="exam-navigation">'+(examUsesTiles(a)&&s===0&&!full&&a.pos>0?btn('Назад','examNavigateReading(-1)'):'')+btn('Сохранить и продолжить','examAdvance(false)','primary')+(examUsesTiles(a)?btn('Пропустить','examAdvance(false,true)'):'')+btn('Завершить попытку досрочно','examConfirmFinish()')+'</div>');
+  const [ownerId,ownerSection,ownerPos]=[a.id,a.section,a.pos];
+  const owner=mediaOwner($('#examClock'),()=>examStudioState().active===a&&examAttemptMatches(ownerId,ownerSection,ownerPos));
   const playOnce=$('#examPlayOnce');
   if(playOnce&&!heard){
     const player=$('#examPromptAudio'),status=$('#examAudioStatus');
     playOnce.onclick=async()=>{if(!owner()||Date.now()>=a.deadline||a.playedAudio[item.audio])return;playOnce.disabled=true;try{await player.play();if(!owner()){player.pause();return}a.playedAudio[item.audio]=true;persist();playOnce.textContent='Запись уже звучала';status.textContent='Воспроизведение';}catch{playOnce.disabled=false;status.textContent='Не удалось загрузить запись. Попробуй ещё раз.'}};
-    player.onended=()=>{if(owner())status.textContent='Запись завершена.'};
+    player.onended=()=>{if(!owner())return;status.textContent='Запись завершена.';if(responseSeconds&&!a.responseDeadline){a.responseDeadline=Date.now()+responseSeconds*1000;persist();const mic=$('#examMic');if(mic)mic.disabled=false;tick()}};
   }
-  if(a.audioId){const player=$('#examOwnAudio');blobGet(a.audioId).then(blob=>{if(blob&&player?.isConnected){examPlaybackUrl=URL.createObjectURL(blob);player.src=examPlaybackUrl;player.hidden=false}}).catch(()=>{})}
+  const promptPlayer=$('#examPromptAudio');
+  if(promptPlayer&&!full){
+    const status=$('#examAudioStatus');
+    const onMissing=()=>{if(owner()&&status)status.textContent='Запись недоступна. Проверь комплект аудио для этой версии задания.'};
+    promptPlayer.addEventListener('error',onMissing);if(promptPlayer.error)onMissing();
+  }
+  if(a.audioId)restoreRecordedAudio($('#examOwnAudio'),a.audioId);
   $('#box').oninput=e=>{
     if(!owner()||Date.now()>=a.deadline)return;
-    if(e.target.id==='examAnswer') a.draft=e.target.value;
+    if(cloze&&e.target.hasAttribute('data-exam-gap')){const i=Number(e.target.dataset.examGap);if(!Number.isInteger(i)||i<0||i>=10)return;a.clozeDraft.values[i]=e.target.value.slice(0,cloze.items[i].answer.length);$('#examClozeCount').textContent=a.clozeDraft.values.filter(v=>v.trim()).length;}
+    else if(e.target.id==='examAnswer'){a.draft=e.target.value;const counter=$('#examWordCount');if(counter)counter.textContent=examWordCount(a.draft);}
     else if(e.target.name==='examAnswer') a.draft=item.options[Number(e.target.value)];
     else return;
     persist();
   };
-  if(item.tokens){
+  if(item.tokens&&examUsesTiles(a)){
+    const plan=examSentencePlan(item),slots=a.sentenceTiles,slotButtons=[...document.querySelectorAll('[data-exam-slot]')],tokenButtons=[...document.querySelectorAll('[data-exam-token]')];
+    const refresh=()=>{
+      slotButtons.forEach((b,i)=>{const t=plan.available.find(t=>t.id===slots[i]);b.textContent=t?.word||'…';b.classList.toggle('filled',!!t);b.setAttribute('aria-label','Пропуск '+(i+1)+(t?': '+t.word+', убрать слово':', пустой'))});
+      tokenButtons.forEach(b=>b.disabled=slots.includes(Number(b.dataset.examToken)));
+      a.draft=examSentenceText(plan,slots);$('#examAnswer').value=a.draft;$('#examTileCount').textContent=slots.filter(id=>id!==null).length+' / '+slots.length;
+    };
+    const edit=fn=>{if(!owner()||Date.now()>=a.deadline)return;fn();refresh();persist()};
+    tokenButtons.forEach(b=>b.onclick=()=>edit(()=>{const id=Number(b.dataset.examToken),n=slots.indexOf(null);if(n>=0&&!slots.includes(id))slots[n]=id}));
+    slotButtons.forEach((b,i)=>b.onclick=()=>edit(()=>{slots[i]=null}));
+    $('#examClearWords').onclick=()=>edit(()=>slots.fill(null));refresh();
+  }else if(item.tokens){
     const input=$('#examAnswer'), tokens=[...document.querySelectorAll('[data-exam-token]')];
     const refresh=()=>{const used=input.value.trim().split(/\s+/).filter(Boolean);tokens.forEach(b=>{const word=item.tokens[Number(b.dataset.examToken)],n=used.indexOf(word);b.disabled=n>=0;if(n>=0)used.splice(n,1)})};
     tokens.forEach(b=>b.addEventListener('click',()=>{if(!owner()||Date.now()>=a.deadline)return;input.value=(input.value.trim()+' '+item.tokens[Number(b.dataset.examToken)]).trim();input.dispatchEvent(new Event('input',{bubbles:true}));refresh()}));
     $('#examClearWords').addEventListener('click',()=>{if(!owner()||Date.now()>=a.deadline)return;input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));refresh()});
     input.addEventListener('input',refresh);refresh();
   }
-  function tick(){const clockEl=$('#examClock');if(!clockEl?.isConnected||!$('#modal').open){clearInterval(examClock);return}const t=Math.max(0,Math.ceil((a.deadline-Date.now())/1000));clockEl.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t===0){clearInterval(examClock);examAdvance(true)}}
+  function tick(){const clockEl=$('#examClock');if(!owner()||!clockEl?.isConnected||!$('#modal').open){clearInterval(examClock);return}const t=Math.max(0,Math.ceil((a.deadline-Date.now())/1000));clockEl.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t===0){clearInterval(examClock);examAdvance(true);return}const response=$('#examResponseClock');if(response&&a.responseDeadline){const rt=Math.max(0,Math.ceil((a.responseDeadline-Date.now())/1000));response.textContent=String(rt)+' сек';if(rt===0){clearInterval(examClock);examAdvance(false,true,true)}}}
   examClock=setInterval(tick,250);tick();
 }
-function examSpeak(){const a=examStudioState().active,item=examItems(a.form,a.sections[a.section])[a.pos];if(!window.speechSynthesis){$('#examMessage').textContent='Синтез речи недоступен в этом браузере.';return}const voice=new SpeechSynthesisUtterance(item.source);voice.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(voice)}
+function examSpeak(){const a=examStudioState().active,item=examAttemptItems(a,a.sections[a.section])[a.pos];if(!window.speechSynthesis){$('#examMessage').textContent='Синтез речи недоступен в этом браузере.';return}const voice=new SpeechSynthesisUtterance(item.source);voice.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(voice)}
 function examKey(section,pos){return section+'-'+pos}
 function examSaveDraft(a){
-  const item=examItems(a.form,a.sections[a.section])[a.pos];
+  const items=examAttemptItems(a,a.sections[a.section]),item=items[a.pos];
+  const cloze=a.runnerVersion===31?examClozeGroup(a,items):null;
+  if(cloze){const values=examClozeValues(a,cloze);values.forEach((value,i)=>{const key=examKey(0,cloze.start+i),text=value.trim();if(!text){delete a.answers[key];return}a.answers[key]={text,audioId:null,correct:text.toLowerCase()===cloze.items[i].answer.toLowerCase()}});return}
   if(a.draft.trim()||a.audioId){
     const clean=v=>String(v).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,]+$/,'').trim().replace(/\s+/g,' ');
-    const keys=item.answer==null?[]:[].concat(item.answer);
-    a.answers[examKey(a.sections[a.section],a.pos)]={text:a.draft,audioId:a.audioId,correct:keys.length?keys.some(k=>clean(k)===clean(a.draft)):null};
-  }
+    const keys=item.answer==null?[]:[].concat(item.acceptedAnswers||item.answer);
+    a.answers[examKey(a.sections[a.section],a.pos)]={text:a.draft,audioId:a.audioId,correct:keys.length?keys.some(k=>item.options?String(k)===a.draft:clean(k)===clean(a.draft)):null};
+  }else if(a.runnerVersion===31&&a.sections[a.section]===0)delete a.answers[examKey(0,a.pos)];
 }
-async function examAdvance(expired){
-  if(examAdvancing)return;examAdvancing=true;
+async function examAdvance(expired,skip=false,responseExpired=false){
+  if(examAdvancing)return;const a=examStudioState().active;if(!a)return;
+  const [id,section,pos]=[a.id,a.section,a.pos],token=sessionToken,originalDb=db;examAdvancing=true;
   try{
-    await examStopRecording();const a=examStudioState().active;if(!a)return;
+    const recorded=await examStopRecording();if(db!==originalDb||sessionToken!==token||(!recorded&&!expired&&!responseExpired&&Date.now()<a.deadline)||examStudioState().active!==a||!examAttemptMatches(id,section,pos))return;
     expired=expired||Date.now()>=a.deadline;
-    if(!expired&&!a.draft.trim()&&!a.audioId){if($('#examMessage'))$('#examMessage').textContent='Выбери, введи или запиши ответ.';return}
-    examSaveDraft(a);a.draft='';a.audioId=null;
-    if(expired||++a.pos>=examItems(a.form,a.sections[a.section]).length){
+    const cloze=examClozeGroup(a,examAttemptItems(a,a.sections[a.section]));
+    if(!expired&&!skip&&!(cloze?examClozeValues(a,cloze).some(v=>v.trim()):a.draft.trim()||a.audioId)){if($('#examMessage'))$('#examMessage').textContent='Выбери, введи или запиши ответ.';return}
+    const stage=examWritingStage(a);
+    if(!expired&&!skip&&examUsesTiles(a)&&a.sentenceTiles?.some(id=>id===null)){if($('#examMessage'))$('#examMessage').textContent='Заполни все пропуски или пропусти задание.';return}
+    examSaveDraft(a);a.draft='';a.audioId=null;a.sentenceTiles=null;a.clozeDraft=null;a.responseDeadline=null;if(cloze)a.pos=cloze.end-1;
+    if(stage){
+      a.pos=expired?stage.end:a.pos+1;
+      if(a.pos<12){if(a.pos===stage.end)examSetDeadline(a);persist();examShow();return}
+    }
+    if(stage? a.pos>=12 : expired||++a.pos>=examAttemptItems(a,a.sections[a.section]).length){
       if(++a.section>=a.sections.length){examFinish();return}
       examBeginSection();
-    }else{persist();examShow()}
+    }else{if(examUsesTiles(a)&&a.sections.length===1&&a.sections[a.section]===0)a.draft=a.answers[examKey(0,a.pos)]?.text||'';persist();examShow()}
   }finally{examAdvancing=false}
 }
+function examNavigateReading(delta){
+  const a=examStudioState().active;
+  if(!a||examAdvancing||!examUsesTiles(a)||a.sections.length!==1||a.sections[a.section]!==0||Date.now()>=a.deadline)return;
+  const items=examAttemptItems(a,0),group=examClozeGroup(a,items);let next=(group?(delta<0?group.start:group.end-1):a.pos)+delta;if(next<0||next>=items.length)return;
+  const target=examClozeGroup({...a,pos:next},items);if(target)next=target.start;
+  examSaveDraft(a);a.clozeDraft=null;a.pos=next;a.draft=a.answers[examKey(0,next)]?.text||'';a.audioId=null;persist();examShow();
+}
 async function examConfirmFinish(){
-  await examStopRecording();clearInterval(examClock);examStopPlayback();
+  const a=examStudioState().active;if(!a)return;const [id,section,pos]=[a.id,a.section,a.pos],token=sessionToken,originalDb=db;
+  if(!await examStopRecording())return;if(db!==originalDb||sessionToken!==token||examStudioState().active!==a||!examAttemptMatches(id,section,pos))return;clearInterval(examClock);examStopPlayback();
   modal('<h2>Завершить попытку?</h2><p>В истории останутся ответы, которые ты уже дала или записала. Остальные вопросы будут отмечены как пропущенные.</p>'+btn('Вернуться','examShow()')+btn('Завершить и показать разбор','examEndEarly()','primary'));
 }
-function examEndEarly(){const a=examStudioState().active;if(!a)return;examSaveDraft(a);examFinish()}
-function examFinish(){
-  clearInterval(examClock);examStopPlayback();const state=examStudioState();
-  state.history.push(state.active);state.active=null;persist();render();examReview(state.history.length-1);
+function examEndEarly(){const a=examStudioState().active;if(!a)return;try{examSaveDraft(a)}catch(error){if(error.code!=='EXAM_BANK_UNAVAILABLE')throw error;examUnavailableActive();return}examFinish('interrupted')}
+function examUnavailableActive(){
+ clearInterval(examClock);examStopPlayback();
+ modal('<h2>Версия задания недоступна</h2><p>Ответы и текущий черновик сохранены. Продолжение по другому ключу могло бы исказить результат.</p>'+btn('Оставить попытку сохранённой','closeModal()')+btn('Перенести в историю без перепроверки','examArchiveUnavailable()','primary'));
+}
+function examArchiveUnavailable(){const a=examStudioState().active;if(!a)return;a.incompleteVersion=true;examFinish('unavailable')}
+function examUnavailableReview(a,i){
+ const answers=Object.entries(a.answers||{}).map(([key,result])=>{
+  const [section,pos]=key.split('-').map(Number);
+  return '<p>'+esc(examSections[section]?.name||'Задание')+' '+(Number.isInteger(pos)?pos+1:'')+': '+esc(result.text||'')+(result.audioId&&Number.isInteger(section)&&Number.isInteger(pos)?btn('Моя запись','examReviewAudio(this,'+i+','+section+','+pos+')'):'')+'</p>';
+ }).join('');
+ modal('<h2>'+esc(a.title)+'</h2><p>Точная версия части заданий недоступна. Показываем сохранённые ответы без повторной оценки.</p>'+answers+(a.draft?'<p>Последний черновик: '+esc(a.draft)+'</p>':'')+(a.audioId?btn('Запись из последнего черновика','examReviewDraftAudio(this,'+i+')'):'')+btn('Закрыть','closeModal()'));
+}
+async function examReviewDraftAudio(button,i){const id=examStudioState().history[i]?.audioId;if(!id)return;const owner=mediaOwner(button);button.disabled=true;try{const blob=await blobGet(id);if(!owner())return;if(!blob){button.textContent='Запись недоступна';return}releaseMediaPlayback();let player=button.nextElementSibling;if(player?.tagName!=='AUDIO'){player=document.createElement('audio');player.controls=true;button.after(player)}setRecordedAudio(player,blob)}catch{if(owner())button.textContent='Запись недоступна'}finally{if(owner())button.disabled=false}}
+function examFinish(reason='completed'){
+  clearInterval(examClock);examStopPlayback();const state=examStudioState();if(!state.active)return;
+  state.active.finishReason=reason;state.active.finishedAt=new Date().toISOString();state.history.push(state.active);state.active=null;persist();render();examReview(state.history.length-1);
 }
 function examReview(i){
   const a=examStudioState().history[i];if(!a)return;
-  const results=Object.values(a.answers),right=results.filter(x=>x.correct===true).length,closed=a.sections.reduce((sum,s)=>sum+examItems(a.form,s).filter(x=>x.answer!=null).length,0),total=a.sections.reduce((sum,s)=>sum+examItems(a.form,s).length,0);
+  try{if(a.incompleteVersion){examUnavailableReview(a,i);return}for(const section of a.sections)examAttemptItems(a,section)}catch(error){if(error.code!=='EXAM_BANK_UNAVAILABLE')throw error;examUnavailableReview(a,i);return}
+  const results=Object.values(a.answers),right=results.filter(x=>x.correct===true).length,closed=a.sections.reduce((sum,s)=>sum+examAttemptItems(a,s).filter(x=>x.answer!=null).length,0),total=a.sections.reduce((sum,s)=>sum+examAttemptItems(a,s).length,0);
   const answeredClosed=results.filter(x=>x.correct!=null).length;
   modal('<h2>'+esc(a.title)+'</h2><p>Ответов сохранено: '+results.length+' из '+total+'. Пропущено: '+(total-results.length)+'. Задания с ключом: '+right+' из '+closed+' верно; отвечено '+answeredClosed+'. Это тренировочный результат, не балл ETS.</p><p class="note">В Build a Sentence проверка сопоставляет ответ с образцом; возможны другие грамматически допустимые варианты. Для открытых ответов используй критерии самопроверки.</p>'+
-  a.sections.map(s=>'<h3>'+examSections[s].name+'</h3>'+examItems(a.form,s).map((item,j)=>{
+  a.sections.map(s=>'<h3>'+examSections[s].name+'</h3>'+(s===3&&typeof selfReviewMarkup==='function'&&Object.keys(a.answers||{}).some(k=>k.startsWith('3-'))?'<div class="row"><button class="btn" type="button" onclick="runExamSpeakingReviews(this,'+i+')">Проверить все неоценённые ответы Speaking</button><span class="note" role="status" data-speaking-review-status></span></div>':'')+examAttemptItems(a,s).map((item,j)=>{
     const result=a.answers[examKey(s,j)];
     return '<details><summary>'+ (j+1)+'. '+esc(item.type)+' · '+(!result?'Пропуск':result.correct===true?'Верно':result.correct===false?'Исправить':'Самопроверка')+'</summary><blockquote lang="en" style="white-space:pre-line">'+esc(item.source||'')+'</blockquote><p>'+esc(item.ask)+'</p>'+
     (result?.text?'<p>Твой ответ: '+esc(result.text)+'</p>':'')+(result?.audioId?btn('Моя запись','examReviewAudio(this,'+i+','+s+','+j+')'):'')+
-    (item.answer!=null?'<p>Ответ: '+esc([].concat(item.answer).join(' / '))+'</p>':'')+'<p>'+esc(String(item.why||'').replace(/([.!?])\s*([.!?])+$/,'$1'))+'</p></details>';
+    (item.answer!=null?'<p>Ответ: '+esc([].concat(item.answer).join(' / '))+'</p>':'')+(item.sampleAnswer?'<p><b>Пример ответа (один из возможных)</b></p><blockquote lang="en">'+esc(item.sampleAnswer)+'</blockquote>':'')+'<p>'+esc(String(item.why||'').replace(/([.!?])\s*([.!?])+$/,'$1'))+'</p>'+(s===3&&result&&typeof selfReviewMarkup==='function'?selfReviewMarkup('exam',i,examKey(s,j),{...item,skill:0},result):'')+'</details>';
   }).join('')).join(''));
 }
-async function examReviewAudio(button,i,s,j){const id=examStudioState().history[i]?.answers[examKey(s,j)]?.audioId;if(!id)return;const blob=await blobGet(id);if(!button.isConnected)return;if(!blob){button.textContent='Запись недоступна';return}examStopPlayback();const player=document.createElement('audio');player.controls=true;examPlaybackUrl=URL.createObjectURL(blob);player.src=examPlaybackUrl;button.after(player);button.disabled=true}
-$('#modal').addEventListener('close',()=>{clearInterval(examClock);examStopPlayback();examStopRecording();$('#box').oninput=null});
+async function examReviewAudio(button,i,s,j){const id=examStudioState().history[i]?.answers[examKey(s,j)]?.audioId;if(!id)return;const owner=mediaOwner(button);button.disabled=true;try{const blob=await blobGet(id);if(!owner())return;if(!blob){button.textContent='Запись недоступна';return}releaseMediaPlayback();let player=button.nextElementSibling;if(player?.tagName!=='AUDIO'){player=document.createElement('audio');player.controls=true;button.after(player)}setRecordedAudio(player,blob)}catch{if(owner())button.textContent='Запись недоступна'}finally{if(owner())button.disabled=false}}
+$('#modal').addEventListener('close',()=>{if($('#modal').open)return;clearInterval(examClock);examStopPlayback();cancelMediaCapture();$('#box').oninput=null});

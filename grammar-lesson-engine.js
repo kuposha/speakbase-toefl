@@ -40,12 +40,12 @@
   }
   function save(){persist()}
   // Single progress store for library lessons: library, daily-lesson and review answers all land in courseState().grammarLessons.
-  function record(id,itemId,value,ok,source,prompt){
+  function record(id,itemId,value,ok,source,prompt,historyIndex,attemptId){
     const config=lessons.get(id)||window.grammarPilotLessons?.[id];if(!config)return false;
     const item=config.items.find(x=>x.id===itemId);if(!item||(prompt!==undefined&&prompt!==item.prompt)||!String(value??'').trim()||(item.open?ok!==null:typeof ok!=='boolean'))return false;
     const state=lessons.has(id)?getState(id):window.grammarPilotState?.(id);if(!state)return false;
     state.answers=state.answers||{};
-    state.answers[itemId]={value:String(value??''),ok,open:Boolean(item.open),checkedAt:Date.now(),source:source||'library'};
+    state.answers[itemId]={...(attemptId?{attemptId,historyIndex}:{}),value:String(value??''),ok,open:Boolean(item.open),checkedAt:Date.now(),source:source||'library'};
     save();return true;
   }
   function htmlFromMarkdown(markdown){
@@ -95,8 +95,10 @@
     const ok=open?null:(item.options ? accepted.includes(value) : accepted.some(answer=>normalize(answer)===normalize(value)));
     state.answers[item.id]={value,ok,open,checkedAt:Date.now(),source:'library'};
     window.recordGrammarReview?.(config,item,{ok,open});
+    if(open)window.saveGrammarAttempt(config,item,state.answers[item.id]);
     delete state.drafts[item.id];
     save();render();
+    if(open)window.startSavedGrammarReview(state.answers[item.id].historyIndex);
   }
   function next(id){
     const config=lessons.get(id),state=getState(id);
@@ -126,7 +128,7 @@
     const provisional=independentCorrect>=(thresholds.independent??independentItems.length)&&exitCorrect>=(thresholds.exit??exitItems.length)&&corePassed;
     const openItems=config.items.filter(item=>item.open);
     const openAnswered=openItems.filter(item=>state.answers[item.id]);
-    const openHtml=openAnswered.length?'<p>Открытые ответы сохранены: '+openAnswered.length+'/'+openItems.length+'. Они требуют отдельной проверки по рубрике; эта версия урока не выдаёт их за AI-оценку.</p>':'<p>Открытые ответы не отправлены. Для полного подтверждения навыка выполни письменное задание и проверь его по рубрике.</p>';
+    const openHtml=openAnswered.length?'<p>Открытые ответы сохранены: '+openAnswered.length+'/'+openItems.length+'. Разбор каждой попытки доступен в истории ответов.</p>':'<p>Открытые ответы не отправлены. Для полного подтверждения навыка выполни письменное задание и проверь его по рубрике.</p>';
     return '<div class="a105-shell"><div class="row"><button class="btn" onclick="grammarLessonEngineTheory('+quote(config.id)+')">↶ Открыть теорию</button><span class="chip">'+escValue(config.id)+' · результат</span></div><section class="panel a105-results"><div class="eyebrow">Lesson review · '+escValue(config.id)+'</div><h2>Практика завершена</h2><div class="a105-score"><b>'+correct.length+'/'+closed.length+'</b><span>закрытых заданий верно</span></div><div class="a105-result-grid"><div><b>'+independentCorrect+'/'+independentItems.length+'</b><span>самостоятельная практика</span></div><div><b>'+exitCorrect+'/'+exitItems.length+'</b><span>выходная проверка</span></div></div><p>'+(provisional?'Критерии закрытой практики выполнены предварительно.':'Пока рано считать тему освоенной: повтори объяснение и разберись с ошибками.')+'</p>'+openHtml+'<p>'+(wrong.length?'Нужно повторить задания: '+wrong.map(item=>item.id).join(', ')+'.':'В закрытой практике ошибок нет.')+'</p><ul><li>Для предварительного успеха нужно не менее '+(thresholds.independent??independentItems.length)+'/'+independentItems.length+' в самостоятельной практике и '+(thresholds.exit??exitItems.length)+'/'+exitItems.length+' в выходной проверке.</li><li>Ключевые задания: '+((thresholds.criticalIds||[]).join(', ')||'не заданы')+' должны быть выполнены правильно.</li><li>Окончательное освоение требует отсроченного повторения и применения навыка в новом контексте.</li></ul><div class="actions"><button class="primary" onclick="grammarLessonEngineRestart('+quote(config.id)+')">Пройти практику заново</button><button class="btn" onclick="grammarLessonEngineBack('+quote(config.id)+')">Вернуться в каталог</button></div></section></div>';
   }
   function practiceHtml(config,state){
@@ -135,17 +137,17 @@
     const saved=state.answers[item.id],draftValue=state.drafts[item.id]||'';
     const control=item.options
       ? '<select id="gleAnswer-'+escValue(config.id)+'" onchange="grammarLessonEngineDraft('+quote(config.id)+','+quote(item.id)+',this.value)" required><option value="">Выбери ответ</option>'+item.options.map(value=>'<option value="'+escValue(value)+'"'+((saved?.value===value||draftValue===value)?' selected':'')+'>'+escValue(value)+'</option>').join('')+'</select>'
-      : '<textarea id="gleAnswer-'+escValue(config.id)+'" rows="'+(item.open?6:3)+'" oninput="grammarLessonEngineDraft('+quote(config.id)+','+quote(item.id)+',this.value)" placeholder="'+(item.open?'Напиши свой ответ...':'Введи ответ...')+'">'+escValue(saved?.value||draftValue)+'</textarea>';
+      : '<textarea id="gleAnswer-'+escValue(config.id)+'" rows="'+(item.open?6:3)+'" oninput="grammarLessonEngineDraft('+quote(config.id)+','+quote(item.id)+',this.value);if(typeof updateLessonWordCount===&quot;function&quot;)updateLessonWordCount(this.value)" placeholder="'+(item.open?'Напиши свой ответ...':'Введи ответ...')+'">'+escValue(saved?.value||draftValue)+'</textarea>';
     let feedback='';
     if(saved){
       if(saved.open){
-        feedback='<div class="a105-feedback"><b>Ответ сохранён — автоматическая оценка открытого текста пока не подключена.</b><p>Проверь работу по критериям ниже. Система не оценивает свободный текст простым сравнением с одним образцом.</p><ul>'+item.rubric.map(value=>'<li>'+escValue(value)+'</li>').join('')+'</ul></div>';
+        feedback=window.grammarAnswerFeedback(config.id,item,saved);
       }else{
         feedback='<div class="a105-feedback '+(saved.ok?'is-correct':'is-wrong')+'"><b>'+(saved.ok?'Верно':'Нужно повторить')+'</b><p>'+escValue(item.why)+'</p>'+(saved.ok?'':'<p>'+escValue(item.distractorRationales?.[saved.value]||item.distractorWhy||'')+'</p><p><b>Один из правильных ответов:</b> '+escValue(item.answer)+'</p>')+'</div>';
       }
     }
     const progress=Math.round((state.pos/config.items.length)*100);
-    return '<div class="a105-shell"><div class="row"><button class="btn" onclick="grammarLessonEngineTheory('+quote(config.id)+')">↶ Вернуться к полному конспекту</button><span class="chip">'+escValue(config.id)+'</span></div><div class="a105-hero"><div class="eyebrow">'+escValue(item.group)+'</div><h2>'+escValue(item.id)+' · Практика</h2><p>Задание '+(state.pos+1)+' из '+config.items.length+'. Ответы и черновики сохраняются в текущем профиле.</p><div class="track"><i style="width:'+progress+'%"></i></div></div><section class="panel a105-question"><h3>'+escValue(item.prompt)+'</h3>'+(saved?'':control)+feedback+(saved?'<button class="primary" onclick="grammarLessonEngineNext('+quote(config.id)+')">Следующее задание</button>':'<button class="primary" onclick="grammarLessonEngineSubmit('+quote(config.id)+')">Проверить ответ</button>')+'</section><p class="note">Можно вернуться к конспекту и снова открыть это задание: позиция и сохранённые ответы останутся на месте.</p></div>';
+    return '<div class="a105-shell"><div class="row"><button class="btn" onclick="grammarLessonEngineTheory('+quote(config.id)+')">↶ Вернуться к полному конспекту</button><span class="chip">'+escValue(config.id)+'</span></div><div class="a105-hero"><div class="eyebrow">'+escValue(item.group)+'</div><h2>'+escValue(item.id)+' · Практика</h2><p>Задание '+(state.pos+1)+' из '+config.items.length+'. Ответы и черновики сохраняются в текущем профиле.</p><div class="track"><i style="width:'+progress+'%"></i></div></div><section class="panel a105-question"><h3>'+escValue(item.prompt)+'</h3>'+(!saved&&typeof lessonHintMarkup==='function'?lessonHintMarkup({ask:item.prompt,grammarId:config.id,grammarItemId:item.id,choices:item.options,exact:!item.open,instructionRu:config.id==='A2-01'&&typeof pastSimpleInstruction==='function'?pastSimpleInstruction(item.id):undefined}):'')+(saved?'':control+(!item.options&&typeof lessonWordMarkup==='function'?lessonWordMarkup(draftValue,item.open?lessonWordTarget({ask:item.prompt},{grammarId:config.id}):0):''))+feedback+(saved?'<button class="primary" onclick="grammarLessonEngineNext('+quote(config.id)+')">Следующее задание</button>':'<button class="primary" onclick="grammarLessonEngineSubmit('+quote(config.id)+')">Проверить ответ</button>')+'</section><p class="note">Можно вернуться к конспекту и снова открыть это задание: позиция и сохранённые ответы останутся на месте.</p></div>';
   }
   function view(id){
     const config=lessons.get(id);if(!config)return '<p>Урок '+escValue(id)+' не зарегистрирован.</p>';
@@ -159,7 +161,7 @@
     const config=lessons.get(id);if(!config)return '';
     const state=getState(id),answered=Object.keys(state.answers).length;
     const status=state.mode==='results'?'Повторить урок':answered?'Продолжить ('+answered+'/'+config.items.length+')':'Начать урок';
-    return '<section class="panel a105-launch"><div><div class="eyebrow">Новая постоянная программа · '+escValue(id)+'</div><h3>'+escValue(config.title)+'</h3><p>'+escValue(config.cardDescription||config.description)+'</p></div><button class="primary" onclick="grammarLessonEngineOpen('+quote(id)+')">'+status+'</button></section>';
+    return '<section class="panel a105-launch"><div><div class="eyebrow">Уровень '+escValue(id.split('-')[0])+'</div><h3>'+escValue(config.title)+'</h3><p>'+escValue(config.cardDescription||config.description)+'</p></div><button class="primary" onclick="grammarLessonEngineOpen('+quote(id)+')">'+status+'</button></section>';
   }
   window.GrammarLessonEngine={register,view,card,has:id=>lessons.has(id),getState,record,
     config:id=>lessons.get(id),

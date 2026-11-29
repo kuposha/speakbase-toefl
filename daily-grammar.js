@@ -113,14 +113,23 @@ function dailyGrammarConfig(id) {
 
 function dailyTheory(id) {
   const lesson = dailyGrammarConfig(id);
-  return lesson.theory ? lesson.theory() + (window.GrammarToefl ? window.GrammarToefl.panelHtml(id, false) : '') : window.GrammarLessonEngine.theory(id, true);
+  const theory = lesson.theory ? lesson.theory() + (window.GrammarToefl ? window.GrammarToefl.panelHtml(id, false) : '') : window.GrammarLessonEngine.theory(id, true);
+  if(id !== 'A2-01') return theory;
+  const verbs=[['go','went','gone','идти, ехать'],['see','saw','seen','видеть'],['buy','bought','bought','покупать'],['take','took','taken','брать'],['make','made','made','делать, создавать'],['have','had','had','иметь'],['write','wrote','written','писать'],['do','did','done','делать'],['come','came','come','приходить'],['put','put','put','класть']];
+  return theory+'<h3>Неправильные глаголы из урока</h3><p>Для утверждения в Past Simple используй V2. После did / did not используй V1. V3 дана для будущих тем.</p><table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>Перевод</th></tr></thead><tbody>'+verbs.map(row=>'<tr>'+row.map(word=>'<td>'+esc(word)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+
+function pastSimpleInstruction(id){
+  const hints={D1:'Вставь форму Past Simple глагола start.',D2:'Вставь прошедшую форму buy.',D3:'Выбери правильное отрицание с finish.',D4:'Дополни общий вопрос о прошлом.',G1:'Выбери начальную форму смыслового глагола после did.',G2:'Выбери форму be в прошедшем времени.',G3:'Выбери правильное отрицание с be в единственном числе.',G4:'Выбери правильный вопрос о прошлом состоянии.',G5:'Выбери правильное написание прошедшей формы study.',G6:'Выбери правильное написание прошедшей формы stop.',I1:'Выбери прошедшую форму live.',I2:'Вставь прошедшую форму write.',I3:'Выбери краткий утвердительный ответ на вопрос.',I4:'Выбери краткий отрицательный ответ на вопрос.',I5:'Вставь начальную форму смыслового глагола do.',I6:'Выбери нейтральный вопрос к подлежащему.',I7:'Выбери правильный вопрос к дополнению.',I8:'Вставь прошедшую форму put.',I9:'Выбери предложение с правильным употреблением ago.',E1:'Выбери последовательность завершённых событий.',E2:'Выбери глагол, окончание -ed которого произносится /ɪd/.',E3:'Выбери предложение о привычке в завершённом прошлом периоде.',E4:'Исправь вопрос: Did they took the bus?',E5:'Выбери правильное сочетание прошлого состояния и действия.',W1:'В текстовом поле выделяй нужные формы квадратными скобками, например [went], вместо подчёркивания.'};
+  return hints[id] || '';
+
 }
 
 function revisitDailyTheory() {
   const session = courseState().session;
   if (!session?.grammarId) return;
-  modal('<article class="panel a105-theory">'+dailyTheory(session.grammarId)+'</article>'+btn('Вернуться к заданию','lessonScreen()','primary'));
-  $('#modal').classList.add('lesson-fullscreen');
+  modal(lessonTheoryMarkup(session,'Вернуться к заданию','lessonScreen()'));
+  $('#modal').classList.add('lesson-fullscreen');installLessonTheoryNavigation();
 }
 
 // Previous mistakes come back in the next lesson: due spaced-repetition entries first, then the weak list (same rule as the legacy 46-unit route).
@@ -152,7 +161,7 @@ function curriculumItems(session, otherItems) {
   const theory = {stage:1, lecture:true, grammarId:lesson.id, title:lesson.title, info:lesson.title};
   const practice = lesson.items.map(item => ({
     stage:1, grammarId:lesson.id, grammarItemId:item.id, title:item.group,
-    ask:item.prompt, choices:item.options, exact:!item.open, model:item.answer,
+    grammarFocus:lesson.title, rubric:item.rubric, ask:item.prompt, instructionRu:lesson.id==='A2-01'?pastSimpleInstruction(item.id):undefined, choices:item.options, exact:!item.open, model:item.answer,
     accepted:item.accepted, rationales:item.distractorRationales,
     tip:item.open ? item.rubric.join(' ') : item.why
   }));
@@ -162,7 +171,14 @@ function curriculumItems(session, otherItems) {
   const repetition = {stage:4,transferSkill:'Speaking',grammarId:lesson.id,topicTaskId:lesson.id+':0',title:'Listen and Repeat · '+lesson.title,
     ask:'Repeat the sentence you heard.',audio:model,model,repeat:true,
     tip:'Повтори услышанное предложение целиком, сохраняя грамматическую форму и смысловые ударения.'};
-  const remaining = otherItems.filter(item => item.stage >= 2 && !item.title.startsWith('Grammar into Speaking'));
+  let firstInterview=true;
+  const format=Math.floor(Math.max(0,Math.round((Date.parse(session.lessonDate||'2026-11-24')-calendarStart)/calendarDay))/7)%2?'discussion':'email';
+  const toDaily=(task,stage)=>({stage,transferSkill:task.skill===0?'Speaking':'Writing',title:task.topic,grammarId:lesson.id,topicTaskId:task.topicTaskId,topicProduction:true,taskFormat:task.taskFormat,grammarFocus:task.grammarFocus,rubric:task.rubric,interviewQuestion:task.interviewQuestion,ask:task.ask,source:task.source,model:task.model,tip:task.tip});
+  const remaining = otherItems.filter(item => item.stage >= 2 && !item.title.startsWith('Grammar into Speaking')).map(item=>{
+    if(firstInterview&&item.title.startsWith('Take an Interview')){firstInterview=false;return toDaily(window.GrammarToefl.productionTask(lesson.id,'interview'),4)}
+    if(item.stage===5&&(item.title==='Write an Email'||item.title==='Write for an Academic Discussion'))return toDaily(window.GrammarToefl.productionTask(lesson.id,format),5);
+    return item;
+  });
   const contextual=[3,1].map(skill=>window.GrammarToefl.topicTask(lesson.id,skill)).map(task=>({stage:task.skill===1?3:2,transferSkill:task.skill===1?'Listening':'Reading',title:task.topic,grammarId:lesson.id,topicTaskId:task.topicTaskId,ask:task.ask,source:task.skill===3?task.source:undefined,audio:task.skill===1?task.source:undefined,choices:task.opts,exact:true,model:task.model,tip:task.tip}));
   return [theory, ...reviewWarmItems(lesson.id), ...practice, build, ...contextual.concat(remaining.map(item => item.repeat ? repetition : item)).sort((a,b)=>a.stage-b.stage)];
 }

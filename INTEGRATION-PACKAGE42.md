@@ -1,0 +1,3 @@
+# Package 42 integration — NOT READY TO DEPLOY
+
+Partial editable source recovery from the already published review. Every attached source is checked against the exact uploaded ZIP (SHA-256 c2a3ce5c6ac8767ab27380f1c554e9565fdc615233153339e84c20e83ade00af). This is an incomplete branch, not a release. Do not merge or manually dispatch Pages. Existing original audio and the review route are preserved; real accounts and database were not touched. 72 Node suites passed on the uploaded archive, not on this incomplete branch. Missing source, dependencies, release guards, audio and live acceptance still need integration. No private PDFs or CSV files added.
