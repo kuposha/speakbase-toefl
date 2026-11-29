@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 10,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 9,
+      "pos": 17,
+      "source": "Student: The language placement results put me in the intermediate group, but I struggled with the first class.\nTeacher: Attend one more session, then we can discuss moving you. The lower group uses a different timetable, so check that first.\nStudent: I'll do that.",
+      "ask": "Why is the student concerned?",
+      "answer": "The class may be too difficult.",
+      "originalDistractors": [
+        "The student expected a more challenging group.",
+        "The placement result was sent to the wrong class.",
+        "The intermediate group meets at an inconvenient time."
+      ],
+      "distractors": [
+        "The class may be too easy.",
+        "The placement result was lost.",
+        "The intermediate group meets at an inconvenient time."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The first intermediate lesson was difficult for the student, so they question whether the level assigned by the placement test suits them."
+    },
+    {
+      "form": 9,
+      "pos": 18,
+      "source": "Student: The language placement results put me in the intermediate group, but I struggled with the first class.\nTeacher: Attend one more session, then we can discuss moving you. The lower group uses a different timetable, so check that first.\nStudent: I'll do that.",
+      "ask": "What should the student check?",
+      "answer": "The lower group's schedule.",
+      "originalDistractors": [
+        "The timetable of the present intermediate group.",
+        "The date of the next placement test.",
+        "The transfer deadline before attending another class."
+      ],
+      "distractors": [
+        "The current group's timetable.",
+        "The next test date.",
+        "The transfer deadline before attending another class."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher suggests trying one more session and checking the lower group's different timetable before discussing a possible transfer."
+    },
+    {
+      "form": 9,
+      "pos": 19,
+      "source": "A: The prototype works, but the switch is difficult to reach when the cover is attached.\nB: We could move it to the side. That would avoid opening the cover every time.\nA: Let's check whether the wiring is long enough.",
+      "ask": "What problem is identified?",
+      "answer": "The switch is hard to access.",
+      "originalDistractors": [
+        "The switch cannot control the prototype's power.",
+        "The cover interferes with the internal wiring.",
+        "The side panel is difficult to attach."
+      ],
+      "distractors": [
+        "The switch has failed.",
+        "The cover damages the wires.",
+        "The side panel is difficult to attach."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A says the prototype works, but reaching the switch requires opening the cover. The proposed relocation would make the control accessible."
+    },
+    {
+      "form": 9,
+      "pos": 20,
+      "source": "A: The prototype works, but the switch is difficult to reach when the cover is attached.\nB: We could move it to the side. That would avoid opening the cover every time.\nA: Let's check whether the wiring is long enough.",
+      "ask": "What should they check before moving the switch?",
+      "answer": "Whether the wires are long enough.",
+      "originalDistractors": [
+        "Whether the new switch has the correct voltage rating.",
+        "Whether the cover can be replaced without moving the switch.",
+        "Whether there is room for a second power supply."
+      ],
+      "distractors": [
+        "The required voltage.",
+        "The cover's size.",
+        "Whether there is room for a second power supply."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A specifically proposes checking whether the existing wiring can reach the new switch position before relocating it."
+    },
+    {
+      "form": 9,
+      "pos": 21,
+      "source": "Student: The book on the reading list is an older edition. I have the new one.\nTutor: Most chapters are unchanged, but the chapter on statistics was reorganised. Compare the section headings rather than relying on page numbers.\nStudent: That makes sense.",
+      "ask": "What difference is mentioned?",
+      "answer": "One chapter has been reorganised.",
+      "originalDistractors": [
+        "The new edition uses different statistics throughout.",
+        "The reading list has been updated to the newer edition.",
+        "Several chapters have been removed from the book."
+      ],
+      "distractors": [
+        "Several chapters are missing.",
+        "The reading list changed.",
+        "The new edition uses different statistics throughout."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor says most chapters are unchanged, but the statistics chapter has been reorganized, which makes the old page numbers unreliable there."
+    },
+    {
+      "form": 9,
+      "pos": 22,
+      "source": "Student: The book on the reading list is an older edition. I have the new one.\nTutor: Most chapters are unchanged, but the chapter on statistics was reorganised. Compare the section headings rather than relying on page numbers.\nStudent: That makes sense.",
+      "ask": "How should the student find the assigned material?",
+      "answer": "Use section headings.",
+      "originalDistractors": [
+        "Follow the chapter numbers without checking headings.",
+        "Use the page references from the older edition.",
+        "Ask for a different book on statistics."
+      ],
+      "distractors": [
+        "Use page numbers.",
+        "Follow chapter numbers.",
+        "Ask for a different book on statistics."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor recommends matching the section headings between editions because page numbers may no longer correspond after the reorganization."
+    },
+    {
+      "form": 9,
+      "pos": 23,
+      "source": "A: Our club's room is available, but another event finishes there just five minutes before ours starts.\nB: We could prepare the materials in the corridor and carry them in once the room is cleared.\nA: I'll ask two volunteers to arrive early.",
+      "ask": "Why is preparation time limited?",
+      "answer": "A previous event ends shortly before theirs.",
+      "originalDistractors": [
+        "The club has booked a shorter session than planned.",
+        "The room must be prepared before the previous event starts.",
+        "The materials will not arrive until after the event begins."
+      ],
+      "distractors": [
+        "They booked too little time.",
+        "The materials will arrive late.",
+        "The room must be prepared before the previous event starts."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The preceding event ends only five minutes before theirs, leaving little time to prepare inside the room."
+    },
+    {
+      "form": 9,
+      "pos": 24,
+      "source": "A: Our club's room is available, but another event finishes there just five minutes before ours starts.\nB: We could prepare the materials in the corridor and carry them in once the room is cleared.\nA: I'll ask two volunteers to arrive early.",
+      "ask": "What do they plan to prepare outside?",
+      "answer": "The materials for their event.",
+      "originalDistractors": [
+        "The registration desk for the earlier event.",
+        "The chairs and equipment already installed inside the room.",
+        "The volunteers' arrival schedule."
+      ],
+      "distractors": [
+        "The previous event's desk.",
+        "The volunteers' schedule.",
+        "The chairs and equipment already installed inside the room."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B suggests preparing their event materials in the corridor and carrying them in as soon as the preceding event clears the room."
+    },
+    {
+      "form": 9,
+      "pos": 25,
+      "source": "Student: I'd like to attend the advanced drawing class, although I've never taken the introductory course.\nInstructor: You can show me a portfolio instead. If it demonstrates the necessary skills, I'll approve your registration.\nStudent: I'll bring examples on Monday.",
+      "ask": "What alternative is offered?",
+      "answer": "A portfolio review.",
+      "originalDistractors": [
+        "An interview about the introductory course.",
+        "A trial lesson before registering for the introductory course.",
+        "A reference from an earlier drawing instructor."
+      ],
+      "distractors": [
+        "A trial lesson.",
+        "A teacher's reference.",
+        "An interview about the introductory course."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The instructor offers a portfolio as evidence of the prerequisite skills, rather than requiring completion of the introductory course."
+    },
+    {
+      "form": 9,
+      "pos": 26,
+      "source": "Student: I'd like to attend the advanced drawing class, although I've never taken the introductory course.\nInstructor: You can show me a portfolio instead. If it demonstrates the necessary skills, I'll approve your registration.\nStudent: I'll bring examples on Monday.",
+      "ask": "What will the student do on Monday?",
+      "answer": "Bring examples of previous work.",
+      "originalDistractors": [
+        "Attend the introductory class to demonstrate his skills.",
+        "Submit the advanced class registration without review.",
+        "Bring the course syllabus for approval."
+      ],
+      "distractors": [
+        "Attend the introductory class.",
+        "Bring the syllabus.",
+        "Submit the advanced class registration without review."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student agrees to bring samples of previous work on Monday so the instructor can assess whether the required drawing skills are present."
+    },
+    {
+      "form": 9,
+      "pos": 27,
+      "source": "The student union is replacing its online membership system this weekend. Existing members will keep their accounts, but the first time they sign in next week they will be asked to create a new password. No new registration is necessary.",
+      "ask": "What should existing members expect?",
+      "answer": "A password change on their first sign-in.",
+      "originalDistractors": [
+        "They must submit a new membership application.",
+        "They must use their current password without changing it.",
+        "They will receive a new membership account automatically."
+      ],
+      "distractors": [
+        "A new membership application.",
+        "No password changes.",
+        "A new account will be created automatically."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Existing accounts are retained, but members must create a new password the first time they sign into the replacement system next week."
+    },
+    {
+      "form": 9,
+      "pos": 28,
+      "source": "The student union is replacing its online membership system this weekend. Existing members will keep their accounts, but the first time they sign in next week they will be asked to create a new password. No new registration is necessary.",
+      "ask": "When will the replacement happen?",
+      "answer": "This weekend.",
+      "originalDistractors": [
+        "During the first sign-in next week.",
+        "At the end of next month.",
+        "During the first new member registration."
+      ],
+      "distractors": [
+        "Next month.",
+        "Next week.",
+        "During the first new member registration."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The system replacement itself takes place this weekend; the password-change requirement applies when existing members sign in next week."
+    },
+    {
+      "form": 9,
+      "pos": 29,
+      "source": "The campus garden will distribute seedlings on Friday from noon. The plants are free, but each student may collect only two so that supplies reach more people. Please bring a container to carry the seedlings, as the organisers have limited packaging.",
+      "ask": "Why is there a limit of two?",
+      "answer": "To share the plants among more students.",
+      "originalDistractors": [
+        "To ensure that each student receives two different varieties.",
+        "To fit every student's plants into the available packaging.",
+        "To reserve all remaining seedlings for a later event."
+      ],
+      "distractors": [
+        "To offer two varieties.",
+        "To fit the available packaging.",
+        "To reserve all remaining seedlings for a later event."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The organisers limit each student to two free seedlings so the available supply can be distributed among a greater number of people."
+    },
+    {
+      "form": 9,
+      "pos": 30,
+      "source": "The campus garden will distribute seedlings on Friday from noon. The plants are free, but each student may collect only two so that supplies reach more people. Please bring a container to carry the seedlings, as the organisers have limited packaging.",
+      "ask": "What should students bring?",
+      "answer": "A container for carrying plants.",
+      "originalDistractors": [
+        "A receipt proving their eligibility for free plants.",
+        "A gardening tool to help remove the seedlings.",
+        "A label explaining where the plants will be grown."
+      ],
+      "distractors": [
+        "Proof of eligibility.",
+        "A gardening tool.",
+        "A label explaining where the plants will be grown."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students should provide their own carrying container because the organisers have only a limited supply of packaging for the seedlings."
+    },
+    {
+      "form": 9,
+      "pos": 31,
+      "source": "The sociology seminar will begin with a short discussion of the assigned article. Students who cannot access the article should contact the lecturer before Wednesday. A printed copy is also available at the library's reserve desk; it cannot be borrowed overnight.",
+      "ask": "What happens at the beginning of the seminar?",
+      "answer": "Discussion of the article.",
+      "originalDistractors": [
+        "A lecture introducing the next assigned article.",
+        "A check of whether every student has borrowed the library copy.",
+        "An individual written assessment of the assigned reading."
+      ],
+      "distractors": [
+        "A written assessment.",
+        "A library-copy check.",
+        "A lecture introducing the next assigned article."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The seminar opens with a short discussion of the assigned article; students who cannot access it are asked to contact the lecturer in advance."
+    },
+    {
+      "form": 9,
+      "pos": 32,
+      "source": "The sociology seminar will begin with a short discussion of the assigned article. Students who cannot access the article should contact the lecturer before Wednesday. A printed copy is also available at the library's reserve desk; it cannot be borrowed overnight.",
+      "ask": "What restriction applies to the library copy?",
+      "answer": "It cannot be taken overnight.",
+      "originalDistractors": [
+        "It can only be read during the seminar.",
+        "It must be collected from the lecturer by Wednesday.",
+        "It is available only through an online library account."
+      ],
+      "distractors": [
+        "It is online only.",
+        "Collect it from the lecturer.",
+        "It can only be read during the seminar."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The printed article is available at the library's reserve desk, but students cannot borrow that copy overnight."
+    },
+    {
+      "form": 9,
+      "pos": 33,
+      "source": "The cycle repair station outside the student centre will be staffed on Monday and Thursday afternoons. Staff can demonstrate simple adjustments, but major mechanical repairs should be taken to a professional shop. You do not need an appointment for the demonstrations.",
+      "ask": "What service is offered?",
+      "answer": "Demonstrations of simple adjustments.",
+      "originalDistractors": [
+        "Major mechanical repairs to damaged bicycles.",
+        "A booking service for appointments at professional repair shops.",
+        "A complete inspection of every bicycle brought to the station."
+      ],
+      "distractors": [
+        "Major mechanical repairs.",
+        "Professional shop bookings.",
+        "A complete inspection of every bicycle brought to the station."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The staff can demonstrate simple bicycle adjustments, while major mechanical repairs should be handled by a professional shop."
+    },
+    {
+      "form": 9,
+      "pos": 34,
+      "source": "The cycle repair station outside the student centre will be staffed on Monday and Thursday afternoons. Staff can demonstrate simple adjustments, but major mechanical repairs should be taken to a professional shop. You do not need an appointment for the demonstrations.",
+      "ask": "What is unnecessary for demonstrations?",
+      "answer": "An appointment.",
+      "originalDistractors": [
+        "Bringing a bicycle if a demonstration involves an adjustment.",
+        "Attending during one of the staffed afternoon sessions.",
+        "Using the repair station outside the student centre."
+      ],
+      "distractors": [
+        "A staffed session.",
+        "The repair station.",
+        "Major mechanical repairs at the station."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: No appointment is needed for the simple adjustment demonstrations, although staff are present only on Monday and Thursday afternoons."
+    },
+    {
+      "form": 9,
+      "pos": 35,
+      "source": "When people compare the prices of products, the largest package may appear expensive because its total price is higher. A unit price allows a fairer comparison by expressing cost for a standard quantity, such as one kilogram. However, a lower unit price does not always make a purchase better. A person who buys more food than they can use may waste part of the package, reducing the expected savings. Shoppers therefore benefit from considering both unit cost and likely use. The cheapest amount per kilogram can be misleading when the actual consumption is small.",
+      "ask": "What is the main point?",
+      "answer": "Unit prices help comparisons but expected use also matters.",
+      "originalDistractors": [
+        "Larger packages always offer the greatest savings.",
+        "Total prices are more useful than prices for equal quantities.",
+        "Consumers should compare only the weight of each package."
+      ],
+      "distractors": [
+        "Large packages always save money.",
+        "Total prices matter more than unit prices.",
+        "Only package weight determines whether a purchase is worthwhile."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Unit prices standardise the comparison, but expected consumption and waste also determine whether a bulk purchase offers value."
+    },
+    {
+      "form": 9,
+      "pos": 36,
+      "source": "When people compare the prices of products, the largest package may appear expensive because its total price is higher. A unit price allows a fairer comparison by expressing cost for a standard quantity, such as one kilogram. However, a lower unit price does not always make a purchase better. A person who buys more food than they can use may waste part of the package, reducing the expected savings. Shoppers therefore benefit from considering both unit cost and likely use. The cheapest amount per kilogram can be misleading when the actual consumption is small.",
+      "ask": "What does a unit price express?",
+      "answer": "Cost per standard quantity.",
+      "originalDistractors": [
+        "The total cost of the largest package available.",
+        "The amount of product a customer uses in a week.",
+        "The saving achieved by purchasing two packages together."
+      ],
+      "distractors": [
+        "Total package cost.",
+        "Weekly consumption.",
+        "The saving achieved by purchasing two packages together."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A unit price expresses cost for a common amount such as one kilogram, allowing packages of different sizes to be compared."
+    },
+    {
+      "form": 9,
+      "pos": 37,
+      "source": "When people compare the prices of products, the largest package may appear expensive because its total price is higher. A unit price allows a fairer comparison by expressing cost for a standard quantity, such as one kilogram. However, a lower unit price does not always make a purchase better. A person who buys more food than they can use may waste part of the package, reducing the expected savings. Shoppers therefore benefit from considering both unit cost and likely use. The cheapest amount per kilogram can be misleading when the actual consumption is small.",
+      "ask": "Why mention wasted food?",
+      "answer": "Unused contents can reduce the benefit of bulk buying.",
+      "originalDistractors": [
+        "To explain why larger packages always have higher unit prices.",
+        "To show that the printed unit price changes after purchase.",
+        "To argue that consumers should never purchase larger packages."
+      ],
+      "distractors": [
+        "Larger packages always have higher unit prices.",
+        "The printed unit price changes after purchase.",
+        "Consumers should never purchase larger packages regardless of need."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If some of the food is discarded, the lower unit price may not produce the anticipated savings on the quantity actually consumed."
+    },
+    {
+      "form": 9,
+      "pos": 38,
+      "source": "When people compare the prices of products, the largest package may appear expensive because its total price is higher. A unit price allows a fairer comparison by expressing cost for a standard quantity, such as one kilogram. However, a lower unit price does not always make a purchase better. A person who buys more food than they can use may waste part of the package, reducing the expected savings. Shoppers therefore benefit from considering both unit cost and likely use. The cheapest amount per kilogram can be misleading when the actual consumption is small.",
+      "ask": "What should consumers consider besides unit cost?",
+      "answer": "How much they are likely to use.",
+      "originalDistractors": [
+        "Whether the largest package has the lowest total price.",
+        "Whether the standard unit can be changed to another unit.",
+        "Whether every package contains the same amount."
+      ],
+      "distractors": [
+        "The lowest total price.",
+        "The unit of measurement.",
+        "Whether every package contains the same amount."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer recommends considering how much of the purchased product will actually be used alongside its standardised cost."
+    },
+    {
+      "form": 9,
+      "pos": 39,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "What is the central idea?",
+      "answer": "Clear responsibilities support teamwork.",
+      "originalDistractors": [
+        "Teams work best when members make every decision independently.",
+        "Team members should avoid helping outside their assigned tasks.",
+        "A shared record removes the need to identify responsibilities."
+      ],
+      "distractors": [
+        "Work independently.",
+        "Avoid helping others.",
+        "A shared record removes the need to identify responsibilities."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Clear assignments help coordinate work, but team members can still cooperate and redistribute tasks when difficulties arise."
+    },
+    {
+      "form": 9,
+      "pos": 40,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "What problem can unclear roles cause?",
+      "answer": "Duplicated effort and neglected tasks.",
+      "originalDistractors": [
+        "Every task is completed independently and on time.",
+        "All members discover that their work is equally demanding.",
+        "The team loses the ability to assign any new task."
+      ],
+      "distractors": [
+        "Equal workloads.",
+        "Timely completion.",
+        "The team loses the ability to assign any new task."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Unclear responsibilities may cause several members to duplicate the same task while a different responsibility remains unfulfilled."
+    },
+    {
+      "form": 9,
+      "pos": 41,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "Why maintain a shared task record?",
+      "answer": "To make progress visible and adapt assignments.",
+      "originalDistractors": [
+        "To prevent members from changing their original responsibilities.",
+        "To replace discussions among team members.",
+        "To identify which member has completed the greatest number of unrelated tasks."
+      ],
+      "distractors": [
+        "To prevent changes in duties.",
+        "To replace discussions.",
+        "To identify which member has completed the greatest number of unrelated tasks."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A shared record shows progress to the whole team, helping members redistribute responsibilities when unexpected problems occur."
+    },
+    {
+      "form": 9,
+      "pos": 42,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "When is coordination particularly important?",
+      "answer": "When tasks depend on one another.",
+      "originalDistractors": [
+        "When each member's task can be completed in any order.",
+        "When all decisions are assigned to a single member.",
+        "When every team member performs exactly the same activity."
+      ],
+      "distractors": [
+        "When tasks are independent.",
+        "When everyone does the same work.",
+        "When all decisions are assigned to a single member."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Coordination is particularly important when later work depends on earlier tasks being finished, since delays can affect subsequent activities."
+    },
+    {
+      "form": 9,
+      "pos": 43,
+      "source": "A protective coating on metal can reduce corrosion by separating the surface from moisture and oxygen. The coating's effectiveness depends not only on its chemical composition but also on how well it covers the surface. A small scratch may expose metal and allow corrosion to begin locally. In some cases, rust can spread beneath a coating that looks intact from a distance. Maintenance therefore includes checking damaged areas and repairing the protective layer before deterioration becomes extensive. The coating is a barrier, not a guarantee that the metal will remain unchanged forever.",
+      "ask": "How does the coating protect metal?",
+      "answer": "It limits contact with moisture and oxygen.",
+      "originalDistractors": [
+        "It changes the metal into a material that cannot corrode.",
+        "It removes all oxygen from the environment around the object.",
+        "It reduces the temperature of the metal permanently."
+      ],
+      "distractors": [
+        "It changes the metal's composition.",
+        "It removes surrounding oxygen.",
+        "It reduces the temperature of the metal permanently."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A protective coating separates the metal surface from moisture and oxygen, reducing opportunities for corrosion to begin."
+    },
+    {
+      "form": 9,
+      "pos": 44,
+      "source": "A protective coating on metal can reduce corrosion by separating the surface from moisture and oxygen. The coating's effectiveness depends not only on its chemical composition but also on how well it covers the surface. A small scratch may expose metal and allow corrosion to begin locally. In some cases, rust can spread beneath a coating that looks intact from a distance. Maintenance therefore includes checking damaged areas and repairing the protective layer before deterioration becomes extensive. The coating is a barrier, not a guarantee that the metal will remain unchanged forever.",
+      "ask": "Why is a scratch important?",
+      "answer": "It may expose the metal to corrosion.",
+      "originalDistractors": [
+        "It changes the chemical composition of the entire metal component.",
+        "It shows that the coating is already fully effective.",
+        "It prevents corrosion from spreading beyond the scratch."
+      ],
+      "distractors": [
+        "It alters the entire metal component.",
+        "It shows the coating is effective.",
+        "It prevents corrosion from spreading beyond the scratch."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A scratch can break the protective barrier and expose a small area of metal to moisture and oxygen, allowing local corrosion."
+    },
+    {
+      "form": 9,
+      "pos": 45,
+      "source": "A protective coating on metal can reduce corrosion by separating the surface from moisture and oxygen. The coating's effectiveness depends not only on its chemical composition but also on how well it covers the surface. A small scratch may expose metal and allow corrosion to begin locally. In some cases, rust can spread beneath a coating that looks intact from a distance. Maintenance therefore includes checking damaged areas and repairing the protective layer before deterioration becomes extensive. The coating is a barrier, not a guarantee that the metal will remain unchanged forever.",
+      "ask": "What can happen beneath a coating?",
+      "answer": "Corrosion can spread unnoticed.",
+      "originalDistractors": [
+        "The coating can remove rust without any repair.",
+        "Corrosion can occur only where the coating is visibly missing.",
+        "The protective layer automatically thickens over damaged areas."
+      ],
+      "distractors": [
+        "Rust disappears automatically.",
+        "Only visible gaps corrode.",
+        "The protective layer automatically thickens over damaged areas."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Rust may spread beneath a coating even when the surface appears intact from a distance, making deterioration hard to notice."
+    },
+    {
+      "form": 9,
+      "pos": 46,
+      "source": "A protective coating on metal can reduce corrosion by separating the surface from moisture and oxygen. The coating's effectiveness depends not only on its chemical composition but also on how well it covers the surface. A small scratch may expose metal and allow corrosion to begin locally. In some cases, rust can spread beneath a coating that looks intact from a distance. Maintenance therefore includes checking damaged areas and repairing the protective layer before deterioration becomes extensive. The coating is a barrier, not a guarantee that the metal will remain unchanged forever.",
+      "ask": "Why inspect the coating regularly?",
+      "answer": "To repair defects before deterioration spreads.",
+      "originalDistractors": [
+        "To remove intact coatings before any corrosion can occur.",
+        "To determine which areas can be left exposed to moisture.",
+        "To measure the object's appearance without assessing damage."
+      ],
+      "distractors": [
+        "To remove intact coatings.",
+        "To find exposed areas that require no repair.",
+        "To measure the object's appearance without assessing damage."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Inspecting and repairing damaged parts of the protective layer helps prevent corrosion from becoming more extensive."
+    }
+  ]
+}
