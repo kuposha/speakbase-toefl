@@ -128,3 +128,6 @@ Semantic exclusion contract: two exact original alternatives in forms 13/14 are 
 
 
 Listening editorial work: forms 16–18, 90 further transcript-based review-only comprehension proposals. Form 16: uniquely shortest 23→0, uniquely longest 0→0. Form 17: uniquely shortest 17→1, uniquely longest 0→2. Form 18: uniquely shortest 26→2, uniquely longest 1→2. Total 540/720 draft questions. Full regression 46317744012: 93 passed, 0 failed, 2 manual; editorial CI 46318039489: 450 items, all rank groups passed, two known ambiguous original alternatives excluded. AI qualification 46315533723: full shard 3 10/10; shard 6 7 pass, 1 fail (G-A2-05-W1-alternative), 1 blocked (W20-email-model HTTP502 coverage), remaining shards in progress. Do not approve model or alter thresholds before full evidence. No active bank change.
+
+
+Listening editorial work: forms 19–21, 90 further transcript-based review-only comprehension proposals. Form 19: uniquely shortest 25→1, uniquely longest 0→1. Form 20: uniquely shortest 25→2, uniquely longest 0→1. Form 21: uniquely shortest 20→0, uniquely longest 0→1. Total 630/720 draft questions. CI must check the complete selection after each batch; active bank unchanged, semantic acceptance pending.

@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 20,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 19,
+      "pos": 17,
+      "source": "Student: I wrote the discussion section using the results from our pilot study.\nSupervisor: Make sure you distinguish pilot findings from the main study. The pilot was intended to test the procedure, not to establish the final effect.\nStudent: I'll label the two sets of results separately.",
+      "ask": "What distinction is important?",
+      "answer": "Pilot findings and main study findings.",
+      "originalDistractors": [
+        "The methods used in the pilot versus the methods used in the final report's conclusion.",
+        "The pilot's numerical results versus its written observations.",
+        "The discussion of the findings versus the description of the procedure."
+      ],
+      "distractors": [
+        "Pilot numbers versus observations.",
+        "Results versus procedure.",
+        "The methods used in the pilot versus the methods used in the final report's conclusion."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The supervisor asks the student to label pilot results separately from main-study results because the pilot served a different purpose and cannot establish the final effect."
+    },
+    {
+      "form": 19,
+      "pos": 18,
+      "source": "Student: I wrote the discussion section using the results from our pilot study.\nSupervisor: Make sure you distinguish pilot findings from the main study. The pilot was intended to test the procedure, not to establish the final effect.\nStudent: I'll label the two sets of results separately.",
+      "ask": "What was the pilot designed to test?",
+      "answer": "The procedure.",
+      "originalDistractors": [
+        "The final study's main hypothesis under all conditions.",
+        "Whether the report's discussion was long enough.",
+        "How representative the final sample was of the entire population."
+      ],
+      "distractors": [
+        "The main hypothesis.",
+        "The report length.",
+        "How representative the final sample was of the entire population."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The supervisor says the pilot was intended to test how the procedure worked rather than demonstrate the final effect of the study."
+    },
+    {
+      "form": 19,
+      "pos": 19,
+      "source": "A: The volunteer schedule assumes everyone can arrive before the first bus runs.\nB: That may exclude people who depend on public transport. Let's move the briefing twenty minutes later and check that the setup can still be completed.\nA: I'll update the draft schedule.",
+      "ask": "Why might the original schedule be unfair?",
+      "answer": "Some volunteers may not have transport at that time.",
+      "originalDistractors": [
+        "Some volunteers must leave before the briefing finishes.",
+        "The briefing overlaps with the arrival of the first bus at the venue.",
+        "The setup schedule depends on buses that stop running after the event."
+      ],
+      "distractors": [
+        "Volunteers may leave early.",
+        "The briefing overlaps bus arrivals.",
+        "The setup schedule depends on buses that stop running after the event."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The current briefing requires arrival before the first bus runs, which may exclude volunteers who rely on public transport to reach the venue."
+    },
+    {
+      "form": 19,
+      "pos": 20,
+      "source": "A: The volunteer schedule assumes everyone can arrive before the first bus runs.\nB: That may exclude people who depend on public transport. Let's move the briefing twenty minutes later and check that the setup can still be completed.\nA: I'll update the draft schedule.",
+      "ask": "What change is proposed?",
+      "answer": "Delay the briefing slightly.",
+      "originalDistractors": [
+        "Move the setup to an earlier time than the original briefing.",
+        "Keep the briefing time but shorten the event itself.",
+        "Delay the entire event until the following day."
+      ],
+      "distractors": [
+        "Start setup earlier.",
+        "Shorten the event.",
+        "Delay the entire event until the following day."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B suggests moving the briefing twenty minutes later and checking whether the necessary setup can still be completed on time."
+    },
+    {
+      "form": 19,
+      "pos": 21,
+      "source": "Student: The tutorial feedback recommends comparing sources, but most of my references describe the same conclusion.\nTutor: Look for a study that uses a different method or examines a different population. Agreement is useful, but your discussion should show whether the evidence has comparable strengths and limitations.\nStudent: I'll expand my search.",
+      "ask": "What does the tutor recommend?",
+      "answer": "Find evidence using a different method or population.",
+      "originalDistractors": [
+        "Find a larger number of studies using the same research method.",
+        "Select a source only if it contradicts the present conclusion.",
+        "Compare the dates of the existing references without examining their findings."
+      ],
+      "distractors": [
+        "Find more studies using the same method.",
+        "Select only contradicting sources.",
+        "Compare the dates of the existing references without examining their findings."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor suggests broadening the search to a study with a different method or population, so the discussion can compare more than just similar conclusions."
+    },
+    {
+      "form": 19,
+      "pos": 22,
+      "source": "Student: The tutorial feedback recommends comparing sources, but most of my references describe the same conclusion.\nTutor: Look for a study that uses a different method or examines a different population. Agreement is useful, but your discussion should show whether the evidence has comparable strengths and limitations.\nStudent: I'll expand my search.",
+      "ask": "Why compare different studies?",
+      "answer": "To evaluate the strength and limitations of their evidence.",
+      "originalDistractors": [
+        "To decide which study has the most participants regardless of its method.",
+        "To establish that agreement proves every study is equally reliable.",
+        "To exclude evidence that has a different conclusion from the others."
+      ],
+      "distractors": [
+        "To compare participant numbers alone.",
+        "To prove agreement guarantees reliability.",
+        "To exclude evidence that has a different conclusion from the others."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor explains that comparing studies helps assess whether their evidence has similar strengths and limitations, even when the studies reach the same conclusion."
+    },
+    {
+      "form": 19,
+      "pos": 23,
+      "source": "A: The automatic test checks whether a form can be submitted, but it doesn't verify what happens afterwards.\nB: Add a check for the saved record and reload the page to see whether the data persist.\nA: That should catch failures the current test misses.",
+      "ask": "What is missing from the current test?",
+      "answer": "Verification of the result after submission.",
+      "originalDistractors": [
+        "Confirmation that the form accepts input before submission.",
+        "A check that the user can navigate to the form from the home page.",
+        "Verification that the form displays its required fields."
+      ],
+      "distractors": [
+        "Input acceptance.",
+        "Required fields.",
+        "A check that the user can navigate to the form from the home page."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The existing test confirms submission but does not check whether that action produced the intended saved result or whether it survives a page reload."
+    },
+    {
+      "form": 19,
+      "pos": 24,
+      "source": "A: The automatic test checks whether a form can be submitted, but it doesn't verify what happens afterwards.\nB: Add a check for the saved record and reload the page to see whether the data persist.\nA: That should catch failures the current test misses.",
+      "ask": "What further action does B suggest?",
+      "answer": "Check the saved record and reload.",
+      "originalDistractors": [
+        "Submit a different form after changing all its field values.",
+        "Inspect the submit button's appearance and confirm it is enabled.",
+        "Reload the form before entering any information."
+      ],
+      "distractors": [
+        "Submit a different form.",
+        "Check button appearance.",
+        "Reload the form before entering any information."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B recommends checking the saved record and reloading the page to verify persistence, thereby testing the consequences of submission rather than the click alone."
+    },
+    {
+      "form": 19,
+      "pos": 25,
+      "source": "Student: My accommodation offer expires tomorrow, but the scholarship decision isn't due until next week.\nOfficer: Contact housing today to ask whether they can extend the acceptance deadline. Don't assume the offer will remain open automatically.\nStudent: I'll explain that my funding decision is pending.",
+      "ask": "What is the problem?",
+      "answer": "The housing deadline comes before the funding decision.",
+      "originalDistractors": [
+        "The scholarship decision arrives before housing applications open.",
+        "The student's funding will expire before the accommodation becomes available.",
+        "The housing offer requires a funding decision that has already been made."
+      ],
+      "distractors": [
+        "Funding arrives before applications open.",
+        "Funding expires before housing opens.",
+        "The housing offer requires a funding decision that has already been made."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The housing offer expires tomorrow, whereas the funding decision is expected next week, so the student cannot wait for the scholarship result under the current deadline."
+    },
+    {
+      "form": 19,
+      "pos": 26,
+      "source": "Student: My accommodation offer expires tomorrow, but the scholarship decision isn't due until next week.\nOfficer: Contact housing today to ask whether they can extend the acceptance deadline. Don't assume the offer will remain open automatically.\nStudent: I'll explain that my funding decision is pending.",
+      "ask": "What should the student do?",
+      "answer": "Ask housing about an extension promptly.",
+      "originalDistractors": [
+        "Ask the scholarship office to extend the housing offer directly.",
+        "Accept a different room without contacting the housing office.",
+        "Wait for the funding result and then ask whether the old offer can be restored."
+      ],
+      "distractors": [
+        "Ask the scholarship office for an extension.",
+        "Accept a different room.",
+        "Wait for the funding result and then ask whether the old offer can be restored."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The officer advises contacting housing today about an extension rather than assuming the offer remains open; the student will explain the pending funding decision."
+    },
+    {
+      "form": 19,
+      "pos": 27,
+      "source": "The university's research poster session will include a short public presentation by each team. Presenters should explain the research question and main findings without assuming that visitors have specialised knowledge. Detailed methods can be included on the poster for those who want to explore them further.",
+      "ask": "How should presenters address visitors?",
+      "answer": "Use explanations accessible to non-specialists.",
+      "originalDistractors": [
+        "Assume every visitor understands the research methods.",
+        "Present the technical methods without explaining findings.",
+        "Avoid mentioning the research question in the presentation."
+      ],
+      "distractors": [
+        "Assume specialist knowledge.",
+        "Explain only technical methods.",
+        "Avoid mentioning the research question in the presentation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The announcement asks teams to explain their question and main findings in a way that visitors without specialist knowledge can follow."
+    },
+    {
+      "form": 19,
+      "pos": 28,
+      "source": "The university's research poster session will include a short public presentation by each team. Presenters should explain the research question and main findings without assuming that visitors have specialised knowledge. Detailed methods can be included on the poster for those who want to explore them further.",
+      "ask": "Where can detailed methods be provided?",
+      "answer": "On the poster.",
+      "originalDistractors": [
+        "Only in a separate presentation for researchers.",
+        "In a handout distributed before the event.",
+        "In the spoken introduction instead of the findings."
+      ],
+      "distractors": [
+        "In a handout.",
+        "In the introduction.",
+        "Only in a separate presentation for researchers."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The poster can include detailed methods for interested visitors, while the short public presentation focuses on accessible explanations."
+    },
+    {
+      "form": 19,
+      "pos": 29,
+      "source": "Students using the shared data laboratory should save personal project files in their assigned storage areas rather than on the public desktop. The desktop is cleared automatically each night. Files stored in assigned areas will remain available according to the usual retention policy.",
+      "ask": "What happens to files on the public desktop?",
+      "answer": "They are cleared each night.",
+      "originalDistractors": [
+        "They are moved into each student's assigned area.",
+        "They are retained until the end of the project.",
+        "They are cleared only when the retention period expires."
+      ],
+      "distractors": [
+        "Moved to assigned storage.",
+        "Kept until project completion.",
+        "They are cleared only when the retention period expires."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The public desktop is cleared automatically each night, unlike files saved in assigned storage areas."
+    },
+    {
+      "form": 19,
+      "pos": 30,
+      "source": "Students using the shared data laboratory should save personal project files in their assigned storage areas rather than on the public desktop. The desktop is cleared automatically each night. Files stored in assigned areas will remain available according to the usual retention policy.",
+      "ask": "Where should project files be kept?",
+      "answer": "In assigned storage areas.",
+      "originalDistractors": [
+        "On the desktop until the laboratory closes.",
+        "In a shared folder on the public desktop.",
+        "In the area assigned to another project team."
+      ],
+      "distractors": [
+        "On the public desktop.",
+        "In another team's area.",
+        "In a shared folder on the public desktop."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students should use their own assigned storage areas, where files are kept under the normal retention policy."
+    },
+    {
+      "form": 19,
+      "pos": 31,
+      "source": "The academic adviser will hold two information sessions about study-abroad applications. The first covers eligibility and documentation, while the second focuses on financial planning and available support. Students may attend either session, but those preparing their first application are encouraged to attend both.",
+      "ask": "What is the first session about?",
+      "answer": "Eligibility and documents.",
+      "originalDistractors": [
+        "Financial planning and available support.",
+        "Comparing the costs of different study destinations.",
+        "Individual feedback on completed applications."
+      ],
+      "distractors": [
+        "Financial planning.",
+        "Destination costs.",
+        "Individual feedback on completed applications."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The first session addresses eligibility and documentation; financial planning is covered in the second session."
+    },
+    {
+      "form": 19,
+      "pos": 32,
+      "source": "The academic adviser will hold two information sessions about study-abroad applications. The first covers eligibility and documentation, while the second focuses on financial planning and available support. Students may attend either session, but those preparing their first application are encouraged to attend both.",
+      "ask": "Who is encouraged to attend both?",
+      "answer": "First-time applicants.",
+      "originalDistractors": [
+        "Only applicants who have already received an offer.",
+        "Students who attended both sessions in a previous year.",
+        "Applicants who need financial advice but not documentation."
+      ],
+      "distractors": [
+        "Students with offers.",
+        "Students who have completed previous study-abroad programmes.",
+        "Applicants who need financial advice but not documentation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students preparing their first application are encouraged to attend both sessions, although either session can be attended separately."
+    },
+    {
+      "form": 19,
+      "pos": 33,
+      "source": "The campus project showcase will accept demonstrations in person or through a recorded video. Teams choosing video should submit a file no longer than three minutes, with subtitles if speech is essential. In-person teams should arrive early to test their equipment.",
+      "ask": "What is required for videos involving essential speech?",
+      "answer": "Subtitles.",
+      "originalDistractors": [
+        "A written transcript submitted instead of the video.",
+        "A voice-over explaining the entire demonstration.",
+        "A video longer than three minutes to include explanations."
+      ],
+      "distractors": [
+        "Transcripts instead of videos.",
+        "A voice-over.",
+        "A video longer than three minutes to include explanations."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: When speech is essential in a recorded showcase demonstration, the video must include subtitles and still meet the duration limit."
+    },
+    {
+      "form": 19,
+      "pos": 34,
+      "source": "The campus project showcase will accept demonstrations in person or through a recorded video. Teams choosing video should submit a file no longer than three minutes, with subtitles if speech is essential. In-person teams should arrive early to test their equipment.",
+      "ask": "Why should in-person teams arrive early?",
+      "answer": "To test their equipment.",
+      "originalDistractors": [
+        "To convert their demonstration into a recorded video.",
+        "To receive subtitles for their spoken presentation.",
+        "To submit a three-minute video before demonstrating."
+      ],
+      "distractors": [
+        "To record a video.",
+        "To receive subtitles.",
+        "To submit a three-minute video before demonstrating."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Teams presenting in person are asked to arrive early so they can test their equipment before the showcase."
+    },
+    {
+      "form": 19,
+      "pos": 35,
+      "source": "When a programme is evaluated, a useful measure must correspond to the outcome that matters. For example, a language-learning application might record the number of exercises completed. That statistic describes activity, but it does not necessarily show whether learners can communicate more effectively in unfamiliar situations. To assess improvement, researchers may also include tasks that require learners to apply skills to new examples. They can compare performance over time while taking account of differences in starting ability. Activity measures are valuable for understanding engagement, but outcome measures are needed to evaluate learning itself.",
+      "ask": "What distinction does the lecturer make?",
+      "answer": "Activity measures versus learning outcome measures.",
+      "originalDistractors": [
+        "The distinction between starting ability and the length of a lesson.",
+        "The difference between recording an answer and storing a grade.",
+        "The relationship between application usage and the cost of development."
+      ],
+      "distractors": [
+        "Starting ability versus lesson length.",
+        "Answers versus stored grades.",
+        "The relationship between application usage and the cost of development."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer distinguishes indicators of engagement, such as exercise counts, from measures of whether learners have actually developed usable skills."
+    },
+    {
+      "form": 19,
+      "pos": 36,
+      "source": "When a programme is evaluated, a useful measure must correspond to the outcome that matters. For example, a language-learning application might record the number of exercises completed. That statistic describes activity, but it does not necessarily show whether learners can communicate more effectively in unfamiliar situations. To assess improvement, researchers may also include tasks that require learners to apply skills to new examples. They can compare performance over time while taking account of differences in starting ability. Activity measures are valuable for understanding engagement, but outcome measures are needed to evaluate learning itself.",
+      "ask": "Why is exercise count alone insufficient?",
+      "answer": "It does not necessarily show transfer of skills.",
+      "originalDistractors": [
+        "It measures communication in unfamiliar situations directly.",
+        "It reveals improvement without considering what was practised.",
+        "It shows whether starting ability was equal across learners."
+      ],
+      "distractors": [
+        "It directly measures communication.",
+        "It reveals improvement without task context.",
+        "It shows whether starting ability was equal across learners."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The number completed shows activity but does not necessarily reveal whether a learner can apply the acquired skills outside familiar exercises."
+    },
+    {
+      "form": 19,
+      "pos": 37,
+      "source": "When a programme is evaluated, a useful measure must correspond to the outcome that matters. For example, a language-learning application might record the number of exercises completed. That statistic describes activity, but it does not necessarily show whether learners can communicate more effectively in unfamiliar situations. To assess improvement, researchers may also include tasks that require learners to apply skills to new examples. They can compare performance over time while taking account of differences in starting ability. Activity measures are valuable for understanding engagement, but outcome measures are needed to evaluate learning itself.",
+      "ask": "What additional assessment is suggested?",
+      "answer": "Tasks using unfamiliar examples.",
+      "originalDistractors": [
+        "Repeat exactly the same completed exercises without modification.",
+        "Count how many times the learner opens the application.",
+        "Measure the time each learner spends viewing instructions."
+      ],
+      "distractors": [
+        "Repeat identical exercises.",
+        "Count application visits.",
+        "Measure the time each learner spends viewing instructions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: New examples require learners to transfer their skills to unfamiliar situations, offering additional evidence of improvement."
+    },
+    {
+      "form": 19,
+      "pos": 38,
+      "source": "When a programme is evaluated, a useful measure must correspond to the outcome that matters. For example, a language-learning application might record the number of exercises completed. That statistic describes activity, but it does not necessarily show whether learners can communicate more effectively in unfamiliar situations. To assess improvement, researchers may also include tasks that require learners to apply skills to new examples. They can compare performance over time while taking account of differences in starting ability. Activity measures are valuable for understanding engagement, but outcome measures are needed to evaluate learning itself.",
+      "ask": "Why consider starting ability?",
+      "answer": "To interpret changes in performance more meaningfully.",
+      "originalDistractors": [
+        "To ensure that every learner receives the same final score.",
+        "To replace measures of learning with measures of engagement.",
+        "To determine which learner completed the largest number of exercises."
+      ],
+      "distractors": [
+        "To give identical final scores.",
+        "To measure engagement instead.",
+        "To determine which learner completed the largest number of exercises."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Taking account of initial ability helps researchers interpret subsequent changes in performance rather than confuse existing differences with improvement."
+    },
+    {
+      "form": 19,
+      "pos": 39,
+      "source": "A decision under uncertainty often depends on both the likelihood of an event and its possible consequences. Suppose a team is choosing between two ways of delivering a presentation. One method has a slightly higher chance of a technical failure, but the team can recover quickly using a backup file. Another method fails less frequently, yet a failure would prevent the presentation entirely. Comparing probabilities alone would miss the difference in consequences. Risk assessment considers the possible outcomes, their likelihood and the measures available to reduce their impact. This helps people choose safeguards proportionate to the situation.",
+      "ask": "What is the main subject?",
+      "answer": "Evaluating risks through likelihood and consequences.",
+      "originalDistractors": [
+        "Choosing between methods according only to the frequency of failure.",
+        "Preparing backup files without evaluating the original method.",
+        "Estimating the duration of a presentation using technical data."
+      ],
+      "distractors": [
+        "Failure frequency alone.",
+        "Preparing backup files.",
+        "Estimating the duration of a presentation using technical data."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Risk assessment considers how likely possible outcomes are, how serious they would be, and what measures could reduce their impact."
+    },
+    {
+      "form": 19,
+      "pos": 40,
+      "source": "A decision under uncertainty often depends on both the likelihood of an event and its possible consequences. Suppose a team is choosing between two ways of delivering a presentation. One method has a slightly higher chance of a technical failure, but the team can recover quickly using a backup file. Another method fails less frequently, yet a failure would prevent the presentation entirely. Comparing probabilities alone would miss the difference in consequences. Risk assessment considers the possible outcomes, their likelihood and the measures available to reduce their impact. This helps people choose safeguards proportionate to the situation.",
+      "ask": "Why is probability alone insufficient?",
+      "answer": "Different failures may have different consequences.",
+      "originalDistractors": [
+        "The two presentation methods have identical effects when they fail.",
+        "Probability directly measures the duration of every failure.",
+        "A less frequent failure necessarily costs less to recover from."
+      ],
+      "distractors": [
+        "All failures have identical effects.",
+        "Probability measures recovery duration.",
+        "A less frequent failure necessarily costs less to recover from."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A rare failure may prevent the presentation entirely, whereas a more frequent failure may be easy to recover from; their consequences matter as well."
+    },
+    {
+      "form": 19,
+      "pos": 41,
+      "source": "A decision under uncertainty often depends on both the likelihood of an event and its possible consequences. Suppose a team is choosing between two ways of delivering a presentation. One method has a slightly higher chance of a technical failure, but the team can recover quickly using a backup file. Another method fails less frequently, yet a failure would prevent the presentation entirely. Comparing probabilities alone would miss the difference in consequences. Risk assessment considers the possible outcomes, their likelihood and the measures available to reduce their impact. This helps people choose safeguards proportionate to the situation.",
+      "ask": "What role does the backup file play?",
+      "answer": "It reduces the impact of a possible failure.",
+      "originalDistractors": [
+        "It ensures that technical failure cannot occur.",
+        "It increases the probability of failure in the original method.",
+        "It allows the team to ignore the consequences of failure."
+      ],
+      "distractors": [
+        "It prevents all failures.",
+        "It increases failure probability.",
+        "It allows the team to ignore the consequences of failure."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The backup file enables quick recovery if the first method fails, reducing the consequence of failure rather than guaranteeing its prevention."
+    },
+    {
+      "form": 19,
+      "pos": 42,
+      "source": "A decision under uncertainty often depends on both the likelihood of an event and its possible consequences. Suppose a team is choosing between two ways of delivering a presentation. One method has a slightly higher chance of a technical failure, but the team can recover quickly using a backup file. Another method fails less frequently, yet a failure would prevent the presentation entirely. Comparing probabilities alone would miss the difference in consequences. Risk assessment considers the possible outcomes, their likelihood and the measures available to reduce their impact. This helps people choose safeguards proportionate to the situation.",
+      "ask": "How should safeguards be selected?",
+      "answer": "In proportion to the likelihood and impact of possible outcomes.",
+      "originalDistractors": [
+        "According to the likelihood of an event without considering its outcome.",
+        "By using the same safeguards for every type of failure.",
+        "According to consequences without considering how probable they are."
+      ],
+      "distractors": [
+        "Based on likelihood alone.",
+        "Use identical safeguards for every failure.",
+        "According to consequences without considering how probable they are."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Safeguards should be proportionate to both the likelihood and potential impact of the outcomes being assessed."
+    },
+    {
+      "form": 19,
+      "pos": 43,
+      "source": "A map of a building can show all corridors and rooms accurately while still being difficult for a first-time visitor to use. Information that is sufficient for an architect may not be presented in a way that helps someone find a particular office. Wayfinding design therefore considers not only physical layout but also the information people need at decision points. Signs should be placed where visitors choose between directions, and their terminology should match the names used on maps and appointment notices. Observing actual visitors can reveal where they become uncertain. The effectiveness of a navigation system is judged partly by how easily people can complete their journeys.",
+      "ask": "What is the main idea?",
+      "answer": "Wayfinding depends on useful information at decision points.",
+      "originalDistractors": [
+        "A building map is effective whenever every corridor is drawn accurately.",
+        "Visitors should memorise the physical layout before entering a building.",
+        "Wayfinding depends mainly on the total number of signs in a building."
+      ],
+      "distractors": [
+        "Accurate maps guarantee effectiveness.",
+        "Visitors should memorise the layout.",
+        "Wayfinding depends mainly on the total number of signs in a building."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk emphasises providing clear, consistent information at the points where visitors must choose a direction, not merely mapping the physical layout."
+    },
+    {
+      "form": 19,
+      "pos": 44,
+      "source": "A map of a building can show all corridors and rooms accurately while still being difficult for a first-time visitor to use. Information that is sufficient for an architect may not be presented in a way that helps someone find a particular office. Wayfinding design therefore considers not only physical layout but also the information people need at decision points. Signs should be placed where visitors choose between directions, and their terminology should match the names used on maps and appointment notices. Observing actual visitors can reveal where they become uncertain. The effectiveness of a navigation system is judged partly by how easily people can complete their journeys.",
+      "ask": "Why can an accurate map still be difficult to use?",
+      "answer": "Its presentation may not support a visitor's navigation needs.",
+      "originalDistractors": [
+        "An accurate map cannot show the physical arrangement of rooms.",
+        "It contains information useful to every first-time visitor by definition.",
+        "Its accuracy depends entirely on the number of signs installed."
+      ],
+      "distractors": [
+        "It cannot show room layouts.",
+        "It suits every visitor by definition.",
+        "Its accuracy depends entirely on the number of signs installed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A map can correctly show rooms yet present the information in a way that does not help an unfamiliar visitor find a specific destination."
+    },
+    {
+      "form": 19,
+      "pos": 45,
+      "source": "A map of a building can show all corridors and rooms accurately while still being difficult for a first-time visitor to use. Information that is sufficient for an architect may not be presented in a way that helps someone find a particular office. Wayfinding design therefore considers not only physical layout but also the information people need at decision points. Signs should be placed where visitors choose between directions, and their terminology should match the names used on maps and appointment notices. Observing actual visitors can reveal where they become uncertain. The effectiveness of a navigation system is judged partly by how easily people can complete their journeys.",
+      "ask": "Where should signs be placed?",
+      "answer": "Where people make directional choices.",
+      "originalDistractors": [
+        "Only at the entrance, regardless of subsequent route choices.",
+        "In every room after visitors have reached their destination.",
+        "At places where visitors do not need to choose a direction."
+      ],
+      "distractors": [
+        "Only at entrances.",
+        "After reaching a destination.",
+        "At places where visitors do not need to choose a direction."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Signs are most helpful at decision points, where people need information to select the next direction in their journey."
+    },
+    {
+      "form": 19,
+      "pos": 46,
+      "source": "A map of a building can show all corridors and rooms accurately while still being difficult for a first-time visitor to use. Information that is sufficient for an architect may not be presented in a way that helps someone find a particular office. Wayfinding design therefore considers not only physical layout but also the information people need at decision points. Signs should be placed where visitors choose between directions, and their terminology should match the names used on maps and appointment notices. Observing actual visitors can reveal where they become uncertain. The effectiveness of a navigation system is judged partly by how easily people can complete their journeys.",
+      "ask": "Why observe first-time visitors?",
+      "answer": "To identify points where navigation becomes confusing.",
+      "originalDistractors": [
+        "To measure the accuracy of an architect's construction drawings.",
+        "To determine whether all visitors have identical appointments.",
+        "To count how many people enter the building without using the map."
+      ],
+      "distractors": [
+        "To measure architectural accuracy.",
+        "To compare appointments.",
+        "To count how many people enter the building without using the map."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Observing actual visitors reveals where they hesitate or become uncertain, helping designers identify navigation problems."
+    }
+  ]
+}
