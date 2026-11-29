@@ -68,4 +68,41 @@ class OpenResponseTests(unittest.TestCase):
             self.assertIn('One of three requested points',request['messages'][0]['content'])
         self.assertEqual(post.call_count,3)
 
+    @patch.object(app.requests, 'post')
+    def test_explicit_email_points_are_scored_from_grounded_coverage(self,post):
+        prompt="Write an email.\n• Describe the problem.\n• Explain the impact.\n• Request a repair appointment."
+        answer="The radiator is cold. I study in the hall. Could you repair it on Wednesday?"
+        _, fields=app.rubric_for('write_email')
+        result={'practice_estimate':3,'criteria':{k:4 for k in fields},'strengths':['Ясное письмо.'],'issues':[], 'next_steps':['Сохраняй точность.'],
+                'coverage':{f'point{i+1}':{'status':'fulfilled','evidence':[q]} for i,q in enumerate(['The radiator is cold.','I study in the hall.','Could you repair it on Wednesday?'])}}
+        post.return_value=self.mocked_reply(result)
+        score=app.call_ollama('write_email',prompt,answer)
+        self.assertEqual(score['criteria']['task_fulfilment'],5)
+        self.assertEqual(score['criteria']['grammar'],4)
+        self.assertEqual(score['practice_estimate'],4)
+        req=post.call_args.kwargs['json']
+        self.assertEqual(json.loads(req['messages'][1]['content'])['requested_points']['point2'],'Explain the impact.')
+        result['coverage']['point2']={'status':'absent','evidence':[]}
+        result['coverage']['point3']={'status':'absent','evidence':[]}
+        post.return_value=self.mocked_reply(result)
+        score=app.call_ollama('write_email',prompt,answer)
+        self.assertEqual(score['criteria']['task_fulfilment'],2)
+        self.assertEqual(score['criteria']['grammar'],4)
+        result['coverage']['point1']['evidence']=['The radiator exploded.']
+        post.return_value=self.mocked_reply(result)
+        with self.assertRaises(HTTPException) as e:
+            app.call_ollama('write_email',prompt,answer)
+        self.assertEqual(e.exception.status_code,502)
+        self.assertIn('actual learner evidence verbatim',post.call_args.kwargs['json']['messages'][0]['content'])
+
+    @patch.object(app.requests,'post')
+    def test_russian_writing_feedback_is_not_optional(self,post):
+        _,fields=app.rubric_for('academic_discussion')
+        post.return_value=self.mocked_reply({'practice_estimate':4,'criteria':{k:4 for k in fields},
+                                            'strengths':['Good.'],'issues':[],'next_steps':['Improve.']})
+        with self.assertRaises(HTTPException) as e:
+            app.call_ollama('academic_discussion','Choose a topic.','I prefer printed books.')
+        self.assertEqual(e.exception.status_code,502)
+        self.assertIn('Russian Cyrillic',post.call_args.kwargs['json']['messages'][0]['content'])
+
 if __name__=='__main__':unittest.main()

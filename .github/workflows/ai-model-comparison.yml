@@ -1,9 +1,10 @@
-name: Compare alternative real local language models (diagnostic, no deployment)
+name: Requalify evidence-based feedback on alternative local models (diagnostic, no deployment)
 on:
   push:
     branches: [integration/package42]
     paths:
       - '.github/workflows/ai-model-comparison.yml'
+      - 'ai-engine/app.py'
   workflow_dispatch:
 permissions:
   contents: read
