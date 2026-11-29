@@ -164,3 +164,21 @@ class CurriculumContract(unittest.TestCase):
         self.assertEqual(result["grammar"]["item_id"], "interview")
         self.assertEqual(result["transcript"], "I remembered to call.")
         post.assert_called_once()
+
+    @patch.object(app.requests, "post")
+    def test_present_perfect_gloss_and_underlining_not_a_language_error(self, post):
+        answer = "Have you ever __taken__ a course? Yes, I have."
+        payload = self.answer("A2-05", "W1", answer)
+        wrong = {**self.result(), "grammar_accuracy":4,
+                 "issues":[dict(quote="__taken__", correction="taken",
+                 explanation="Убери подчёркивание.", rule="V3", severity="minor")]}
+        correct = {**self.result(), "task_relevance":"partial", "task_fulfilment":2,
+                   "target_control":3,"improved_version":answer}
+        post.side_effect=[self.serve(wrong),self.serve(correct)]
+        result=app.evaluate_curriculum(payload,"test")
+        self.assertEqual(result["task_fulfilment"],2)
+        self.assertEqual(result["issues"],[])
+        self.assertEqual(post.call_count,2)
+        messages=post.call_args.kwargs["json"]["messages"]
+        self.assertIn("count as two separate sentences",messages[0]["content"])
+        self.assertIn("double underscores",messages[1]["content"])

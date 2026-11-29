@@ -161,4 +161,42 @@ class OpenResponseTests(unittest.TestCase):
         self.assertEqual(result['issues'],[issue])
         post.assert_called_once()
 
+    @patch.object(app.requests, 'post')
+    def test_interview_v2_rejects_optional_edits_and_content_coaching(self, post):
+        _,fields=app.rubric_for('interview_text','speaking-practice-2')
+        answer="I asked my friend what they liked. We cooked dinner together."
+        valid={'practice_estimate':5,'criteria':{k:5 for k in fields},
+               'strengths':['Ясный ответ.'],'issues':[],'next_steps':['Попробуй другую тему.']}
+        for issue in (
+            {'quote':'what they liked','issue':'Грамматически верно, но лучше указать пол друга.','suggestion':'what he liked'},
+            {'quote':'We cooked dinner together.','issue':'Не хватает деталей о реакции друга.','suggestion':'Consider adding a detail.'},
+            {'quote':'We cooked dinner together.','issue':'Развитие идеи ограничено.','suggestion':'Добавьте пример.'},
+        ):
+            post.reset_mock()
+            post.side_effect=[self.mocked_reply({**valid,'criteria':{k:3 for k in fields},'issues':[issue]}),self.mocked_reply(valid)]
+            result=app.call_ollama('interview_text','Describe a meal with a friend.',answer,rubric_version='speaking-practice-2')
+            self.assertEqual(result['issues'],[])
+            self.assertEqual(result['practice_estimate'],5)
+            self.assertEqual(post.call_count,2)
+            req=post.call_args.kwargs['json']
+            self.assertEqual(json.loads(req['messages'][1]['content'])['learner_response'],answer)
+            self.assertIn('singular they/their',req['messages'][0]['content'])
+            self.assertEqual(req['options']['num_predict'],900)
+
+    @patch.object(app.requests, 'post')
+    def test_interview_v2_retains_real_errors_and_low_task_scores(self,post):
+        _,fields=app.rubric_for('interview_text','speaking-practice-2')
+        issue={'quote':'She cook','issue':'Нужно окончание -s.','suggestion':'She cooks'}
+        data={'practice_estimate':3,'criteria':{k:3 for k in fields},
+              'strengths':['Понятная мысль.'],'issues':[issue],'next_steps':['Повтори правило.']}
+        post.return_value=self.mocked_reply(data)
+        result=app.call_ollama('interview_text','Describe a habit.','She cook every day.',rubric_version='speaking-practice-2')
+        self.assertEqual(result['issues'],[issue])
+        self.assertEqual(result['practice_estimate'],3)
+        data['criteria']['task_response']=0
+        data['issues']=[]
+        post.return_value=self.mocked_reply(data)
+        result=app.call_ollama('interview_text','Describe a habit.','A mountain is tall.',rubric_version='speaking-practice-2')
+        self.assertEqual(result['practice_estimate'],0)
+
 if __name__=='__main__':unittest.main()
