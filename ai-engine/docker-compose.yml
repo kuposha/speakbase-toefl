@@ -2,18 +2,27 @@ services:
   ollama:
     image: ollama/ollama:latest
     container_name: speakbase-ollama
-    restart: unless-stopped
+    restart: "no"
+    cpus: 4.0
+    mem_limit: 6g
     ports:
       - "127.0.0.1:11434:11434"
     volumes:
       - ollama_models:/root/.ollama
     environment:
-      OLLAMA_KEEP_ALIVE: "5m"
+      OLLAMA_KEEP_ALIVE: "30s"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_MAX_QUEUE: "2"
+      OLLAMA_CONTEXT_LENGTH: "4096"
+      OLLAMA_NO_CLOUD: "1"
 
   ai-engine:
     build: .
     container_name: speakbase-ai-engine
-    restart: unless-stopped
+    restart: "no"
+    cpus: 2.0
+    mem_limit: 3g
     depends_on:
       - ollama
     ports:
@@ -25,6 +34,9 @@ services:
     environment:
       OLLAMA_URL: "http://ollama:11434"
       OLLAMA_MODEL: "qwen3:4b-instruct"
+      SB_AI_KEEP_ALIVE_SECONDS: "30"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
       OPENPRONOUNCE_DEVICE: "cpu"
       OPENPRONOUNCE_TTS: "piper"
       OPENPRONOUNCE_PHONEME_MODEL: "OpenPronounce/wav2vec2-base-phones-en"

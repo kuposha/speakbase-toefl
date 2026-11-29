@@ -1,6 +1,8 @@
 param([switch]$Gpu)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
+# Do not start Docker or pull models without checking available resources.
+& "$PSScriptRoot/check-ai-hardware.ps1" -RequireSetupHeadroom
 
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
   throw "Docker Desktop is not installed."
@@ -31,6 +33,15 @@ if (-not (Test-Path ".env")) {
 }
 
 # CPU is the portable default; GPU is explicit and uses the same Compose project/volumes.
+# Container limits do not limit the entire Docker/WSL VM or GPU temperatures.
+$dockerMemory = & docker info --format '{{.MemTotal}}'
+$dockerCpu = & docker info --format '{{.NCPU}}'
+$memoryLimits = & docker info --format '{{.MemoryLimit}}'
+if ($LASTEXITCODE -ne 0 -or $memoryLimits -ne 'true' -or [long]$dockerMemory -lt 7GB -or [int]$dockerCpu -lt 4) {
+  throw 'Docker resource limits or VM capacity could not be verified. No AI containers started; review Docker Desktop resources.'
+}
+Write-Host 'Bounded diagnostic configuration: one local model, 4 CPU / 6 GiB Ollama cap; 2 CPU / 3 GiB speech cap.'
+Write-Host 'The current default model is not release-qualified. Do not select a larger model until acceptance and hardware checks pass.'
 $compose = @("compose", "-f", "docker-compose.yml")
 if ($Gpu) { $compose += @("-f", "docker-compose.gpu.yml") }
 Write-Host $(if ($Gpu) { "GPU mode requested." } else { "CPU mode selected." })

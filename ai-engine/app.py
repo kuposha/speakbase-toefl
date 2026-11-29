@@ -29,6 +29,18 @@ import math
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
+# CI retains its warm model; the bounded desktop profile explicitly uses 30s.
+# Never allow a negative/indefinite keep_alive via an environment typo.
+def model_keep_alive_seconds():
+    try:
+        seconds = int(os.getenv("SB_AI_KEEP_ALIVE_SECONDS", "300"))
+    except ValueError:
+        raise RuntimeError("Invalid SB_AI_KEEP_ALIVE_SECONDS")
+    if not 0 <= seconds <= 300:
+        raise RuntimeError("SB_AI_KEEP_ALIVE_SECONDS must be between 0 and 300")
+    return seconds
+
+MODEL_KEEP_ALIVE = model_keep_alive_seconds()
 AI_TOKEN = os.getenv("SPEAKBASE_AI_TOKEN", "")
 CORS_ORIGINS = [value.strip() for value in os.getenv(
     "SPEAKBASE_CORS_ORIGINS",
@@ -322,7 +334,7 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
         "format": schema,
         "stream": False,
         "think": False,
-        "keep_alive": "5m",
+        "keep_alive": MODEL_KEEP_ALIVE,
         "options": {"temperature": 0, "num_predict": 900},
     }
     # A narrowly recognized instruction-only non-answer contains no task
@@ -505,7 +517,7 @@ def assess_grammar_response(payload, lesson=None, item=None):
     parsed = structured_assessment({
         "model": OLLAMA_MODEL,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "format": schema, "stream": False, "think": False, "keep_alive": "5m",
+        "format": schema, "stream": False, "think": False, "keep_alive": MODEL_KEEP_ALIVE,
         "options": {"temperature": 0, "num_predict": 1100},
     }, validate)
     return {
@@ -655,7 +667,7 @@ def evaluate_speaking_text(payload: SpeakingTextPayload, x_speakbase_token: str 
 
 
 # One active speech assessment per local service; do not queue unbounded recordings.
-SPEECH_SLOT = BoundedSemaphore(1)
+SPEECH_SLOT = LANGUAGE_SLOT  # Never overlap speech inference with a language-model inference.
 
 @app.post("/api/speaking")
 async def evaluate_speaking(
