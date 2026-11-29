@@ -4,6 +4,8 @@ import secrets
 import re
 from threading import BoundedSemaphore
 import tempfile
+import time
+import logging
 from pathlib import Path
 from typing import Literal
 
@@ -139,6 +141,47 @@ def response_schema(criteria: list[str]):
     }
 
 
+# Only one language-model inference at a time, across Grammar, Writing and Speaking.
+# Retry malformed structured output once within the existing client deadline.
+LANGUAGE_SLOT = BoundedSemaphore(1)
+LANGUAGE_LOG = logging.getLogger("speakbase.inference")
+
+def structured_assessment(payload, validator):
+    if not LANGUAGE_SLOT.acquire(blocking=False):
+        raise HTTPException(429, "Локальная языковая модель занята. Ответ сохранён; повтори проверку.")
+    deadline = time.monotonic() + 230
+    last_error = None
+    try:
+        for attempt in range(2):
+            remaining = deadline - time.monotonic()
+            if remaining < 15:
+                break
+            request = {**payload, "options": {**payload["options"]}, "messages": [dict(m) for m in payload["messages"]]}
+            if attempt:
+                request["messages"][0]["content"] += (
+                    "\nYour previous structured response failed validation. Generate a fresh complete response. "
+                    "Copy issue quotes verbatim from the learner response; for missing content use the feedback fields. "
+                    "Use concise Russian feedback, English corrections, and only the required fields. "
+                    "Never invent a quote, error, or score."
+                )
+                request["options"]["num_predict"] = max(1500, request["options"].get("num_predict", 0))
+            try:
+                reply = requests.post(f"{OLLAMA_URL}/api/chat", json=request, timeout=min(remaining, 220))
+                reply.raise_for_status()
+                parsed = json.loads(reply.json()["message"]["content"])
+                validator(parsed)
+                return parsed
+            except requests.RequestException as exc:
+                # A disconnected service or timeout is not a reason to double its workload.
+                raise HTTPException(503, "Локальная модель недоступна или не ответила вовремя. Ответ сохранён.") from exc
+            except (KeyError, ValueError, TypeError) as exc:
+                last_error = exc
+                LANGUAGE_LOG.warning("Structured assessment rejected, attempt %s/2, error type %s", attempt+1, type(exc).__name__)
+        raise HTTPException(502, "Модель не вернула корректный структурированный разбор. Ответ сохранён; можно повторить проверку.") from last_error
+    finally:
+        LANGUAGE_SLOT.release()
+
+
 def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=None, rubric_version: str = ""):
     if not prompt.strip() or not tokens(response):
         raise HTTPException(422, "A non-empty task and an English response are required.")
@@ -168,20 +211,7 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
         "keep_alive": "5m",
         "options": {"temperature": 0, "num_predict": 900},
     }
-    try:
-        result = requests.post(f"{OLLAMA_URL}/api/chat", json=payload, timeout=240)
-        result.raise_for_status()
-        content = result.json()["message"]["content"]
-        parsed = json.loads(content)
-    except requests.RequestException as exc:
-        raise HTTPException(503, f"Local language model is unavailable: {exc}") from exc
-    except (KeyError, ValueError, TypeError) as exc:
-        raise HTTPException(502, "The local language model returned an invalid assessment.") from exc
-
-    try:
-        validate_assessment(parsed, response_schema(criteria), response)
-    except ValueError as exc:
-        raise HTTPException(502, "Invalid local model assessment: " + str(exc)) from exc
+    parsed = structured_assessment(payload, lambda value: validate_assessment(value, response_schema(criteria), response))
 
     task_criterion = criteria[0]
     if (rubric_version == "speaking-practice-2" and task_type in {"interview", "interview_text"}) or task_type in {"write_email", "academic_discussion"}:
@@ -312,27 +342,7 @@ def assess_grammar_response(payload, lesson=None, item=None):
         "If there are no errors, return an empty issues array. improved_version should preserve the learner's ideas "
         "and only improve grammar, clarity and task fulfilment."
     )
-    try:
-        result = requests.post(
-            f"{OLLAMA_URL}/api/chat",
-            json={
-                "model": OLLAMA_MODEL,
-                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                "format": schema,
-                "stream": False,
-                "think": False,
-                "keep_alive": "5m",
-                "options": {"temperature": 0, "num_predict": 1100}
-            },
-            timeout=240
-        )
-        result.raise_for_status()
-        parsed = json.loads(result.json()["message"]["content"])
-    except requests.RequestException as exc:
-        raise HTTPException(503, f"Local language model is unavailable: {exc}") from exc
-    except (KeyError, ValueError, TypeError) as exc:
-        raise HTTPException(502, "The local language model returned an invalid grammar review.") from exc
-    try:
+    def validate(parsed):
         validate_assessment(parsed, schema, payload.response)
         if item:
             if parsed["issues"] and all(parsed[k] == 5 for k in ("task_fulfilment", "target_control", "grammar_accuracy", "naturalness")):
@@ -346,8 +356,12 @@ def assess_grammar_response(payload, lesson=None, item=None):
                 raise ValueError("Expected Russian feedback")
             if not re.search("[a-zA-Z]", parsed["improved_version"]):
                 raise ValueError("Expected an English example")
-    except ValueError as exc:
-        raise HTTPException(502, "Invalid local grammar review: " + str(exc)) from exc
+    parsed = structured_assessment({
+        "model": OLLAMA_MODEL,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "format": schema, "stream": False, "think": False, "keep_alive": "5m",
+        "options": {"temperature": 0, "num_predict": 1100},
+    }, validate)
     return {
         **parsed,
         "lesson_id": payload.lesson_id,

@@ -89,3 +89,7 @@ Speech components load on the first audio assessment. Missing speech dependencie
 ## Real speech acceptance and concurrency
 
 The speech model has a single non-blocking inference slot; concurrent recordings receive an explicit retryable 429, rather than starting another model instance. The synthetic audio screening uses a versioned original recording, a mismatching reference, silence and corrupt WAV. `screen_real_speech.py` checks the real local service (not mocked), and does not establish accent calibration. The full real text workflow runs Grammar, Writing and Speaking text independently against the public local model and preserves synthetic evidence. Human review of scoring remains mandatory.
+
+## Bounded model recovery
+
+One language inference slot covers all text tasks (including the language portion of Speaking). Busy returns HTTP 429; service/timeouts return 503 without automatic repeated workload. Invalid structured output may be regenerated once within a 230-second budget; a second invalid response is rejected with 502 and no invented score. The synthetic acceptance runner can resume the missing cases from a prior same-suite JSONL with `--remaining-from`, and continues after individual 422/502 rejections while still failing the release gate. Successful previous cases are preserved separately.

@@ -60,4 +60,44 @@ class Acceptance33Tests(unittest.TestCase):
         response.raise_for_status.side_effect=app.requests.HTTPError('not ready')
         self.assertFalse(app.health('test')['ollama_available'])
 
+    @patch.object(app.requests,'post')
+    def test_invalid_model_output_retried_without_fabrication(self,post):
+        fields=app.rubric_for('write_email')[1]
+        bad=Mock();bad.json.return_value={'message':{'content':'not JSON'}}
+        good=Mock();good.json.return_value={'message':{'content':json.dumps({'practice_estimate':5,'criteria':{k:5 for k in fields},'strengths':[],'issues':[],'next_steps':[]})}}
+        post.side_effect=[bad,good]
+        result=app.call_ollama('write_email','Please write an email.','Dear teacher, thank you.')
+        self.assertEqual(result['practice_estimate'],5)
+        self.assertEqual(post.call_count,2)
+        self.assertIn('failed validation',post.call_args.kwargs['json']['messages'][0]['content'])
+        post.side_effect=None;post.return_value=bad;post.reset_mock()
+        with self.assertRaises(app.HTTPException) as error: app.call_ollama('write_email','Please write an email.','Dear teacher, thank you.')
+        self.assertEqual(error.exception.status_code,502)
+        self.assertEqual(post.call_count,2)
+
+    @patch.object(app.requests,'post')
+    def test_busy_language_model_returns_retryable_status(self,post):
+        self.assertTrue(app.LANGUAGE_SLOT.acquire(blocking=False))
+        try:
+            with self.assertRaises(app.HTTPException) as error: app.call_ollama('write_email','Please write an email.','Dear teacher, thank you.')
+            self.assertEqual(error.exception.status_code,429)
+            post.assert_not_called()
+        finally: app.LANGUAGE_SLOT.release()
+
+    def test_case_level_errors_do_not_abort_remaining_cases(self):
+        from urllib.error import HTTPError
+        health={k:True for k in ('ok','token_configured','ollama_available','language_model_ready')}
+        calls=0
+        def fake(path, token, payload=None):
+            nonlocal calls
+            if payload is None:return health
+            calls+=1
+            if calls==1:raise HTTPError('http://127.0.0.1',502,'invalid',None,None)
+            return {}
+        selected={job[2]['id'] for job in list(runner.jobs('grammar'))[:3]}
+        out=io.StringIO();code,counts=runner.run('grammar',out,'test',fake,only_ids=selected)
+        self.assertEqual(code,2)
+        self.assertEqual(counts,{'planned':3,'passed':0,'failed':2,'blocked':1,'not_run':0})
+        self.assertEqual(calls,3)
+
 if __name__=='__main__':unittest.main()

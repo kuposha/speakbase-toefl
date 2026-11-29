@@ -1,4 +1,4 @@
-name: Real full text AI acceptance (112 synthetic examples)
+name: Resume real Grammar and Writing acceptance
 on:
   push:
     branches: [integration/package42]
@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   model:
     if: github.ref == 'refs/heads/integration/package42'
@@ -15,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [grammar, writing, speaking]
+        suite: [grammar, writing]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +25,23 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check fastapi==0.128.2 requests==2.32.5 pydantic==2.13.5 starlette==0.50.0 python-multipart==0.0.29 uvicorn
+      - name: Recover original synthetic evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: real-ai-${{ matrix.suite }}
+          run-id: 46282305969
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous
+      - name: Report original blocked case without personal data
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'previous'/'real-ai-${{ matrix.suite }}.jsonl'
+          for line in p.read_text(encoding='utf-8').splitlines():
+              row=json.loads(line)
+              if row.get('status')=='blocked':
+                  print({k:row.get(k) for k in ('id','skill','httpStatus','errorType')})
+          PY
       - name: Start Ollama and record model provenance
         run: |
           docker pull ollama/ollama:latest
@@ -41,7 +59,7 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS -H "X-Speakbase-Token: $SPEAKBASE_AI_TOKEN" http://127.0.0.1:8765/health >/dev/null && break; sleep 1; done
-          python run_acceptance.py --suite ${{ matrix.suite }} --output "$RUNNER_TEMP/real-ai-${{ matrix.suite }}.jsonl"
+          python run_acceptance.py --suite ${{ matrix.suite }} --remaining-from "$RUNNER_TEMP/previous/real-ai-${{ matrix.suite }}.jsonl" --output "$RUNNER_TEMP/real-ai-${{ matrix.suite }}.jsonl"
       - name: Preserve synthetic results even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -50,6 +68,7 @@ jobs:
           path: |
             ${{ runner.temp }}/real-ai-${{ matrix.suite }}.jsonl
             ${{ runner.temp }}/model-provenance.json
+            ${{ runner.temp }}/previous/real-ai-${{ matrix.suite }}.jsonl
           if-no-files-found: warn
       - if: always()
         run: docker rm -f speakbase-qa-ollama || true

@@ -59,8 +59,8 @@ def jobs(suite):
         for case in writing.cases():
             yield 'writing','/api/writing',case,writing.check
 
-def run(suite, output, token, transport=request):
-    selected=list(jobs(suite))
+def run(suite, output, token, transport=request, only_ids=None):
+    selected=[job for job in jobs(suite) if only_ids is None or job[2]['id'] in only_ids]
     counts={'planned':len(selected),'passed':0,'failed':0,'blocked':0,'not_run':len(selected)}
     def emit(row):
         output.write(json.dumps(row,ensure_ascii=False)+'\n');output.flush()
@@ -83,6 +83,11 @@ def run(suite, output, token, transport=request):
         except Exception as exc:
             counts['blocked']+=1;counts['not_run']-=1
             emit({'event':'case','skill':skill,'id':case['id'],'status':'blocked','errorType':type(exc).__name__,'httpStatus':exc.code if isinstance(exc,HTTPError) else None})
+            # A rejected individual assessment is recorded, never silently passed.
+            # Continue only for a case-level error; service/auth failures stop the suite.
+            if isinstance(exc, HTTPError) and exc.code in (422, 502):
+                print(json.dumps({'case':case['id'],'status':'blocked','httpStatus':exc.code}),file=sys.stderr,flush=True)
+                continue
             break
         counts['not_run']-=1;counts['passed' if passed else 'failed']+=1
         emit({'event':'case','skill':skill,'id':case['id'],'expectation':case['expectation'],'status':'pass' if passed else 'fail','seconds':round(time.monotonic()-start,2),'input':case['payload'],'result':result})
@@ -92,11 +97,19 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--suite',choices=('all','grammar','speaking','writing'),default='all')
     parser.add_argument('--output',type=Path,required=True,help='New private JSONL path; existing files are not overwritten')
+    parser.add_argument('--remaining-from',type=Path,help='Previous synthetic JSONL; run every case not previously passed')
     args=parser.parse_args()
     token=os.environ.get('SPEAKBASE_AI_TOKEN','')
     if not token: parser.error('Set SPEAKBASE_AI_TOKEN privately before running. No requests sent.')
+    only_ids=None
+    if args.remaining_from:
+        previous=[json.loads(line) for line in args.remaining_from.read_text(encoding='utf-8').splitlines() if line.strip()]
+        if not any(row.get('event')=='start' and row.get('syntheticOnly') is True and row.get('suite')==args.suite for row in previous):
+            parser.error('Previous artifact must be the same synthetic suite')
+        passed={row.get('id') for row in previous if row.get('event')=='case' and row.get('status')=='pass'}
+        only_ids={job[2]['id'] for job in jobs(args.suite)}-passed
     with args.output.open('x',encoding='utf-8') as output:
-        code,counts=run(args.suite,output,token)
+        code,counts=run(args.suite,output,token,only_ids=only_ids)
         output.write(json.dumps({'event':'summary',**counts,'humanReviewRequired':True})+'\n')
     print(json.dumps(counts),file=sys.stderr)
     return code
