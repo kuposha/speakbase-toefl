@@ -89,3 +89,5 @@ Real Grammar run 46302328033 / artifact 15326477658: 6 pass, 1 fail, 1 blocked 5
 
 
 Visual fix and disposable Auth/REST/Storage/recovery fully passed (46307555208 / 46307412930); real Writing 49/60, grammar 6/25 with blocked cases, neither qualified. Alternative-model comparison initiated (16 exact synthetic cases each, unchanged thresholds). See database/staging/FINAL-REVIEW-EVIDENCE.md. Hosted and SMTP remain separate gates.
+
+Hosted automation attempt blocked before execution; temporary function replaced by inert 410 handler, temporary gate and pg_net removed, staging remains empty, no advisors lints. Do not retry via workaround. Hosted operator terminal still required. Static delivery rehearsal now emits the generated staging application rather than legacy demo, with JS MIME-compatible overlays, CSP and cache busts, and validates project subpath using synthetic SDK. Production config and publication remain locked. CI not yet verified.

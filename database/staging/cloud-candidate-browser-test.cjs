@@ -39,12 +39,24 @@ const sdk=`window.supabase={createClient(){
  return {auth,from,storage:{from(){throw Error('Unexpected Storage operation in fixture')}}};
 }};`;
 (async()=>{
- const server=start({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',port:0});await new Promise(ok=>server.once('listening',ok));
- const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(),errors=[],pages=[];
+ const staticMode=process.argv.includes('--static-rehearsal'),prefix=staticMode?'/speakbase-toefl':'';
+ let tmp=null,server;
+ if(staticMode){
+  const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
+  const {build}=require('../../scripts/build-static-staging.cjs'),{handler}=require('../../scripts/account-preview.cjs');
+  tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sb-static-test-'));
+  const b=build({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',output:path.join(tmp,'site')});
+  assert.equal(b.releaseApproved,false);assert.ok(b.files.includes('database/staging/cloud-entry.js')&&!b.files.includes('database/staging/cloud-entry.cjs'));
+  assert.ok(b.files.every(n=>!/(?:^|\\/)(?:scripts|ai-engine|\.env|\.git|staging-schema|generation-log\.json)(?:\\/|$)/.test(n)&&!n.endsWith('.sql')&&!n.endsWith('.cjs')));
+  const serve=handler(b.output,b.files,{policy:"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src https://example-staging.supabase.co http://127.0.0.1:8765; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"});
+  server=http.createServer((req,res)=>{if(!req.url.startsWith(prefix+'/')){res.writeHead(404).end();return}req.url=req.url.slice(prefix.length);return serve(req,res)}).listen(0,'127.0.0.1');
+ }else server=start({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',port:0});
+ await new Promise(ok=>server.once('listening',ok));
+ const origin='http://127.0.0.1:'+server.address().port+prefix,browser=await chromium.launch(),errors=[],pages=[];
  async function login(email,width){
   const page=await browser.newPage({viewport:{width,height:900}});pages.push(page);page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('fixtureRpc',rpc);
-  await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/'))return route.abort();if(new URL(url).pathname==='/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
-  await page.goto(origin);
+  await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/'))return route.abort();if(new URL(url).pathname===prefix+'/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
+  await page.goto(origin+'/');
   const oldId=email.startsWith('admin')?A:B;
   // A pre-release dirty cache and upload queue must remain preserved but never
   // be adopted or retried under the existing UUID in the new release.
@@ -133,6 +145,6 @@ const sdk=`window.supabase={createClient(){
   assert.equal(await b.getByRole('button',{name:'Скачать именную копию прогресса (JSON)'}).count(),1);
   await b.getByRole('button',{name:'Выйти / сменить аккаунт'}).click();await b.locator('input[name=email]').waitFor();
   assert.deepEqual(errors,[]);
- }catch(e){for(const p of pages)console.error('Synthetic UI:',(await p.locator('body').innerText()).slice(-1800));console.error('Synthetic page errors:',errors);throw e}finally{await browser.close();await new Promise(ok=>server.close(ok))}
+ }catch(e){for(const p of pages)console.error('Synthetic UI:',(await p.locator('body').innerText()).slice(-1800));console.error('Synthetic page errors:',errors);throw e}finally{await browser.close();await new Promise(ok=>server.close(ok));if(tmp)require('node:fs').rmSync(tmp,{recursive:true,force:true})}
  console.log('PASS generated cloud candidate with synthetic SDK: entitlement gate, admin grant, UUID onboarding, actual sync code, second device, role menu, logout');
 })().catch(e=>{console.error(e);process.exitCode=1});

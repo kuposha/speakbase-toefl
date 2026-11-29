@@ -106,6 +106,8 @@ jobs:
         env:
           QA_CANDIDATE_VISUAL_DIR: ${{ runner.temp }}/candidate-visual
         run: node database/staging/cloud-candidate-browser-test.cjs
+      - name: Rehearse ordinary static delivery under GitHub Pages project subpath
+        run: node database/staging/cloud-candidate-browser-test.cjs --static-rehearsal
       - name: Save synthetic candidate screenshots and geometry
         if: always()
         uses: actions/upload-artifact@v4
