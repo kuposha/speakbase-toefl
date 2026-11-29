@@ -198,9 +198,9 @@
     {
       "id": "D4",
       "group": "Входная диагностика",
-      "prompt": "Your friend is tired. Choose a recommendation using should.",
+      "prompt": "Your friend is tired. Choose the advice explicitly using should, not a strict requirement.",
       "options": [
-        "You should taking a break.",
+        "You must take a break.",
         "You should take a break.",
         "You should to take a break."
       ],
@@ -209,9 +209,9 @@
         "You should take a break."
       ],
       "why": "Should + V1 — совет.",
-      "distractorWhy": "Taking не V1.",
+      "distractorWhy": "Must выражает более сильное требование; вопрос просит именно совет с should.",
       "distractorRationales": {
-        "You should taking a break.": "Taking не V1.",
+        "You must take a break.": "Must выражает более сильное требование; вопрос просит именно совет с should.",
         "You should to take a break.": "To после should не нужно."
       },
       "skillTarget": "modalCore",
@@ -248,9 +248,9 @@
     {
       "id": "G2",
       "group": "Управляемая практика",
-      "prompt": "Choose a grammatical uncertain prediction with might.",
+      "prompt": "Choose the grammatically correct sentence expressing uncertainty with might.",
       "options": [
-        "The class might finishes early.",
+        "The class will finish early.",
         "The class might to finish early.",
         "The class might finish early."
       ],
@@ -259,9 +259,9 @@
         "The class might finish early."
       ],
       "why": "Might + V1 выражает возможность.",
-      "distractorWhy": "Finishes не V1.",
+      "distractorWhy": "Will передаёт прогноз или уверенность, а не запрошенную форму неопределённой возможности с might.",
       "distractorRationales": {
-        "The class might finishes early.": "Finishes не V1.",
+        "The class will finish early.": "Will передаёт прогноз или уверенность, а не запрошенную форму неопределённой возможности с might.",
         "The class might to finish early.": "To лишнее."
       },
       "skillTarget": "modalCore",
@@ -273,11 +273,11 @@
     {
       "id": "G3",
       "group": "Управляемая практика",
-      "prompt": "Choose the third-person form of have to.",
+      "prompt": "Choose the present obligation with have to and a third-person subject.",
       "options": [
         "Anna have to wear a uniform.",
         "Anna has to wear a uniform.",
-        "Anna haves to wear a uniform."
+        "Anna must wear a uniform."
       ],
       "answer": "Anna has to wear a uniform.",
       "accepted": [
@@ -287,7 +287,7 @@
       "distractorWhy": "Have не согласуется с Anna.",
       "distractorRationales": {
         "Anna have to wear a uniform.": "Have не согласуется с Anna.",
-        "Anna haves to wear a uniform.": "Haves не стандартная форма."
+        "Anna must wear a uniform.": "Must — допустимая форма обязанности, но задание проверяет согласование have to."
       },
       "skillTarget": "modalCore",
       "interactionType": "single-choice",
@@ -473,9 +473,9 @@
     {
       "id": "I5",
       "group": "Самостоятельная практика",
-      "prompt": "Choose the sentence with a general past ability.",
+      "prompt": "Choose the sentence with could expressing general ability at seven.",
       "options": [
-        "At seven, I could to read simple stories.",
+        "At seven, I wanted to read simple stories.",
         "At seven, I could read simple stories.",
         "At seven, I could readed simple stories."
       ],
@@ -484,9 +484,9 @@
         "At seven, I could read simple stories."
       ],
       "why": "Could + V1 передаёт прошлый навык.",
-      "distractorWhy": "To не требуется.",
+      "distractorWhy": "Wanted to выражает желание, но не сообщает о способности читать.",
       "distractorRationales": {
-        "At seven, I could to read simple stories.": "To не требуется.",
+        "At seven, I wanted to read simple stories.": "Wanted to выражает желание, но не сообщает о способности читать.",
         "At seven, I could readed simple stories.": "Readed не стандартная форма."
       },
       "skillTarget": "modalCore",
@@ -498,10 +498,10 @@
     {
       "id": "I6",
       "group": "Самостоятельная практика",
-      "prompt": "The door was stuck, but you succeeded in opening it once yesterday. Choose the explicit success expression.",
+      "prompt": "The door was stuck, but you successfully opened it once yesterday. Choose the expression with managed to that explicitly reports success.",
       "options": [
         "I managed to open the door.",
-        "I managed open the door.",
+        "I tried to open the door.",
         "I can opened the door."
       ],
       "answer": "I managed to open the door.",
@@ -509,9 +509,9 @@
         "I managed to open the door."
       ],
       "why": "Managed to подчёркивает успешное действие.",
-      "distractorWhy": "После manage нужен to-infinitive.",
+      "distractorWhy": "Tried to описывает попытку без обязательного успешного результата; managed to сообщает об успехе.",
       "distractorRationales": {
-        "I managed open the door.": "После manage нужен to-infinitive.",
+        "I tried to open the door.": "Tried to описывает попытку без обязательного успешного результата; managed to сообщает об успехе.",
         "I can opened the door.": "Can не относится к прошлому успеху, opened не V1."
       },
       "skillTarget": "modalCore",
@@ -548,7 +548,7 @@
     {
       "id": "I8",
       "group": "Самостоятельная практика",
-      "prompt": "Which sentence asks about an obligation in the past?",
+      "prompt": "You are interviewing an adult about their completed school years. Which question asks about an obligation during that past period?",
       "options": [
         "Do you have to wear a uniform now?",
         "Did you have to wear a uniform at school?",
@@ -698,9 +698,9 @@
     {
       "id": "E5",
       "group": "Выходная проверка",
-      "prompt": "Choose the matching pair of a strict requirement and optional action.",
+      "prompt": "Registration is compulsory, while printing is optional. Choose the matching rule.",
       "options": [
-        "You must to register, but you mustn't print the form if printing is optional.",
+        "You must register, but you mustn't print the form.",
         "You musts register, but you don't has to print the form.",
         "You must register, but you don't have to print the form."
       ],
@@ -709,9 +709,9 @@
         "You must register, but you don't have to print the form."
       ],
       "why": "Must + V1 и don't have to выражают нужные значения.",
-      "distractorWhy": "To после must лишнее, запрет не равен необязательности.",
+      "distractorWhy": "Регистрация обязательна, но mustn't запрещает печать, тогда как по условию она лишь необязательна.",
       "distractorRationales": {
-        "You must to register, but you mustn't print the form if printing is optional.": "To после must лишнее, запрет не равен необязательности.",
+        "You must register, but you mustn't print the form.": "Регистрация обязательна, но mustn't запрещает печать, тогда как по условию она лишь необязательна.",
         "You musts register, but you don't has to print the form.": "Musts и don't has неверны."
       },
       "skillTarget": "modalCore",
@@ -726,12 +726,12 @@
       "prompt": "Составь диалог нового студента и преподавателя из 8–10 реплик. Включи способность, разрешение, обязанность, запрет, отсутствие необходимости, совет, возможность и вежливую просьбу. Перенеси одну обязанность в прошлое.",
       "open": true,
       "rubric": [
-        "Различены запрет и отсутствие необходимости.",
-        "Модальные глаголы передают нужную функцию.",
-        "После modal стоит V1 без лишнего to/-s.",
-        "Have to согласовано с subject и временем.",
-        "Вопросы и отрицания грамматически корректны.",
-        "Предположение не представлено как факт."
+        "В 8–10 связанных репликах разыграна ситуация нового студента и преподавателя.",
+        "Есть способность, разрешение и вежливая просьба; их функции ясны.",
+        "Обязанность, запрет и отсутствие необходимости различаются по смыслу.",
+        "Совет и неопределённая возможность не представлены как обязательство или установленный факт.",
+        "Модальные формы и have to согласованы, одна обязанность перенесена в прошлое.",
+        "Вопросы и отрицания используют нужный порядок и вспомогательные глаголы."
       ],
       "skillTarget": "Самостоятельное применение modalCore",
       "interactionType": "open-production",
@@ -740,6 +740,6 @@
       "contentVersion": "1.1-draft"
     }
   ],
-  "markdown": "# Speakbase — A2-07: Core modals: obligation, advice, permission, possibility\n\n**Curriculum ID:** `A2-07`  \n**Уровень:** A2  \n**Версия:** 1.1-draft\n**Статус:** drafted; selected source text checked; full source-page and learner acceptance pending\n**Предварительные темы:** A1-06, A1-15  \n**Связь со старым каталогом:** Полное ядро — №10 Modal verbs\n\n## 1. Результаты обучения\n\n- Различать must/have to/should/could/may/might/can't в базовых значениях\n- Выбирать целевую форму по значению, структуре предложения и контексту.\n- Объяснять, почему близкая грамматическая форма меняет смысл или регистр.\n- Находить и исправлять типичные ошибки русскоязычных студентов.\n\n## 2. Источники и статус сверки\n\n| Source | PDF navigation | Lesson-specific checks | Status |\n|---|---|---|---|\n| GR-02 U26-37 | PDF pages 64-87 (Unit 26-37) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-03 U15-20 | PDF pages 54-65 (Unit 15-20) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-05 A2 p33-40 | PDF pages 33-40 (A2 Grammar Requirements; corpus-based learner evidence) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n\nUnit/page locations are navigation aids only. They do not prove that the cited explanation, examples, restrictions and answer key have been checked for this lesson. Examples and explanations below are Speakbase-authored, not quotations from the textbook.\n\nПеред переводом этого урока в source-verified необходимо открыть целевые страницы конкретного издания, записать печатную и PDF-пагинацию, сверить ограничения и исключения. Для GR-03 со сканированными страницами обязательна визуальная проверка.\n\n**Evidence for this editorial pass:** GR-02 selected theory text directly checked: Units 26–33 and 37, PDF pp. 64, 66, 68, 70, 72, 74, 76, 78, 86 (printed pp. 52–66 and 74); GR-03 and GR-05, exercise pages and visual verification pending. The selected source text was consulted; not all pages, exercises, editions, scanned GR-03 pages or GR-05 descriptors were checked. Author-created explanations and practice are not copied source exercises.\n\n## 3. Место темы и границы\n\nРазличай обязанность, совет, разрешение и возможность. Особенно важно mustn’t (запрет) против don’t have to (нет необходимости).\n\nСтарый каталог содержит: №10 Modal verbs. Его статус — Полное ядро. Старые отметки завершения не переносятся автоматически на новый постоянный ID. Тема рассматривается в уровне A2 и не заменяет обязательные prerequisites.\n\n## 4. Полный конспект\n\n### 4.1. Основная идея и функция конструкции\n\nМодальные глаголы помогают сообщать не только о действии, но и об отношении к нему: могу, обязан, следует, разрешено, возможно. Can обозначает способность или разрешение, must/have to — необходимость, should — совет, may/might/could — возможность. В отрицаниях особенно важно различать запрет и отсутствие необходимости.\n\nВ русском языке «не должен» может означать разные вещи. You mustn't enter — входить запрещено. You don't have to enter — входить необязательно, но можно. You shouldn't enter — лучше не входить, это совет. Если прочитать эти фразы как одинаковые, можно неправильно понять инструкцию. Модальная конструкция не всегда сообщает, что действие действительно произошло: She might come — возможно, она придёт.\n\n### 4.2. Формирование и грамматическая модель\n\n| Значение | Конструкция | Пример |\n|---|---|---|\n| Способность | can + V1 | I can swim. |\n| Прошлый навык | could + V1 | I could swim at five. |\n| Необходимость | must / have to + V1 | I must study. |\n| Запрет | mustn't + V1 | You mustn't enter. |\n| Необязательно | don't have to / needn't + V1 | You needn't wait. |\n| Совет | should + V1 | You should rest. |\n| Возможность | may/might/could + V1 | It might rain. |\n| Разрешение | can/may + V1 | You can sit here. |\n\nCan, could, must, should, may, might не принимают -s с he/she/it. После них используется V1 без to: She can sing, не She cans sings. Отрицание строится с not: cannot/can't, couldn't, mustn't, shouldn't, may not, might not. В вопросе модальный глагол ставится перед подлежащим: Can she sing? Should I wait? Не добавляй do/does/did. Have to ведёт себя иначе: I have to, she has to, we had to. Do you have to work? Does she have to work? Did they have to work? После does/did нужна V1 have. Будущая необходимость выражается will have to. Краткие ответы: Can you swim? — Yes, I can / No, I can't. Do you have to go? — Yes, I do / No, I don't.\n\n### 4.3. Как выбрать подходящую форму\n\nСначала выясни функцию предложения. Если речь о навыке — can/could; о разрешении — can/may; об обязанности — must/have to; о совете — should; о вероятности — may/might/could. Если действие запрещено, выбирай mustn't или can't в соответствующем контексте. Если оно необязательно, don't have to или needn't. Для прошлой обязанности обычно используй had to.\n\nMust и have to близки по смыслу. Have to часто сообщает о внешних обстоятельствах, например о рабочем графике. Must часто подчёркивает требование говорящего или официальное правило. Это не жёсткое разделение: оба варианта могут быть естественны. Could в Could you open the window? выражает вежливую просьбу, а не прошлое время. May I…? звучит формальнее Can I…?. May и might часто взаимозаменяемы в предположениях; не назначай им фиксированные проценты вероятности.\n\n### 4.4. Сравнение с близкими конструкциями\n\n| Фраза | Перевод и смысл |\n|---|---|\n| You must show your ID. | Ты обязан показать удостоверение. |\n| You mustn't show this private file. | Нельзя показывать этот файл. |\n| You don't have to print it. | Печатать необязательно. |\n| You should check it. | Стоит проверить. |\n| You can use my pen. | Можно воспользоваться моей ручкой. |\n| You might need help. | Возможно, понадобится помощь. |\n| She had to leave. | Ей пришлось уйти. |\n\n### 4.5. Примеры с переводом и объяснением\n\n| English | Перевод | Почему это подходит |\n| --- | --- | --- |\n| My brother can repair a bicycle. | Мой брат умеет ремонтировать велосипед. | Способность сейчас. |\n| Could you repeat the question, please? | Не могли бы вы повторить вопрос? | Вежливая просьба. |\n| Students must bring their ID cards. | Студенты обязаны принести удостоверения. | Требование. |\n| You don't have to pay for this workshop. | За этот семинар платить необязательно. | Нет обязанности. |\n| You shouldn't skip breakfast. | Тебе не стоит пропускать завтрак. | Совет. |\n| The lecture might finish early. | Возможно, лекция закончится рано. | Предположение. |\n\n### 4.6. Исключения, ограничения и границы употребления\n\nCan выражает общую возможность: It can get cold here in winter. Для конкретного предположения о будущем часто употребляются may/might/could: It might get cold tonight. Can't также может означать сильный отрицательный вывод: He can't be here; he's abroad. Must может выражать сильный вывод: She must be tired. Подробно такие выводы рассматриваются на B1, включая modal + have + V3.\n\nДля общего прошлого навыка можно использовать could: I could read at six. Для одного реально выполненного сложного действия обычно естественнее managed to или was able to: I managed to open the stuck door. Для будущей способности используют will be able to, не will can. Needn't + V1 и don't need to + V1 выражают отсутствие необходимости; не смешивай их: needn't to go неверно. Ought to близко should, но содержит to. На этом уровне сначала освой основные формы, а оттенки had better, past deductions и perfect modals оставь для B1.\n\n### 4.7. Типичные ошибки русскоязычных студентов\n\n| Ошибка | Исправление | Объяснение |\n| --- | --- | --- |\n| She can speaks English. | She can speak English. | После can нет окончания -s. |\n| Do you can help me? | Can you help me? | Модальный вопрос без do. |\n| I must to leave. | I must leave. | После must нужна V1 без to. |\n| She doesn't has to work today. | She doesn't have to work today. | После doesn't используется have. |\n| You mustn't attend (если посещение необязательно). | You don't have to attend. | Запрет не равен отсутствию обязанности. |\n\n### 4.8. Произношение и восприятие на слух\n\nВ коротких фразах can часто безударно, а can't обычно выделяется. Слушай также контекст: I can SWIM и I CAN'T swim. Mustn't, shouldn't, couldn't имеют отрицание внутри сокращённой формы. Could в вежливой просьбе может произноситься мягко. Don't have to содержит отдельное отрицание do not. Это ориентиры для практики; сверка произношения по аудио пока не завершена.\n\nСначала прослушай или прочитай пример, затем произнеси его целиком. Обрати внимание на смысловое ударение и форму конструкции; не ориентируйся только на буквенный перевод.\n\n### 4.9. Академический английский и TOEFL-перенос\n\nВ Listening различай требование в объявлении, рекомендацию преподавателя и возможность. В Speaking формулируй совет и вежливую просьбу; в Writing Email уточняй, что обязательно: Do I have to submit a printed copy? В Reading отличай сильный вывод от предположения. Это авторская практика переноса грамматического навыка, а не официальный экзаменационный материал.\n\nЭто авторская практика переноса навыка. Она не является официальным заданием TOEFL и не выдаётся за официальный результат экзамена.\n\n### 4.10. Примеры для управляемого разбора\n\n- My brother can repair a bicycle. — Мой брат умеет ремонтировать велосипед. Способность сейчас.\n- Could you repeat the question, please? — Не могли бы вы повторить вопрос? Вежливая просьба.\n- Students must bring their ID cards. — Студенты обязаны принести удостоверения. Требование.\n\nДля каждого примера назови целевую конструкцию, объясни выбор и составь новое предложение в другом контексте. Затем перейди к заданиям: сначала диагностика, затем управляемая и самостоятельная практика, затем новые вопросы выходной проверки.\n\n### 4.11. Самопроверка\n\nПеред отправкой ответа проверь:\n1. Различены запрет и отсутствие необходимости.\n2. Модальные глаголы передают нужную функцию.\n3. После modal стоит V1 без лишнего to/-s.\n4. Have to согласовано с subject и временем.\n5. Вопросы и отрицания грамматически корректны.\n6. Предположение не представлено как факт.\n\n### 4.12. Краткая памятка\n\nModal + V1 без to и -s; вопрос с modal перед subject, отрицание с not. Must/have to — необходимость, mustn't — запрет, don't have to/needn't — необязательно, should — совет, can — способность или разрешение, may/might/could — возможность. Have to изменяется по лицу и времени.\n\nНе выбирай форму только по одному знакомому слову: проверь контекст, значение и структуру. При ошибке вернись к соответствующей части конспекта и составь собственный пример.\n\n## 5. Практика\n\nВ приложении практика разделена на входную диагностику, управляемые задания, самостоятельную практику и новую выходную проверку. Закрытые ответы получают rationale и разбор ошибки. Свободный текст сохраняется и оценивается по рубрике; до подключения и реальной проверки AI-движка система не выдаёт его за автоматическую AI-оценку.\n\n## 6. Интервальное повторение\n\nПовторяй не весь урок автоматически, а конкретную ошибку: выбор формы, согласование, word order, значение, регистр или пунктуацию. Новая попытка должна менять лексический контекст и формулировку, чтобы проверять перенос, а не запоминание одной строки.\n\n## 7. Технический статус\n\n- Постоянный ID: `A2-07`.\n- Прогресс хранится отдельно в course.grammarLessons[\"A2-07\"].\n- Содержание и ключи имеют статус draft; 24 авторских закрытых задания и объяснения вычитаны, выбранные тексты источников проверены. Полная постраничная и пользовательская приёмка остаются открытыми.\n- Предварительное выполнение порогов не равно окончательному mastered: нужны отсроченное повторение и learner review.",
+  "markdown": "# Speakbase — A2-07: Core modals: obligation, advice, permission, possibility\n\n**Curriculum ID:** `A2-07`  \n**Уровень:** A2  \n**Версия:** 1.1-draft\n**Статус:** drafted; selected source text checked; full source-page and learner acceptance pending\n**Предварительные темы:** A1-06, A1-15  \n**Связь со старым каталогом:** Полное ядро — №10 Modal verbs\n\n## 1. Результаты обучения\n\n- Различать must/have to/should/could/may/might/can't в базовых значениях\n- Выбирать целевую форму по значению, структуре предложения и контексту.\n- Объяснять, почему близкая грамматическая форма меняет смысл или регистр.\n- Находить и исправлять типичные ошибки русскоязычных студентов.\n\n## 2. Источники и статус сверки\n\n| Source | PDF navigation | Lesson-specific checks | Status |\n|---|---|---|---|\n| GR-02 U26-37 | PDF pages 64-87 (Unit 26-37) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-03 U15-20 | PDF pages 54-65 (Unit 15-20) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-05 A2 p33-40 | PDF pages 33-40 (A2 Grammar Requirements; corpus-based learner evidence) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n\nUnit/page locations are navigation aids only. They do not prove that the cited explanation, examples, restrictions and answer key have been checked for this lesson. Examples and explanations below are Speakbase-authored, not quotations from the textbook.\n\nПеред переводом этого урока в source-verified необходимо открыть целевые страницы конкретного издания, записать печатную и PDF-пагинацию, сверить ограничения и исключения. Для GR-03 со сканированными страницами обязательна визуальная проверка.\n\n**Evidence for this editorial pass:** GR-02 selected theory text directly checked: Units 26–33 and 37, PDF pp. 64, 66, 68, 70, 72, 74, 76, 78, 86 (printed pp. 52–66 and 74); GR-03 and GR-05, exercise pages and visual verification pending. The selected source text was consulted; not all pages, exercises, editions, scanned GR-03 pages or GR-05 descriptors were checked. Author-created explanations and practice are not copied source exercises.\n\n**Final manual pass (text and item review):** GR-02 U26–37 PDF pp. 64–86 (even pages, selected theory excerpts); GR-03 U15,18,20 rendered theory PDF pp. 54,60,64 (printed pp. 30,36,40) visually reopened; GR-05 A2 pp. 33–40 selected descriptors. All 24 closed prompts/options/keys/rationales and W1 reread. GR-03 remaining units, full exercise-page, audio and learner acceptance open.\n\n## 3. Место темы и границы\n\nРазличай обязанность, совет, разрешение и возможность. Особенно важно mustn’t (запрет) против don’t have to (нет необходимости).\n\nСтарый каталог содержит: №10 Modal verbs. Его статус — Полное ядро. Старые отметки завершения не переносятся автоматически на новый постоянный ID. Тема рассматривается в уровне A2 и не заменяет обязательные prerequisites.\n\n## 4. Полный конспект\n\n### 4.1. Основная идея и функция конструкции\n\nМодальные глаголы помогают сообщать не только о действии, но и об отношении к нему: могу, обязан, следует, разрешено, возможно. Can обозначает способность или разрешение, must/have to — необходимость, should — совет, may/might/could — возможность. В отрицаниях особенно важно различать запрет и отсутствие необходимости.\n\nВ русском языке «не должен» может означать разные вещи. You mustn't enter — входить запрещено. You don't have to enter — входить необязательно, но можно. You shouldn't enter — лучше не входить, это совет. Если прочитать эти фразы как одинаковые, можно неправильно понять инструкцию. Модальная конструкция не всегда сообщает, что действие действительно произошло: She might come — возможно, она придёт.\n\n### 4.2. Формирование и грамматическая модель\n\n| Значение | Конструкция | Пример |\n|---|---|---|\n| Способность | can + V1 | I can swim. |\n| Прошлый навык | could + V1 | I could swim at five. |\n| Необходимость | must / have to + V1 | I must study. |\n| Запрет | mustn't + V1 | You mustn't enter. |\n| Необязательно | don't have to / needn't + V1 | You needn't wait. |\n| Совет | should + V1 | You should rest. |\n| Возможность | may/might/could + V1 | It might rain. |\n| Разрешение | can/may + V1 | You can sit here. |\n\nCan, could, must, should, may, might не принимают -s с he/she/it. После них используется V1 без to: She can sing, не She cans sings. Отрицание строится с not: cannot/can't, couldn't, mustn't, shouldn't, may not, might not. В вопросе модальный глагол ставится перед подлежащим: Can she sing? Should I wait? Не добавляй do/does/did. Have to ведёт себя иначе: I have to, she has to, we had to. Do you have to work? Does she have to work? Did they have to work? После does/did нужна V1 have. Будущая необходимость выражается will have to. Краткие ответы: Can you swim? — Yes, I can / No, I can't. Do you have to go? — Yes, I do / No, I don't.\n\n### 4.3. Как выбрать подходящую форму\n\nСначала выясни функцию предложения. Если речь о навыке — can/could; о разрешении — can/may; об обязанности — must/have to; о совете — should; о неопределённой возможности — may/might/could. Один и тот же modal может выполнять разные функции; например, Can I leave? — запрос разрешения, а Can you swim? — вопрос о способности. Если действие запрещено, выбирай mustn't или can't в соответствующем контексте. Если оно необязательно, don't have to или needn't. Для фактической прошлой обязанности обычно используй had to. Для обычного вопроса о необходимости предпочтительно Do I have to…?; Must I…? также правильно, но может звучать формальнее.\n\nMust и have to близки по смыслу. Have to часто сообщает о внешних обстоятельствах, например о рабочем графике. Must часто подчёркивает требование говорящего или официальное правило. Это не жёсткое разделение: оба варианта могут быть естественны. Could в Could you open the window? выражает вежливую просьбу, а не прошлое время. May I…? звучит формальнее Can I…? Could I…? также вежливо запрашивает разрешение, но обычно даём его с can/may: Could I use this chair? — Yes, you can. May not в зависимости от контекста означает либо отсутствие разрешения (You may not enter), либо вероятность отрицательного события (She may not come). May и might часто взаимозаменяемы в предположениях; не назначай им фиксированные проценты вероятности.\n\n### 4.4. Сравнение с близкими конструкциями\n\n| Фраза | Перевод и смысл |\n|---|---|\n| You must show your ID. | Ты обязан показать удостоверение. |\n| You mustn't show this private file. | Нельзя показывать этот файл. |\n| You don't have to print it. | Печатать необязательно. |\n| You should check it. | Стоит проверить. |\n| You can use my pen. | Можно воспользоваться моей ручкой. |\n| You might need help. | Возможно, понадобится помощь. |\n| She had to leave. | Ей пришлось уйти. |\n\n### 4.5. Примеры с переводом и объяснением\n\n| English | Перевод | Почему это подходит |\n| --- | --- | --- |\n| My brother can repair a bicycle. | Мой брат умеет ремонтировать велосипед. | Способность сейчас. |\n| Could you repeat the question, please? | Не могли бы вы повторить вопрос? | Вежливая просьба. |\n| Students must bring their ID cards. | Студенты обязаны принести удостоверения. | Требование. |\n| You don't have to pay for this workshop. | За этот семинар платить необязательно. | Нет обязанности. |\n| You shouldn't skip breakfast. | Тебе не стоит пропускать завтрак. | Совет. |\n| The lecture might finish early. | Возможно, лекция закончится рано. | Предположение. |\n\n### 4.6. Исключения, ограничения и границы употребления\n\nCan выражает общую возможность: It can get cold here in winter. Для конкретного предположения о будущем часто употребляются may/might/could: It might get cold tonight. Can't также может означать сильный отрицательный вывод: He can't be here; he's abroad. Must может выражать сильный вывод: She must be tired. Подробно такие выводы рассматриваются на B1, включая modal + have + V3.\n\nДля общего прошлого навыка можно использовать could: I could read at six. Для одного реально выполненного сложного действия обычно естественнее managed to или was able to: I managed to open the stuck door. Для будущей способности, которая появится позднее, используют will be able to, не will can. Can может обозначать уже имеющуюся возможность в будущем: I can meet you tomorrow. Needn't + V1 и don't need to + V1 выражают отсутствие необходимости; не смешивай их: needn't to go неверно. Ought to близко should, но содержит to. Should может также выражать ожидаемый результат: The bus should arrive soon. Не путай may be (модальный глагол + be) с maybe (наречие «возможно»). Have got to — разговорный вариант обязанности в настоящем: I've got to leave. Для регулярных, прошлых или будущих обязанностей удобно использовать have to/had to/will have to. На этом уровне сначала освой основные формы, а оттенки had better, past deductions и perfect modals оставь для B1.\n\n### 4.7. Типичные ошибки русскоязычных студентов\n\n| Ошибка | Исправление | Объяснение |\n| --- | --- | --- |\n| She can speaks English. | She can speak English. | После can нет окончания -s. |\n| Do you can help me? | Can you help me? | Модальный вопрос без do. |\n| I must to leave. | I must leave. | После must нужна V1 без to. |\n| She doesn't has to work today. | She doesn't have to work today. | После doesn't используется have. |\n| You mustn't attend (если посещение необязательно). | You don't have to attend. | Запрет не равен отсутствию обязанности. |\n\n### 4.8. Произношение и восприятие на слух\n\nВ коротких фразах can часто безударно, а can't обычно выделяется. Слушай также контекст: I can SWIM и I CAN'T swim. Mustn't, shouldn't, couldn't имеют отрицание внутри сокращённой формы. Could в вежливой просьбе может произноситься мягко. Don't have to содержит отдельное отрицание do not. Это ориентиры для практики; сверка произношения по аудио пока не завершена.\n\nСначала прослушай или прочитай пример, затем произнеси его целиком. Обрати внимание на смысловое ударение и форму конструкции; не ориентируйся только на буквенный перевод.\n\n### 4.9. Академический английский и TOEFL-перенос\n\nВ Listening различай требование в объявлении, рекомендацию преподавателя и возможность. В Speaking формулируй совет и вежливую просьбу; в Writing Email уточняй, что обязательно: Do I have to submit a printed copy? В Reading отличай сильный вывод от предположения. Это авторская практика переноса грамматического навыка, а не официальный экзаменационный материал.\n\nЭто авторская практика переноса навыка. Она не является официальным заданием TOEFL и не выдаётся за официальный результат экзамена.\n\n### 4.10. Примеры для управляемого разбора\n\n- My brother can repair a bicycle. — Мой брат умеет ремонтировать велосипед. Способность сейчас.\n- Could you repeat the question, please? — Не могли бы вы повторить вопрос? Вежливая просьба.\n- Students must bring their ID cards. — Студенты обязаны принести удостоверения. Требование.\n\nДля каждого примера назови целевую конструкцию, объясни выбор и составь новое предложение в другом контексте. Затем перейди к заданиям: сначала диагностика, затем управляемая и самостоятельная практика, затем новые вопросы выходной проверки.\n\n### 4.11. Самопроверка\n\nПеред отправкой ответа проверь:\n1. Различены запрет и отсутствие необходимости.\n2. Модальные глаголы передают нужную функцию.\n3. После modal стоит V1 без лишнего to/-s.\n4. Have to согласовано с subject и временем.\n5. Вопросы и отрицания грамматически корректны.\n6. Предположение не представлено как факт.\n\n### 4.12. Краткая памятка\n\nModal + V1 без to и -s; вопрос с modal перед subject, отрицание с not. Must/have to — необходимость, mustn't — запрет, don't have to/needn't — необязательно, should — совет, can — способность или разрешение, may/might/could — возможность. Have to изменяется по лицу и времени.\n\nНе выбирай форму только по одному знакомому слову: проверь контекст, значение и структуру. При ошибке вернись к соответствующей части конспекта и составь собственный пример.\n\n## 5. Практика\n\nВ приложении практика разделена на входную диагностику, управляемые задания, самостоятельную практику и новую выходную проверку. Закрытые ответы получают rationale и разбор ошибки. Свободный текст сохраняется и оценивается по рубрике; до подключения и реальной проверки AI-движка система не выдаёт его за автоматическую AI-оценку.\n\n## 6. Интервальное повторение\n\nПовторяй не весь урок автоматически, а конкретную ошибку: выбор формы, согласование, word order, значение, регистр или пунктуацию. Новая попытка должна менять лексический контекст и формулировку, чтобы проверять перенос, а не запоминание одной строки.\n\n## 7. Технический статус\n\n- Постоянный ID: `A2-07`.\n- Прогресс хранится отдельно в course.grammarLessons[\"A2-07\"].\n- Содержание и ключи имеют статус draft; 24 авторских закрытых задания и объяснения вычитаны, выбранные тексты источников проверены. Полная постраничная и пользовательская приёмка остаются открытыми.\n- Предварительное выполнение порогов не равно окончательному mastered: нужны отсроченное повторение и learner review.",
   "theoryEnd": "## 5."
 }
