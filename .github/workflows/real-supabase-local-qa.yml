@@ -1,0 +1,63 @@
+name: Real disposable Supabase Auth REST Storage QA (local only)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/real-supabase-local-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.122.1
+      - name: Start official disposable local Supabase stack, no hosted connection
+        run: |
+          mkdir -p "$RUNNER_TEMP/sb-local"
+          cd "$RUNNER_TEMP/sb-local"
+          supabase --version
+          supabase init --help >/dev/null
+          supabase start --help >/dev/null
+          supabase status --help >/dev/null
+          supabase init
+          supabase start > "$RUNNER_TEMP/sb-start.log" 2>&1 || { echo 'Local Supabase startup failed'; exit 1; }
+          supabase status -o env > "$RUNNER_TEMP/sb-local.env"
+      - name: Apply exact staging schema in the disposable local stack
+        run: |
+          set -a
+          source "$RUNNER_TEMP/sb-local.env"
+          set +a
+          test "$API_URL" = "http://127.0.0.1:54321"
+          case "$DB_URL" in postgresql://postgres:postgres@127.0.0.1:54322/postgres) ;; *) echo 'Unexpected local DB URL'; exit 1;; esac
+          for n in live-baseline access-contract initial-setup editorial-contract learning-entitlement-contract product-metrics-contract release-v2-contract release-v2-metrics; do
+            psql "$DB_URL" -v ON_ERROR_STOP=1 -f "database/staging/$n.sql"
+          done
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
+      - name: Run real Auth Admin bootstrap, real signed JWTs, REST, Storage and recovery
+        run: |
+          set -a
+          source "$RUNNER_TEMP/sb-local.env"
+          set +a
+          export SB_STAGING_URL="$API_URL"
+          export SB_STAGING_PUBLISHABLE_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          export SB_QA_SERVICE_KEY="${SECRET_KEY:-$SERVICE_ROLE_KEY}"
+          test -n "$SB_STAGING_PUBLISHABLE_KEY"
+          test -n "$SB_QA_SERVICE_KEY"
+          echo "::add-mask::$SB_QA_SERVICE_KEY"
+          node database/staging/live-operator-qa.cjs --empty-staging-qa --local-disposable
+      - name: Stop disposable stack
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/sb-local/supabase" ]; then cd "$RUNNER_TEMP/sb-local"; supabase stop --no-backup > /dev/null 2>&1 || true; fi
+          rm -f "$RUNNER_TEMP/sb-local.env" "$RUNNER_TEMP/sb-start.log"

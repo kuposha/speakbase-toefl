@@ -97,7 +97,9 @@ jobs:
       - name: Exercise actual grammar theory revision and historical snapshots
         run: node database/staging/reviewed-grammar-browser-test.cjs
       - name: Check live API runner without network or credentials
-        run: node database/staging/live-rest-smoke.cjs --self-test
+        run: |
+          node database/staging/live-rest-smoke.cjs --self-test
+          node database/staging/live-operator-qa.cjs --self-test
       - name: Verify isolated cloud candidate entry build
         run: node database/staging/cloud-candidate-build-test.cjs
       - name: Exercise generated cloud candidate with synthetic SDK and real sync client

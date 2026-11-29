@@ -10,7 +10,16 @@ function check(ok,label){if(!ok)throw Error(label);}
 function checked(result,label){check(result&&!result.error,label);return result.data;}
 function denied(result,label){check(result&&result.error&&String(result.error.code)==='42501',label);}
 function empty(result,label){const rows=checked(result,label);check(Array.isArray(rows)&&rows.length===0,label);}
-function configuration(url,key){const c=config(url,key);check(c.url===pinnedOrigin,'Only the provisioned staging project is allowed');return c;}
+function jwtRole(key){
+ try{return JSON.parse(Buffer.from(key.split('.')[1],'base64url').toString('utf8')).role;}catch{return null;}
+}
+function configuration(url,key,local=false){
+ if(local){
+  check(url==='http://127.0.0.1:54321'&&typeof key==='string'&&(/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)||jwtRole(key)==='anon'),'Local disposable API only');
+  return {url,key};
+ }
+ const c=config(url,key);check(c.url===pinnedOrigin,'Only the provisioned staging project is allowed');return c;
+}
 function sdk(){
  // The browser UMD bundle's webpack runtime needs its script URL even in
  // CommonJS. Supply it only during module initialization; no fake window,
@@ -40,7 +49,7 @@ async function identity(client,prefix){
 }
 async function guest(c){
  const client=makeClient(c);
- for(const table of ['learning_progress_v2','speakbase_admin_memberships','speakbase_access_requests','speakbase_lifetime_grants','speakbase_initial_setup','speakbase_editorial_drafts','speakbase_legacy_access']){
+ for(const table of ['learning_progress','learning_progress_v2','speakbase_release_cutover','speakbase_admin_memberships','speakbase_access_requests','speakbase_lifetime_grants','speakbase_initial_setup','speakbase_editorial_drafts','speakbase_legacy_access']){
   denied(await client.from(table).select(table==='speakbase_editorial_drafts'?'id':'user_id').limit(1), 'Guest access must be denied: '+table);
  }
  denied(await client.rpc('speakbase_product_metrics'),'Guest admin RPC must be denied');
@@ -131,9 +140,11 @@ async function main(){
   console.log('PASS vendored SDK, pinned project and synthetic WAV fixture; no network');return;
  }
  check(process.argv.includes('--preflight')||process.argv.includes('--fixture-accounts'),'Explicit --preflight or --fixture-accounts required');
- const c=configuration(env('SB_STAGING_URL'),env('SB_STAGING_PUBLISHABLE_KEY'));
+ const c=configuration(env('SB_STAGING_URL'),env('SB_STAGING_PUBLISHABLE_KEY'),process.argv.includes('--local-disposable'));
  await guest(c);
  if(process.argv.includes('--fixture-accounts'))await fixtures(c);
 }
 // Deliberately omit raw errors: SDK errors may include response payloads or addresses.
-main().catch(e=>{console.error('Live acceptance failed: '+(e instanceof Error&&/^(Missing SB_|Only the provisioned|Explicit |Require designated|Two independent|Unexpected destination|Fixture |Verified Auth|Guest |Pending |Admin |Student |Grant |Setup |CAS |Stale |Foreign |Private |Owner |Independent |Saved |Two-user |Deleted |Vendored |Production |Synthetic |Network forbidden)/.test(e.message)?e.message:'Check configuration and local network; raw diagnostics suppressed'));process.exitCode=1;});
+if(require.main===module)main().catch(e=>{console.error('Live acceptance failed: '+(e instanceof Error&&/^(Missing SB_|Only the provisioned|Explicit |Require designated|Two independent|Unexpected destination|Fixture |Verified Auth|Guest |Pending |Admin |Student |Grant |Setup |CAS |Stale |Foreign |Private |Owner |Independent |Saved |Two-user |Deleted |Vendored |Production |Synthetic |Network forbidden)/.test(e.message)?e.message:'Check configuration and local network; raw diagnostics suppressed'));process.exitCode=1;});
+
+module.exports={configuration,makeClient,guest,jwtRole};
