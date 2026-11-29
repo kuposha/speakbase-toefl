@@ -5,8 +5,66 @@
  const VERSION='personal-plan-1';
  function install({now=()=>new Date()}={}){
   if(window.SpeakBasePersonalCourse)throw Error('Personal course bridge already installed');
-  const old={dayProgram,plan,lessonHero,extended,startScheduledLesson,resumeCurrentSession,pick,refreshStudyDate,goalProgress,examPlanSummary,lessonEnd};
+  const old={dayProgram,plan,lessonHero,extended,startScheduledLesson,resumeCurrentSession,pick,refreshStudyDate,goalProgress,examPlanSummary,lessonEnd,lessonResultMetrics,lessonScreen,modal,closeModal,revisitDailyTheory,protectedPlanDates};
   const ids=window.grammarBulkCurriculumIds;
+  // Only monotonic foreground time within the live lesson dialog counts.
+  // Persist elapsed time periodically; a forced process kill may lose up
+  // to the last five seconds, never adds overnight time.
+  let running=null,interval=null;
+  function personal(s){return s?.personalRouteVersion===VERSION}
+  function flush(stop=false){
+   if(!running)return;
+   const {session,at,owner}=running,now=performance.now();
+   if(db===owner&&courseState().session===session){
+    const elapsed=Math.max(0,now-at);
+    session.personalElapsedMs=(session.personalElapsedMs||0)+elapsed;
+    session.personalSlotMs=(session.personalSlotMs||0)+elapsed;
+    running.at=now;persist();
+   }else stop=true;
+   if(stop){running=null;clearInterval(interval);interval=null}
+  }
+  function timer(){
+   const s=courseState().session,el=document.querySelector('#lessonTimer');
+   if(!personal(s)||!el)return;
+   const live=running?.session===s?Math.max(0,performance.now()-running.at):0;
+   const minutes=row(s.personalSlotDate)?.minutes||s.minutes;
+   const seconds=Math.max(0,Math.ceil(minutes*60-((s.personalSlotMs||0)+live)/1000));
+   el.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' до конца планового времени';
+  }
+  function begin(){
+   const s=courseState().session;
+   if(!personal(s)||document.hidden||!document.querySelector('#modal')?.open)return;
+   if(running?.session===s)return;
+   flush(true);running={session:s,owner:db,at:performance.now()};
+   let ticks=0;interval=setInterval(()=>{if(++ticks%5===0)flush();timer()},1000);timer();
+  }
+  function selectSlot(s,date){
+   if(!personal(s))return;
+   flush(true);
+   const visited=s.personalVisitedDates??=[];
+   if(!visited.includes(date))visited.push(date);
+   if(s.personalSlotDate!==date){s.personalSlotDate=date;s.personalSlotMs=0}
+   persist();
+  }
+  modal=function(html){flush(true);return old.modal(html)};
+  closeModal=function(){flush(true);return old.closeModal()};
+  lessonScreen=function(){
+   flush(true);const s=courseState().session;
+   const result=old.lessonScreen();
+   if(personal(s)&&courseState().session===s){clearInterval(clock);begin()}
+   return result;
+  };
+  revisitDailyTheory=function(){const result=old.revisitDailyTheory();if(personal(courseState().session))begin();return result};
+  lessonEnd=function(){flush(true);return old.lessonEnd()};
+  lessonResultMetrics=function(s){const result=old.lessonResultMetrics(s);if(personal(s))result.minutes=Math.round((s.personalElapsedMs||0)/60000);return result};
+  document.querySelector('#modal').addEventListener('close',()=>flush(true));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush(true);else if(document.querySelector('#modal')?.classList.contains('v5-lesson-dialog'))begin()});
+  window.addEventListener('pagehide',()=>flush(true));
+  protectedPlanDates=function(state){
+   const dates=old.protectedPlanDates(state);
+   for(const s of [state.course?.session,...Object.values(state.course?.calendarSessions||{})])for(const k of s?.personalVisitedDates||[])if(validExamDate(k))dates.add(k);
+   return dates;
+  };
   function route(){const p=db.personalPlan;return p?.version===VERSION&&Array.isArray(p.entries)&&p.entries.length?p:null}
   const entries=()=>route()?.entries||[];
   const row=k=>entries().find(x=>x.date===k)||null;
@@ -68,14 +126,14 @@
    }
    const existing=saved(e);
    if(existing){
-    if(existing.key!==null)return resumeCourseSession(existing.key);
-    return lessonScreen();
+    if(existing.key!==null){const result=resumeCourseSession(existing.key);selectSlot(courseState().session,day);begin();return result}
+    selectSlot(existing.session,day);return lessonScreen();
    }
    const completed=report(e);
    if(completed)return modal('<h2>Тема завершена</h2><p>'+esc(completed.name)+'</p><p>Повторное открытие дня продолжения не создаёт ещё один результат.</p>'+btn('Повторить ошибки','startLearningReview()')+btn('Назад','closeModal()'));
    if(cs.session)parkCourseSession(cs);
    const config=dailyGrammarConfig(e.grammarId);if(!config)throw Error('Учебная тема отсутствует: '+e.grammarId);
-   const first=row(key),s={id:crypto.randomUUID(),unit:ids.indexOf(e.grammarId)%units.length,lessonDate:key,grammarId:e.grammarId,grammarTitle:config.title,lessonNumber:first.studyNumber,diag:false,last:first.studyNumber%2?'Reading':'Writing',pos:0,answers:[],draft:'',heard:false,played:false,started:Date.now(),minutes:e.minutes,planVersion:COURSE_PLAN_VERSION,personalRouteVersion:VERSION,personalAnchor:key};
+   const first=row(key),s={id:crypto.randomUUID(),unit:ids.indexOf(e.grammarId)%units.length,lessonDate:key,grammarId:e.grammarId,grammarTitle:config.title,lessonNumber:first.studyNumber,diag:false,last:first.studyNumber%2?'Reading':'Writing',pos:0,answers:[],draft:'',heard:false,played:false,started:Date.now(),minutes:e.minutes,planVersion:COURSE_PLAN_VERSION,personalRouteVersion:VERSION,personalAnchor:key,personalElapsedMs:0,personalSlotMs:0,personalSlotDate:day,personalVisitedDates:[day]};
    s.items=buildLesson(s);if(!s.items?.length||s.items[0].grammarId!==e.grammarId)throw Error('Неверная сборка урока');
    captureLessonTheory(s);cs.session=s;persist();lessonScreen();
   }

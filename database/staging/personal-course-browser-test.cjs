@@ -31,6 +31,8 @@ const files=['onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs'].
     await page.getByRole('button',{name:'Продолжить урок',exact:true}).click();
     assert.deepEqual(await page.evaluate(()=>{const s=courseState().session;return {id:s.id,pos:s.pos,draft:s.draft,answers:s.answers.length}}),draft);
     assert.equal(await page.evaluate(()=>goalProgress().lessons),0);
+    const timing=await page.evaluate(()=>{const s=courseState().session;return {minutes:lessonResultMetrics(s).minutes,slot:s.personalSlotDate,protected:[...protectedPlanDates(db)],visited:s.personalVisitedDates}});
+    assert.ok(timing.minutes<=1);assert.equal(timing.slot,initial.next.date);assert.ok(timing.protected.includes(initial.next.date));assert.ok(timing.visited.includes(initial.first.date));
     const rest=await page.evaluate(()=>db.personalPlan.entries.find(e=>e.kind==='rest').date);
     await page.evaluate(date=>{closeModal();pick(date)},rest);
     await page.getByRole('button',{name:'Свободная практика'}).click();await page.getByRole('heading',{name:'День отдыха'}).last().waitFor();
