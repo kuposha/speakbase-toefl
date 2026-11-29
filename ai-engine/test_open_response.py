@@ -74,14 +74,17 @@ class OpenResponseTests(unittest.TestCase):
         answer="The radiator is cold. I study in the hall. Could you repair it on Wednesday?"
         _, fields=app.rubric_for('write_email')
         result={'practice_estimate':3,'criteria':{k:4 for k in fields},'strengths':['Ясное письмо.'],'issues':[], 'next_steps':['Сохраняй точность.'],
-                'coverage':{f'point{i+1}':{'status':'fulfilled','evidence':[q]} for i,q in enumerate(['The radiator is cold.','I study in the hall.','Could you repair it on Wednesday?'])}}
+                'coverage':{f'point{i+1}':{'status':'fulfilled','evidence':[q]} for i,q in enumerate(['S1','S2','S3'])}}
         post.return_value=self.mocked_reply(result)
         score=app.call_ollama('write_email',prompt,answer)
         self.assertEqual(score['criteria']['task_fulfilment'],5)
         self.assertEqual(score['criteria']['grammar'],4)
         self.assertEqual(score['practice_estimate'],4)
+        self.assertEqual(score['coverage']['point1']['evidence'],['The radiator is cold.'])
+        self.assertEqual(score['coverage']['point3']['evidence'],['Could you repair it on Wednesday?'])
         req=post.call_args.kwargs['json']
         self.assertEqual(json.loads(req['messages'][1]['content'])['requested_points']['point2'],'Explain the impact.')
+        self.assertEqual(json.loads(req['messages'][1]['content'])['learner_response'],{'S1':'The radiator is cold.','S2':'I study in the hall.','S3':'Could you repair it on Wednesday?'})
         result['coverage']['point2']={'status':'absent','evidence':[]}
         result['coverage']['point3']={'status':'absent','evidence':[]}
         post.return_value=self.mocked_reply(result)
@@ -93,7 +96,7 @@ class OpenResponseTests(unittest.TestCase):
         with self.assertRaises(HTTPException) as e:
             app.call_ollama('write_email',prompt,answer)
         self.assertEqual(e.exception.status_code,502)
-        self.assertIn('actual learner evidence verbatim',post.call_args.kwargs['json']['messages'][0]['content'])
+        self.assertIn('select existing learner segment IDs',post.call_args.kwargs['json']['messages'][0]['content'])
 
     @patch.object(app.requests,'post')
     def test_russian_writing_feedback_is_not_optional(self,post):
@@ -198,5 +201,22 @@ class OpenResponseTests(unittest.TestCase):
         post.return_value=self.mocked_reply(data)
         result=app.call_ollama('interview_text','Describe a habit.','A mountain is tall.',rubric_version='speaking-practice-2')
         self.assertEqual(result['practice_estimate'],0)
+
+    def test_exact_email_segments_and_duplicate_ids(self):
+        answer="Dear Team,\nI can't attend.  Could we meet on Tuesday?\nBest,\nSam"
+        segments=app.email_evidence_segments(answer)
+        self.assertEqual(list(segments.values()),['Dear Team,',"I can't attend.",'Could we meet on Tuesday?','Best,','Sam'])
+        self.assertTrue(all(v in answer for v in segments.values()))
+        coverage={'point1':{'status':'fulfilled','evidence':['S2']},
+                  'point2':{'status':'partial','evidence':['S3']},
+                  'point3':{'status':'absent','evidence':[]}}
+        resolved=app.resolve_email_coverage(coverage,segments)
+        self.assertEqual(resolved['point1']['evidence'],["I can't attend."])
+        self.assertEqual(app.email_coverage_score(resolved,answer),2)
+        for refs in (['S9'],['S2','S2']):
+            bad={**coverage,'point1':{'status':'fulfilled','evidence':refs}}
+            with self.assertRaises(ValueError):app.resolve_email_coverage(bad,segments)
+        bad={**coverage,'point1':{'status':'absent','evidence':['S2']}}
+        with self.assertRaises(ValueError):app.email_coverage_score(app.resolve_email_coverage(bad,segments),answer)
 
 if __name__=='__main__':unittest.main()

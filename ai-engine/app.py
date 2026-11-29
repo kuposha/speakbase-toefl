@@ -184,7 +184,7 @@ def structured_assessment(payload, validator, *, compact_retry=False):
                 repair = {
                     "ungrounded_quote": "Do not report a suspected issue unless you can copy an exact substring. If no real error, issues must be empty. Never quote the prompt.",
                     "feedback_language": "All feedback, rule, explanation, strengths and next-step strings must be in Russian Cyrillic, not English. English is only for exact quotations and corrections.",
-                    "coverage": "For each numbered requirement use the actual learner evidence verbatim. Absent has no evidence. Partial and fulfilled require exact evidence.",
+                    "coverage": "For each numbered requirement select existing learner segment IDs (S1, S2, etc.) as evidence. Absent has no evidence; partial and fulfilled require one or two distinct valid IDs. Never invent or paraphrase an evidence ID.",
                     "unchanged_correction": "An issue must describe a real error and supply a changed correction. Correct sentences and unchanged corrections belong in strengths or must be omitted. Do not penalize a valid alternative word order.",
                     "correction_language": "Issue suggestions must be actual corrected English text, not coaching instructions in any language. Discuss missing task content only in next_steps; do not report correct language as an error.",
                     "task_content_issue": "Missing task requirements are not language errors. Remove content-only issues and put that advice in Russian next_steps. Preserve genuine grammar, spelling and word-choice issues; their suggestions are literal English replacements.",
@@ -221,7 +221,7 @@ def structured_assessment(payload, validator, *, compact_retry=False):
                     reason = "invalid_json"
                 elif str(exc) == "Correction does not quote the learner response exactly":
                     reason = "ungrounded_quote"
-                elif str(exc) in ("Coverage does not quote the learner response exactly", "Contradictory task coverage"):
+                elif str(exc) in ("Coverage does not quote the learner response exactly", "Contradictory task coverage", "Invalid coverage evidence ID") or str(exc).startswith("assessment.coverage"):
                     reason = "coverage"
                 elif str(exc) == "Correction repeats the quoted text":
                     reason = "unchanged_correction"
@@ -262,12 +262,23 @@ def email_requirements(prompt: str):
     return points if len(points) == 3 and all(points) else []
 
 
-def email_coverage_schema(schema):
+def email_evidence_segments(response):
+    """Keep ordered, exact spans of the submitted text, not model paraphrases.
+
+    Segmentation is only an evidence locator, not a sentence-count rubric.
+    Keep abbreviations and other split fragments in order; a criterion may
+    cite two spans. Never truncate text or silently invent content.
+    """
+    parts = [piece.strip() for piece in re.split(r"\r?\n+|(?<=[.!?])\s+", response) if piece.strip()]
+    return {f"S{i+1}": part for i, part in enumerate(parts)}
+
+
+def email_coverage_schema(schema, segments):
     # Fixed numbered keys avoid missing/duplicated rows. An empty evidence
     # list is meaningful only for an absent point. No text need be fabricated.
     point = {"type": "object", "properties": {
         "status": {"type": "string", "enum": ["absent", "partial", "fulfilled"]},
-        "evidence": {"type": "array", "items": {"type": "string"}, "maxItems": 2},
+        "evidence": {"type": "array", "items": {"type": "string", "enum": list(segments)}, "maxItems": 2},
     }, "required": ["status", "evidence"], "additionalProperties": False}
     keys = ["point1", "point2", "point3"]
     schema["properties"]["coverage"] = {
@@ -276,6 +287,18 @@ def email_coverage_schema(schema):
     }
     schema["required"].append("coverage")
     return schema
+
+
+def resolve_email_coverage(coverage, segments):
+    """Convert model-selected IDs into original text for the public contract."""
+    resolved = {}
+    for key in ("point1", "point2", "point3"):
+        row = coverage[key]
+        evidence = row["evidence"]
+        if len(set(evidence)) != len(evidence) or any(ref not in segments for ref in evidence):
+            raise ValueError("Invalid coverage evidence ID")
+        resolved[key] = {"status": row["status"], "evidence": [segments[ref] for ref in evidence]}
+    return resolved
 
 
 def email_coverage_score(coverage, response):
@@ -357,8 +380,9 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
     )
     points = email_requirements(prompt) if task_type == "write_email" else []
     schema = response_schema(criteria)
+    segments = email_evidence_segments(response) if points else {}
     if points:
-        email_coverage_schema(schema)
+        email_coverage_schema(schema, segments)
         # Ordered model schema puts grounded task evidence before scores. The
         # validator still requires exactly the same fields and rubric.
         props = schema["properties"]
@@ -412,11 +436,14 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
                 "\ncoverage: point1, point2, point3. Assess each independently before scores. "
                 "absent = no relevant evidence (empty list), partial = attempted but incomplete, "
                 "fulfilled = requested communicative action accomplished, even briefly or implicitly. "
-                "Copy one short exact substring as evidence for each partial/fulfilled point. "
+                "The learner_response is an ordered map of segment IDs to exact English text. "
+                "For each partial/fulfilled point, select one or two distinct existing IDs, e.g. [\"S2\"]. "
+                "Evidence contains IDs only, not quotes; absent has an empty list. "
+                "For actual language issues, still quote the exact English words from the segment. "
                 "A polite statement of a desired appointment can be a request without a question mark. "
                 "Do not require unrequested details. The server calculates the task criterion from coverage."
             )
-        user = json.dumps({"task_prompt": prompt, "learner_response": response,
+        user = json.dumps({"task_prompt": prompt, "learner_response": segments if points else response,
                            "requested_points": {f"point{i+1}": p for i,p in enumerate(points)},
                            "acoustic_metrics": acoustic_metrics or {}}, ensure_ascii=False)
     else:
@@ -448,7 +475,9 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
         def validate(value):
             validate_assessment(value, schema, response)
             if points:
-                value["criteria"]["task_fulfilment"] = email_coverage_score(value["coverage"], response)
+                resolved = resolve_email_coverage(value["coverage"], segments)
+                value["criteria"]["task_fulfilment"] = email_coverage_score(resolved, response)
+                value["coverage"] = resolved
             if speaking_v2 or task_type in {"write_email", "academic_discussion"}:
                 comments = value["strengths"] + value["next_steps"] + [i["issue"] for i in value["issues"]]
                 if not all(re.search("[А-Яа-яЁё]", t) for t in comments):
