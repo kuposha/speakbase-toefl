@@ -7,6 +7,11 @@ const baseSnapshotKey=id=>accountKey(id)+'.baseSnapshot';
 const uploadKey=id=>accountKey(id)+'.uploads';
 const emptyState=()=>({h:[],plans:{},topics:[],materials:[],tests:[],draft:null,exam:null});
 let cloudUser=null, queue=Promise.resolve(), pullQueue=Promise.resolve(), timer, recovery=location.hash.includes('type=recovery'), conflict=false;
+// Invalidate delayed authentication responses when the form changes.
+let authGeneration=0,recoveryAccount=null;
+const recoveryMarker='speakbase.password-recovery-owner';
+function readRecoveryMarker(){try{return sessionStorage.getItem(recoveryMarker)}catch{return null}}
+function markRecovery(id){recoveryAccount=id;try{if(id)sessionStorage.setItem(recoveryMarker,id);else sessionStorage.removeItem(recoveryMarker)}catch{}}
 const gate=document.createElement('div');
 gate.className='auth-gate';
 document.body.append(gate);
@@ -17,6 +22,7 @@ document.querySelector('#profileSelect').before(syncLabel);
 function status(message){syncLabel.textContent=message}
 function lock(){document.querySelector('main').inert=true;document.querySelector('aside').inert=true;document.body.append(gate)}
 function form(recover=false){
+ const generation=++authGeneration;
  lock();
  gate.innerHTML='<div class="v5-auth-layout">'+`<div class="v5-auth-art"><div><div class="eyebrow">English for your future</div><h2>Твой английский.<br>Твой путь.</h2><p>Готовься к экзамену и развивай все языковые навыки в своём темпе.</p></div><svg viewBox="0 0 320 210" aria-hidden="true"><rect x="65" y="25" width="155" height="155" rx="25" fill="#b7eaff" transform="rotate(-8 143 103)"/><rect x="80" y="39" width="123" height="125" rx="17" fill="#fff" transform="rotate(-8 143 103)"/><text x="142" y="112" text-anchor="middle" font-size="54" font-weight="800" fill="#2563df" transform="rotate(-8 142 112)">Aa</text><rect x="166" y="132" width="125" height="57" rx="16" fill="#8cf0cd"/><text x="229" y="167" text-anchor="middle" fill="#075c49" font-size="20" font-weight="750">You can!</text><path d="M242 29v34m-17-17h34" stroke="#bcecff" stroke-width="5" stroke-linecap="round"/></svg><p><strong>Один шаг каждый день.</strong></p></div>`+'<form class="panel stack v5-auth-form"><h1>SpeakBase</h1><p>'+(recover?'Создай новый пароль для личного аккаунта.':'Вход в личную студию TOEFL')+'</p>'+
  (recover?'':'<label>Email<input name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" required></label>')+
@@ -24,29 +30,40 @@ function form(recover=false){
  (recover?'':'<button type="button" id="resetPassword">Восстановить пароль</button>')+
  '<p role="status" id="authStatus"></p></form></div>';
  const f=gate.querySelector('form');
- const hint=t=>gate.querySelector('#authStatus').textContent=t;
+ const current=()=>generation===authGeneration&&f.isConnected;
+ const hint=t=>{if(current())f.querySelector('#authStatus').textContent=t};
  if(!recover)gate.querySelector('#resetPassword').onclick=async()=>{
-  if(!f.elements.email.reportValidity())return;
+  const button=f.querySelector('#resetPassword');if(!current()||button.disabled||!f.elements.email.reportValidity())return;
+  button.disabled=true;
   try{
    const {error}=await cloud.auth.resetPasswordForEmail(f.elements.email.value.trim(),{redirectTo:APP_URL});
    if(error)throw error;
    hint('Если аккаунт зарегистрирован, на почту придёт ссылка для восстановления.');
-  }catch(error){hint(error.message)}
+  }catch(error){hint(error.message)}finally{button.disabled=false}
  };
  f.onsubmit=async event=>{
   event.preventDefault();
-  const submit=f.querySelector('.primary'); submit.disabled=true; hint('Подключение…');
+  const submit=f.querySelector('.primary');if(!current()||submit.disabled)return;submit.disabled=true;hint('Подключение…');
   try{
    if(recover){
+    const owner=recoveryAccount;
+    if(!owner)throw Error('Ссылка восстановления не подтверждена. Открой новую ссылку из письма.');
+    const {data:identity,error:identityError}=await cloud.auth.getUser();
+    if(!current())return;
+    if(identityError||identity?.user?.id!==owner)throw Error('Сессия восстановления изменилась. Открой новую ссылку из письма.');
     const {data,error}=await cloud.auth.updateUser({password:f.elements.password.value});
+    if(!current())return;
     if(error)throw error;
-    recovery=false;await enter(data.user);
+    if(data?.user?.id!==owner)throw Error('Сессия восстановления изменилась. Войди заново.');
+    recovery=false;markRecovery(null);await enter(data.user,current);
    }else{
     const {data,error}=await cloud.auth.signInWithPassword({email:f.elements.email.value.trim(),password:f.elements.password.value});
     if(error)throw error;
-    await enter(data.user);
+    if(!current())return;
+    await enter(data.user,current);
    }
   }catch(error){
+   if(!current())return;
    const message=error?.message||'Не удалось выполнить вход.';
    hint(error?.code==='invalid_credentials'?'Email или пароль не совпадают. Если пароль забыт, нажми «Восстановить пароль».':/network|fetch|load failed/i.test(message)?'Не удалось подключиться к серверу. Проверь интернет и попробуй ещё раз.':message);
    offerRecoveryExport();
@@ -127,12 +144,14 @@ persist=function(){
  if(conflict)return;
  status('Сохранение…');clearTimeout(timer);timer=setTimeout(()=>syncNow().catch(syncFailure),350);
 };
-async function enter(user){
- const {data:identity,error}=await cloud.auth.getUser();if(error)throw error;
- if(identity.user.id!==user.id)throw Error('Сессия изменилась. Войди ещё раз.');
+async function enter(user,allowed=()=>true){
+ if(!allowed())return false;
+ const {data:identity,error}=await cloud.auth.getUser();if(!allowed())return false;if(error)throw error;
+ if(!identity?.user||!user||identity.user.id!==user.id)throw Error('Сессия изменилась. Войди ещё раз.');
  const profile=identity.user.app_metadata?.speakbase_profile;
  if(!['marina','vladlen'].includes(profile))throw Error('Для этого аккаунта не назначен учебный профиль.');
  const id=user.id,row=await remoteState(id);
+ if(!allowed())return false;
  recoveryOwner=null;
  // A malformed clean cache is also a recovery case, not an invitation to erase it.
  try{if(local.getItem(accountKey(id))!==null||local.getItem(dirtyKey(id)))cached(id);}catch(error){recoveryOwner=id;throw error;}
@@ -143,7 +162,7 @@ async function enter(user){
  else adopt(id,row);
  cloudUser=user;render();gate.remove();document.querySelector('main').inert=false;document.querySelector('aside').inert=false;
  if(!row||local.getItem(dirtyKey(id)))persist();else status('Сохранено');
- retryUploads().catch(syncFailure);
+ retryUploads().catch(syncFailure);return true;
 }
 async function pull(){
  const id=cloudUser?.id;if(!id)return;
@@ -322,16 +341,33 @@ async function logoutCloud(){
 }
 // Keep the app locked while restoring the existing session; do not flash the login form.
 lock();gate.innerHTML='<div class="panel stack" role="status">Восстановление сессии…</div>';
+const bootGeneration=authGeneration;
 cloud.auth.onAuthStateChange((event,session)=>{
- if(event==='PASSWORD_RECOVERY'){recovery=true;form(true)}
- if(event==='SIGNED_OUT'&&cloudUser){endMediaView();cloudUser=null;location.reload()}
- if(event==='SIGNED_IN'&&cloudUser&&session?.user.id!==cloudUser.id){endMediaView();location.reload()}
+ if(event==='PASSWORD_RECOVERY'){
+  const id=session?.user?.id;
+  if(cloudUser){
+   // Recovery events may be broadcast from another tab.
+   if(id!==cloudUser.id){++authGeneration;endMediaView();cloudUser=null;lock();location.reload()}
+   return;
+  }
+  if(id){recovery=true;markRecovery(id);form(true)}
+ }
+ if(event==='SIGNED_OUT'){
+  ++authGeneration;recovery=false;markRecovery(null);
+  if(cloudUser){endMediaView();cloudUser=null;lock();location.reload()}else form(false);
+ }
+ if(event==='SIGNED_IN'&&cloudUser&&session?.user?.id!==cloudUser.id){++authGeneration;endMediaView();cloudUser=null;lock();location.reload()}
 });
 cloud.auth.getSession().then(({data,error})=>{
+ if(bootGeneration!==authGeneration)return;
  if(error)throw error;
- if(data.session&&!recovery)return enter(data.session.user);
- form(recovery);
-}).catch(error=>{form(recovery);gate.querySelector('#authStatus').textContent=error.message||'Не удалось восстановить сессию.';offerRecoveryExport()});
+ const session=data?.session,marked=readRecoveryMarker();
+ if(session?.user?.id&&marked===session.user.id){recovery=true;recoveryAccount=marked;form(true);return}
+ if(marked)markRecovery(null);
+ if(recovery){form(true);return}
+ if(session)return enter(session.user,()=>bootGeneration===authGeneration&&!recovery);
+ form(false);
+}).catch(error=>{if(bootGeneration!==authGeneration)return;form(recovery);gate.querySelector('#authStatus').textContent=error.message||'Не удалось восстановить сессию.';offerRecoveryExport()});
 
 const saveLocalBlob=blobPut,loadLocalBlob=blobGet;
 function uploads(id){return JSON.parse(local.getItem(uploadKey(id))||'[]')}

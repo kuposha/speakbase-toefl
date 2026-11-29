@@ -19,7 +19,7 @@ assert.ok(html.includes('exam-listening-init.js?v=20261128-package26'),'Listenin
 assert.ok(html.includes('exam-writing-data.js?v=20261128-package23'),'revised writing bank must not use stale cache');
 assert.ok(html.includes('learning.js?v=20261129-lesson-evidence'),'adaptive review and vocabulary learning must not use stale cache');
 assert.ok(html.includes('ai-review.js?v=20261128-package33'),'local AI assessment interface must load');
-assert.ok(html.includes('cloud.js?v=20261129-package41'),'password recovery must load the current redirect code');
+assert.ok(html.includes('cloud.js?v=20261129-safe-recovery'),'password recovery must load the current redirect code');
 assert.ok(fs.readFileSync('cloud.js','utf8').includes("new URL('./',location.href).href"),'password recovery must redirect to the current app origin');
 assert.ok(previewCompose.includes('cloudflare/cloudflared:latest')&&previewCompose.includes('host.docker.internal:4173'),'local HTTPS preview tunnel must expose only the preview server');
 assert.match(app,/localStorage\.setItem\(THEME_KEY,next\)/);
