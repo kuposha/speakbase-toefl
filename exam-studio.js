@@ -321,7 +321,7 @@ function examSpeak(){const a=examStudioState().active,item=examAttemptItems(a,a.
 function examKey(section,pos){return section+'-'+pos}
 function examSaveDraft(a){
   const items=examAttemptItems(a,a.sections[a.section]),item=items[a.pos];
-  const cloze=examClozeGroup(a,items);
+  const cloze=[31,32].includes(a.runnerVersion)?examClozeGroup(a,items):null;
   if(cloze){const values=examClozeValues(a,cloze);values.forEach((value,i)=>{const key=examKey(0,cloze.start+i),text=value.trim();if(!text){delete a.answers[key];return}a.answers[key]={text,audioId:null,correct:text.toLowerCase()===cloze.items[i].answer.toLowerCase()}});return}
   if(a.draft.trim()||a.audioId){
     const clean=v=>String(v).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,]+$/,'').trim().replace(/\s+/g,' ');
