@@ -24,7 +24,7 @@ for(const name of stagingSources){
  const dest=path.join(out,'site',name);fs.mkdirSync(path.dirname(dest),{recursive:true});
  fs.copyFileSync(checkedFile(root,name),dest,fs.constants.COPYFILE_EXCL);
 }
-const sqlNames=['live-baseline.sql','access-contract.sql','initial-setup.sql','editorial-contract.sql','learning-entitlement-contract.sql','product-metrics-contract.sql'];
+const sqlNames=['live-baseline.sql','access-contract.sql','initial-setup.sql','editorial-contract.sql','learning-entitlement-contract.sql','product-metrics-contract.sql','release-v2-contract.sql','release-v2-metrics.sql'];
 fs.mkdirSync(path.join(out,'staging-schema'));
 for(const n of sqlNames)fs.copyFileSync(checkedFile(root,'database/staging/'+n),path.join(out,'staging-schema',n));
 fs.copyFileSync(checkedFile(root,'database/staging/README.md'),path.join(out,'staging-schema','README.md'));

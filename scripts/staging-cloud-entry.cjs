@@ -35,6 +35,10 @@ function generate({url,key},base=root){
  cloud=replaceOnce(cloud,' if(error)throw error;\n return data;\n}\nfunction rememberBase',' if(error)throw error;\n if(data&&data.user_id!==id)throw Error("Wrong progress owner");\n return data;\n}\nfunction rememberBase');
  cloud=replaceOnce(cloud,'data.user.app_metadata?.speakbase_profile!==profile','profile!==id');
  cloud=replaceOnce(cloud,"for(const field of ['draft','exam','course','examStudio','reviewSchedule'])","for(const field of ['draft','exam','course','examStudio','reviewSchedule','personalPlan'])");
+ // All progress/media operations in the release candidate use the new
+ // server endpoints. The untouched legacy client can never write to these.
+ cloud=cloud.replaceAll("cloud.from('learning_progress')","cloud.from('learning_progress_v2')").replaceAll("cloud.storage.from('user-files')","cloud.storage.from('user-files-v2')");
+ if(cloud.includes("cloud.from('learning_progress')")||cloud.includes("cloud.storage.from('user-files')"))throw Error('Legacy endpoint remained');
  const hook=fs.readFileSync(path.join(base,'database/staging/cloud-host.cjs'),'utf8');
  cloud=replaceOnce(cloud,'// Keep the app locked while restoring the existing session;',hook+'\n// Keep the app locked while restoring the existing session;');
  cloud=replaceOnce(cloud,"cloud.auth.onAuthStateChange((event,session)=>{","cloud.auth.onAuthStateChange((event,session)=>{\n const stagedChanged=!(event==='PASSWORD_RECOVERY'&&cloudUser?.id===session?.user?.id)&&stageEntry.authEvent(event,session);\n if(stagedChanged&&!cloudUser&&event==='SIGNED_IN'){++authGeneration;location.reload();return}");

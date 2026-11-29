@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),{chromium}=require('playwright-core'),{start}=require('../../scripts/staging-cloud-preview.cjs');
 const A='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',B='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const users={[A]:{id:A,email:'admin@example.test',email_confirmed_at:'2026-11-29T00:00:00Z'},[B]:{id:B,email:'student@example.test',email_confirmed_at:'2026-11-29T00:00:00Z'}};
-const tables={speakbase_admin_memberships:[{user_id:A}],speakbase_access_requests:[{user_id:A,display_name:'Admin fixture'},{user_id:B,display_name:'Student fixture'}],speakbase_lifetime_grants:[{user_id:A,access_kind:'lifetime'}],speakbase_initial_setup:[{user_id:A,settings:{version:1,goal:'general',level:'A1',targetLevel:'C1',minutes:90,days:6,timezone:'UTC',startDate:'2026-11-29',examDate:null}},{user_id:B,settings:{version:1,goal:'general',level:'B1',targetLevel:'C1',minutes:90,days:6,timezone:'UTC',startDate:'2026-11-29',examDate:null}}],learning_progress:[],speakbase_editorial_drafts:[]};
+const tables={speakbase_admin_memberships:[{user_id:A}],speakbase_access_requests:[{user_id:A,display_name:'Admin fixture'},{user_id:B,display_name:'Student fixture'}],speakbase_lifetime_grants:[{user_id:A,access_kind:'lifetime'}],speakbase_initial_setup:[{user_id:A,settings:{version:1,goal:'general',level:'A1',targetLevel:'C1',minutes:90,days:6,timezone:'UTC',startDate:'2026-11-29',examDate:null}},{user_id:B,settings:{version:1,goal:'general',level:'B1',targetLevel:'C1',minutes:90,days:6,timezone:'UTC',startDate:'2026-11-29',examDate:null}}],learning_progress_v2:[],speakbase_editorial_drafts:[]};
 const calls=[];
 function rpc({method,id,table,op,filters,payload,single}){
  if(method==='signin')return {data:{user:users[id]},error:null};
@@ -10,20 +10,20 @@ function rpc({method,id,table,op,filters,payload,single}){
  assert.equal(method,'query');assert.ok(users[id]);const rows=tables[table];assert.ok(rows,table);
  calls.push({id,table,op});
  const admin=tables.speakbase_admin_memberships.some(x=>x.user_id===id),entitled=tables.speakbase_lifetime_grants.some(x=>x.user_id===id);
- if(table==='learning_progress')assert.ok(entitled,'Progress read/write before entitlement');
+ if(table==='learning_progress_v2')assert.ok(entitled,'Progress read/write before entitlement');
  const own=row=>row.user_id===id;
- const allowed=row=>table==='speakbase_admin_memberships'||table==='speakbase_initial_setup'||table==='learning_progress'?own(row):table==='speakbase_editorial_drafts'?admin:admin||own(row);
+ const allowed=row=>table==='speakbase_admin_memberships'||table==='speakbase_initial_setup'||table==='learning_progress_v2'?own(row):table==='speakbase_editorial_drafts'?admin:admin||own(row);
  const match=row=>allowed(row)&&filters.every(([k,v])=>row[k]===v);
  let data;
  if(op==='insert'){
   assert.ok(payload&&typeof payload==='object');
   if(table==='speakbase_lifetime_grants'){assert.ok(admin);data={...payload,access_kind:'lifetime'};}
-  else if(table==='learning_progress'){assert.equal(payload.user_id,id);data={...payload};}
+  else if(table==='learning_progress_v2'){assert.equal(payload.user_id,id);data={...payload};}
   else throw Error('Unexpected insert '+table);
   if(rows.some(r=>r.user_id===data.user_id))return {data:null,error:{code:'23505',message:'Duplicate fixture row'}};
   rows.push(data);data=[data];
  }else if(op==='update'){
-  assert.equal(table,'learning_progress');data=rows.filter(match);for(const row of data)Object.assign(row,payload);
+  assert.equal(table,'learning_progress_v2');data=rows.filter(match);for(const row of data)Object.assign(row,payload);
  }else data=rows.filter(match);
  return {data:single?data[0]||null:data,error:null};
 }
@@ -64,7 +64,7 @@ const sdk=`window.supabase={createClient(){
  try{
   const a=await login(users[A].email,1440),b=await login(users[B].email,390);
   await b.getByRole('heading',{name:'Заявка на рассмотрении'}).waitFor();
-  assert.ok(!calls.some(c=>c.id===B&&c.table==='learning_progress'));
+  assert.ok(!calls.some(c=>c.id===B&&c.table==='learning_progress_v2'));
   await enter(a);
   await a.locator('#profileSelect').click();await a.getByRole('button',{name:'Админ-панель',exact:true}).click();
   await a.getByRole('button',{name:/Пользователи/}).click();a.once('dialog',d=>d.accept());await a.getByRole('button',{name:'Выдать бессрочный доступ'}).click();await a.getByText('Бессрочный доступ',{exact:true}).last().waitFor();
@@ -114,8 +114,8 @@ const sdk=`window.supabase={createClient(){
   await a.setViewportSize({width:1440,height:900});await b.setViewportSize({width:390,height:900});
   await a.evaluate(()=>go(0));await b.evaluate(()=>go(0));
   await a.evaluate(async()=>{db.topics.push('Synthetic owner-only topic');persist();await syncNow()});
-  assert.ok(tables.learning_progress.find(r=>r.user_id===A).state.topics.includes('Synthetic owner-only topic'));
-  assert.ok(!tables.learning_progress.find(r=>r.user_id===B)?.state.topics.includes('Synthetic owner-only topic'));
+  assert.ok(tables.learning_progress_v2.find(r=>r.user_id===A).state.topics.includes('Synthetic owner-only topic'));
+  assert.ok(!tables.learning_progress_v2.find(r=>r.user_id===B)?.state.topics.includes('Synthetic owner-only topic'));
   const second=await login(users[A].email,390);await enter(second);
   assert.ok(await second.evaluate(()=>db.topics.includes('Synthetic owner-only topic')));
   await b.locator('#profileSelect').click();assert.equal(await b.getByRole('button',{name:'Админ-панель',exact:true}).count(),0);

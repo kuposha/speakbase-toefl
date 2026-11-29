@@ -70,6 +70,14 @@ jobs:
         run: |
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/product-metrics-contract.sql
           psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/product-metrics-test.sql
+      - name: Test release-v2 server fence and aggregate source on disposable database
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-test.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-metrics.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-metrics-test.sql
       - name: Install isolated browser test dependency
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.51.1

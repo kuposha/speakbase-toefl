@@ -40,7 +40,7 @@ async function identity(client,prefix){
 }
 async function guest(c){
  const client=makeClient(c);
- for(const table of ['learning_progress','speakbase_admin_memberships','speakbase_access_requests','speakbase_lifetime_grants','speakbase_initial_setup','speakbase_editorial_drafts','speakbase_legacy_access']){
+ for(const table of ['learning_progress_v2','speakbase_admin_memberships','speakbase_access_requests','speakbase_lifetime_grants','speakbase_initial_setup','speakbase_editorial_drafts','speakbase_legacy_access']){
   denied(await client.from(table).select(table==='speakbase_editorial_drafts'?'id':'user_id').limit(1), 'Guest access must be denied: '+table);
  }
  denied(await client.rpc('speakbase_product_metrics'),'Guest admin RPC must be denied');
@@ -72,14 +72,14 @@ async function fixtures(c){
   check(admin.id===A&&admin.displayName===fixtureName&&admin.role==='admin'&&admin.access==='lifetime','Require designated QA administrator');
   check(student.id===B&&student.role==='student'&&['pending','request_required'].includes(student.access)&&(!student.displayName||student.displayName===studentName),'Require designated pending QA student');
   check(await aa.readSetup()===null,'Admin fixture must be unused');
-  empty(await a.from('learning_progress').select('user_id').eq('user_id',A),'Admin fixture already has progress');
-  empty(await b.from('learning_progress').select('user_id').eq('user_id',B),'Pending progress visible');
+  empty(await a.from('learning_progress_v2').select('user_id').eq('user_id',A),'Admin fixture already has progress');
+  empty(await b.from('learning_progress_v2').select('user_id').eq('user_id',B),'Pending progress visible');
   const requested=await bb.requestAccess(studentName);check(requested.access==='pending','Pending request not saved');
   denied(await b.from('speakbase_lifetime_grants').insert({user_id:B}),'Pending self grant must be rejected');
-  denied(await b.from('learning_progress').insert({user_id:B,state:{h:[]}}),'Pending progress insert must be rejected');
+  denied(await b.from('learning_progress_v2').insert({user_id:B,state:{h:[]}}),'Pending progress insert must be rejected');
   denied(await b.rpc('speakbase_product_metrics'),'Pending metrics must be rejected');
   const audio=wave(440),replacement=wave(550),suffix=crypto.randomUUID()+'.wav';
-  storageDenied(await b.storage.from('user-files').upload(B+'/qa-'+suffix,audio),'Pending upload must be rejected');
+  storageDenied(await b.storage.from('user-files-v2').upload(B+'/qa-'+suffix,audio),'Pending upload must be rejected');
   console.log('PASS verified Auth sessions and pending restrictions');
   const requests=await aa.listRequests();check(requests.some(x=>x.user_id===B&&x.access==='pending'),'Admin cannot see pending request');
   check((await aa.grantLifetime(B)).access==='lifetime','Grant failed');
@@ -88,29 +88,29 @@ async function fixtures(c){
   const setup={version:1,goal:'exam',level:'A1',targetLevel:'B2',minutes:90,days:6,timezone:'UTC',startDate:new Date().toISOString().slice(0,10),examDate:null};
   check((await bb.saveSetup(setup)).level==='A1','Setup not persisted');
   const first=new Date(Date.now()-10000).toISOString(),next=new Date().toISOString();
-  checked(await a.from('learning_progress').insert({user_id:A,state:{h:[],qaOnly:'admin'},updated_at:first}),'Admin progress insert failed');
-  checked(await b.from('learning_progress').insert({user_id:B,state:{h:[],qaOnly:'student'},updated_at:first}),'Student progress insert failed');
-  empty(await a.from('learning_progress').select('user_id').eq('user_id',B),'Admin read crossed owner boundary');
-  empty(await b.from('learning_progress').select('user_id').eq('user_id',A),'Student read crossed owner boundary');
-  empty(await b.from('learning_progress').update({state:{h:[]}}).eq('user_id',A).select('user_id'),'Student update crossed owner boundary');
-  const stamp=checked(await b.from('learning_progress').update({state:{h:[],qaOnly:'student-updated'},updated_at:next}).eq('user_id',B).eq('updated_at',first).select('updated_at').maybeSingle(),'CAS update failed');
+  checked(await a.from('learning_progress_v2').insert({user_id:A,state:{h:[],qaOnly:'admin'},updated_at:first}),'Admin progress insert failed');
+  checked(await b.from('learning_progress_v2').insert({user_id:B,state:{h:[],qaOnly:'student'},updated_at:first}),'Student progress insert failed');
+  empty(await a.from('learning_progress_v2').select('user_id').eq('user_id',B),'Admin read crossed owner boundary');
+  empty(await b.from('learning_progress_v2').select('user_id').eq('user_id',A),'Student read crossed owner boundary');
+  empty(await b.from('learning_progress_v2').update({state:{h:[]}}).eq('user_id',A).select('user_id'),'Student update crossed owner boundary');
+  const stamp=checked(await b.from('learning_progress_v2').update({state:{h:[],qaOnly:'student-updated'},updated_at:next}).eq('user_id',B).eq('updated_at',first).select('updated_at').maybeSingle(),'CAS update failed');
   check(stamp&&Date.parse(stamp.updated_at)===Date.parse(next),'CAS update did not persist');
-  empty(await b.from('learning_progress').update({state:{h:[]}}).eq('user_id',B).eq('updated_at',first).select('user_id'),'Stale CAS update accepted');
+  empty(await b.from('learning_progress_v2').update({state:{h:[]}}).eq('user_id',B).eq('updated_at',first).select('user_id'),'Stale CAS update accepted');
   const second=makeClient(c);
   try{
    check(await identity(second,'SB_QA_STUDENT')===B,'Independent login mismatch');
-   const row=checked(await second.from('learning_progress').select('state').eq('user_id',B).single(),'Independent device read failed');
+   const row=checked(await second.from('learning_progress_v2').select('state').eq('user_id',B).single(),'Independent device read failed');
    check(row.state.qaOnly==='student-updated','Saved state not restored');
   }finally{await second.auth.signOut({scope:'local'});}
   denied(await b.rpc('speakbase_product_metrics'),'Student metrics must be rejected');
   const metrics=await aa.productMetrics();check(metrics.lifetime===2&&metrics.learningSuppressed===true,'Two-user privacy gate not satisfied');
   console.log('PASS real Data API grants, owner isolation, setup, CAS and second-session read');
-  ownBucket=a.storage.from('user-files');path=A+'/qa-'+suffix;
+  ownBucket=a.storage.from('user-files-v2');path=A+'/qa-'+suffix;
   checked(await ownBucket.upload(path,audio,{contentType:'audio/wav',upsert:false}),'Private owner upload failed');
   await equalBlob(await ownBucket.download(path),audio,'Private owner download failed');
-  storageDenied(await b.storage.from('user-files').download(path),'Foreign download must be rejected');
-  storageDenied(await b.storage.from('user-files').upload(path,replacement,{contentType:'audio/wav',upsert:true}),'Foreign replacement must be rejected');
-  await b.storage.from('user-files').remove([path]);
+  storageDenied(await b.storage.from('user-files-v2').download(path),'Foreign download must be rejected');
+  storageDenied(await b.storage.from('user-files-v2').upload(path,replacement,{contentType:'audio/wav',upsert:true}),'Foreign replacement must be rejected');
+  await b.storage.from('user-files-v2').remove([path]);
   await equalBlob(await ownBucket.download(path),audio,'Foreign deletion or replacement altered owner file');
   checked(await ownBucket.upload(path,replacement,{contentType:'audio/wav',upsert:true}),'Owner upsert failed');
   await equalBlob(await ownBucket.download(path),replacement,'Upsert bytes did not match');

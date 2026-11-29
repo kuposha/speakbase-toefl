@@ -21,3 +21,6 @@ assert.ok(result.html.indexOf('ai-review.js')<result.html.indexOf('src="cloud.js
 const original=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8');
 assert.ok(!original.includes('database/staging/'));assert.ok(result.html.indexOf('design-v5.css')<result.html.indexOf('database/staging/v5-finish.css'));assert.ok(result.html.indexOf('database/staging/v5-finish.css')<result.html.indexOf('<body>'));
 console.log('PASS isolated cloud candidate builds from original cloud.js; production URL and secret keys refused; original entry unchanged');
+
+assert.ok(result.cloud.includes("cloud.from('learning_progress_v2')")&&result.cloud.includes("cloud.storage.from('user-files-v2')"));
+assert.ok(!result.cloud.includes("cloud.from('learning_progress')")&&!result.cloud.includes("cloud.storage.from('user-files')"));
