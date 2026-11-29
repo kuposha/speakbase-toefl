@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),o=require('./onboarding.cjs');
+const correct=o.questions.map(x=>x.answer),wrong=o.questions.map(x=>(x.answer+1)%x.options.length);
+assert.equal(o.diagnose(correct).level,'C1');assert.equal(o.diagnose(wrong).level,'A1');
+const uneven=wrong.map((x,i)=>i>=6?correct[i]:x);assert.equal(o.diagnose(uneven).level,'A1');
+assert.throws(()=>o.diagnose(correct.slice(1)));assert.throws(()=>o.diagnose(Array(15)));
+const now=new Date('2026-11-29T22:30:00Z'),base={goal:'exam',level:'A1',targetLevel:'B2',minutes:90,days:6,timezone:'Europe/Helsinki',startDate:'2026-11-30',examDate:'2027-12-01'};
+assert.equal(o.dayInZone(base.timezone,now),'2026-11-30');assert.equal(o.dayInZone('UTC',now),'2026-11-29');
+const saved=o.validate(base,now);assert.equal(saved.version,1);assert.equal(saved.diagnostic,null);
+for(const patch of [{goal:'bogus'},{timezone:'bad'},{startDate:'2026-11-29'},{examDate:'2026-11-30'},{minutes:600},{level:'C1'},{diagnostic:{answers:correct}}])assert.throws(()=>o.validate({...base,...patch},now));
+assert.equal(o.validate({...base,goal:'general'},now).examDate,null);
+assert.equal(o.validate({...base,diagnostic:{answers:wrong}},now).diagnostic.total,0);
+assert.ok(!('h' in saved)&&!('reports' in saved)&&!('streak' in saved),'setup never invents progress');
+console.log('PASS 15 original placement questions, contiguous evidence, timezone boundary, goal/pace/date validation; no synthetic progress');

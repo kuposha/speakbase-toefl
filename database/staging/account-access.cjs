@@ -81,7 +81,25 @@
     return {id:targetId,access:'lifetime'};
    });
   }
-  return {register,status,requestAccess,listRequests,grantLifetime};
+  async function readSetup(){
+   const before=await status();if(before.access!=='lifetime')throw Error('Требуется подтверждённый доступ.');
+   const row=await ownRow('speakbase_initial_setup',before.id);
+   const after=await status();if(after.id!==before.id||after.access!=='lifetime')throw Error('Сессия или доступ изменились.');
+   return row?.settings||null;
+  }
+  async function saveSetup(settings){
+   return single(async()=>{
+    const before=await status();if(before.access!=='lifetime')throw Error('Требуется подтверждённый доступ.');
+    if(!settings||settings.version!==1)throw Error('Некорректная версия настроек.');
+    const existing=await readSetup();if(existing)return existing;
+    try{checked(await client.from('speakbase_initial_setup').insert({user_id:before.id,settings}))}
+    catch(error){if(error?.code!=='23505')throw error}
+    const after=await status();if(after.id!==before.id||after.access!=='lifetime')throw Error('Сессия или доступ изменились.');
+    const saved=await readSetup();if(!saved)throw Error('Настройки не сохранены.');
+    return saved;
+   });
+  }
+  return {register,status,requestAccess,listRequests,grantLifetime,readSetup,saveSetup};
  }
  return {create};
 });

@@ -40,3 +40,10 @@ jobs:
 
       - name: Verify registration client contract with mock SDK
         run: node database/staging/account-access-test.cjs
+      - name: Apply initial setup schema and test owner-only access
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/initial-setup.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/initial-setup-test.sql
+          node database/staging/onboarding-test.cjs
