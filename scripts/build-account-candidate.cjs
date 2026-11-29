@@ -28,7 +28,9 @@ const sqlNames=['live-baseline.sql','access-contract.sql','initial-setup.sql','e
 fs.mkdirSync(path.join(out,'staging-schema'));
 for(const n of sqlNames)fs.copyFileSync(checkedFile(root,'database/staging/'+n),path.join(out,'staging-schema',n));
 fs.copyFileSync(checkedFile(root,'database/staging/README.md'),path.join(out,'staging-schema','README.md'));
-files.length=0;walk(path.join(out,'site'));assert.equal(files.length,count+stagingSources.length);
+fs.copyFileSync(checkedFile(root,'database/staging/LIVE-ACCEPTANCE-RUNBOOK.md'),path.join(out,'staging-schema','LIVE-ACCEPTANCE-RUNBOOK.md'));
+fs.copyFileSync(checkedFile(root,'database/staging/live-rest-smoke.cjs'),path.join(out,'site/database/staging/live-rest-smoke.cjs'));
+files.length=0;walk(path.join(out,'site'));assert.equal(files.length,count+stagingSources.length+1);
 const generated=require(path.join(out,'site','scripts','staging-cloud-entry.cjs')).generate({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only'});
 new (require('node:vm').Script)(generated.cloud);
 new (require('node:vm').Script)(generated.grammarEngine);
@@ -36,7 +38,7 @@ assert.ok(generated.html.includes('database/staging/v5-finish.css')&&generated.h
 assert.ok(!generated.cloud.includes('arkxkmeqrmtgzkbomdmd.supabase.co'));
 assert.ok(files.some(x=>x.path==='cloud.js')&&files.filter(x=>x.path.startsWith('audio/exam-speaking-29/')).length===96);
 assert.ok(!files.some(x=>/(?:^|\/)(?:\.env|\.git|generation-log\.json|qa|materials)(?:\/|$)/.test(x.path)));
-fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify({commit:process.env.GITHUB_SHA||'local',releaseApproved:false,staticPackagingReady:true,mode:'isolated-staging',originalPublicAssetCount:count,stagingSourceCount:stagingSources.length,files},null,2)+'\n');
+fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify({commit:process.env.GITHUB_SHA||'local',releaseApproved:false,staticPackagingReady:true,mode:'isolated-staging',originalPublicAssetCount:count,stagingSourceCount:stagingSources.length+1,files},null,2)+'\n');
 fs.copyFileSync(path.join(root,'scripts','serve-account-candidate.cjs'),path.join(out,'serve.cjs'));
 fs.copyFileSync(path.join(root,'RELEASE-ACCEPTANCE.md'),path.join(out,'README.md'));
 // Include the complete local AI service, never private configuration or model/cache files.
