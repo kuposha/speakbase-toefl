@@ -99,7 +99,29 @@
     return saved;
    });
   }
-  return {register,status,requestAccess,listRequests,grantLifetime,readSetup,saveSetup};
+  async function adminIdentity(expected){
+   const info=await status();if(info.role!=='admin'||info.access!=='lifetime'||(expected&&info.id!==expected))throw Error('Нет административного доступа или сессия изменилась.');
+   return info;
+  }
+  async function listEditorialDrafts(kind){
+   const before=await adminIdentity();let query=client.from('speakbase_editorial_drafts').select('*');
+   if(kind){if(!['grammar','exam'].includes(kind))throw Error('Неизвестный банк.');query=query.eq('kind',kind)}
+   const rows=checked(await query.order('created_at',{ascending:false}).limit(100));
+   await adminIdentity(before.id);return rows||[];
+  }
+  async function saveEditorialDraft(draft){
+   return single(async()=>{
+    const before=await adminIdentity();
+    const keys=['kind','target_key','base_revision','field','original_text','proposed_text','reason'];
+    if(!draft||keys.some(k=>typeof draft[k]!=='string')||!draft.proposed_text.trim()||draft.original_text===draft.proposed_text||!draft.reason.trim())throw Error('Заполни правку и причину.');
+    const payload=Object.fromEntries(keys.map(k=>[k,draft[k]]));
+    const saved=checked(await client.from('speakbase_editorial_drafts').insert(payload).select('*').single());
+    await adminIdentity(before.id);
+    if(!saved?.id||saved.author_id!==before.id||keys.some(k=>saved[k]!==payload[k]))throw Error('Сохранение не подтверждено сервером.');
+    return saved;
+   });
+  }
+  return {register,status,requestAccess,listRequests,grantLifetime,readSetup,saveSetup,listEditorialDrafts,saveEditorialDraft};
  }
  return {create};
 });

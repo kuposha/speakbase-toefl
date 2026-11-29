@@ -62,3 +62,5 @@ jobs:
         run: node database/staging/first-run-browser-test.cjs
       - name: Connect personal plan to the actual lesson engine (local synthetic only)
         run: node database/staging/personal-course-browser-test.cjs
+      - name: Exercise six-section admin studio against real content bank
+        run: node database/staging/admin-studio-browser-test.cjs

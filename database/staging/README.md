@@ -57,3 +57,8 @@ The staged calendar now has an explicit two-step future workload edit: preview, 
 ## R49 editorial proposals (staging)
 
 Protected append-only editorial drafts store original and proposed text, content target, SHA-256 base revision, reason, server-assigned actor/time. Only an authenticated entitled admin can read or insert; no client can overwrite or delete drafts or publish bank changes. The SQL is for disposable PostgreSQL only. It does not validate pedagogy or match the current repository fingerprint itself; a future reviewed build must verify the draft against the actual source and reject stale/invalid patches. No private learner progress or audio access is granted. No automatic release.
+
+
+## Six-section V5 admin studio (staging)
+
+Admin interface reads the real grammar and exam banks, proposes text changes against a SHA-256 fingerprint, saves them using the protected adapter, lists user access requests, grants lifetime access, displays actual administrative record counts (up to 100), exports editorial proposals for review. Pilot lessons expose their actual title only, not reconstructed Markdown. The full learning analytics, safe source-patch application, reviewed release pipeline, profile menu integration and real Supabase REST/email acceptance are still pending. No button performs a release. Browser tests use the real local content bank with a synthetic account adapter; PostgreSQL RLS is tested separately. The ordinary candidate and production remain unchanged.
