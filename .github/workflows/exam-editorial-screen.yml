@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/exam-editorial-screen.yml'
       - 'scripts/audit-exam-editorial.cjs'
+      - 'scripts/check-listening-balanced.cjs'
+      - 'qa/listening-balanced-selection.json'
       - 'exam-*.js'
       - 'qa/listening-distractor-*.json'
   workflow_dispatch:
@@ -24,6 +26,8 @@ jobs:
           node-version: 22
       - name: Screen actual active bank without editing content
         run: QA_EXAM_REPORT="$RUNNER_TEMP/exam-editorial.json" node scripts/audit-exam-editorial.cjs
+      - name: Verify the balanced six-form selection (review only)
+        run: node scripts/check-listening-balanced.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: exam-editorial-screen
