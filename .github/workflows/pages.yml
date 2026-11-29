@@ -29,6 +29,7 @@ jobs:
       - run: node test-grammar-toefl.cjs
       - run: node test-grammar-fill-integrity.cjs
       - run: node scripts/package-pages.cjs
+      - run: node scripts/package-review.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
