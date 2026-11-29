@@ -64,3 +64,5 @@ jobs:
         run: node database/staging/personal-course-browser-test.cjs
       - name: Exercise six-section admin studio against real content bank
         run: node database/staging/admin-studio-browser-test.cjs
+      - name: Exercise integrated first-run, learning and admin host (synthetic only)
+        run: node database/staging/staging-host-browser-test.cjs
