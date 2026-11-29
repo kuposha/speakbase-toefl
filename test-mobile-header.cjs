@@ -39,13 +39,10 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
    assert.equal(await page.locator('#nav button').count(),11,'dictionary is available in both profiles '+profile+' '+width);
    await menu.click();
    await page.locator('#nav').getByRole('button',{name:'Мой словарь',exact:true}).click();
-   if(profile==='marina'){
-    assert.equal(await page.locator('.vocab-summary b').nth(0).textContent(),'1840','Marina vocabulary category entries '+width);
-    assert.equal(await page.locator('.vocab-summary b').nth(1).textContent(),'1814','Marina unique vocabulary expressions '+width);
-   }else{
-    assert.equal(await page.locator('.vocab-summary b').nth(0).textContent(),'1840','Vladlen has access to the shared TOEFL vocabulary bank '+width);
-    assert.equal(await page.locator('.vocab-summary b').nth(1).textContent(),'1814','Vladlen sees the complete unique expression count '+width);
-   }
+   const counts=await page.evaluate(()=>({total:db.vocabulary.length,fresh:db.vocabulary.filter(w=>w.status==='new').length,due:db.vocabulary.filter(w=>vocabularyDue(w)).length,learned:db.vocabulary.filter(w=>w.status==='learned'&&!vocabularyDue(w)).length}));
+   assert.deepEqual(counts,{total:1840,fresh:1840,due:0,learned:0},'clean profile starter bank '+profile+' '+width);
+   assert.deepEqual(await page.locator('.vocab-summary small').allTextContents(),['слов и выражений','новые','к повторению','выучено']);
+   assert.deepEqual((await page.locator('.vocab-summary b').allTextContents()).map(Number),[counts.total,counts.fresh,counts.due,counts.learned],'actual labeled vocabulary metrics '+profile+' '+width);
    await page.getByRole('button',{name:'+ Добавить слово'}).click();
    await page.locator('#newVocabEn').fill('test expression '+profile);
    await page.locator('#newVocabRu').fill('тестовый перевод');

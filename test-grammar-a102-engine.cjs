@@ -115,9 +115,13 @@ const root=__dirname;
    else if(item.open)await field.fill('I am Marina. My friend is a student. We are from Russia. It is a cold day.');
    else await field.fill((item.accepted||[item.answer])[0]);
    await page.getByRole('button',{name:'Проверить ответ'}).click();
-   feedback=await page.locator('.a105-feedback').innerText();
-   if(item.open)assert(feedback.includes('автоматическая оценка открытого текста пока не подключена'),'open response must never be reported as AI-evaluated');
-   else assert(feedback.includes('Верно'),'answer key failed for '+item.id+': '+feedback);
+   if(item.open){
+    const review=page.locator('.self-review.ai-only-review');await review.waitFor();
+    assert.match(await review.innerText(),/Пока нет надёжной AI-оценки, он не считается правильным или неправильным/);
+    assert.ok(await review.getByRole('button',{name:'Получить AI-разбор',exact:true}).isVisible());
+    const saved=await page.evaluate(()=>db.h.at(-1));assert.equal(saved.correct,null);assert.equal(saved.reviewStatus,'pending');assert.ok(!saved.aiReview);
+    assert.equal(await page.locator('.answer-feedback').count(),1);
+   }else{feedback=await page.locator('.a105-feedback').innerText();assert(feedback.includes('Верно'),'answer key failed for '+item.id+': '+feedback);}
    await page.getByRole('button',{name:'Следующее задание'}).click();
   }
   assert.equal(await page.getByRole('heading',{name:'Практика завершена'}).count(),1);
@@ -143,7 +147,7 @@ const root=__dirname;
   await page.getByRole('button',{name:'К каталогу грамматики'}).click();
   await page.setViewportSize({width:1440,height:900});
   const desktopLaunch=page.locator('.a105-launch').filter({hasText:'Subject pronouns and verb be — affirmative'});
-  await desktopLaunch.getByRole('button',{name:'Продолжить (27/27)'}).click();
+  await desktopLaunch.getByRole('button',{name:'Повторить урок',exact:true}).click();
   assert.equal(await page.getByRole('heading',{name:'Subject pronouns and verb be — affirmative'}).count(),1,'A1-02 must also open on desktop');
   const desktopWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(desktopWidth.scroll<=desktopWidth.client+1,'A1-02 must not cause horizontal overflow at desktop width');

@@ -78,8 +78,11 @@ async function run() {
           cs.calendarSessions={resume:{id:'resume-fixture',unit:3,lessonDate,diag:false,last:'Reading',pos:0,answers:[],draft:'',heard:false,started:Date.now(),minutes:90,items:buildLesson({unit:3,lessonDate,last:'Reading'})}};
           persist();render();
         });
-        assert.ok(await page.locator('[onclick="resumeCourseSession()"]').isVisible(),'dashboard should show interrupted practice');
-        await click('[onclick="resumeCourseSession()"]');
+        const shortcut=page.locator('[onclick="openDrafts()"]');assert.ok(await shortcut.isVisible(),'dashboard should expose saved drafts');
+        assert.match(await shortcut.innerText(),/1 сохранено/);
+        await shortcut.click();await page.getByRole('heading',{name:'Мои черновики'}).waitFor();
+        const saved=page.locator('#box .panel').filter({hasText:'2026-11-24'});assert.equal(await saved.count(),1);
+        await saved.getByRole('button',{name:'Продолжить',exact:true}).click();
         assert.match(await page.locator('#box .eyebrow').first().innerText(),/[0-9]+.*[\u0400-\u04FFa-z]+/i);
         assert.equal(await page.evaluate(()=>courseState().session.pos),0,'interrupted practice should restore the exact step');
         await page.evaluate(()=>{courseState().session=null;persist()});

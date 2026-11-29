@@ -91,9 +91,13 @@ const root=__dirname;
    else if(item.open)await field.fill('I work at home. I study English. I read books. I listen to music in the evening.');
    else await field.fill((item.accepted||[item.answer])[0]);
    await page.getByRole('button',{name:'Проверить ответ'}).click();
-   feedback=await page.locator('.a105-feedback').innerText();
-   if(item.open)assert(feedback.includes('автоматическая оценка открытого текста пока не подключена'),'open response must be transparently marked as not AI-evaluated');
-   else assert(feedback.includes('Верно'),'answer key failed for '+item.id+': '+feedback);
+   if(item.open){
+    const review=page.locator('.self-review.ai-only-review');await review.waitFor();
+    assert.match(await review.innerText(),/Пока нет надёжной AI-оценки, он не считается правильным или неправильным/);
+    assert.ok(await review.getByRole('button',{name:'Получить AI-разбор',exact:true}).isVisible());
+    const saved=await page.evaluate(()=>db.h.at(-1));assert.equal(saved.correct,null);assert.equal(saved.reviewStatus,'pending');assert.ok(!saved.aiReview);
+    assert.equal(await page.locator('.answer-feedback').count(),1);
+   }else{feedback=await page.locator('.a105-feedback').innerText();assert(feedback.includes('Верно'),'answer key failed for '+item.id+': '+feedback);}
    await page.getByRole('button',{name:'Следующее задание'}).click();
   }
   assert.equal(await page.getByRole('heading',{name:'Практика завершена'}).count(),1);
@@ -111,7 +115,7 @@ const root=__dirname;
   await page.evaluate(()=>{page=8;render()});
   assert.equal(await page.getByRole('heading',{name:'Практика завершена'}).count(),1,'completed lesson must restore after reload');
   await page.getByRole('button',{name:'Вернуться в каталог'}).click();
-  await page.getByRole('button',{name:'Продолжить A1-01 (27/27)'}).click();
+  await page.locator('.a105-launch').filter({hasText:'Sentence building and basic word order'}).getByRole('button',{name:'Повторить урок',exact:true}).click();
   assert.equal(await page.getByRole('heading',{name:'Sentence building and basic word order'}).count(),1,'theory must remain revisitable after completion');
 
   const isolation=await page.evaluate(()=>{

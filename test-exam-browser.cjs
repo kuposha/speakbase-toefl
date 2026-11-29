@@ -54,7 +54,9 @@ const server=http.createServer((req,res)=>{
  await page.locator('#examChoices button').filter({hasText:'Writing'}).click();
  const word=await page.locator('[data-exam-token]').first().innerText();
  await page.locator('[data-exam-token]').first().click();
- assert.equal(await page.locator('#examAnswer').inputValue(),word);
+ const expected=await page.evaluate(()=>{const a=examStudioState().active,item=examAttemptItems(a,2)[a.pos],plan=examSentencePlan(item);return examSentenceText(plan,a.sentenceTiles)});
+ assert.ok(expected.includes(word));assert.equal(await page.locator('#examAnswer').inputValue(),expected);
+ assert.ok(await page.locator('.exam-fixed-word').count()>0,'fixed anchor words are rendered');
  assert.ok(await page.locator('[data-exam-token]').first().isDisabled());
  await page.locator('#examClearWords').click();
  assert.equal(await page.locator('#examAnswer').inputValue(),'');
