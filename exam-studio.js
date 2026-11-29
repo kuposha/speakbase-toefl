@@ -37,9 +37,55 @@ function examItems(form, sectionIndex, legacySpeaking=false) {
 const examBankVersion='20261128-speaking29';
 function examBankUnavailable(version,section){const error=new Error('Unsupported exam bank version: '+String(version)+' / '+section);error.code='EXAM_BANK_UNAVAILABLE';return error}
 function examOverlay(items,slots){const restored=items.slice();for(const [pos,item] of Object.entries(slots||{}))restored[Number(pos)]=item;return restored}
+// SpeakBase adaptive practice v1. The bank is unchanged; stage-2 source form is frozen
+// in the attempt. This is an editorial load proxy, not an ETS calibrated scale.
+const examAdaptiveVersion='speakbase-adaptive-1';
+function examAdaptiveEnabled(a,s){return a.runnerVersion===32&&(s===0||s===1)}
+function examRouterSize(s){return s===0?35:27}
+function examAdaptiveRoute(a,s){return a.adaptiveRoutes?.[s]||null}
+function examAdaptiveLoad(items){
+ const groups=[...new Set(items.map(x=>x.source))];
+ const tokens=t=>String(t).toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[];
+ const load=groups.map(t=>{const w=tokens(t);return w.length/40+4*w.filter(x=>x.length>=8).length/Math.max(1,w.length)+2*new Set(w).size/Math.max(1,w.length)});
+ return Math.round(1000*(load.reduce((a,b)=>a+b,0)/Math.max(1,load.length)+items.filter(x=>/infer|imply|suggest|purpose|most likely|why does|reasonably conclude/i.test(x.ask)).length/items.length));
+}
+function examAdaptiveTail(form,s){return examItems(form,s).slice(examRouterSize(s))}
+function examAdaptiveSelect(a,s){
+ if(!examAdaptiveEnabled(a,s))throw Error('Not adaptive');
+ if(a.bankVersion!==examBankVersion)throw examBankUnavailable(a.bankVersion,s);
+ const existing=examAdaptiveRoute(a,s);if(existing)return existing;
+ const size=examRouterSize(s),right=Array.from({length:size},(_,p)=>a.answers?.[s+'-'+p]?.correct===true).filter(Boolean).length;
+ const band=right*100>=size*70?'upper':'lower';
+ const router=examItems(a.form,s).slice(0,size);
+ const candidates=Array.from({length:24},(_,f)=>f).filter(f=>f!==a.form).map(form=>({form,items:examAdaptiveTail(form,s)})).filter(({items})=>items.length===examSections[s].size-size&&!items.some(x=>router.some(r=>r.source===x.source||(r.audio&&r.audio===x.audio))));
+ const ranked=candidates.map(({form,items})=>({form,load:examAdaptiveLoad(items)})).sort((x,y)=>x.load-y.load||x.form-y.form);
+ if(ranked.length<2||ranked[0].load===ranked.at(-1).load)throw Error('No distinct adaptive modules');
+ const n=Math.min(4,Math.floor(ranked.length/2)),pool=band==='upper'?ranked.slice(-n).reverse():ranked.slice(0,n);
+ const chosen=pool[a.form%n];
+ const route={version:examAdaptiveVersion,band,form:chosen.form,load:chosen.load,right,total:size};
+ (a.adaptiveRoutes??={})[s]=route;return route;
+}
+function examAdaptiveItems(a,s,base){
+ const size=examRouterSize(s),route=examAdaptiveRoute(a,s);
+ if(!route){
+  if(Object.keys(a.answers||{}).some(k=>k.startsWith(s+'-')&&Number(k.split('-')[1])>=size))throw examBankUnavailable('adaptive route missing',s);
+  return base.slice(0,size);
+ }
+ if(route.version!==examAdaptiveVersion||!['upper','lower'].includes(route.band)||!Number.isInteger(route.form)||route.form<0||route.form>=24||route.form===a.form||route.total!==size||!Number.isInteger(route.right)||route.right<0||route.right>size||(route.right*100>=size*70)!==(route.band==='upper'))throw examBankUnavailable('adaptive route invalid',s);
+ const tail=examAdaptiveTail(route.form,s);
+ if(tail.length!==examSections[s].size-size||examAdaptiveLoad(tail)!==route.load)throw examBankUnavailable('adaptive module changed',s);
+ return base.slice(0,size).concat(tail);
+}
+function examAdaptiveMinutes(a,s){if(!examAdaptiveEnabled(a,s))return null;const route=examAdaptiveRoute(a,s);return s===0?(route?9:21):(route?(route.band==='upper'?11:7):18)}
+function examAdaptiveLabel(a,s){
+ if(!examAdaptiveEnabled(a,s))return '';
+ const route=examAdaptiveRoute(a,s);
+ return route?'Модуль 1: '+route.right+'/'+route.total+' · модуль 2: '+(route.band==='upper'?'повышенная':'базовая')+' учебная сложность · вариант '+(route.form+1):'Модуль 1 · второй модуль ещё не выбран';
+}
 function examAttemptItems(attempt,section){
   const version=attempt.bankVersion;
-  if(version===examBankVersion)return examItems(attempt.form,section);
+  if(version===examBankVersion){const base=examItems(attempt.form,section);return examAdaptiveEnabled(attempt,section)?examAdaptiveItems(attempt,section,base):base;}
+  if(examAdaptiveEnabled(attempt,section))throw examBankUnavailable(version,section);
   if(version==='20261128-speaking28')return examItems(attempt.form,section,'package28');
   const previousItems=()=>examItems(attempt.form,section,true);
   if(version==='20261128-listening26')return previousItems();
@@ -96,9 +142,9 @@ extended=function(){
   const state=examStudioState();
   const history=state.history.map((attempt,i)=>'<div class="exam-history-row"><div><h3>'+esc(attempt.title)+'</h3><small>'+esc(attempt.date)+' · '+Object.keys(attempt.answers||{}).length+' ответов</small></div><span class="chip exam-status">'+esc(examStatusLabel(attempt))+'</span>'+btn('Разбор','examReview('+i+')')+'</div>').reverse().join('');
   return intro('Полноценные пробники TOEFL iBT 2026','24 тренировочных варианта полного TOEFL iBT 2026. Выбирай отдельную секцию или проходи все четыре подряд в экзаменационном режиме.')+
-    section('Экзаменационные варианты','<label>Вариант<select id="examVariant">'+oralPracticeForms.map((row,i)=>'<option value="'+i+'">'+(i+1)+' · '+esc(row[0])+'</option>').join('')+'</select></label><div id="examChoices">'+examChoices(0)+'</div>'+
+    section('Экзаменационные варианты','<label>Вариант<select id="examVariant">'+oralPracticeForms.map((row,i)=>'<option value="'+i+'">'+(i+1)+' · '+esc(row[0])+'</option>').join('')+'</select></label><label>Режим Reading и Listening<select id="examMode"><option value="fixed">Фиксированный вариант</option><option value="adaptive">Адаптивная тренировка (2 модуля)</option></select></label><div id="examChoices">'+examChoices(0)+'</div>'+
     (state.active?btn('Продолжить сохранённую попытку','examShow()','primary'):'')+
-    '<p class="note">Полный шаблон содержит 50 заданий Reading, 47 Listening, 12 Writing и 11 Speaking; ориентировочное время секций — 30, 29, 23 и 8 минут. Reading и Listening в реальном TOEFL адаптивны, а эти тренировочные варианты используют фиксированный маршрут и не воспроизводят алгоритм ETS. В новых попытках Writing разделён на блоки 6/7/10 минут (6 минут — учебный остаток общего времени). Для Speaking в полном варианте после записи вопроса включается учебный таймер ответа 8–12 или 45 секунд, запись голоса запускается вручную. В полном варианте аудиозапись звучит один раз; в отдельных секциях доступно повторное прослушивание. Проверка по ключам и разбор открытых ответов — учебные, не официальные баллы ETS.</p>')+
+    '<p class="note">Полный шаблон содержит 50 заданий Reading, 47 Listening, 12 Writing и 11 Speaking; ориентировочное время секций — 30, 29, 23 и 8 минут. Для Reading и Listening доступен адаптивный режим: после первого модуля выбирается новый базовый или повышенный модуль по результату. Порог 70% и сложность на основе языковой нагрузки — учебные, не алгоритм ETS. Фиксированный режим сохраняется для сравнения результатов. В новых попытках Writing разделён на блоки 6/7/10 минут (6 минут — учебный остаток общего времени). Для Speaking в полном варианте после записи вопроса включается учебный таймер ответа 8–12 или 45 секунд, запись голоса запускается вручную. В полном варианте аудиозапись звучит один раз; в отдельных секциях доступно повторное прослушивание. Проверка по ключам и разбор открытых ответов — учебные, не официальные баллы ETS.</p>')+
     (history?section('Результаты вариантов',history):'');
 };
 document.addEventListener('change',e=>{
@@ -106,17 +152,18 @@ document.addEventListener('change',e=>{
 });
 function examChoices(form){
   const counts=examCounts(form);
-  let html='<div class="v5-exam-grid">'+examSections.map((section,i)=>counts[i]?'<div class="v5-exam-card"><div class="v5-card-top">'+tile(section.skill)+'<h3>'+section.name+'</h3></div><p class="note">'+counts[i]+' заданий · '+section.minutes+' мин</p>'+btn(section.name+' — начать','examStart('+form+','+i+')')+'</div>':'').join('')+'</div>';
-  if(counts.every((count,i)=>count===examSections[i].size)) html+='<div class="v5-exam-full"><div><h3>Полный пробник</h3><p class="note">120 заданий · 90 мин · четыре секции</p></div>'+btn('Все четыре секции · 120 заданий','examStart('+form+',-1)','primary')+'</div>';
+  let html='<div class="v5-exam-grid">'+examSections.map((section,i)=>counts[i]?'<div class="v5-exam-card"><div class="v5-card-top">'+tile(section.skill)+'<h3>'+section.name+'</h3></div><p class="note">'+counts[i]+' заданий · '+section.minutes+' мин</p>'+btn(section.name+' — начать','examStart('+form+','+i+',examSelectedAdaptive())')+'</div>':'').join('')+'</div>';
+  if(counts.every((count,i)=>count===examSections[i].size)) html+='<div class="v5-exam-full"><div><h3>Полный пробник</h3><p class="note">120 заданий · 90 мин · четыре секции</p></div>'+btn('Все четыре секции · 120 заданий','examStart('+form+',-1,examSelectedAdaptive())','primary')+'</div>';
   return html;
 }
-function examStart(form,section){
+function examSelectedAdaptive(){return document.getElementById('examMode')?.value==='adaptive'}
+function examStart(form,section,adaptive=false){
   if(!Number.isInteger(form)||form<0||form>=oralPracticeForms.length) return;
   const state=examStudioState();
   if(state.active){modal('<h2>Сохранённая попытка</h2><p>Сначала заверши текущую попытку. Все ответы уже сохранены.</p>'+btn('Продолжить','examShow()','primary')+btn('Завершить с текущими ответами','examConfirmFinish()'));return}
   const sections=section===-1?[0,1,2,3]:[section];
   if(sections.some(i=>!examSections[i]||!examItems(form,i).length) || section===-1&&examCounts(form).some((n,i)=>n!==examSections[i].size))return;
-  state.active={id:crypto.randomUUID(),bankVersion:examBankVersion,runnerVersion:31,form,sections,section:0,pos:0,answers:{},playedAudio:{},draft:'',audioId:null,date:today,title:'Вариант '+(form+1)+' · '+(section===-1?'Все секции':examSections[section].name)};
+  state.active={id:crypto.randomUUID(),bankVersion:examBankVersion,runnerVersion:adaptive?32:31,form,sections,section:0,pos:0,answers:{},playedAudio:{},draft:'',audioId:null,date:today,title:'Вариант '+(form+1)+' · '+(section===-1?'Все секции':examSections[section].name)+(adaptive&&(section===-1||section<2)?' · адаптивный режим':'')};
   examBeginSection();
 }
 function examBeginSection(){
@@ -140,10 +187,10 @@ function examWritingStage(a){
   if(!examUsesTiles(a)||a.sections[a.section]!==2)return null;
   return a.pos<10?{name:'Build a Sentence',minutes:6,end:10}:a.pos===10?{name:'Write an Email',minutes:7,end:11}:{name:'Academic Discussion',minutes:10,end:12};
 }
-function examUsesTiles(a){return a.runnerVersion===30||a.runnerVersion===31}
+function examUsesTiles(a){return a.runnerVersion===30||a.runnerVersion===31||a.runnerVersion===32}
 // Group ten existing immutable keys into one passage, without changing history IDs.
 function examClozeGroup(a,items){
-  if(a.runnerVersion!==31||a.sections[a.section]!==0)return null;
+  if(![31,32].includes(a.runnerVersion)||a.sections[a.section]!==0)return null;
   const item=items[a.pos];if(item?.type!=='Complete the Words')return null;
   const start=a.pos-a.pos%10,group=items.slice(start,start+10);
   if(group.length!==10||group.some(x=>x.type!==item.type||x.source!==item.source))return null;
@@ -163,7 +210,7 @@ function examClozeMarkup(a,group){
 function examResponseSeconds(a){return examUsesTiles(a)&&a.sections.length===4&&a.sections[a.section]===3?(a.pos<7?[8,8,10,10,10,12,12][a.pos]:45):0}
 function examSetDeadline(a,now=Date.now()){
   const stage=examWritingStage(a);
-  a.deadline=now+(stage?.minutes||examSections[a.sections[a.section]].minutes)*60000;
+  a.deadline=now+(stage?.minutes||examAdaptiveMinutes(a,a.sections[a.section])||examSections[a.sections[a.section]].minutes)*60000;
 }
 function examTileWord(value){return String(value).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,;:]+$/,'')}
 function examSentencePlan(item){
@@ -211,19 +258,21 @@ function examShow(){
   clearInterval(examClock);examStopPlayback();
   const s=a.sections[a.section];let items;try{items=examAttemptItems(a,s)}catch(error){if(error.code!=='EXAM_BANK_UNAVAILABLE')throw error;examUnavailableActive();return}const item=items[a.pos];
   if(Date.now()>=a.deadline){examAdvance(true);return}
-  const listening=s===1||s===3, full=a.sections.length===4, stage=examWritingStage(a),cloze=examClozeGroup(a,items);
+  if(!item){examUnavailableActive();return}
+  const adaptive=examAdaptiveEnabled(a,s),route=examAdaptiveRoute(a,s),moduleStart=adaptive&&route?examRouterSize(s):0;
+  const listening=s===1||s===3, full=a.sections.length===4, onePlay=full||(adaptive&&s===1), stage=examWritingStage(a),cloze=examClozeGroup(a,items);
   a.playedAudio??={};
   const heard=!!a.playedAudio[item.audio],responseSeconds=examResponseSeconds(a);
   // Reopening an already played prompt cannot replay it. Resume the response window,
   // or start it if the previous view was closed during the prompt itself.
   if(responseSeconds&&heard&&!a.responseDeadline){a.responseDeadline=Date.now()+responseSeconds*1000;persist()}
   if(responseSeconds&&a.responseDeadline&&Date.now()>=a.responseDeadline){examAdvance(false,true,true);return}
-  const audio=item.audio?(full?'<audio id="examPromptAudio" preload="none" src="'+esc(item.audio)+'" hidden></audio><button class="btn" id="examPlayOnce" '+(heard?'disabled':'')+'>'+(heard?'Запись уже звучала':'Прослушать один раз')+'</button><p class="note" id="examAudioStatus"></p>':'<audio id="examPromptAudio" controls preload="metadata" src="'+esc(item.audio)+'"></audio><p class="note" id="examAudioStatus" role="status"></p>'):listening?btn('Прослушать','examSpeak()'):'';
+  const audio=item.audio?(onePlay?'<audio id="examPromptAudio" preload="none" src="'+esc(item.audio)+'" hidden></audio><button class="btn" id="examPlayOnce" '+(heard?'disabled':'')+'>'+(heard?'Запись уже звучала':'Прослушать один раз')+'</button><p class="note" id="examAudioStatus"></p>':'<audio id="examPromptAudio" controls preload="metadata" src="'+esc(item.audio)+'"></audio><p class="note" id="examAudioStatus" role="status"></p>'):listening?btn('Прослушать','examSpeak()'):'';
   const oral=s===3?(responseSeconds?'<p class="exam-response-timer">Время ответа: <b id="examResponseClock" class="mono">'+(a.responseDeadline?'':'после записи')+'</b> · до '+responseSeconds+' сек. Нажми запись после окончания вопроса.</p>':'')+'<button class="btn" id="examMic" onclick="examMicrophone()" '+(responseSeconds&&!a.responseDeadline?'disabled':'')+'>Записать голос</button><audio id="examOwnAudio" controls hidden></audio>':'';
-  modal('<div class="row"><span class="eyebrow">'+esc(a.title)+'</span><b id="examClock" class="mono"></b></div><h2>'+esc(item.type)+'</h2><div>'+examSections[s].name+' · '+(cloze?(cloze.start+1)+'–'+cloze.end:a.pos+1)+' / '+items.length+(stage?' · '+stage.minutes+' мин на блок':'')+'</div><progress class="exam-progress" value="'+(cloze?cloze.end:a.pos+1)+'" max="'+items.length+'" aria-label="Позиция в секции"></progress>'+
+  modal('<div class="row"><span class="eyebrow">'+esc(a.title)+'</span><b id="examClock" class="mono"></b></div><h2>'+esc(item.type)+'</h2><div>'+examSections[s].name+' · '+(cloze?(cloze.start+1)+'–'+cloze.end:a.pos+1)+' / '+items.length+(adaptive?' · Модуль '+(route?2:1)+' из 2':stage?' · '+stage.minutes+' мин на блок':'')+'</div><progress class="exam-progress" value="'+(cloze?cloze.end:a.pos+1)+'" max="'+items.length+'" aria-label="Позиция в секции"></progress>'+
     (cloze?'':listening?audio:'<blockquote lang="en" style="white-space:pre-line">'+esc(item.source||'')+'</blockquote>')+
     '<h3 lang="en">'+esc(cloze?'Complete the missing letters in the text.':item.ask)+'</h3>'+oral+(cloze?examClozeMarkup(a,cloze):examInput(item,a))+'<p role="status" id="examMessage"></p>'+
-    '<div class="exam-navigation">'+(examUsesTiles(a)&&s===0&&!full&&a.pos>0?btn('Назад','examNavigateReading(-1)'):'')+btn('Сохранить и продолжить','examAdvance(false)','primary')+(examUsesTiles(a)?btn('Пропустить','examAdvance(false,true)'):'')+btn('Завершить попытку досрочно','examConfirmFinish()')+'</div>');
+    '<div class="exam-navigation">'+(examUsesTiles(a)&&s===0&&(!full||adaptive)&&a.pos>moduleStart?btn('Назад','examNavigateReading(-1)'):'')+btn('Сохранить и продолжить','examAdvance(false)','primary')+(examUsesTiles(a)?btn('Пропустить','examAdvance(false,true)'):'')+btn('Завершить попытку досрочно','examConfirmFinish()')+'</div>');
   const [ownerId,ownerSection,ownerPos]=[a.id,a.section,a.pos];
   const owner=mediaOwner($('#examClock'),()=>examStudioState().active===a&&examAttemptMatches(ownerId,ownerSection,ownerPos));
   const playOnce=$('#examPlayOnce');
@@ -233,7 +282,7 @@ function examShow(){
     player.onended=()=>{if(!owner())return;status.textContent='Запись завершена.';if(responseSeconds&&!a.responseDeadline){a.responseDeadline=Date.now()+responseSeconds*1000;persist();const mic=$('#examMic');if(mic)mic.disabled=false;tick()}};
   }
   const promptPlayer=$('#examPromptAudio');
-  if(promptPlayer&&!full){
+  if(promptPlayer&&!onePlay){
     const status=$('#examAudioStatus');
     const onMissing=()=>{if(owner()&&status)status.textContent='Запись недоступна. Проверь комплект аудио для этой версии задания.'};
     promptPlayer.addEventListener('error',onMissing);if(promptPlayer.error)onMissing();
@@ -272,13 +321,13 @@ function examSpeak(){const a=examStudioState().active,item=examAttemptItems(a,a.
 function examKey(section,pos){return section+'-'+pos}
 function examSaveDraft(a){
   const items=examAttemptItems(a,a.sections[a.section]),item=items[a.pos];
-  const cloze=a.runnerVersion===31?examClozeGroup(a,items):null;
+  const cloze=examClozeGroup(a,items);
   if(cloze){const values=examClozeValues(a,cloze);values.forEach((value,i)=>{const key=examKey(0,cloze.start+i),text=value.trim();if(!text){delete a.answers[key];return}a.answers[key]={text,audioId:null,correct:text.toLowerCase()===cloze.items[i].answer.toLowerCase()}});return}
   if(a.draft.trim()||a.audioId){
     const clean=v=>String(v).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,]+$/,'').trim().replace(/\s+/g,' ');
     const keys=item.answer==null?[]:[].concat(item.acceptedAnswers||item.answer);
     a.answers[examKey(a.sections[a.section],a.pos)]={text:a.draft,audioId:a.audioId,correct:keys.length?keys.some(k=>item.options?String(k)===a.draft:clean(k)===clean(a.draft)):null};
-  }else if(a.runnerVersion===31&&a.sections[a.section]===0)delete a.answers[examKey(0,a.pos)];
+  }else if([31,32].includes(a.runnerVersion)&&a.sections[a.section]===0)delete a.answers[examKey(0,a.pos)];
 }
 async function examAdvance(expired,skip=false,responseExpired=false){
   if(examAdvancing)return;const a=examStudioState().active;if(!a)return;
@@ -291,6 +340,10 @@ async function examAdvance(expired,skip=false,responseExpired=false){
     const stage=examWritingStage(a);
     if(!expired&&!skip&&examUsesTiles(a)&&a.sentenceTiles?.some(id=>id===null)){if($('#examMessage'))$('#examMessage').textContent='Заполни все пропуски или пропусти задание.';return}
     examSaveDraft(a);a.draft='';a.audioId=null;a.sentenceTiles=null;a.clozeDraft=null;a.responseDeadline=null;if(cloze)a.pos=cloze.end-1;
+    const current=a.sections[a.section];
+    if(examAdaptiveEnabled(a,current)&&!examAdaptiveRoute(a,current)&&(expired||a.pos+1>=examRouterSize(current))){
+      examAdaptiveSelect(a,current);a.pos=examRouterSize(current);examSetDeadline(a);persist();examShow();return;
+    }
     if(stage){
       a.pos=expired?stage.end:a.pos+1;
       if(a.pos<12){if(a.pos===stage.end)examSetDeadline(a);persist();examShow();return}
@@ -298,13 +351,13 @@ async function examAdvance(expired,skip=false,responseExpired=false){
     if(stage? a.pos>=12 : expired||++a.pos>=examAttemptItems(a,a.sections[a.section]).length){
       if(++a.section>=a.sections.length){examFinish();return}
       examBeginSection();
-    }else{if(examUsesTiles(a)&&a.sections.length===1&&a.sections[a.section]===0)a.draft=a.answers[examKey(0,a.pos)]?.text||'';persist();examShow()}
+    }else{if(examUsesTiles(a)&&(a.sections.length===1||examAdaptiveEnabled(a,0))&&a.sections[a.section]===0)a.draft=a.answers[examKey(0,a.pos)]?.text||'';persist();examShow()}
   }finally{examAdvancing=false}
 }
 function examNavigateReading(delta){
   const a=examStudioState().active;
-  if(!a||examAdvancing||!examUsesTiles(a)||a.sections.length!==1||a.sections[a.section]!==0||Date.now()>=a.deadline)return;
-  const items=examAttemptItems(a,0),group=examClozeGroup(a,items);let next=(group?(delta<0?group.start:group.end-1):a.pos)+delta;if(next<0||next>=items.length)return;
+  if(!a||examAdvancing||!examUsesTiles(a)||(a.sections.length!==1&&!examAdaptiveEnabled(a,0))||a.sections[a.section]!==0||Date.now()>=a.deadline)return;
+  const items=examAttemptItems(a,0),group=examClozeGroup(a,items);let next=(group?(delta<0?group.start:group.end-1):a.pos)+delta;if(next<(examAdaptiveEnabled(a,0)&&examAdaptiveRoute(a,0)?examRouterSize(0):0)||next>=items.length)return;
   const target=examClozeGroup({...a,pos:next},items);if(target)next=target.start;
   examSaveDraft(a);a.clozeDraft=null;a.pos=next;a.draft=a.answers[examKey(0,next)]?.text||'';a.audioId=null;persist();examShow();
 }

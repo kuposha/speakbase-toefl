@@ -107,7 +107,7 @@ function learningRecords(){
    if(!/^([0-3])-\d+$/.test(key)||!result)return [];
    const [section,pos]=key.split('-').map(Number),skill=sectionSkills[section];
    if(!banks.has(section)){
-    const cacheKey=Number.isInteger(attempt.form)?JSON.stringify([attempt.bankVersion??null,attempt.form,section]):null;
+    const cacheKey=Number.isInteger(attempt.form)?JSON.stringify([attempt.bankVersion??null,attempt.form,section,attempt.runnerVersion===32?attempt.adaptiveRoutes?.[section]||'router-only':null]):null;
     if(cacheKey!==null&&catalogCache.has(cacheKey))banks.set(section,catalogCache.get(cacheKey));
     else{try{banks.set(section,examAttemptItems(attempt,section));}catch(error){if(error.code!=='EXAM_BANK_UNAVAILABLE')throw error;banks.set(section,[]);}
       if(cacheKey!==null)catalogCache.set(cacheKey,banks.get(section));}
@@ -278,7 +278,7 @@ examReview=function(index){
   const total=attempt.sections.reduce((sum,section)=>sum+examAttemptItems(attempt,section).length,0);
   let html='<h2>'+esc(attempt.title)+'</h2><p>Ответов сохранено: '+results.length+' из '+total+'. Пропущено: '+(total-results.length)+'. Задания с ключом: '+right+' из '+closed+' верно. Это тренировочный результат, не балл ETS.</p><p class="note">Открытые ответы сохраняются и ожидают AI-разбора. Build a Sentence учитывает предусмотренные варианты; иной допустимый ответ может потребовать ручной проверки. Результаты помогают отслеживать динамику, но не являются официальной оценкой ETS.</p>'+examSummaryMarkup(attempt);
   attempt.sections.forEach(section=>{
-    html+='<h3>'+examSections[section].name+'</h3>';
+    html+='<h3>'+examSections[section].name+'</h3>'+(examAdaptiveEnabled(attempt,section)?'<p class="note">'+esc(examAdaptiveLabel(attempt,section))+'</p>':'');
     if(section===3&&Object.keys(attempt.answers||{}).some(key=>key.startsWith('3-')))html+='<div class="row"><button class="btn" type="button" onclick="runExamSpeakingReviews(this,'+index+')">Проверить все неоценённые ответы Speaking</button><span class="note" role="status" data-speaking-review-status></span></div>';
     examAttemptItems(attempt,section).forEach((item,pos)=>{
       const key=examKey(section,pos),result=attempt.answers[key],skill=examSections[section].skill,scoredItem={...item,skill};

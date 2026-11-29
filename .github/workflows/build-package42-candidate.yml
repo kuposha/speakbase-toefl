@@ -9,6 +9,9 @@ on:
       - 'RELEASE-ACCEPTANCE.md'
       - 'test-content-quality.cjs'
       - 'ai-engine/**'
+      - 'exam-studio.js'
+      - 'learning.js'
+      - 'index.html'
   workflow_dispatch:
 permissions:
   contents: read
