@@ -1,4 +1,4 @@
-name: Resume real Grammar and Writing acceptance
+name: Requalify real Grammar and Writing after feedback corrections
 on:
   push:
     branches: [integration/package42]
@@ -59,7 +59,25 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS -H "X-Speakbase-Token: $SPEAKBASE_AI_TOKEN" http://127.0.0.1:8765/health >/dev/null && break; sleep 1; done
-          python run_acceptance.py --suite ${{ matrix.suite }} --remaining-from "$RUNNER_TEMP/previous/real-ai-${{ matrix.suite }}.jsonl" --output "$RUNNER_TEMP/real-ai-${{ matrix.suite }}.jsonl"
+          python run_acceptance.py --suite ${{ matrix.suite }} --output "$RUNNER_TEMP/real-ai-${{ matrix.suite }}.jsonl"
+      - name: Report failed case identifiers and safe diagnostic codes
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,re
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          p=root/'real-ai-${{ matrix.suite }}.jsonl'
+          if p.exists():
+              for line in p.read_text(encoding='utf-8').splitlines():
+                  row=json.loads(line)
+                  if row.get('event')=='case' and row.get('status')!='pass':
+                      print({k:row.get(k) for k in ('id','status','httpStatus','errorType')})
+          log=root/'ai-server.log'
+          if log.exists():
+              for line in log.read_text(encoding='utf-8',errors='replace').splitlines():
+                  if re.fullmatch(r'Structured assessment rejected, attempt [12]/2, reason [a-z_]+|Model transport failed: [A-Za-z]+',line.strip()):
+                      print(line.strip())
+          PY
       - name: Preserve synthetic results even on failure
         if: always()
         uses: actions/upload-artifact@v4
