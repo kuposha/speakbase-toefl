@@ -81,6 +81,8 @@ jobs:
         run: node database/staging/cloud-entry-test.cjs
       - name: Verify reviewed editorial candidate and frozen attempt explanations
         run: node database/staging/reviewed-content-test.cjs
+      - name: Exercise reviewed explanation export and actual exam attempt
+        run: node database/staging/reviewed-content-browser-test.cjs
       - name: Verify isolated cloud candidate entry build
         run: node database/staging/cloud-candidate-build-test.cjs
       - name: Exercise generated cloud candidate with synthetic SDK and real sync client
