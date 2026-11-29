@@ -105,4 +105,22 @@ class OpenResponseTests(unittest.TestCase):
         self.assertEqual(e.exception.status_code,502)
         self.assertIn('Russian Cyrillic',post.call_args.kwargs['json']['messages'][0]['content'])
 
+    @patch.object(app.requests, 'post')
+    def test_writing_issue_must_be_actual_english_replacement(self,post):
+        _,fields=app.rubric_for('write_email')
+        answer="I work on Saturdays."
+        result={'practice_estimate':4,'criteria':{k:4 for k in fields},
+                'strengths':['Ясно.'],'issues':[{'quote':answer,'issue':'Лишняя информация.','suggestion':'Уберите предложение.'}],
+                'next_steps':['Проверь пункты задания.']}
+        post.return_value=self.mocked_reply(result)
+        with self.assertRaises(HTTPException) as e:
+            app.call_ollama('write_email','Write to the trip coordinator.',answer)
+        self.assertEqual(e.exception.status_code,502)
+        self.assertIn('actual corrected English text',post.call_args.kwargs['json']['messages'][0]['content'])
+        result['issues'][0]['suggestion']=answer
+        post.return_value=self.mocked_reply(result)
+        with self.assertRaises(HTTPException) as e:
+            app.call_ollama('write_email','Write to the trip coordinator.',answer)
+        self.assertEqual(e.exception.status_code,502)
+
 if __name__=='__main__':unittest.main()

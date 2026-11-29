@@ -1,0 +1,92 @@
+name: Qualify Qwen3.5 9B on full synthetic acceptance after diagnostic gate (no deployment)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/ai-qwen35-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: grammar
+            cases: 'G-A1-05-E5-alternative G-B1-01-W1-alternative'
+          - suite: writing
+            cases: 'W14-email-model W16-email-partial'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check fastapi==0.128.2 requests==2.32.5 pydantic==2.13.5 starlette==0.50.0 python-multipart==0.0.29 uvicorn
+      - name: Run bounded, pinned real-model diagnostic gate
+        working-directory: ai-engine
+        env:
+          SB_SUITE: ${{ matrix.suite }}
+          SB_CASES: ${{ matrix.cases }}
+        run: |
+          bash qa-qwen35.sh gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-${{ matrix.suite }}
+          path: ${{ runner.temp }}/qwen35-evidence/
+          if-no-files-found: warn
+  full:
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check fastapi==0.128.2 requests==2.32.5 pydantic==2.13.5 starlette==0.50.0 python-multipart==0.0.29 uvicorn
+      - name: Run complete 112-case suite by independent shard
+        working-directory: ai-engine
+        env:
+          SB_SHARD: ${{ matrix.shard }}
+        run: |
+          bash qa-qwen35.sh full
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-${{ matrix.shard }}
+          path: ${{ runner.temp }}/qwen35-evidence/
+          if-no-files-found: warn
+  audit:
+    needs: full
+    if: always() && needs.full.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: full-*
+          path: ${{ runner.temp }}/qwen35-all
+      - name: Verify all 112 distinct original cases and exact model digest
+        working-directory: ai-engine
+        run: |
+          python qa-qwen35-audit.py "$RUNNER_TEMP/qwen35-all"

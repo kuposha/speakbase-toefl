@@ -181,6 +181,7 @@ def structured_assessment(payload, validator):
                     "feedback_language": "All feedback, rule, explanation, strengths and next-step strings must be in Russian Cyrillic, not English. English is only for exact quotations and corrections.",
                     "coverage": "For each numbered requirement use the actual learner evidence verbatim. Absent has no evidence. Partial and fulfilled require exact evidence.",
                     "unchanged_correction": "An issue must describe a real error and supply a changed correction. Correct sentences and unchanged corrections belong in strengths or must be omitted. Do not penalize a valid alternative word order.",
+                    "correction_language": "Issue suggestions must be actual corrected English text, not instructions in Russian. Discuss missing task content only in next_steps; do not report correct language as an error.",
                     "invalid_json": "Return compact valid JSON conforming exactly to the provided schema. Do not add Markdown fences or prose.",
                 }.get(reason, "Follow the schema exactly, and keep scores and reported issues consistent.")
                 request["messages"][0]["content"] += (
@@ -312,6 +313,9 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
                    "or absence of unrequested detail. A clear brief email can be highly effective. Do not require complex sentences for their own sake. "
                    "Never change a learner's stated date, time, identity or facts. Do not recommend made-up measurements or experiences. "
                    "In issues, report actual language errors only, not optional embellishments or missing task points. "
+                   "If an answer lacks a request or a detail, mention it only in next_steps without inventing personal information. "
+                   "A relevant explanation of practical circumstances is useful context, not an error merely because it was not expressly requested. "
+                   "Each issue suggestion must be an actual corrected English replacement, not a Russian instruction to remove/add content. "
                    "Write all commentary in Russian, without English translations of the feedback. Keep feedback short. ")
         if points:
             system += ("\nFor the three numbered requirements return coverage.point1, point2, point3. "
@@ -358,6 +362,12 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
                 comments = value["strengths"] + value["next_steps"] + [i["issue"] for i in value["issues"]]
                 if not all(re.search("[А-Яа-яЁё]", t) for t in comments):
                     raise ValueError("Expected Russian feedback")
+                for issue in value["issues"]:
+                    correction=issue["suggestion"]
+                    if not re.search("[A-Za-z]", correction) or re.search("[А-Яа-яЁё]", correction):
+                        raise ValueError("Expected an English correction")
+                    if " ".join(issue["quote"].split()) == " ".join(correction.split()):
+                        raise ValueError("Correction repeats the quoted text")
         parsed = structured_assessment(payload, validate)
 
     task_criterion = criteria[0]
