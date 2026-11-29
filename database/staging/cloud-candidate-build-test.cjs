@@ -7,7 +7,7 @@ assert.throws(()=>config(url,'sb_secret_private'),/publishable/);
 const result=generate({url,key});
 new vm.Script(result.cloud);
 assert.ok(result.cloud.includes(url)&&!result.cloud.includes('arkxkmeqrmtgzkbomdmd.supabase.co'));
-assert.ok(result.cloud.includes('stageEntry.enter(user,allowed)'));
+assert.ok(result.cloud.includes('stageEntry.enter(user,()=>generation===authGeneration&&!recovery)'));
 assert.ok(result.cloud.includes('stageEntry.authEvent(event,session)'));
 assert.ok(result.cloud.includes('const originalForm=form,originalPersist=persist,originalSwitcher=switcher'));
 assert.ok(result.cloud.includes('profile!==id'));

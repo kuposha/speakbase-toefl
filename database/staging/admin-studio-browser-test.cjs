@@ -11,7 +11,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   const counts=await page.evaluate(()=>{
    const root=document.createElement('div');document.body.append(root);document.querySelector('main').hidden=true;
    window.qaAdmin={role:'admin',drafts:[],requests:[{user_id:'B',display_name:'Student fixture',access:'pending'}]};
-   const s=qaAdmin,access={status:async()=>({id:'A',role:s.role,access:'lifetime'}),listRequests:async()=>s.requests,grantLifetime:async id=>{s.requests.find(r=>r.user_id===id).access='lifetime'},listEditorialDrafts:async()=>s.drafts,saveEditorialDraft:async d=>{const saved={...d,id:'draft-'+(s.drafts.length+1),author_id:'A'};s.drafts.push(saved);return saved}};
+   const s=qaAdmin,access={productMetrics:async()=>({requests:1,lifetime:s.large?3:2,pending:0,configured:1,editorialDrafts:s.drafts.length,learningSuppressed:!s.large,learning:s.large?{answers:12,lessons:2,examAttempts:1,active7d:2}:null}),status:async()=>({id:'A',role:s.role,access:'lifetime'}),listRequests:async()=>s.requests,grantLifetime:async id=>{s.requests.find(r=>r.user_id===id).access='lifetime'},listEditorialDrafts:async()=>s.drafts,saveEditorialDraft:async d=>{const saved={...d,id:'draft-'+(s.drafts.length+1),author_id:'A'};s.drafts.push(saved);return saved}};
    const catalog=SpeakBaseAdminStudio.actualCatalog({ids:grammarBulkCurriculumIds,grammar:dailyGrammarConfig,exam:examItems});
    window.studio=SpeakBaseAdminStudio.mount(root,{access,catalog,onExit:()=>{}});studio.home();
    return {grammar:catalog.grammar().length,sections:Array.from({length:24},(_,i)=>['reading','listening','writing','speaking'].every(k=>catalog.exam(i+1,k).length>0)).filter(Boolean).length};
@@ -29,7 +29,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   await page.getByRole('button',{name:'Сохранить редакторский черновик'}).click();await page.getByText('Черновик сохранён: draft-2').waitFor();
   await page.getByRole('button',{name:'В админ-панель'}).click();await page.getByRole('button',{name:/Пользователи/}).click();
   page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Выдать бессрочный доступ'}).click();await page.getByText('Бессрочный доступ',{exact:true}).waitFor();
-  await page.getByRole('button',{name:'В админ-панель'}).click();await page.getByRole('button',{name:/Аналитика продукта/}).click();await page.getByText('Редакторские черновики (до 100): 2').waitFor();
+  await page.getByRole('button',{name:'В админ-панель'}).click();await page.getByRole('button',{name:/Аналитика продукта/}).click();await page.getByText('Учебные агрегаты скрыты для группы менее 3 аккаунтов с бессрочным доступом.').waitFor();
+  await page.evaluate(()=>{qaAdmin.large=true;studio.open('stats')});await page.getByText('Активны за 7 дней',{exact:true}).waitFor();assert.equal(await page.getByText('12',{exact:true}).count(),1);
   await page.getByRole('button',{name:'В админ-панель'}).click();await page.getByRole('button',{name:/Публикация/}).click();await page.getByRole('button',{name:'Скачать черновики JSON'}).waitFor();
   assert.equal(await page.getByText('Исходный текст совпадает; нужна методическая проверка',{exact:true}).count(),2);
   await page.evaluate(()=>qaAdmin.drafts[0].base_revision='0'.repeat(64));

@@ -18,6 +18,7 @@ function fixture(){
  assert.equal((await api.status()).role,'student');assert.equal((await api.status()).access,'request_required');
  await assert.rejects(api.grantLifetime(B),/Нет административного/);
  await assert.rejects(api.listRequests(),/Нет административного/);
+ await assert.rejects(api.productMetrics(),/Нет административного/);
  assert.deepEqual(await api.register({email:'student@example.test',password:'fake-password',displayName:'  Learner  '}),{state:'check_email'});
  assert.deepEqual(f.stats().signup.options.data,{display_name:'Learner'});
  assert.equal(f.stats().signup.options.emailRedirectTo,'https://example.test/preview/');
@@ -27,6 +28,9 @@ function fixture(){
  assert.equal((await api.requestAccess('Learner')).access,'pending');assert.equal(f.stats().insertCalls,1);
  f.user({id:A,email_confirmed_at:'verified'});const requests=await api.listRequests();assert.equal(requests.length,2);assert.equal(requests.find(x=>x.user_id===B).access,'pending');
  assert.deepEqual(await api.grantLifetime(B),{id:B,access:'lifetime'});assert.deepEqual(await api.grantLifetime(B),{id:B,access:'lifetime'});
+ f.client.rpc=async name=>{assert.equal(name,'speakbase_product_metrics');return {data:{version:1,requests:2,lifetime:2,pending:0,configured:1,editorialDrafts:0,learningSuppressed:true,learning:null,private:'must not propagate'}}};
+ assert.deepEqual(await api.productMetrics(),{requests:2,lifetime:2,pending:0,configured:1,editorialDrafts:0,learningSuppressed:true,learning:null});
+ f.client.rpc=async()=>({data:{version:1,requests:-1}});await assert.rejects(api.productMetrics(),/Некорректный/);
  f.user({id:B,email_confirmed_at:'verified'});assert.equal((await api.status()).access,'lifetime');assert.equal((await api.status()).role,'student');
  f.fail(Error('Network error'));await assert.rejects(api.status(),/Network error/);
  console.log('PASS registration client contract: verified identity, email confirmation, pending request, duplicate request, protected admin action, lifetime grant, network failure (mock SDK only)');

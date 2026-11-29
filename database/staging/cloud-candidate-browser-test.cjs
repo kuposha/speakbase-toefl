@@ -40,9 +40,9 @@ const sdk=`window.supabase={createClient(){
 }};`;
 (async()=>{
  const server=start({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',port:0});await new Promise(ok=>server.once('listening',ok));
- const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(),errors=[];
+ const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(),errors=[],pages=[];
  async function login(email,width){
-  const page=await browser.newPage({viewport:{width,height:900}});page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('fixtureRpc',rpc);
+  const page=await browser.newPage({viewport:{width,height:900}});pages.push(page);page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('fixtureRpc',rpc);
   await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/'))return route.abort();if(new URL(url).pathname==='/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
   await page.goto(origin);await page.locator('input[name=email]').fill(email);await page.locator('input[name=password]').fill('fixture-only-password');await page.getByRole('button',{name:'Войти',exact:true}).click();
   return page;
@@ -70,6 +70,6 @@ const sdk=`window.supabase={createClient(){
   assert.equal(await b.getByRole('button',{name:'Скачать именную копию прогресса (JSON)'}).count(),1);
   await b.getByRole('button',{name:'Выйти / сменить аккаунт'}).click();await b.locator('input[name=email]').waitFor();
   assert.deepEqual(errors,[]);
- }finally{await browser.close();await new Promise(ok=>server.close(ok))}
+ }catch(e){for(const p of pages)console.error('Synthetic UI:',(await p.locator('body').innerText()).slice(-1800));console.error('Synthetic page errors:',errors);throw e}finally{await browser.close();await new Promise(ok=>server.close(ok))}
  console.log('PASS generated cloud candidate with synthetic SDK: entitlement gate, admin grant, UUID onboarding, actual sync code, second device, role menu, logout');
 })().catch(e=>{console.error(e);process.exitCode=1});
