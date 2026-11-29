@@ -16,7 +16,19 @@ assert.deepEqual(lt,{'Listen and Choose a Response':408,'Listen to a Conversatio
 assert.deepEqual(wt,{'Build a Sentence':240,'Write an Email':24,'Write for an Academic Discussion':24});
 const academicQuestions=reading.flat().filter(q=>q.type==='Read an Academic Passage');
 const questionTypes={main:0,inference:0,vocab:0,purpose:0,detail:0};
-for(const q of academicQuestions){const ask=q.ask.toLowerCase();if(/best summarizes/.test(ask))questionTypes.main++;else if(/can be inferred/.test(ask))questionTypes.inference++;else if(/word .*closest in meaning/.test(ask))questionTypes.vocab++;else if(/why does the author mention/.test(ask))questionTypes.purpose++;else questionTypes.detail++;}
+// New authored cards deliberately vary wording; use their explicit reviewed kind,
+ // matched by source, prompt and answer, rather than a single phrase heuristic.
+const authored=vm.runInContext('[reviewedAcademicPackage14,reviewedAcademicPackage15,reviewedAcademicPackage16]',c);
+const key=q=>JSON.stringify([q.source,q.ask,q.answer]),kinds=new Map();
+for(const pack of authored)for(const card of Object.values(pack))for(const item of card.questions){
+ const k=key({...item,source:card.source});assert.ok(!kinds.has(k),'duplicate authored question');assert.ok(Object.hasOwn(questionTypes,item.kind),'invalid authored question kind');kinds.set(k,item.kind);
+}
+const matched=new Set();
+for(const q of academicQuestions){
+ const k=key(q);if(kinds.has(k)){matched.add(k);questionTypes[kinds.get(k)]++;continue;}
+ const ask=q.ask.toLowerCase();if(/best summarizes/.test(ask))questionTypes.main++;else if(/can be inferred/.test(ask))questionTypes.inference++;else if(/word .*closest in meaning/.test(ask))questionTypes.vocab++;else if(/why does the author mention/.test(ask))questionTypes.purpose++;else questionTypes.detail++;
+}
+assert.equal(matched.size,kinds.size,'all explicitly authored academic questions must appear in the final bank');
 assert.deepEqual(questionTypes,{main:72,inference:72,vocab:72,purpose:72,detail:72});
 const cloze=groupBySource(reading.flat().filter(q=>q.type==='Complete the Words'));
 const daily=groupBySource(reading.flat().filter(q=>q.type==='Read in Daily Life'));

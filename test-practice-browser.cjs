@@ -52,6 +52,10 @@ const http=require('node:http');
     assert.notEqual(second.source,first.source,'next Listening task should use a different recording');
     // Partial topic match is disclosed before the session starts.
     await page.evaluate(()=>start({skill:0,topic:'Technology',level:'B1',min:15}));
+    assert.ok(await page.getByText('Есть незавершённая тренировка').isVisible(),'new practice must protect the active draft');
+    const parkedId=await page.evaluate(()=>db.draft.id);
+    await page.locator('#newPracticeDraft').click();
+    assert.ok(await page.evaluate(id=>db.practiceDrafts.some(d=>d.id===id),parkedId),'previous draft is parked before creating a new one');
     const noticeText=await page.locator('#box').innerText();
     assert.ok(noticeText.includes('нашлось только 3 из 10'),'partial topic match must be disclosed to the learner');
     await page.locator('#box button.primary').click();
