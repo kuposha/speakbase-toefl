@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),{compile,verify,stamp,apply,install,grammarTheory,installDaily}=require('./reviewed-content.cjs');
+const assert=require('node:assert/strict'),{compile,verify,stamp,apply,install,grammarTheory,installDaily,library}=require('./reviewed-content.cjs');
 const source={ask:'Question',answer:'key',audio:'same.wav',source:'Text',why:'Original'};
 const catalog={read:async(kind,key)=>({fields:{explanation:'Original'},base_revision:'a'.repeat(64)})};
 const d={id:'draft-1',kind:'exam',field:'explanation',target_key:'form-1-reading-1',base_revision:'a'.repeat(64),original_text:'Original',proposed_text:'Reviewed explanation',reason:'Clarify rationale'};
@@ -38,5 +38,10 @@ const selection=(draft=d)=>({draft,reviewed:true,reviewNote:'Verified against so
  installDaily({bundle:gb,engine:dailyEngine});
  const oldDaily={grammarId:'A1-03',theorySnapshot:'Old captured theory',answers:[]};assert.equal(capture(oldDaily),'Old captured theory');assert.equal(oldDaily.editorialTheory,undefined);
  const newDaily={grammarId:'A1-03',answers:[]};assert.equal(capture(newDaily),gd.proposed_text);assert.equal(newDaily.editorialTheory.releaseId,gb.releaseId);assert.equal(currentTheory(),'Original HTML');assert.equal(config.items[0].answer,'key');
+ const lib=library({bundle:gb,render:(id,markdown)=>markdown});
+ const existing={mode:'practice',answers:{q:{ok:true}},drafts:{}};assert.equal(lib.pin('A1-03',existing,config),true);assert.equal(lib.html('A1-03',existing,config),undefined);assert.equal(existing.answers.q.ok,true);
+ const clean={mode:'catalog',answers:{},drafts:{}};assert.equal(lib.pin('A1-03',clean,config),true);assert.equal(lib.html('A1-03',clean,config),gd.proposed_text);
+ const reopened=library({bundle:null,render:(id,markdown)=>markdown});assert.equal(reopened.html('A1-03',JSON.parse(JSON.stringify(clean)),config),gd.proposed_text);assert.equal(reopened.pin('A1-03',clean,config),false);
+ const pinnedOriginal={mode:'catalog',answers:{},drafts:{}};reopened.pin('A1-03',pinnedOriginal,config);assert.equal(lib.pin('A1-03',pinnedOriginal,config),false);assert.equal(lib.html('A1-03',pinnedOriginal,config),undefined);
  console.log('PASS reviewed content: explicit review, stable hash, stale/duplicate/tampered rejection, no key/audio change, old attempts preserved, new snapshot, adaptive route mapping');
 })().catch(e=>{console.error(e);process.exitCode=1});

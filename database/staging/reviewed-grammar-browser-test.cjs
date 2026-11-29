@@ -22,12 +22,21 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    SpeakBaseReviewedContent.installDaily({bundle:verified,engine:{capture:captureLessonTheory,setCapture:f=>captureLessonTheory=f,config:dailyGrammarConfig,getTheory:()=>GrammarLessonEngine.theory,setTheory:f=>GrammarLessonEngine.theory=f,render:(id,text,daily)=>GrammarLessonEngine.renderReviewedTheory(id,text,daily)}});
    const fresh={grammarId:id,answers:[]};captureLessonTheory(fresh);
    captureLessonTheory(old);
-   const archive={lessonSnapshots:{}};fresh.id='synthetic-revised-lesson';fresh.items=config.items;const archived=archiveCompletedLesson(archive,fresh);
+   const archive={lessonSnapshots:{}};fresh.id='synthetic-revised-lesson';fresh.lessonDate='2026-11-29';fresh.items=config.items;const archived=archiveCompletedLesson(archive,fresh);
    const restored=JSON.parse(JSON.stringify(fresh));
-   return {count:ids.length,version:bundle.version,originalUnchanged:old.theorySnapshot===originalHTML,originalNoMarker:!originalHTML.includes('Synthetic review marker'),newMarker:fresh.theorySnapshot.includes('Synthetic review marker'),archivedMarker:archive.lessonSnapshots[archived].theory.includes('Synthetic review marker'),restoredMarker:sessionTheory(restored).includes('Synthetic review marker'),originalBank:config.markdown===originalMarkdown&&JSON.stringify(config.items)===items,originalRenderer:!dailyTheory(id).includes('Synthetic review marker'),release:fresh.editorialTheory.releaseId===bundle.releaseId};
+   window.SpeakBaseLibraryEditorial=SpeakBaseReviewedContent.library({bundle:verified,render:(id,text,daily)=>GrammarLessonEngine.renderReviewedTheory(id,text,daily)});
+   const legacy={mode:'practice',answers:{synthetic:{ok:true}},drafts:{},pos:0,contentVersion:config.contentVersion||'1.0-draft'};
+   courseState().grammarLessons??={};courseState().grammarLessons[id]=legacy;
+   grammarLessonEngineTheory(id);const legacyProtected=!GrammarLessonEngine.view(id).includes('Synthetic review marker')&&legacy.answers.synthetic.ok;
+   delete courseState().grammarLessons[id];
+   grammarLessonEngineOpen(id);const libState=GrammarLessonEngine.getState(id),libMarker=GrammarLessonEngine.view(id).includes('Synthetic review marker');
+   courseState().grammarLessons[id]=JSON.parse(JSON.stringify(libState));
+   window.SpeakBaseLibraryEditorial=SpeakBaseReviewedContent.library({bundle:null,render:(id,text,daily)=>GrammarLessonEngine.renderReviewedTheory(id,text,daily)});
+   const libRestored=GrammarLessonEngine.view(id).includes('Synthetic review marker');
+   return {legacyProtected,libMarker,libRestored,count:ids.length,version:bundle.version,originalUnchanged:old.theorySnapshot===originalHTML,originalNoMarker:!originalHTML.includes('Synthetic review marker'),newMarker:fresh.theorySnapshot.includes('Synthetic review marker'),archivedMarker:archive.lessonSnapshots[archived].theory.includes('Synthetic review marker'),restoredMarker:sessionTheory(restored).includes('Synthetic review marker'),originalBank:config.markdown===originalMarkdown&&JSON.stringify(config.items)===items,originalRenderer:!dailyTheory(id).includes('Synthetic review marker'),release:fresh.editorialTheory.releaseId===bundle.releaseId};
   });
   assert.ok(evidence.count>0);
-  assert.deepEqual({...evidence,count:0},{count:0,version:2,originalUnchanged:true,originalNoMarker:true,newMarker:true,archivedMarker:true,restoredMarker:true,originalBank:true,originalRenderer:true,release:true});
+  assert.deepEqual({...evidence,count:0},{legacyProtected:true,libMarker:true,libRestored:true,count:0,version:2,originalUnchanged:true,originalNoMarker:true,newMarker:true,archivedMarker:true,restoredMarker:true,originalBank:true,originalRenderer:true,release:true});
   assert.deepEqual(errors,[]);
   console.log('PASS actual Markdown theory: '+evidence.count+' editable lessons; new snapshot, archived and restored HTML, old snapshot and original bank unchanged.');
  }finally{await browser.close();await new Promise(ok=>server.close(ok))}

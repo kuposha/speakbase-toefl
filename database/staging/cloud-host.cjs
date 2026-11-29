@@ -7,7 +7,7 @@ let stagedEditorialVerified=!window.SpeakBaseEditorialCandidate;
 const stagedEditorialCheck=SpeakBaseReviewedContent.install({
  catalog:SpeakBaseAdminStudio.actualCatalog({ids:grammarBulkCurriculumIds,grammar:dailyGrammarConfig,exam:examItems}),
  bundle:window.SpeakBaseEditorialCandidate||null,
- onVerified:bundle=>SpeakBaseReviewedContent.installDaily({bundle,engine:{capture:captureLessonTheory,setCapture:f=>captureLessonTheory=f,config:dailyGrammarConfig,getTheory:()=>GrammarLessonEngine.theory,setTheory:f=>GrammarLessonEngine.theory=f,render:(id,text,daily)=>GrammarLessonEngine.renderReviewedTheory(id,text,daily)}}),
+ onVerified:bundle=>{window.SpeakBaseLibraryEditorial=SpeakBaseReviewedContent.library({bundle,render:(id,text,daily)=>GrammarLessonEngine.renderReviewedTheory(id,text,daily)});SpeakBaseReviewedContent.installDaily({bundle,engine:{capture:captureLessonTheory,setCapture:f=>captureLessonTheory=f,config:dailyGrammarConfig,getTheory:()=>GrammarLessonEngine.theory,setTheory:f=>GrammarLessonEngine.theory=f,render:(id,text,daily)=>GrammarLessonEngine.renderReviewedTheory(id,text,daily)}})},
  engine:{start:examStart,read:examAttemptItems,begin:examBeginSection,
   setStart:f=>examStart=f,setRead:f=>examAttemptItems=f,setBegin:f=>examBeginSection=f,
   active:()=>examStudioState().active,route:(a,s)=>({adaptive:examAdaptiveEnabled(a,s),routerSize:examRouterSize(s),route:examAdaptiveRoute(a,s)}),

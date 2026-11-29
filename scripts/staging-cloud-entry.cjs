@@ -14,7 +14,10 @@ function config(url,key){
 }
 function generateGrammarEngine(base=root){
  const source=fs.readFileSync(path.join(base,'grammar-lesson-engine.js'),'utf8');
- return replaceOnce(source,'theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}', 'theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}, renderReviewedTheory(id,markdown,daily){if(!lessons.has(id)||typeof markdown!=="string")throw Error("Unknown reviewed theory");return htmlFromMarkdown(markdown)+(window.GrammarToefl?window.GrammarToefl.panelHtml(id,!daily):"")}');
+ let generated=replaceOnce(source,'theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}', 'theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}, renderReviewedTheory(id,markdown,daily){if(!lessons.has(id)||typeof markdown!=="string")throw Error("Unknown reviewed theory");return htmlFromMarkdown(markdown)+(window.GrammarToefl?window.GrammarToefl.panelHtml(id,!daily):"")}');
+ generated=replaceOnce(generated,'const state=getState(id);state.mode=mode;','const state=getState(id);if(mode!=="catalog"&&window.SpeakBaseLibraryEditorial?.pin(id,state,lessons.get(id)))save();state.mode=mode;');
+ generated=replaceOnce(generated,'+theoryHtml({...config,markdown})+','+(window.SpeakBaseLibraryEditorial?.html(id,state,config)??theoryHtml({...config,markdown}))+');
+ return generated;
 }
 function generate({url,key},base=root){
  const c=config(url,key);

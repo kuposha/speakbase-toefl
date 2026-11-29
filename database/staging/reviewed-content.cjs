@@ -108,5 +108,29 @@
    finally{engine.setTheory(originalTheory)}
   });
  }
- return {supported,compile,verify,stamp,apply,install,grammarTheory,installDaily};
+ // Pin a library lesson's explanation at first explicit opening. Legacy
+ // attempts without a marker keep the original theory. No grading mutation.
+ function library({bundle,render}){
+  const patches=new Map((bundle?.patches||[]).filter(p=>p.kind==='grammar'&&p.field==='theory').map(p=>[p.targetKey,p]));
+  function pin(id,state,config){
+   if(Object.hasOwn(state,'editorialTheory'))return false;
+   const source=grammarTheory(config);if(!source)return false;
+   const patch=patches.get(id),pristine=state.mode==='catalog'&&!Object.keys(state.answers||{}).length&&!Object.keys(state.drafts||{}).length;
+   if(patch&&pristine){
+    if(source.text!==patch.original||!safeTheory(patch.replacement,source))throw Error('Исходная теория редакции недоступна.');
+    state.editorialTheory={version:1,releaseId:bundle.releaseId,targetKey:id,markdown:patch.replacement};
+   }else state.editorialTheory={version:1,releaseId:null,targetKey:id,markdown:null};
+   return true;
+  }
+  function html(id,state,config){
+   if(!Object.hasOwn(state,'editorialTheory'))return undefined;
+   const s=state.editorialTheory,source=grammarTheory(config);
+   if(s?.version!==1||s.targetKey!==id)return '<p>Сохранённая редакция конспекта недоступна.</p>';
+   if(s.releaseId===null&&s.markdown===null)return undefined;
+   if(!/^[a-f0-9]{64}$/.test(s.releaseId)||!safeTheory(s.markdown,source))return '<p>Сохранённая редакция конспекта недоступна.</p>';
+   return render(id,s.markdown,false);
+  }
+  return {pin,html};
+ }
+ return {supported,compile,verify,stamp,apply,install,grammarTheory,installDaily,library};
 });
