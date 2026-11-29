@@ -36,8 +36,11 @@ class CurriculumContract(unittest.TestCase):
                     messages = post.call_args.kwargs["json"]["messages"]
                     for text in [lesson[:2], entry["title"], *item["rubric"]]:
                         self.assertIn(text, messages[0]["content"])
-                    self.assertIn(item["prompt"], messages[1]["content"])
-                    self.assertIn(item.get("source", ""), messages[1]["content"])
+                    data = json.loads(messages[1]["content"])
+                    self.assertEqual(data["task"], item["prompt"])
+                    self.assertEqual(data["source"], item.get("source", ""))
+                    self.assertEqual(data["learner_response"], "I study every day.")
+                    self.assertLessEqual(len(messages[0]["content"]), 5000)
         self.assertEqual(post.call_count, 378)
 
     @patch.object(app.requests, "post")
@@ -182,3 +185,19 @@ class CurriculumContract(unittest.TestCase):
         messages=post.call_args.kwargs["json"]["messages"]
         self.assertIn("count as two separate sentences",messages[0]["content"])
         self.assertIn("double underscores",messages[1]["content"])
+
+    @patch.object(app.requests, "post")
+    def test_curriculum_prompt_keeps_rubric_without_other_lesson_examples(self, post):
+        payload = self.answer("A2-05", "W1", "Have you ever __taken__ a course? Yes, I have.")
+        post.return_value = self.serve({**self.result(), "improved_version":payload.response,
+                                       "task_relevance":"partial", "task_fulfilment":2})
+        self.assertEqual(app.evaluate_curriculum(payload,"test")["task_fulfilment"],2)
+        req=post.call_args.kwargs["json"]
+        system=req["messages"][0]["content"]
+        self.assertNotIn("Our teacher walks to work",system)
+        self.assertNotIn("For several months they",system)
+        self.assertIn("count as two separate sentences",system)
+        self.assertEqual(json.loads(req["messages"][1]["content"])["learner_response"],payload.response)
+        self.assertEqual(req["options"]["num_predict"],1100)
+        self.assertLess(len(system),3000)
+

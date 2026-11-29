@@ -20,7 +20,7 @@ import json,sys
 data=json.load(open(sys.argv[1]))
 assert any(m['name']=='qwen3.5:9b' and m['digest']=='56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90' for m in data['models']), 'Model changed; review first'
 PY
-python -m uvicorn app:app --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/ai-server.log" 2>&1 &
+python -c 'import logging,uvicorn; logging.getLogger("speakbase.inference").setLevel(logging.INFO); logging.basicConfig(level=logging.INFO,format="%(message)s"); uvicorn.run("app:app",host="127.0.0.1",port=8765)' > "$RUNNER_TEMP/ai-server.log" 2>&1 &
 pid=$!
 for i in {1..30}; do curl -fsS -H "X-Speakbase-Token: $SPEAKBASE_AI_TOKEN" http://127.0.0.1:8765/health >/dev/null && break; sleep 1; done
 if [[ "$mode" == gate ]]; then
@@ -50,7 +50,7 @@ for p in sorted(root.glob('*.jsonl')):
         row=json.loads(line)
         if row.get('event')=='case': print({k:row.get(k) for k in ('id','status','seconds','httpStatus')})
 lines=pathlib.Path(sys.argv[1]).read_text(encoding='utf-8',errors='replace').splitlines()
-safe=[line.strip() for line in lines if re.fullmatch(r'Structured assessment rejected, attempt [12]/2, reason [a-z_]+|Model transport failed: [A-Za-z]+',line.strip())]
+safe=[line.strip() for line in lines if re.fullmatch(r'Structured assessment rejected, attempt [12]/2, reason [a-z_]+|Model transport failed: [A-Za-z]+|Model inference counters: \{[a-z0-9_\":,]+\}',line.strip())]
 (root/'safe-diagnostics.txt').write_text('\n'.join(safe),encoding='utf-8')
 for line in safe: print(line)
 PY

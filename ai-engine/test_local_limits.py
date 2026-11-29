@@ -26,3 +26,11 @@ class LocalResourceContracts(unittest.TestCase):
             self.assertFalse(app.SPEECH_SLOT.acquire(blocking=False))
         finally:
             app.LANGUAGE_SLOT.release()
+
+
+    def test_inference_metrics_only_numeric_allowlist(self):
+        data = {"total_duration": 2000000000, "eval_count": 50,
+                "load_duration": -1, "prompt_eval_count": True,
+                "eval_duration": "private text", "message": {"content":"private"},
+                "prompt_eval_duration": 10**15}
+        self.assertEqual(app.inference_metrics(data),{"total_duration":2000000000,"eval_count":50})
