@@ -131,3 +131,6 @@ Listening editorial work: forms 16–18, 90 further transcript-based review-only
 
 
 Listening editorial work: forms 19–21, 90 further transcript-based review-only comprehension proposals. Form 19: uniquely shortest 25→1, uniquely longest 0→1. Form 20: uniquely shortest 25→2, uniquely longest 0→1. Form 21: uniquely shortest 20→0, uniquely longest 0→1. Total 630/720 draft questions. CI must check the complete selection after each batch; active bank unchanged, semantic acceptance pending.
+
+
+Listening editorial work: forms 22–24, final 90 transcript-based review-only comprehension proposals. Form 22: uniquely shortest 24→1, uniquely longest 0→1. Form 23: uniquely shortest 22→0, uniquely longest 0→0. Form 24: uniquely shortest 25→1, uniquely longest 0→1. All 720/720 comprehension questions now have draft replacements. This is coverage of first-pass edits, not full semantic approval. CI will check full selection, exact sources/keys/original options and length ranks; active bank unchanged. Independent semantic acceptance and versioned activation remain pending.

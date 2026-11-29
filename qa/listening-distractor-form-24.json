@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 24,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 23,
+      "pos": 17,
+      "source": "Student: I completed an exercise on my laptop, but when I opened the application on my phone it was still marked unfinished.\nSupport: Check whether the laptop showed a successful sync before you closed it. If not, reopen the application on that device and allow it to finish uploading.\nStudent: I'll check the status rather than repeat the exercise.",
+      "ask": "What problem is described?",
+      "answer": "Progress differs between devices.",
+      "originalDistractors": [
+        "Both devices show the lesson unfinished despite a completed sync.",
+        "The phone marks an exercise complete that was never attempted.",
+        "The laptop and phone display different lesson content but identical progress."
+      ],
+      "distractors": [
+        "Both devices show unfinished progress.",
+        "The phone incorrectly shows completion.",
+        "The laptop and phone display different lesson content but identical progress."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student completed the exercise on a laptop, yet the phone shows it unfinished; the discrepancy concerns the progress state across devices."
+    },
+    {
+      "form": 23,
+      "pos": 18,
+      "source": "Student: I completed an exercise on my laptop, but when I opened the application on my phone it was still marked unfinished.\nSupport: Check whether the laptop showed a successful sync before you closed it. If not, reopen the application on that device and allow it to finish uploading.\nStudent: I'll check the status rather than repeat the exercise.",
+      "ask": "What should the student check?",
+      "answer": "Whether the original device finished synchronising.",
+      "originalDistractors": [
+        "Whether the phone was connected before the exercise started on the laptop.",
+        "Whether the lesson can be repeated to overwrite the previous result.",
+        "Whether the phone has downloaded a newer copy of the lesson content."
+      ],
+      "distractors": [
+        "The phone's earlier connection.",
+        "Whether repeating overwrites the result.",
+        "Whether the phone has downloaded a newer copy of the lesson content."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Support asks the student to check successful synchronization on the laptop, the device where the exercise was completed, and let it upload if necessary."
+    },
+    {
+      "form": 23,
+      "pos": 19,
+      "source": "A: The audio test passed with a simulated microphone, but we haven't tried the actual device.\nB: Those are separate checks. The simulation verifies the recording logic; a physical-device check is needed to confirm permissions and input on the computer.\nA: I'll record the two results separately.",
+      "ask": "What does the simulated test verify?",
+      "answer": "The recording logic under test conditions.",
+      "originalDistractors": [
+        "Whether recording permissions have been granted on the actual device.",
+        "Whether the physical microphone captures clear pronunciation.",
+        "Whether audio from the student's computer is uploaded without delay."
+      ],
+      "distractors": [
+        "Actual microphone permission.",
+        "Physical input clarity.",
+        "Whether audio from the student's computer is uploaded without delay."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B explains that the simulated microphone verifies the recording logic in controlled conditions but does not establish that the real hardware and permissions work."
+    },
+    {
+      "form": 23,
+      "pos": 20,
+      "source": "A: The audio test passed with a simulated microphone, but we haven't tried the actual device.\nB: Those are separate checks. The simulation verifies the recording logic; a physical-device check is needed to confirm permissions and input on the computer.\nA: I'll record the two results separately.",
+      "ask": "What additional check is needed?",
+      "answer": "Access to a real microphone and recording input.",
+      "originalDistractors": [
+        "Compare the simulated recording with another simulation using the same virtual input.",
+        "Verify only that the microphone permission message is displayed in the interface.",
+        "Test whether a previously recorded audio file can be played through the speakers."
+      ],
+      "distractors": [
+        "Run another identical simulation.",
+        "Check only the permission message.",
+        "Test whether a previously recorded audio file can be played through the speakers."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B distinguishes the simulation from a physical-device check, which must confirm microphone permission and actual audio input on the computer."
+    },
+    {
+      "form": 23,
+      "pos": 21,
+      "source": "Student: The review shows that my sentence differs from the model, even though a teacher says it is also grammatically correct.\nTutor: An exact-answer system may reject valid alternatives. Compare your sentence with the model and report the alternative so the accepted answer set can be improved.\nStudent: I'll include the whole sentence.",
+      "ask": "What limitation is identified?",
+      "answer": "Exact matching may reject a valid alternative.",
+      "originalDistractors": [
+        "The exact-answer system recognizes alternative wording but displays the wrong model.",
+        "The model was changed after the student submitted the same answer.",
+        "The system accepts every grammatical sentence even when it uses different words."
+      ],
+      "distractors": [
+        "The model display is wrong.",
+        "The model changed after submission.",
+        "The system accepts every grammatical sentence even when it uses different words."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor notes that an exact-match checker can reject a grammatically valid alternative if that wording is not among the accepted answers."
+    },
+    {
+      "form": 23,
+      "pos": 22,
+      "source": "Student: The review shows that my sentence differs from the model, even though a teacher says it is also grammatically correct.\nTutor: An exact-answer system may reject valid alternatives. Compare your sentence with the model and report the alternative so the accepted answer set can be improved.\nStudent: I'll include the whole sentence.",
+      "ask": "What should the student report?",
+      "answer": "The full valid alternative sentence.",
+      "originalDistractors": [
+        "A shortened version showing only the words shared with the model.",
+        "A list of words without their original order.",
+        "The model answer copied into the feedback report."
+      ],
+      "distractors": [
+        "Only shared words.",
+        "A list of unordered words.",
+        "The model answer copied into the feedback report."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor requests the alternative itself so it can be evaluated and added to the accepted-answer set; the student agrees to include the whole sentence."
+    },
+    {
+      "form": 23,
+      "pos": 23,
+      "source": "A: Our reading passage has five questions, but three simply repeat phrases from the same sentence.\nB: Let's replace some with questions about the main idea, a relationship between paragraphs, or an inference supported by the passage.\nA: That would assess more than word matching.",
+      "ask": "What weakness is identified?",
+      "answer": "Several questions test the same literal detail.",
+      "originalDistractors": [
+        "The five questions are distributed across paragraphs but have similar answer lengths.",
+        "Most questions assess the main idea without checking any supporting detail.",
+        "The questions require comparing information from several unrelated passages."
+      ],
+      "distractors": [
+        "Questions have similar answer lengths.",
+        "Most questions assess only main ideas.",
+        "The questions require comparing information from several unrelated passages."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A says three questions simply repeat phrases from the same sentence, so they disproportionately test literal detail rather than broader comprehension."
+    },
+    {
+      "form": 23,
+      "pos": 24,
+      "source": "A: Our reading passage has five questions, but three simply repeat phrases from the same sentence.\nB: Let's replace some with questions about the main idea, a relationship between paragraphs, or an inference supported by the passage.\nA: That would assess more than word matching.",
+      "ask": "What improvement is suggested?",
+      "answer": "Assess different comprehension skills.",
+      "originalDistractors": [
+        "Replace all the detail questions with unsupported opinion questions.",
+        "Ask five questions about the main idea of the same paragraph.",
+        "Increase the number of questions that use phrases copied directly from the text."
+      ],
+      "distractors": [
+        "Ask unsupported opinions.",
+        "Test only the main idea.",
+        "Increase the number of questions that use phrases copied directly from the text."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B suggests including main-idea, paragraph-relationship and supported-inference questions, diversifying the comprehension processes being assessed."
+    },
+    {
+      "form": 23,
+      "pos": 25,
+      "source": "Student: I want to practise listening under examination conditions, but I can currently replay each recording as often as I like.\nTeacher: Repeated playback is helpful during learning. For timed practice, use a mode that limits playback and saves transcripts for the review.\nStudent: I'll use the two modes for different purposes.",
+      "ask": "What distinction is made?",
+      "answer": "Learning practice versus timed examination practice.",
+      "originalDistractors": [
+        "Practice with the transcript versus practice using only written questions.",
+        "Learning a new vocabulary list versus reviewing previously learned vocabulary.",
+        "Using recordings of conversations versus academic lectures."
+      ],
+      "distractors": [
+        "Transcripts versus written questions.",
+        "New versus reviewed vocabulary.",
+        "Using recordings of conversations versus academic lectures."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher distinguishes repeated playback for learning from timed practice that limits playback to approximate examination conditions."
+    },
+    {
+      "form": 23,
+      "pos": 26,
+      "source": "Student: I want to practise listening under examination conditions, but I can currently replay each recording as often as I like.\nTeacher: Repeated playback is helpful during learning. For timed practice, use a mode that limits playback and saves transcripts for the review.\nStudent: I'll use the two modes for different purposes.",
+      "ask": "What restriction is suggested for timed practice?",
+      "answer": "Limit playback and delay transcripts until review.",
+      "originalDistractors": [
+        "Limit playback while displaying the transcript during the recording.",
+        "Allow unlimited playback until the timer runs out, but hide the transcript.",
+        "Delay the recording itself until after the answer review."
+      ],
+      "distractors": [
+        "Display transcripts during playback.",
+        "Allow unlimited playback until timeout.",
+        "Delay the recording itself until after the answer review."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: For timed practice, the teacher recommends restricted playback and making transcripts available at the review stage, so the learner cannot rely on them while answering."
+    },
+    {
+      "form": 23,
+      "pos": 27,
+      "source": "The learning platform's next update will include new practice content and changes to the examination interface. Existing account progress will remain associated with the same accounts. Users should report any unexpected loss of progress before starting a new attempt so the support team can investigate.",
+      "ask": "What should remain unchanged?",
+      "answer": "Existing account progress.",
+      "originalDistractors": [
+        "The appearance of the examination interface.",
+        "The existing set of practice content.",
+        "The order of all examination questions."
+      ],
+      "distractors": [
+        "The exam interface.",
+        "The practice bank.",
+        "The order of all examination questions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Although practice content and the exam interface will change, progress should remain linked to the same user accounts."
+    },
+    {
+      "form": 23,
+      "pos": 28,
+      "source": "The learning platform's next update will include new practice content and changes to the examination interface. Existing account progress will remain associated with the same accounts. Users should report any unexpected loss of progress before starting a new attempt so the support team can investigate.",
+      "ask": "What should users do if progress unexpectedly disappears?",
+      "answer": "Report the issue before starting another attempt.",
+      "originalDistractors": [
+        "Begin a new attempt to rebuild the missing progress.",
+        "Create another account before contacting support.",
+        "Wait until completing the next examination to report it."
+      ],
+      "distractors": [
+        "Begin a new attempt.",
+        "Create another account.",
+        "Wait until completing the next examination to report it."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The team asks users to report unexpected progress loss before beginning another attempt so it can investigate the original problem."
+    },
+    {
+      "form": 23,
+      "pos": 29,
+      "source": "The quality assurance session will use sample accounts and fictional study records. Testers should not enter private student information into the test environment. When reporting a problem, include the relevant action and expected result, but omit passwords and personal contact details.",
+      "ask": "What type of records will be used?",
+      "answer": "Fictional study records.",
+      "originalDistractors": [
+        "Actual coursework copied from student accounts.",
+        "Private contact details with the names removed.",
+        "Real examination results from the published site."
+      ],
+      "distractors": [
+        "Actual coursework.",
+        "Private contact details.",
+        "Real examination results from the published site."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Quality assurance uses sample accounts and fictional study records, not private records of actual students."
+    },
+    {
+      "form": 23,
+      "pos": 30,
+      "source": "The quality assurance session will use sample accounts and fictional study records. Testers should not enter private student information into the test environment. When reporting a problem, include the relevant action and expected result, but omit passwords and personal contact details.",
+      "ask": "What should be omitted from reports?",
+      "answer": "Passwords and personal contact details.",
+      "originalDistractors": [
+        "The action that produced the problem.",
+        "The result the tester expected to see.",
+        "The steps taken immediately before the error."
+      ],
+      "distractors": [
+        "The action taken.",
+        "The expected result.",
+        "The steps taken immediately before the error."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Problem reports should include useful diagnostic information while excluding passwords and personal contact details."
+    },
+    {
+      "form": 23,
+      "pos": 31,
+      "source": "The language centre has released a new practice examination with all four skill sections. It uses a fixed set of questions for familiarisation rather than an adaptive scoring system. Students can review objective answers after completion and use self-review guidance for written and spoken responses.",
+      "ask": "What limitation is explained?",
+      "answer": "The practice test is not adaptive.",
+      "originalDistractors": [
+        "Only the Reading section is available.",
+        "The test cannot display correct objective answers.",
+        "The test changes question selection after each response."
+      ],
+      "distractors": [
+        "Only Reading is available.",
+        "Objective answers cannot be reviewed.",
+        "The test changes question selection after each response."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The announcement describes a fixed familiarisation set, not an adaptive scoring or question-selection system."
+    },
+    {
+      "form": 23,
+      "pos": 32,
+      "source": "The language centre has released a new practice examination with all four skill sections. It uses a fixed set of questions for familiarisation rather than an adaptive scoring system. Students can review objective answers after completion and use self-review guidance for written and spoken responses.",
+      "ask": "How can students review open responses?",
+      "answer": "Use the self-review guidance.",
+      "originalDistractors": [
+        "Request an official score from the fixed test.",
+        "Compare open responses with the objective answer key.",
+        "Repeat the test until every open response receives a mark."
+      ],
+      "distractors": [
+        "Request an official score.",
+        "Use the objective answer key.",
+        "Repeat the test until every open response receives a mark."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The practice test offers objective answer review and separate self-review guidance for written and spoken responses."
+    },
+    {
+      "form": 23,
+      "pos": 33,
+      "source": "The support team will monitor the published learning site during its initial release. Users should describe any problem using the device type, the affected page and the steps taken before the issue appeared. Screenshots can be helpful, but please ensure they do not reveal personal information.",
+      "ask": "What information is useful in a report?",
+      "answer": "Device type, page and preceding steps.",
+      "originalDistractors": [
+        "The student's password and account recovery address.",
+        "Only a screenshot without a description of the problem.",
+        "The student's overall score and study timetable."
+      ],
+      "distractors": [
+        "Account credentials.",
+        "A screenshot alone.",
+        "The student's overall score and study timetable."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The support team needs the device type, affected page and preceding actions to reproduce an issue on the published site."
+    },
+    {
+      "form": 23,
+      "pos": 34,
+      "source": "The support team will monitor the published learning site during its initial release. Users should describe any problem using the device type, the affected page and the steps taken before the issue appeared. Screenshots can be helpful, but please ensure they do not reveal personal information.",
+      "ask": "What precaution applies to screenshots?",
+      "answer": "Avoid exposing personal information.",
+      "originalDistractors": [
+        "Include the user's full account information for identification.",
+        "Show only the expected result, not the actual issue.",
+        "Upload a screenshot before describing the problem."
+      ],
+      "distractors": [
+        "Include account information.",
+        "Show only expected results.",
+        "Upload a screenshot before describing the problem."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Screenshots can help support diagnose an issue, but they must not disclose personal information."
+    },
+    {
+      "form": 23,
+      "pos": 35,
+      "source": "A software release can be evaluated at several levels. A unit test may verify that a particular function returns the expected value, while an integration test examines whether several components work together. A browser test can investigate a more complete user journey, such as signing in, completing an activity and checking the saved result. Each level provides useful evidence, but no single test proves every feature works in all circumstances. Testing the published application is especially important because its network settings and deployment files may differ from those in development. A release report should distinguish completed checks from checks that remain unverified.",
+      "ask": "What is the main idea?",
+      "answer": "Different test levels provide complementary evidence.",
+      "originalDistractors": [
+        "Unit tests establish that every user journey works after deployment.",
+        "Browser tests make integration tests unnecessary in all circumstances.",
+        "Release reports should list only tests that passed successfully."
+      ],
+      "distractors": [
+        "Unit tests prove every journey works.",
+        "Browser tests replace integration tests.",
+        "Release reports should list only tests that passed successfully."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer describes complementary unit, integration and browser evidence while stressing that no single level proves every feature works."
+    },
+    {
+      "form": 23,
+      "pos": 36,
+      "source": "A software release can be evaluated at several levels. A unit test may verify that a particular function returns the expected value, while an integration test examines whether several components work together. A browser test can investigate a more complete user journey, such as signing in, completing an activity and checking the saved result. Each level provides useful evidence, but no single test proves every feature works in all circumstances. Testing the published application is especially important because its network settings and deployment files may differ from those in development. A release report should distinguish completed checks from checks that remain unverified.",
+      "ask": "What does an integration test examine?",
+      "answer": "Whether multiple components work together.",
+      "originalDistractors": [
+        "Whether one isolated function returns a particular value.",
+        "Whether a complete user journey succeeds only in a live browser.",
+        "Whether the deployment environment has the same network settings as development."
+      ],
+      "distractors": [
+        "An isolated function's result.",
+        "A full journey in a live browser.",
+        "Whether the deployment environment has the same network settings as development."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: An integration test examines how multiple components interact, rather than evaluating an isolated function alone."
+    },
+    {
+      "form": 23,
+      "pos": 37,
+      "source": "A software release can be evaluated at several levels. A unit test may verify that a particular function returns the expected value, while an integration test examines whether several components work together. A browser test can investigate a more complete user journey, such as signing in, completing an activity and checking the saved result. Each level provides useful evidence, but no single test proves every feature works in all circumstances. Testing the published application is especially important because its network settings and deployment files may differ from those in development. A release report should distinguish completed checks from checks that remain unverified.",
+      "ask": "Why test the published application?",
+      "answer": "Its settings and deployment files may differ from development.",
+      "originalDistractors": [
+        "Published applications necessarily contain identical files to development copies.",
+        "Browser tests are meaningful only before any software is deployed.",
+        "Network settings never influence whether a feature works."
+      ],
+      "distractors": [
+        "Deployment files are always identical.",
+        "Browser tests only work before deployment.",
+        "Network settings never influence whether a feature works."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The deployed application may use different settings or files, so testing only the development copy can miss release-specific problems."
+    },
+    {
+      "form": 23,
+      "pos": 38,
+      "source": "A software release can be evaluated at several levels. A unit test may verify that a particular function returns the expected value, while an integration test examines whether several components work together. A browser test can investigate a more complete user journey, such as signing in, completing an activity and checking the saved result. Each level provides useful evidence, but no single test proves every feature works in all circumstances. Testing the published application is especially important because its network settings and deployment files may differ from those in development. A release report should distinguish completed checks from checks that remain unverified.",
+      "ask": "What should a release report distinguish?",
+      "answer": "Completed checks and unverified checks.",
+      "originalDistractors": [
+        "Tests that require different programming languages.",
+        "Test results from development without mentioning deployment.",
+        "Features with the greatest number of possible user actions."
+      ],
+      "distractors": [
+        "Different programming languages.",
+        "Development results alone.",
+        "Features with the greatest number of possible user actions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer explicitly calls for release reports to distinguish checks that have been completed from checks that remain unverified."
+    },
+    {
+      "form": 23,
+      "pos": 39,
+      "source": "The purpose of a practice assessment is to help learners identify current abilities and plan further study. A well-designed assessment samples different skills and provides enough information to explain mistakes. For example, a learner may answer factual reading questions accurately but struggle with inference questions. Reporting only one overall total would conceal this difference. More detailed feedback can direct practice toward the weaker skill. However, the quality of this guidance depends on the quality of the questions and scoring rules. A large bank of poorly designed questions may offer less useful feedback than a smaller, carefully reviewed set.",
+      "ask": "What is the central idea?",
+      "answer": "Practice assessments should identify useful learning needs.",
+      "originalDistractors": [
+        "The largest question bank always produces the most informative feedback.",
+        "Practice assessments should report only one overall score.",
+        "Learning needs can be inferred without considering the quality of questions."
+      ],
+      "distractors": [
+        "Larger question banks always improve feedback.",
+        "Report only overall scores.",
+        "Learning needs can be inferred without considering the quality of questions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk argues that useful practice assessment samples skills and explains mistakes so learners can identify specific areas needing further study."
+    },
+    {
+      "form": 23,
+      "pos": 40,
+      "source": "The purpose of a practice assessment is to help learners identify current abilities and plan further study. A well-designed assessment samples different skills and provides enough information to explain mistakes. For example, a learner may answer factual reading questions accurately but struggle with inference questions. Reporting only one overall total would conceal this difference. More detailed feedback can direct practice toward the weaker skill. However, the quality of this guidance depends on the quality of the questions and scoring rules. A large bank of poorly designed questions may offer less useful feedback than a smaller, carefully reviewed set.",
+      "ask": "Why might an overall total conceal weaknesses?",
+      "answer": "Performance can differ across question types.",
+      "originalDistractors": [
+        "All question types necessarily measure the same skill.",
+        "A total score provides a detailed explanation of every mistake.",
+        "Learners with identical scores always have the same learning needs."
+      ],
+      "distractors": [
+        "Every question measures the same skill.",
+        "Totals explain every mistake.",
+        "Learners with identical scores always have the same learning needs."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A learner may perform well on factual reading questions while struggling with inference, a difference that one total can conceal."
+    },
+    {
+      "form": 23,
+      "pos": 41,
+      "source": "The purpose of a practice assessment is to help learners identify current abilities and plan further study. A well-designed assessment samples different skills and provides enough information to explain mistakes. For example, a learner may answer factual reading questions accurately but struggle with inference questions. Reporting only one overall total would conceal this difference. More detailed feedback can direct practice toward the weaker skill. However, the quality of this guidance depends on the quality of the questions and scoring rules. A large bank of poorly designed questions may offer less useful feedback than a smaller, carefully reviewed set.",
+      "ask": "What can detailed feedback help learners do?",
+      "answer": "Target weaker skills.",
+      "originalDistractors": [
+        "Ignore question types that were difficult during the assessment.",
+        "Practise every skill equally regardless of the results.",
+        "Replace further learning with a larger number of practice tests."
+      ],
+      "distractors": [
+        "Ignore difficult questions.",
+        "Practise every skill equally.",
+        "Replace further learning with a larger number of practice tests."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Detailed results can reveal specific weaker skills and direct subsequent study toward them instead of relying solely on an overall total."
+    },
+    {
+      "form": 23,
+      "pos": 42,
+      "source": "The purpose of a practice assessment is to help learners identify current abilities and plan further study. A well-designed assessment samples different skills and provides enough information to explain mistakes. For example, a learner may answer factual reading questions accurately but struggle with inference questions. Reporting only one overall total would conceal this difference. More detailed feedback can direct practice toward the weaker skill. However, the quality of this guidance depends on the quality of the questions and scoring rules. A large bank of poorly designed questions may offer less useful feedback than a smaller, carefully reviewed set.",
+      "ask": "What affects the usefulness of the guidance?",
+      "answer": "Question quality and scoring rules.",
+      "originalDistractors": [
+        "Only the number of questions available for each examination.",
+        "Only how long learners take to complete the assessment.",
+        "Only how frequently learners view their overall results."
+      ],
+      "distractors": [
+        "Question count alone.",
+        "Completion time alone.",
+        "Only how frequently learners view their overall results."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Useful feedback depends on the quality of both questions and scoring rules, not merely on how large the bank is."
+    },
+    {
+      "form": 23,
+      "pos": 43,
+      "source": "When people learn to communicate in an additional language, success involves more than the absence of errors. A response may contain accurate grammar but fail to answer the question fully. Conversely, a learner may express a relevant idea clearly despite a minor grammatical mistake. Assessment of open responses therefore often considers several dimensions, including relevance, development, organisation and language control. Learners can use these dimensions to guide self-review. For example, after recording an answer they can ask whether they stated a position, supported it with a reason and provided a specific detail. Such review encourages improvement in both meaning and accuracy.",
+      "ask": "What is the central argument?",
+      "answer": "Communication quality includes meaning and language accuracy.",
+      "originalDistractors": [
+        "Communication should be assessed solely by counting grammatical mistakes.",
+        "Relevant answers do not need organisation or development.",
+        "Accurate grammar automatically ensures a complete response to any question."
+      ],
+      "distractors": [
+        "Count grammatical errors alone.",
+        "Relevant answers need no development.",
+        "Accurate grammar automatically ensures a complete response to any question."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains that open responses require assessment of meaning and development as well as linguistic accuracy, because grammatical correctness alone is insufficient."
+    },
+    {
+      "form": 23,
+      "pos": 44,
+      "source": "When people learn to communicate in an additional language, success involves more than the absence of errors. A response may contain accurate grammar but fail to answer the question fully. Conversely, a learner may express a relevant idea clearly despite a minor grammatical mistake. Assessment of open responses therefore often considers several dimensions, including relevance, development, organisation and language control. Learners can use these dimensions to guide self-review. For example, after recording an answer they can ask whether they stated a position, supported it with a reason and provided a specific detail. Such review encourages improvement in both meaning and accuracy.",
+      "ask": "What problem can an accurate response still have?",
+      "answer": "It may not answer the question fully.",
+      "originalDistractors": [
+        "It necessarily contains more mistakes than a less accurate answer.",
+        "It always provides too many supporting examples.",
+        "It cannot communicate any relevant idea to the listener."
+      ],
+      "distractors": [
+        "It necessarily contains more mistakes.",
+        "It gives too many examples.",
+        "It cannot communicate any relevant idea to the listener."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: An answer may use correct grammatical forms but fail to address the question completely, showing a weakness in task fulfilment."
+    },
+    {
+      "form": 23,
+      "pos": 45,
+      "source": "When people learn to communicate in an additional language, success involves more than the absence of errors. A response may contain accurate grammar but fail to answer the question fully. Conversely, a learner may express a relevant idea clearly despite a minor grammatical mistake. Assessment of open responses therefore often considers several dimensions, including relevance, development, organisation and language control. Learners can use these dimensions to guide self-review. For example, after recording an answer they can ask whether they stated a position, supported it with a reason and provided a specific detail. Such review encourages improvement in both meaning and accuracy.",
+      "ask": "What dimensions are mentioned?",
+      "answer": "Relevance, development, organisation and language control.",
+      "originalDistractors": [
+        "Length, speaking speed, number of pauses and response duration.",
+        "Pronunciation alone, spelling, reading speed and number of words.",
+        "Vocabulary frequency, sentence count, handwriting and presentation format."
+      ],
+      "distractors": [
+        "Response length and speaking speed.",
+        "Pronunciation alone, spelling and reading speed.",
+        "Vocabulary frequency, sentence count, handwriting and presentation format."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer identifies relevance, development, organisation and language control as dimensions for assessing open responses."
+    },
+    {
+      "form": 23,
+      "pos": 46,
+      "source": "When people learn to communicate in an additional language, success involves more than the absence of errors. A response may contain accurate grammar but fail to answer the question fully. Conversely, a learner may express a relevant idea clearly despite a minor grammatical mistake. Assessment of open responses therefore often considers several dimensions, including relevance, development, organisation and language control. Learners can use these dimensions to guide self-review. For example, after recording an answer they can ask whether they stated a position, supported it with a reason and provided a specific detail. Such review encourages improvement in both meaning and accuracy.",
+      "ask": "What can learners check after recording?",
+      "answer": "Whether their answer includes a position, reason and specific detail.",
+      "originalDistractors": [
+        "Whether they repeated the question without adding a personal response.",
+        "Whether their answer has exactly the same words as a model.",
+        "Whether they used every grammatical structure from their latest lesson."
+      ],
+      "distractors": [
+        "Whether they repeated the question without responding.",
+        "Whether the answer exactly matches the model.",
+        "Whether they used every grammatical structure from their latest lesson."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The proposed self-review checks whether the learner stated a position, supported it with a reason and included a specific detail."
+    }
+  ]
+}

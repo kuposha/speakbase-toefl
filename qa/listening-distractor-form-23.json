@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 23,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 22,
+      "pos": 17,
+      "source": "Student: I found an online practice test with the same number of questions as the official exam. Does that mean its scores are equivalent?\nTeacher: Not necessarily. Question difficulty and scoring methods also matter. Use it to practise the format, but rely on official materials for score interpretation.\nStudent: I'll treat the result as a progress indicator.",
+      "ask": "What does the student assume might establish equivalence?",
+      "answer": "Matching question counts.",
+      "originalDistractors": [
+        "Matching the official test's total duration.",
+        "Using the same scoring scale as the official test.",
+        "Covering identical difficulty levels in both tests."
+      ],
+      "distractors": [
+        "Matching test duration.",
+        "Matching scoring scales.",
+        "Covering identical difficulty levels in both tests."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student asks whether an identical number of questions implies equivalent scores. The teacher explains that difficulty and scoring methods also matter."
+    },
+    {
+      "form": 22,
+      "pos": 18,
+      "source": "Student: I found an online practice test with the same number of questions as the official exam. Does that mean its scores are equivalent?\nTeacher: Not necessarily. Question difficulty and scoring methods also matter. Use it to practise the format, but rely on official materials for score interpretation.\nStudent: I'll treat the result as a progress indicator.",
+      "ask": "How should the practice score be used?",
+      "answer": "As an informal progress indicator.",
+      "originalDistractors": [
+        "As a directly interchangeable estimate of the official scaled score.",
+        "As a measure of admission eligibility using the practice provider's conversion.",
+        "As the only criterion for choosing which official test date to book."
+      ],
+      "distractors": [
+        "As an official scaled score.",
+        "As proof of admission eligibility.",
+        "As the only criterion for choosing which official test date to book."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher recommends using the practice test for format familiarity and unofficial progress monitoring while relying on official materials for score interpretation."
+    },
+    {
+      "form": 22,
+      "pos": 19,
+      "source": "A: Our lesson schedule introduces new vocabulary every day, but there is no time set aside for older words.\nB: We should include short retrieval exercises on later dates. Otherwise students may recognise words during the lesson but forget them before they need to use them.\nA: I'll add spaced review sessions.",
+      "ask": "What is missing from the schedule?",
+      "answer": "Review of previously learned vocabulary.",
+      "originalDistractors": [
+        "A schedule for introducing the next set of new words.",
+        "A way to identify vocabulary at the start of each new lesson.",
+        "A final review of only the words introduced on the same day."
+      ],
+      "distractors": [
+        "A schedule for new words.",
+        "A way to identify new vocabulary.",
+        "A final review of only the words introduced on the same day."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A observes that new vocabulary is introduced daily but there is no scheduled time for revisiting older items, which may undermine retention."
+    },
+    {
+      "form": 22,
+      "pos": 20,
+      "source": "A: Our lesson schedule introduces new vocabulary every day, but there is no time set aside for older words.\nB: We should include short retrieval exercises on later dates. Otherwise students may recognise words during the lesson but forget them before they need to use them.\nA: I'll add spaced review sessions.",
+      "ask": "What does B propose?",
+      "answer": "Spaced retrieval practice.",
+      "originalDistractors": [
+        "Reread the vocabulary list immediately after every introduction and never revisit it.",
+        "Introduce fewer words without adding practice on later dates.",
+        "Review all the words in one long session at the end of the course."
+      ],
+      "distractors": [
+        "Immediate rereading only.",
+        "Fewer new words.",
+        "Review all the words in one long session at the end of the course."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B proposes brief retrieval exercises on later dates, allowing learners to recall vocabulary after a delay instead of relying on immediate recognition."
+    },
+    {
+      "form": 22,
+      "pos": 21,
+      "source": "Student: The speaking exercise gives me a model answer before I record mine, and I tend to copy it.\nTutor: Try recording an independent response first. Then compare it with the model and produce a second answer using a different example.\nStudent: That should help me develop my own ideas.",
+      "ask": "What difficulty does the student report?",
+      "answer": "Reliance on the model response.",
+      "originalDistractors": [
+        "The student can only speak when reading directly from the question.",
+        "The model is unavailable for comparison after recording.",
+        "The model uses vocabulary that the student cannot recognize."
+      ],
+      "distractors": [
+        "Dependence on the question wording.",
+        "No model available after recording.",
+        "The model uses vocabulary that the student cannot recognize."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student says seeing the model before recording encourages copying it, making it difficult to generate an independent response."
+    },
+    {
+      "form": 22,
+      "pos": 22,
+      "source": "Student: The speaking exercise gives me a model answer before I record mine, and I tend to copy it.\nTutor: Try recording an independent response first. Then compare it with the model and produce a second answer using a different example.\nStudent: That should help me develop my own ideas.",
+      "ask": "When should the model be reviewed?",
+      "answer": "After an independent attempt.",
+      "originalDistractors": [
+        "During the first recording to supply examples as the student speaks.",
+        "Immediately before composing the independent response.",
+        "Only after the second attempt, without comparing the first one."
+      ],
+      "distractors": [
+        "During the first recording.",
+        "Before composing a response.",
+        "Only after the second attempt, without comparing the first one."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor advises recording an independent answer first, then comparing it with the model and creating a second answer using a different example."
+    },
+    {
+      "form": 22,
+      "pos": 23,
+      "source": "A: The dashboard shows how many exercises were completed, but a repeated easy exercise increases the total just like a difficult one.\nB: We should also show performance by skill and recurring error types. The count is useful, but it cannot represent progress on its own.\nA: I'll propose those additional measures.",
+      "ask": "What limitation is identified?",
+      "answer": "Completion count alone cannot show skill development.",
+      "originalDistractors": [
+        "The completion total cannot count a repeated exercise at all.",
+        "The dashboard assigns different completion values to easy and difficult exercises.",
+        "The dashboard can measure skill improvement but cannot count finished exercises."
+      ],
+      "distractors": [
+        "Repeated tasks are never counted.",
+        "Easy and difficult tasks earn different totals.",
+        "The dashboard can measure skill improvement but cannot count finished exercises."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A points out that repeated easy tasks increase the total just like difficult ones, so the completion count alone cannot describe actual skill development."
+    },
+    {
+      "form": 22,
+      "pos": 24,
+      "source": "A: The dashboard shows how many exercises were completed, but a repeated easy exercise increases the total just like a difficult one.\nB: We should also show performance by skill and recurring error types. The count is useful, but it cannot represent progress on its own.\nA: I'll propose those additional measures.",
+      "ask": "What additional information is proposed?",
+      "answer": "Performance by skill and recurring errors.",
+      "originalDistractors": [
+        "Time spent on the dashboard and the number of repeated exercises.",
+        "A single completion percentage for all skills combined.",
+        "The total number of exercises available and the dates they were released."
+      ],
+      "distractors": [
+        "Dashboard viewing time and repetition count.",
+        "One combined completion percentage.",
+        "The total number of exercises available and the dates they were released."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B suggests displaying performance separately by skill and recurring error patterns, complementing the raw completion count with information about learning needs."
+    },
+    {
+      "form": 22,
+      "pos": 25,
+      "source": "Student: I have ninety minutes for studying today, but the full lesson is scheduled for two hours.\nTeacher: Complete the core activities first, then save the optional extension for a later session. The important thing is to practise the main objective without rushing through every exercise.\nStudent: I'll prioritise the core work.",
+      "ask": "What is the student's constraint?",
+      "answer": "Less available study time than scheduled.",
+      "originalDistractors": [
+        "The planned lesson is shorter than the student's available study period.",
+        "The student is required to complete two lessons within ninety minutes.",
+        "The optional extension is the only activity available today."
+      ],
+      "distractors": [
+        "More time than scheduled.",
+        "Two lessons in ninety minutes.",
+        "The optional extension is the only activity available today."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student has ninety minutes rather than the two hours scheduled for the full lesson, requiring a choice about which activities to complete first."
+    },
+    {
+      "form": 22,
+      "pos": 26,
+      "source": "Student: I have ninety minutes for studying today, but the full lesson is scheduled for two hours.\nTeacher: Complete the core activities first, then save the optional extension for a later session. The important thing is to practise the main objective without rushing through every exercise.\nStudent: I'll prioritise the core work.",
+      "ask": "What should be prioritised?",
+      "answer": "The core activities and main objective.",
+      "originalDistractors": [
+        "The optional extension before attempting the core practice.",
+        "An equal amount of time for every activity regardless of its importance.",
+        "Only the theory while leaving all core practice for another day."
+      ],
+      "distractors": [
+        "Optional work first.",
+        "Equal time for all activities.",
+        "Only the theory while leaving all core practice for another day."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher recommends completing the core activities that address the main objective, then postponing optional extension work rather than rushing through everything."
+    },
+    {
+      "form": 22,
+      "pos": 27,
+      "source": "The language studio will hold a review session on Saturday covering the grammar topics that students found most difficult this month. Bring notes about recurring errors rather than every completed exercise. The instructor will use examples to explain how to apply the relevant rules in new contexts.",
+      "ask": "What should students bring?",
+      "answer": "Notes about recurring errors.",
+      "originalDistractors": [
+        "Every completed grammar exercise from the month.",
+        "A new list of vocabulary to memorise.",
+        "Only notes about rules they already find easy."
+      ],
+      "distractors": [
+        "Every completed exercise.",
+        "New vocabulary lists.",
+        "Only notes about rules they already find easy."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The session is designed around recurring difficulties, so students should bring notes on repeated errors instead of every completed exercise."
+    },
+    {
+      "form": 22,
+      "pos": 28,
+      "source": "The language studio will hold a review session on Saturday covering the grammar topics that students found most difficult this month. Bring notes about recurring errors rather than every completed exercise. The instructor will use examples to explain how to apply the relevant rules in new contexts.",
+      "ask": "What will the instructor focus on?",
+      "answer": "Applying difficult rules in new contexts.",
+      "originalDistractors": [
+        "Rechecking every student's completed exercises individually.",
+        "Introducing grammar topics not covered during the month.",
+        "Memorising the exact answers to previous exercises."
+      ],
+      "distractors": [
+        "Checking all completed exercises.",
+        "Introducing unrelated grammar.",
+        "Memorising the exact answers to previous exercises."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The instructor will use examples to explain applying difficult grammar rules in unfamiliar contexts rather than simply repeating old answers."
+    },
+    {
+      "form": 22,
+      "pos": 29,
+      "source": "The academic practice centre has added a timed listening activity. During the activity, recordings will be available once and transcripts will appear in the review afterwards. Students who need to practise with repeated playback can use the separate untimed learning mode.",
+      "ask": "When are transcripts available in timed mode?",
+      "answer": "During the review after the activity.",
+      "originalDistractors": [
+        "Before each recording is played.",
+        "During the first playback of each recording.",
+        "Only when the student switches to the untimed mode."
+      ],
+      "distractors": [
+        "Before playback.",
+        "During playback.",
+        "Only in the untimed learning mode."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: In timed practice, the audio is available once and the transcript is withheld until the review after the activity."
+    },
+    {
+      "form": 22,
+      "pos": 30,
+      "source": "The academic practice centre has added a timed listening activity. During the activity, recordings will be available once and transcripts will appear in the review afterwards. Students who need to practise with repeated playback can use the separate untimed learning mode.",
+      "ask": "Which mode supports repeated playback?",
+      "answer": "The separate untimed learning mode.",
+      "originalDistractors": [
+        "The timed activity during its first playback.",
+        "The review screen before the timed activity begins.",
+        "An official examination mode with adaptive scoring."
+      ],
+      "distractors": [
+        "The timed activity.",
+        "The pre-test review screen.",
+        "An official examination mode with adaptive scoring."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The separate untimed learning mode is intended for students who need to listen repeatedly while practising."
+    },
+    {
+      "form": 22,
+      "pos": 31,
+      "source": "The student writing programme will offer feedback on short academic discussion responses. Feedback will focus on relevance, reasoning and language use. It is intended for learning purposes and does not represent an official examination score. Participants should submit one original response before the session.",
+      "ask": "What will feedback cover?",
+      "answer": "Relevance, reasoning and language use.",
+      "originalDistractors": [
+        "Only the length and formatting of each response.",
+        "The student's official examination score.",
+        "Only grammatical accuracy, regardless of the argument."
+      ],
+      "distractors": [
+        "Length and formatting.",
+        "Official scores.",
+        "Only grammatical accuracy, regardless of the argument."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The feedback covers relevance, reasoning and language use, and is intended to support learning rather than award an official examination score."
+    },
+    {
+      "form": 22,
+      "pos": 32,
+      "source": "The student writing programme will offer feedback on short academic discussion responses. Feedback will focus on relevance, reasoning and language use. It is intended for learning purposes and does not represent an official examination score. Participants should submit one original response before the session.",
+      "ask": "What should participants submit?",
+      "answer": "One original discussion response.",
+      "originalDistractors": [
+        "A rewritten model answer from the programme.",
+        "Several responses written by other students.",
+        "A list of questions without a discussion response."
+      ],
+      "distractors": [
+        "A rewritten model.",
+        "Several copied sample responses.",
+        "A list of questions without a discussion response."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants should submit one response of their own before the session so it can be used for feedback."
+    },
+    {
+      "form": 22,
+      "pos": 33,
+      "source": "The university's language resource page has been reorganised into sections for grammar, vocabulary and the four communication skills. Existing bookmarks to the old page may no longer work. Use the main resource menu to find the updated links, and report broken links to the support team.",
+      "ask": "What may no longer work?",
+      "answer": "Bookmarks pointing to the old page.",
+      "originalDistractors": [
+        "All saved grammar and vocabulary materials.",
+        "The new resource menu itself.",
+        "All links to the four communication skills."
+      ],
+      "distractors": [
+        "Saved learning materials.",
+        "The new resource menu.",
+        "All links to the four communication skills."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Bookmarks to the previous resource page may no longer lead to the reorganised material after the update."
+    },
+    {
+      "form": 22,
+      "pos": 34,
+      "source": "The university's language resource page has been reorganised into sections for grammar, vocabulary and the four communication skills. Existing bookmarks to the old page may no longer work. Use the main resource menu to find the updated links, and report broken links to the support team.",
+      "ask": "How should users find resources now?",
+      "answer": "Use the updated main menu.",
+      "originalDistractors": [
+        "Keep following the old bookmarks until they are repaired.",
+        "Search only the grammar section for every resource.",
+        "Ask the support team to send a separate link for each page."
+      ],
+      "distractors": [
+        "Follow old bookmarks.",
+        "Search grammar alone.",
+        "Ask the support team to send a separate link for each page."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The updated main resource menu provides access to the reorganised sections; broken links should be reported to support."
+    },
+    {
+      "form": 22,
+      "pos": 35,
+      "source": "When learners practise speaking, the amount of time spent talking is important, but the type of practice also matters. A person who reads a prepared paragraph aloud can work on pronunciation and rhythm. Responding to an unfamiliar question requires additional skills, including selecting vocabulary and organising ideas without a script. Both activities can be valuable because they target different aspects of speech production. A balanced programme might begin with controlled practice, move to guided responses and then include more spontaneous tasks. The progression helps learners apply familiar language in increasingly demanding communication situations.",
+      "ask": "What distinction is made?",
+      "answer": "Reading prepared speech versus producing spontaneous responses.",
+      "originalDistractors": [
+        "The distinction between reading silently and listening to recorded speech.",
+        "The difference between learning vocabulary and studying written grammar.",
+        "The relationship between the length of a speech and its accuracy."
+      ],
+      "distractors": [
+        "Silent reading versus listening.",
+        "Vocabulary versus written grammar.",
+        "The relationship between the length of a speech and its accuracy."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer distinguishes controlled reading of prepared text from producing responses independently, noting that both develop different aspects of speech."
+    },
+    {
+      "form": 22,
+      "pos": 36,
+      "source": "When learners practise speaking, the amount of time spent talking is important, but the type of practice also matters. A person who reads a prepared paragraph aloud can work on pronunciation and rhythm. Responding to an unfamiliar question requires additional skills, including selecting vocabulary and organising ideas without a script. Both activities can be valuable because they target different aspects of speech production. A balanced programme might begin with controlled practice, move to guided responses and then include more spontaneous tasks. The progression helps learners apply familiar language in increasingly demanding communication situations.",
+      "ask": "What can reading aloud help develop?",
+      "answer": "Pronunciation and rhythm.",
+      "originalDistractors": [
+        "Selecting vocabulary for a completely unfamiliar question.",
+        "Developing ideas without access to any prepared text.",
+        "Organising a new argument while deciding what to say."
+      ],
+      "distractors": [
+        "Selecting unfamiliar vocabulary.",
+        "Developing unscripted ideas.",
+        "Organising a new argument while deciding what to say."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Reading a prepared passage aloud allows learners to concentrate on pronunciation and rhythm without formulating the entire message at the same time."
+    },
+    {
+      "form": 22,
+      "pos": 37,
+      "source": "When learners practise speaking, the amount of time spent talking is important, but the type of practice also matters. A person who reads a prepared paragraph aloud can work on pronunciation and rhythm. Responding to an unfamiliar question requires additional skills, including selecting vocabulary and organising ideas without a script. Both activities can be valuable because they target different aspects of speech production. A balanced programme might begin with controlled practice, move to guided responses and then include more spontaneous tasks. The progression helps learners apply familiar language in increasingly demanding communication situations.",
+      "ask": "What does an unfamiliar question require?",
+      "answer": "Organising ideas and selecting language independently.",
+      "originalDistractors": [
+        "Reading each sentence from an existing script accurately.",
+        "Repeating a prepared paragraph with the same rhythm.",
+        "Identifying the number of words in a recorded question."
+      ],
+      "distractors": [
+        "Reading an existing script.",
+        "Repeating a prepared paragraph.",
+        "Identifying the number of words in a recorded question."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Answering an unfamiliar question requires selecting vocabulary and organising ideas without a script, in addition to producing understandable speech."
+    },
+    {
+      "form": 22,
+      "pos": 38,
+      "source": "When learners practise speaking, the amount of time spent talking is important, but the type of practice also matters. A person who reads a prepared paragraph aloud can work on pronunciation and rhythm. Responding to an unfamiliar question requires additional skills, including selecting vocabulary and organising ideas without a script. Both activities can be valuable because they target different aspects of speech production. A balanced programme might begin with controlled practice, move to guided responses and then include more spontaneous tasks. The progression helps learners apply familiar language in increasingly demanding communication situations.",
+      "ask": "What progression is suggested?",
+      "answer": "Controlled, guided and then more spontaneous practice.",
+      "originalDistractors": [
+        "Spontaneous practice followed by guided responses and only then controlled work.",
+        "Controlled practice repeated indefinitely without unfamiliar questions.",
+        "Prepared reading alone followed by a written vocabulary test."
+      ],
+      "distractors": [
+        "Start with spontaneous practice and end with controlled work.",
+        "Repeat controlled practice indefinitely.",
+        "Prepared reading alone followed by a written vocabulary test."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture suggests progressing from controlled activities to guided responses and then more spontaneous tasks as demands increase."
+    },
+    {
+      "form": 22,
+      "pos": 39,
+      "source": "In a digital learning environment, saving a student's answer is only one part of preserving progress. The system may also need to remember which activity the answer belongs to, whether the activity was completed and which version of the question was used. If these relationships are lost, a saved answer can become difficult to interpret later. Stable identifiers and clear records of completion help maintain consistency when content is updated. Developers can test this by beginning an activity, leaving the application and returning after a reload. The aim is not simply to store data but to restore the student's meaningful learning state.",
+      "ask": "What is the main issue?",
+      "answer": "Preserving the relationships that give saved learning data meaning.",
+      "originalDistractors": [
+        "Reducing the storage required for a student's written answers.",
+        "Recording only whether an application can open after an update.",
+        "Replacing existing questions whenever a student returns to an activity."
+      ],
+      "distractors": [
+        "Reducing storage requirements.",
+        "Checking whether the app opens.",
+        "Replacing existing questions whenever a student returns to an activity."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Saved answers are meaningful only if the system also preserves their relationships to activities, completion status and question versions."
+    },
+    {
+      "form": 22,
+      "pos": 40,
+      "source": "In a digital learning environment, saving a student's answer is only one part of preserving progress. The system may also need to remember which activity the answer belongs to, whether the activity was completed and which version of the question was used. If these relationships are lost, a saved answer can become difficult to interpret later. Stable identifiers and clear records of completion help maintain consistency when content is updated. Developers can test this by beginning an activity, leaving the application and returning after a reload. The aim is not simply to store data but to restore the student's meaningful learning state.",
+      "ask": "What additional information may be needed?",
+      "answer": "Activity identity, completion and question version.",
+      "originalDistractors": [
+        "Only the size of the file containing the response.",
+        "The number of students using the same device.",
+        "The current date without identifying the original question."
+      ],
+      "distractors": [
+        "Response file size.",
+        "Number of device users.",
+        "The current date without identifying the original question."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The system may need to remember which activity and question version an answer belongs to and whether the activity has been completed."
+    },
+    {
+      "form": 22,
+      "pos": 41,
+      "source": "In a digital learning environment, saving a student's answer is only one part of preserving progress. The system may also need to remember which activity the answer belongs to, whether the activity was completed and which version of the question was used. If these relationships are lost, a saved answer can become difficult to interpret later. Stable identifiers and clear records of completion help maintain consistency when content is updated. Developers can test this by beginning an activity, leaving the application and returning after a reload. The aim is not simply to store data but to restore the student's meaningful learning state.",
+      "ask": "Why use stable identifiers?",
+      "answer": "To maintain relationships when content changes.",
+      "originalDistractors": [
+        "To ensure content can never be updated after publication.",
+        "To allow answers to be assigned to any activity at random.",
+        "To remove the need to retain question-version information."
+      ],
+      "distractors": [
+        "To prevent content updates.",
+        "To assign answers randomly.",
+        "To remove the need to retain question-version information."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Stable identifiers help preserve associations between saved responses and the appropriate activities even when educational content is updated."
+    },
+    {
+      "form": 22,
+      "pos": 42,
+      "source": "In a digital learning environment, saving a student's answer is only one part of preserving progress. The system may also need to remember which activity the answer belongs to, whether the activity was completed and which version of the question was used. If these relationships are lost, a saved answer can become difficult to interpret later. Stable identifiers and clear records of completion help maintain consistency when content is updated. Developers can test this by beginning an activity, leaving the application and returning after a reload. The aim is not simply to store data but to restore the student's meaningful learning state.",
+      "ask": "What test is suggested?",
+      "answer": "Leave an unfinished activity and restore it after reload.",
+      "originalDistractors": [
+        "Complete a new activity without checking its saved state.",
+        "Reload the application before entering any answer.",
+        "Delete the original activity and verify that a new one opens."
+      ],
+      "distractors": [
+        "Complete a new activity without checking saved state.",
+        "Reload before entering an answer.",
+        "Delete the original activity and verify that a new one opens."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Starting an activity, leaving the application and returning after reload tests whether the meaningful unfinished learning state is restored."
+    },
+    {
+      "form": 22,
+      "pos": 43,
+      "source": "A useful language-learning plan should contain a balance between introducing new material and revisiting previous material. If every session focuses on a new topic, learners may cover a large number of subjects without retaining them. If every session repeats the same material, they may have little opportunity to develop further. Spaced review schedules revisit selected items after intervals, with additional practice for items that remain difficult. The schedule can also include tasks that combine earlier grammar with newer vocabulary. This makes revision part of meaningful communication rather than a separate process of memorising isolated facts.",
+      "ask": "What is the central idea?",
+      "answer": "Balance new learning with planned review.",
+      "originalDistractors": [
+        "Introduce new grammar in every session without revisiting it.",
+        "Review only the items that learners already find easy.",
+        "Separate all revision from meaningful language activities."
+      ],
+      "distractors": [
+        "Always introduce new grammar.",
+        "Review only easy items.",
+        "Separate all revision from meaningful language activities."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk recommends balancing new material with spaced review of earlier topics, especially those that remain difficult."
+    },
+    {
+      "form": 22,
+      "pos": 44,
+      "source": "A useful language-learning plan should contain a balance between introducing new material and revisiting previous material. If every session focuses on a new topic, learners may cover a large number of subjects without retaining them. If every session repeats the same material, they may have little opportunity to develop further. Spaced review schedules revisit selected items after intervals, with additional practice for items that remain difficult. The schedule can also include tasks that combine earlier grammar with newer vocabulary. This makes revision part of meaningful communication rather than a separate process of memorising isolated facts.",
+      "ask": "What risk accompanies constant introduction of new topics?",
+      "answer": "Weak retention of earlier material.",
+      "originalDistractors": [
+        "Learners may retain earlier material without developing any new skills.",
+        "Learners may receive too much practice applying earlier knowledge.",
+        "Learners may spend every session repeating the same exercise."
+      ],
+      "distractors": [
+        "Limited development of new skills.",
+        "Excessive review of earlier knowledge.",
+        "Learners may spend every session repeating the same exercise."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If every session introduces something new, learners may cover many topics but fail to retain previously studied material."
+    },
+    {
+      "form": 22,
+      "pos": 45,
+      "source": "A useful language-learning plan should contain a balance between introducing new material and revisiting previous material. If every session focuses on a new topic, learners may cover a large number of subjects without retaining them. If every session repeats the same material, they may have little opportunity to develop further. Spaced review schedules revisit selected items after intervals, with additional practice for items that remain difficult. The schedule can also include tasks that combine earlier grammar with newer vocabulary. This makes revision part of meaningful communication rather than a separate process of memorising isolated facts.",
+      "ask": "How can review be adapted?",
+      "answer": "Give more practice to items that remain difficult.",
+      "originalDistractors": [
+        "Give every item the same practice frequency regardless of difficulty.",
+        "Remove difficult items from the review schedule.",
+        "Revisit each topic only immediately after it is introduced."
+      ],
+      "distractors": [
+        "Use identical review frequencies.",
+        "Remove difficult items.",
+        "Revisit each topic only immediately after it is introduced."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The schedule can assign more practice to items that remain difficult and revisit selected material after intervals."
+    },
+    {
+      "form": 22,
+      "pos": 46,
+      "source": "A useful language-learning plan should contain a balance between introducing new material and revisiting previous material. If every session focuses on a new topic, learners may cover a large number of subjects without retaining them. If every session repeats the same material, they may have little opportunity to develop further. Spaced review schedules revisit selected items after intervals, with additional practice for items that remain difficult. The schedule can also include tasks that combine earlier grammar with newer vocabulary. This makes revision part of meaningful communication rather than a separate process of memorising isolated facts.",
+      "ask": "Why combine earlier grammar with newer vocabulary?",
+      "answer": "To practise retention in meaningful communication.",
+      "originalDistractors": [
+        "To prevent learners from using earlier grammar outside isolated exercises.",
+        "To avoid using newly learned vocabulary during communication.",
+        "To measure the number of isolated facts memorised in one sitting."
+      ],
+      "distractors": [
+        "To isolate earlier grammar.",
+        "To avoid new vocabulary.",
+        "To measure the number of isolated facts memorised in one sitting."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Combining familiar grammar with newer vocabulary makes review part of meaningful communication and gives learners a chance to apply retained knowledge."
+    }
+  ]
+}
