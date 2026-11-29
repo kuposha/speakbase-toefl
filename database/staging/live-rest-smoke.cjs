@@ -68,7 +68,11 @@ async function equalBlob(result,expected,label){
 }
 function storageDenied(result,label){
  const e=result?.error;
- check(e&&(['400','401','403','404'].includes(String(e.statusCode??e.status))||e.code==='42501'),label);
+ // storage-js 2.7.1 download(noResolveJson) wraps non-OK Response
+ // in StorageUnknownError; it does not expose a top-level status.
+ const status=e?.originalError instanceof Response?e.originalError.status:Number(e?.statusCode??e?.status);
+ check(e&&!result.data&&[400,401,403,404].includes(status),label+' (HTTP '+(Number.isFinite(status)?status:'unknown')+', data '+Boolean(result?.data)+')');
+ console.log('PASS '+label+' (HTTP '+status+')');
 }
 async function fixtures(c){
  const a=makeClient(c),b=makeClient(c),redirect='http://127.0.0.1:4174/';
@@ -137,6 +141,12 @@ async function main(){
   sdk();check(wave(440).size===3244,'Synthetic WAV size');
   let rejected=false;try{configuration('https://arkxkmeqrmtgzkbomdmd.supabase.co','sb_publishable_fake');}catch{rejected=true;}check(rejected,'Production guard');
   const c=configuration(pinnedOrigin,'sb_publishable_fake');makeClient(c,()=>{throw Error('Network forbidden in self-test');});
+  const missing=makeClient(c,async()=>new Response(JSON.stringify({message:'Not found'}),{status:404}));
+  storageDenied(await missing.storage.from('user-files-v2').download('fixture/qa.wav'),'Foreign SDK refusal self-test');
+  const success=makeClient(c,async()=>new Response(new Uint8Array([1,2,3]),{status:200}));
+  let accepted=false;
+  try{storageDenied(await success.storage.from('user-files-v2').download('fixture/qa.wav'),'Foreign successful download');accepted=true;}catch{}
+  check(!accepted,'Synthetic successful download must fail denial assertion');
   console.log('PASS vendored SDK, pinned project and synthetic WAV fixture; no network');return;
  }
  check(process.argv.includes('--preflight')||process.argv.includes('--fixture-accounts'),'Explicit --preflight or --fixture-accounts required');

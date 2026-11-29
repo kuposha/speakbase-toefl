@@ -4,6 +4,8 @@ on:
     branches: [integration/package42]
     paths:
       - '.github/workflows/real-supabase-local-qa.yml'
+      - 'database/staging/live-rest-smoke.cjs'
+      - 'database/staging/live-operator-qa.cjs'
   workflow_dispatch:
 permissions:
   contents: read
