@@ -6,6 +6,9 @@ on:
       - '.github/workflows/full-package42-qa.yml'
       - 'scripts/run-all-regressions.cjs'
       - 'scripts/sync-package42-editable-sources.cjs'
+      - 'build-grammar-curriculum.cjs'
+      - 'materials/grammar-reviewed/**'
+      - 'materials/grammar-lessons/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,7 +36,7 @@ jobs:
           if git diff --cached --name-only | grep -Ev '^(materials/grammar-(reviewed|lessons)/|qa/package42-source-recovery\.json$)'; then exit 1; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Recover editable grammar sources from exact package42 runtime'
-            git push origin HEAD:refs/heads/review/package42-source-recovery
+            git push origin HEAD:refs/heads/review/package42-source-recovery-${GITHUB_SHA:0:12}
           fi
       - name: Confirm 91 editable snapshots and lectures
         run: |
@@ -43,8 +46,9 @@ jobs:
       - name: Rebuild from editable sources in disposable checkout
         run: |
           node build-grammar-curriculum.cjs
-          git diff --exit-code -- grammar-curriculum-bulk-data.js materials/grammar-lessons
+          node scripts/verify-package42-entry.cjs
           node test-grammar-reviewed.cjs
+          git diff --exit-code -- grammar-curriculum-bulk-data.js
       - name: Audit source navigation without changing evidence
         if: always()
         run: node test-grammar-source-navigation.cjs

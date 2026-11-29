@@ -1362,11 +1362,11 @@ function sourcePageNavigation(ref) {
     return 'PDF pages ' + startPage + '-' + endPage + ' (Unit ' + first + (last !== first ? '-' + last : '') + ')';
   }
   if (parts[0] === 'GR-02') {
-    const index = JSON.parse(fs.readFileSync(path.join(root,'materials','source','UNIT-PAGE-INDEX.json'),'utf8'));
-    const units = new Map(index['GR-02'].units.map(unit => [unit.unit, unit]));
-    const start = units.get(first), end = units.get(last);
+    // Use the canonical, already versioned locator map; no duplicate private-source index is required.
+    const index = JSON.parse(read('materials/grammar-source-locators.json'));
+    const start = index['GR-02'].units[first], end = index['GR-02'].units[last];
     if (!start || !end) return null;
-    return 'PDF pages ' + start.pdf_start + '-' + end.pdf_end + ' (Unit ' + first + (last !== first ? '-' + last : '') + ')';
+    return 'PDF pages ' + start[0] + '-' + end[1] + ' (Unit ' + first + (last !== first ? '-' + last : '') + ')';
   }
   const startPage = 24 + 2 * first;
   const endPage = 24 + 2 * last + 1;

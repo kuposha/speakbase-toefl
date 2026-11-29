@@ -29,7 +29,8 @@ for(const lesson of lessons){
 }
 // Preserve existing source evidence; grouped or widened runtime references must be reconciled separately.
 const report={runtimeBlob:digest,lessonCount:lessons.length,changedSnapshots:changes,sourceReferenceDifferences:pending,sourcePageReview:'pending'};
-write('qa/package42-source-recovery.json',JSON.stringify(report,null,2)+'\n');
+// Keep the initial recovery audit as evidence on subsequent idempotent runs.
+if(changes.length||!fs.existsSync(path.join(root,'qa/package42-source-recovery.json')))write('qa/package42-source-recovery.json',JSON.stringify(report,null,2)+'\n');
 for(const lesson of lessons){
  const id=lesson.id,base='materials/grammar-reviewed/'+id+'.json',md='materials/grammar-lessons/'+id+'.md';
  if(JSON.stringify(JSON.parse(read(base)))!==JSON.stringify(lesson))write(base,JSON.stringify(lesson,null,2)+'\n');
