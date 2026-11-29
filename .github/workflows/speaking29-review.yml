@@ -93,4 +93,7 @@ jobs:
           assert all(x.startswith("audio/exam-speaking-29/") or x in {"qa/speaking29-listening-review.html","qa/speaking29-listening-review.csv","qa/LJSPEECH-MODEL-CARD.txt"} for x in paths)
           PY
           git commit -m "Speaking29: 96 synthetic candidate WAVs for listening review only"
-          git -c "http.extraHeader=Authorization: Bearer $GH_TOKEN" push origin HEAD:refs/heads/review/speaking29-audio
+          test -n "$GH_TOKEN"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          GIT_TERMINAL_PROMPT=0 git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:refs/heads/review/speaking29-audio
