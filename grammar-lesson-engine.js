@@ -165,9 +165,7 @@
   }
   window.GrammarLessonEngine={register,view,card,has:id=>lessons.has(id),getState,record,
     config:id=>lessons.get(id),
-    theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);},
-    // Pure renderer: used by an isolated reviewed-content candidate, not a bank mutation.
-    renderReviewedTheory(id,markdown,daily){if(!lessons.has(id)||typeof markdown!=='string')throw Error('Unknown reviewed theory');return htmlFromMarkdown(markdown)+(window.GrammarToefl?window.GrammarToefl.panelHtml(id,!daily):'')}
+    theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}
   };
   window.grammarLessonEngineOpen=id=>changeMode(id,'theory');
   window.grammarLessonEngineStart=id=>changeMode(id,'practice');

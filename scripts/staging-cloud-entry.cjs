@@ -12,6 +12,10 @@ function config(url,key){
  if(typeof key!=='string'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('Only a staging publishable key is accepted.');
  return {url:u.origin,key};
 }
+function generateGrammarEngine(base=root){
+ const source=fs.readFileSync(path.join(base,'grammar-lesson-engine.js'),'utf8');
+ return replaceOnce(source,'theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}', 'theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}, renderReviewedTheory(id,markdown,daily){if(!lessons.has(id)||typeof markdown!=="string")throw Error("Unknown reviewed theory");return htmlFromMarkdown(markdown)+(window.GrammarToefl?window.GrammarToefl.panelHtml(id,!daily):"")}');
+}
 function generate({url,key},base=root){
  const c=config(url,key);
  let cloud=fs.readFileSync(path.join(base,'cloud.js'),'utf8'),html=fs.readFileSync(path.join(base,'index.html'),'utf8');
@@ -31,6 +35,6 @@ function generate({url,key},base=root){
  html=replaceOnce(html,cloudTag,'');
  html=replaceOnce(html,'</body>',modules.map(n=>'<script src="database/staging/'+n+'"></script>').join('')+'<script src="editorial-candidate.js"></script><script src="cloud.js"></script></body>');
  html=replaceOnce(html,'<body>','<link rel="stylesheet" href="database/staging/first-run.css"><body>');
- return {html,cloud,config:c};
+ return {html,cloud,grammarEngine:generateGrammarEngine(base),config:c};
 }
-module.exports={generate,config,modules};
+module.exports={generate,config,modules,generateGrammarEngine};

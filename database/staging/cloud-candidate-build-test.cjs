@@ -5,7 +5,7 @@ assert.throws(()=>config('https://arkxkmeqrmtgzkbomdmd.supabase.co',key),/Separa
 assert.throws(()=>config('https://example.com',key),/Separate/);
 assert.throws(()=>config(url,'sb_secret_private'),/publishable/);
 const result=generate({url,key});
-new vm.Script(result.cloud);
+new vm.Script(result.cloud);new vm.Script(result.grammarEngine);assert.ok(result.grammarEngine.includes('renderReviewedTheory'));
 assert.ok(result.cloud.includes(url)&&!result.cloud.includes('arkxkmeqrmtgzkbomdmd.supabase.co'));
 assert.ok(result.cloud.includes('stageEntry.enter(user,()=>generation===authGeneration&&!recovery)'));
 assert.ok(result.cloud.includes('stageEntry.authEvent(event,session)'));

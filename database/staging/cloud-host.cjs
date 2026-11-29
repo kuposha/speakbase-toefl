@@ -3,7 +3,8 @@
 // Reuses the existing account cache, CAS sync, media queue, recovery and backups.
 // Bind the reviewed candidate before the first attempt. The original bank
 // and historic attempts remain unchanged even when a newer bundle is supplied.
-SpeakBaseReviewedContent.install({
+let stagedEditorialVerified=!window.SpeakBaseEditorialCandidate;
+const stagedEditorialCheck=SpeakBaseReviewedContent.install({
  catalog:SpeakBaseAdminStudio.actualCatalog({ids:grammarBulkCurriculumIds,grammar:dailyGrammarConfig,exam:examItems}),
  bundle:window.SpeakBaseEditorialCandidate||null,
  onVerified:bundle=>SpeakBaseReviewedContent.installDaily({bundle,engine:{capture:captureLessonTheory,setCapture:f=>captureLessonTheory=f,config:dailyGrammarConfig,getTheory:()=>GrammarLessonEngine.theory,setTheory:f=>GrammarLessonEngine.theory=f,render:(id,text,daily)=>GrammarLessonEngine.renderReviewedTheory(id,text,daily)}}),
@@ -11,7 +12,7 @@ SpeakBaseReviewedContent.install({
   setStart:f=>examStart=f,setRead:f=>examAttemptItems=f,setBegin:f=>examBeginSection=f,
   active:()=>examStudioState().active,route:(a,s)=>({adaptive:examAdaptiveEnabled(a,s),routerSize:examRouterSize(s),route:examAdaptiveRoute(a,s)}),
   notice:message=>alert(message)}
-});
+}).then(bundle=>{stagedEditorialVerified=!window.SpeakBaseEditorialCandidate||!!bundle;return stagedEditorialVerified});
 const stagedAccess=SpeakBaseAccountAccess.create(cloud,APP_URL);
 let stagedComponent=null,stagedRole=null,stagedAdminGeneration=0;
 const originalForm=form,originalPersist=persist,originalSwitcher=switcher;
@@ -35,6 +36,7 @@ form=function(recover=false){
  if(!recover){const b=document.createElement('button');b.type='button';b.textContent='Создать аккаунт';b.onclick=stageRegistration;gate.querySelector('form').append(b)}
 };
 function stageActivate({user,identity,settings,loaded,current}){
+ if(!stagedEditorialVerified)throw Error('Редакционный пакет не проверен. Проверь кандидат и повтори вход.');
  if(!current()||user.id!==identity.id||loaded?.owner!==user.id||cloudUser)throw Error('Сессия изменилась.');
  const id=user.id,row=loaded.row;
  recoveryOwner=null;
@@ -53,7 +55,7 @@ function stageActivate({user,identity,settings,loaded,current}){
 }
 const stageEntry=SpeakBaseCloudEntry.create({
  auth:cloud.auth,access:stagedAccess,lock:stageLock,clear:stageClear,
- loadProgress:async id=>({owner:id,row:await remoteState(id)}),
+ loadProgress:async id=>{if(!await stagedEditorialCheck)throw Error('Редакционный пакет не прошёл проверку.');return {owner:id,row:await remoteState(id)}},
  activate:stageActivate,
  showEnrollment:({current,onReady})=>{
   gate.classList.add('sb-first-run');
