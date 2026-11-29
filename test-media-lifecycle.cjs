@@ -38,5 +38,27 @@ function makeAI(){
  await test('AI body timeout is bounded even when transport ignores AbortSignal',async()=>{const a=makeAI(),d=defer();a.ctx.fetch=async()=>({ok:true,json:()=>d.promise});const pending=a.run();await Promise.resolve();await Promise.resolve();assert.equal(a.kit.jobs.size,1);const deadline=[...a.kit.jobs.values()][0].ms;assert.equal(deadline,245000,'Client deadline must cover bounded model retry');a.kit.fire(deadline);await pending;assert.equal(a.ctx.db.h[0].aiReview,undefined);assert.match(a.output.innerHTML,/не ответил вовремя/);assert.equal(a.button.disabled,false);assert.equal(a.kit.jobs.size,0)});
  await test('changing answer or profile before AI result prevents saving',async()=>{const a=makeAI(),d=defer();a.ctx.fetch=()=>d.promise;const pending=a.run();a.ctx.db.h[0].a='different';a.ctx.activeProfile='vladlen';d.resolve({ok:true,json:async()=>a.result});await pending;assert.equal(a.ctx.db.h[0].aiReview,undefined);assert.match(a.output.innerHTML,/изменились/)});
  await test('navigation cancels all in-flight AI requests; next review succeeds',async()=>{const a=makeAI(),d=defer();a.ctx.fetch=()=>d.promise;const pending=a.run();a.ctx.cancelAIRequests();await pending;assert.equal(a.ctx.db.h[0].aiReview,undefined);a.ctx.fetch=async()=>({ok:true,json:async()=>a.result});await a.run();assert.equal(a.ctx.db.h[0].aiReview.practice_estimate,4);assert.equal(a.ctx.saved,1);assert.equal(a.kit.jobs.size,0)});
+ await test('busy or unavailable service preserves prior score and never displays raw server details',async()=>{
+   const a=makeAI();await a.run();const row=a.ctx.db.h[0],prior=row.aiReview,answer=row.a;
+   for(const status of [401,403,413,422,429,502,503,504,500]){
+     let read=0;a.ctx.fetch=async()=>({ok:false,status,json:async()=>{read++;return {detail:'private diagnostic https://example.test/secret'}}});
+     await a.run();assert.equal(read,0);assert.equal(row.aiReview,prior);assert.equal(row.a,answer);assert.equal(a.ctx.saved,1);
+     assert.match(a.output.innerHTML,/Ответ сохранён/);assert.match(a.output.innerHTML,/4\/5/);assert.doesNotMatch(a.output.innerHTML,/private diagnostic|example\.test/);
+     assert.equal(a.button.disabled,false);assert.equal(a.kit.jobs.size,0);
+   }
+   a.ctx.fetch=async()=>{throw Error('private network address')};await a.run();assert.match(a.output.innerHTML,/Нет соединения/);assert.doesNotMatch(a.output.innerHTML,/private network/);
+   a.ctx.fetch=async()=>({ok:true,json:async()=>{throw Error('HTML error page')}});await a.run();assert.match(a.output.innerHTML,/нечитаемый ответ/);assert.equal(row.aiReview,prior);
+ });
+ await test('one heavy review per tab and prior score visible until cancellation',async()=>{
+   const a=makeAI();await a.run();const row=a.ctx.db.h[0],prior=row.aiReview,d=defer();let calls=0;
+   a.ctx.db.h.push({a:'another response',q:{skill:2,ask:'write'}});
+   const output={innerHTML:'',isConnected:true},form={dataset:{source:'practice',record:'1',key:''},isConnected:true,querySelector:s=>s==='.ai-review-output'?output:null},button={disabled:false,closest:()=>form};
+   a.ctx.fetch=()=>{calls++;return d.promise};const pending=a.run();
+   assert.match(a.output.innerHTML,/Предыдущий разбор/);assert.match(a.output.innerHTML,/4\/5/);
+   await a.ctx.runAutomaticReview(button);assert.equal(calls,1);assert.match(output.innerHTML,/Другая AI-проверка/);assert.equal(a.ctx.db.h[1].aiReview,undefined);
+   a.cancel.onclick();await pending;assert.equal(row.aiReview,prior);assert.equal(a.ctx.saved,1);
+   a.ctx.fetch=async()=>({ok:true,json:async()=>a.result});await a.ctx.runAutomaticReview(button);
+   assert.equal(a.ctx.db.h[1].aiReview.practice_estimate,4);assert.equal(a.ctx.saved,2);assert.equal(a.kit.jobs.size,0);
+ });
  console.log('PASS '+count+' media / AI lifecycle scenarios; VM doubles, no microphone, browser or network.');
 })().catch(error=>{console.error(error);process.exitCode=1});

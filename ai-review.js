@@ -24,6 +24,7 @@
   const invalidOriginMessage='Разрешён только HTTPS-адрес AI-сервиса или локальный HTTP (127.0.0.1, localhost). Укажи адрес без пути, параметров и логина.';
   const pendingRequests=new Set();
   const reviewing = new WeakSet();
+  let activeReview=null; // One heavy review at a time per browser tab.
   function newAIRequest(timeout){
     const controller=new AbortController();let rejectAbort;
     const cancelled=new Promise((_,reject)=>{rejectAbort=reject});
@@ -36,10 +37,38 @@
     pendingRequests.add(request);return request;
   }
   window.cancelAIRequests=()=>{for(const r of pendingRequests)r.cancel()};
+  function aiHTTPError(status){
+    const messages={
+      401:'AI-сервис отклонил токен. Проверь настройки подключения.',
+      403:'AI-сервис не разрешил запрос. Проверь настройки подключения.',
+      413:'Ответ или запись слишком велики для проверки.',
+      422:'AI-сервис не принял формат задания или ответа. Проверь версию приложения.',
+      429:'AI-сервис занят другой проверкой. Повтори вручную после её завершения.',
+      502:'Модель не смогла подготовить корректный разбор. Оценка не выставлена.',
+      503:'Модель недоступна или не успела ответить. Оценка не выставлена.',
+      504:'Истекло время ожидания AI-сервиса. Оценка не выставлена.'
+    };
+    return Error((messages[status]||'AI-сервис не смог выполнить запрос.')+' Ответ сохранён.');
+  }
   async function fetchAI(request,url,options){
     if(request.signal.aborted)throw Error('Проверка отменена.');
-    const response=await request.wait(fetch(url,{...options,signal:request.signal,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}));
-    const data=await request.wait(response.json());return {response,data};
+    let response;
+    try{
+      response=await request.wait(fetch(url,{...options,signal:request.signal,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}));
+    }catch(error){
+      if(request.signal.aborted)throw error;
+      throw Error('Нет соединения с AI-сервисом. Проверь доступность сервиса и повтори вручную. Ответ сохранён.');
+    }
+    // Never render proxy error pages, arbitrary detail strings, or network
+    // exceptions that may contain addresses or other sensitive information.
+    if(!response.ok)throw aiHTTPError(response.status);
+    let data;
+    try{data=await request.wait(response.json())}
+    catch(error){
+      if(request.signal.aborted)throw error;
+      throw Error('AI-сервис вернул нечитаемый ответ. Оценка не выставлена. Ответ сохранён.');
+    }
+    return {response,data};
   }
   function settingsMarkup(){
     const current=config();
@@ -115,7 +144,6 @@
   function isPlaceholder(value){return /^(recorded|recording saved|запись сохранена|сохранена голосовая запись|аудиозапись сохранена)$/i.test(String(value||'').trim())}
   async function requestJSON(request,url,token,payload){
     const {response,data}=await fetchAI(request,url,{method:'POST',headers:{'Content-Type':'application/json','X-Speakbase-Token':token},body:JSON.stringify(payload)});
-    if(!response.ok)throw new Error(data.detail||data.error||('HTTP '+response.status));
     return data;
   }
   function normalizeGrammarReview(raw,response,item){
@@ -192,20 +220,26 @@
     let target,item;try{({target,item}=getRecord(source,record,key))}catch{alert('Версия задания недоступна для повторной оценки.');return}
     const originalText=responseText(target),originalAudio=target?.audioId||target?.q?.audioId||item?.audioId;
     const originalDb=db,originalProfile=typeof activeProfile==='undefined'?null:activeProfile;
-    const owner=()=>db===originalDb&&(typeof activeProfile==='undefined'||activeProfile===originalProfile)&&form.isConnected!==false&&getRecord(source,record,key).target===target&&responseText(target)===originalText&&(target?.audioId||target?.q?.audioId||item?.audioId)===originalAudio;
+    const owner=()=>{try{return db===originalDb&&(typeof activeProfile==='undefined'||activeProfile===originalProfile)&&form.isConnected!==false&&getRecord(source,record,key).target===target&&responseText(target)===originalText&&(target?.audioId||target?.q?.audioId||item?.audioId)===originalAudio}catch{return false}};
     if(target && reviewing.has(target))return;
     if(!target){alert('Не удалось найти сохранённый ответ.');return}
+    const output=form.querySelector('.ai-review-output');
+    if(activeReview){
+      if(output)output.innerHTML='<p class="note">Другая AI-проверка уже выполняется. Дождись её завершения или отмени её. Ответ сохранён.</p>'+renderAIResult(target.aiReview);
+      return;
+    }
     const settings=config();
-    if(!settings.url||!settings.token){const output=form.querySelector('.ai-review-output');if(output)output.innerHTML='<p class="note">AI-сервис пока не настроен. Ответ сохранён и доступен в истории.</p><button class="btn" type="button" onclick="configureAI()">Настроить локальный AI</button>';return}
+    if(!settings.url||!settings.token){if(output)output.innerHTML='<p class="note">AI-сервис пока не настроен. Ответ сохранён и доступен в истории.</p><button class="btn" type="button" onclick="configureAI()">Настроить локальный AI</button>'+renderAIResult(target.aiReview);return}
     settings.url=aiOrigin(settings.url);
     if(!settings.url){const output=form.querySelector('.ai-review-output');if(output)output.innerHTML='<div class="ai-review-warning">'+escapeHTML(invalidOriginMessage)+' Ответ сохранён.</div>'+renderAIResult(target.aiReview);return}
     if(location.protocol==='https:'&&settings.url.startsWith('http://')){alert('GitHub Pages блокирует HTTP-сервис. Укажи HTTPS-туннель в настройках AI.');return}
-    const output=form.querySelector('.ai-review-output');
     reviewing.add(target);
     const request=newAIRequest(245000);
+    activeReview=request;
+    output?.setAttribute?.('aria-busy','true');
     const cancel=form.querySelector('.ai-cancel-review');if(cancel){cancel.hidden=false;cancel.onclick=()=>request.cancel()}
     button.disabled=true;button.textContent='AI анализирует…';
-    if(output)output.innerHTML='<p class="note">Проверяю ответ. На локальном компьютере это может занять некоторое время.</p>';
+    if(output)output.innerHTML='<p class="note" role="status">Проверяю сохранённый ответ. Можно отменить проверку; ответ останется в истории.</p>'+(target.aiReview?'<p class="note">Предыдущий разбор:</p>'+renderAIResult(target.aiReview):'');
     try{
       const label=[item.type,item.title,item.topic,item.ask,item.source].filter(Boolean).join(' ').toLowerCase();
       const rubricVersion=item.speakingRubricVersion||'';
@@ -230,7 +264,6 @@
           const data=new FormData();const extension=audio.type.includes('ogg')?'ogg':audio.type.includes('mp4')?'m4a':'webm';data.append('file',audio,'speakbase-recording.'+extension);data.append('task_type',taskType);data.append('prompt',item.topicProduction?item.ask:prompt);if(item.topicProduction)data.append('grammar_lesson',item.grammarId);data.append('expected_text',taskType==='listen_repeat'?String(item.source||''):'');if(rubricVersion)data.append('rubric_version',rubricVersion);
           const reply=await fetchAI(request,settings.url+'/api/speaking',{method:'POST',headers:{'X-Speakbase-Token':settings.token},body:data});
           const response=reply.response;result=reply.data;
-          if(!response.ok)throw new Error(result.detail||'Не удалось оценить запись.');
           if(item.topicProduction && result.reliable!==false){
             if(result.task_type!=='interview'||result.reliable!==true||!textOK(result.transcript))throw Error('Не удалось подтвердить расшифровку.');
             const transcript=result.transcript;
@@ -269,8 +302,9 @@
     }catch(error){
       if(output&&output.isConnected!==false)output.innerHTML='<div class="ai-review-warning">'+escapeHTML(error.message||'Не удалось выполнить AI-разбор.')+'</div>'+(owner()?renderAIResult(target.aiReview):'');
     }finally{
-      reviewing.delete(target);request.finish();if(cancel){cancel.hidden=true;cancel.onclick=null}
-      button.disabled=false;button.textContent='Повторить AI-разбор';
+      reviewing.delete(target);request.finish();if(activeReview===request)activeReview=null;
+      output?.removeAttribute?.('aria-busy');if(cancel){cancel.hidden=true;cancel.onclick=null}
+      button.disabled=false;button.textContent=target.aiReview?'Повторить AI-разбор':'Получить AI-разбор';
     }
   };
 
@@ -337,7 +371,7 @@
       const html=originalSelfReviewMarkup(source,record,key,item,result);
       if(!html)return html;
       const saved=result?.aiReview;
-      const block='<div class="ai-review-controls"><button class="secondary" type="button" onclick="runAutomaticReview(this)">'+(saved?'Повторить AI-разбор':'Получить AI-разбор')+'</button><button class="secondary ai-cancel-review" type="button" hidden>Отменить проверку</button><div class="ai-review-output">'+renderAIResult(saved)+'</div></div>';
+      const block='<div class="ai-review-controls"><button class="secondary" type="button" onclick="runAutomaticReview(this)">'+(saved?'Повторить AI-разбор':'Получить AI-разбор')+'</button><button class="secondary ai-cancel-review" type="button" hidden>Отменить проверку</button><div class="ai-review-output" aria-live="polite">'+renderAIResult(saved)+'</div></div>';
       return html.replace('</form>',block+'</form>');
     };
   }
