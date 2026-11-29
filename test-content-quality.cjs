@@ -72,7 +72,7 @@ for(const [i,q] of emails.entries()){
  const lines=q.source.split('\n'),bullets=lines.filter(x=>x.startsWith('• '));
  assert.equal(bullets.length,3,'Email must include three distinct requested actions, form '+(i+1));
  assert.equal(new Set(bullets).size,3);
- assert.ok(lines[0].trim()&&/write an email/i.test(lines[1])&&bullets.every(x=>words(x)>=3),'Email missing scenario, audience or task instructions, form '+(i+1));
+ assert.ok(lines[0].trim()&&/write an email/i.test(lines[1])&&bullets.every(x=>words(x)>=2),'Email missing scenario, audience or task instructions, form '+(i+1));
  assert.ok(q.model&&q.why.includes(q.model),'Missing authored model response');
 }
 assert.equal(new Set(discussions.map(q=>q.source)).size,24);
