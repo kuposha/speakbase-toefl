@@ -1,0 +1,52 @@
+/* Source-aligned V5 finish. Candidate only, after approved package42 CSS.
+ * No learning markup, behavior, answer keys or progress changes. */
+:root[data-theme="light"]{
+ --page:#f3f7fd;--line:#dce6f3;--ink:#15263e;--text:#15263e;
+ --surface-raised:#eaf2ff;--shadow-card:0 12px 35px #173a6e0a;
+ --hero-bg:linear-gradient(116deg,#1745b4 0%,#2563df 57%,#148db5 100%);
+}
+:root[data-theme="dark"]{
+ --page:#141d2e;--sidebar:#202c40;--surface:#202c40;--panel:#202c40;
+ --ink:#edf5ff;--text:#edf5ff;--muted:#b4c5dc;--line:#3a4b64;
+ --surface-raised:#2c4161;--shadow-card:0 10px 24px #080f201a;
+ --mint:#204b48;--mint-ink:#99ead5;--sky:#263f59;--sky-ink:#b8dfff;
+}
+:root[data-theme] body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-theme] main .intro h1{font-size:clamp(28px,3vw,39px);line-height:1.13;font-weight:800;letter-spacing:-1.45px}
+:root[data-theme] main .intro .eyebrow{font-size:12px;letter-spacing:1.35px;font-weight:800;color:var(--accent)}
+:root[data-theme] #app .panel{border-radius:20px;box-shadow:var(--shadow-card)}
+:root[data-theme] #app .study-hero{min-height:240px;padding:29px;border-radius:25px;box-shadow:0 16px 32px #1e60d522}
+:root[data-theme] #app .study-hero h2{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1.13;letter-spacing:-1.2px}
+:root[data-theme] #app .dashboard-metrics{gap:18px}
+:root[data-theme] #app .dashboard-metrics .metric-card{padding:23px}
+:root[data-theme] #app .metric-number{font-size:36px;font-weight:820;letter-spacing:-1.8px;line-height:1.15}
+:root[data-theme] #app .metric-number small{font-size:16px;font-weight:600;letter-spacing:0}
+:root[data-theme] #app .dashboard-layout{gap:18px}
+:root[data-theme] #app .metric-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px}
+@media(min-width:1051px){
+ :root[data-theme] body>aside{width:244px}
+ :root[data-theme] body>main{margin-left:244px;padding-inline:clamp(22px,3.8vw,54px);max-width:calc(100% - 244px)}
+ :root[data-theme] #app .dashboard-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:811px) and (max-width:1050px){
+ :root[data-theme] body>aside{width:210px}
+ :root[data-theme] body>main{margin-left:210px;padding-inline:25px;max-width:calc(100% - 210px)}
+ :root[data-theme] #app .dashboard-metrics{gap:12px}
+ :root[data-theme] #app .dashboard-metrics .metric-card{padding:17px}
+ :root[data-theme] #app .metric-number{font-size:29px}
+ :root[data-theme] #app .metric-icon{width:36px;height:36px;flex-basis:36px}
+}
+@media(max-width:800px){
+ :root[data-theme] #app .dashboard-metrics{gap:12px}
+ :root[data-theme] #app .dashboard-metrics .metric-card{padding:17px}
+}
+@media(max-width:560px){
+ :root[data-theme] #app .panel{border-radius:17px}
+ :root[data-theme] #app .study-hero{padding:22px;min-height:230px;border-radius:21px}
+ :root[data-theme] #app .metric-number{font-size:29px}
+ :root[data-theme] #app .metric-number small{font-size:14px}
+ :root[data-theme] #app .metric-icon{width:42px;height:42px;flex-basis:42px}
+ :root[data-theme] #app .study-hero h2{font-size:clamp(27px,7vw,31px)}
+}
+@media(max-width:360px){:root[data-theme] #app .dashboard-metrics .metric-card{padding:14px}}
+@media(prefers-reduced-motion:reduce){:root[data-theme] *{scroll-behavior:auto!important;transition:none!important}}

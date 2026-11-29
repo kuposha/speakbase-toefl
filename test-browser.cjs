@@ -155,26 +155,38 @@ async function run() {
         assert.equal(await page.evaluate(()=>courseState().session.pos),lessonStep,'adding vocabulary must return to the same daily lesson step');
         // Exercise real mixed input types; ensure both typed and choice
         // answers use the item's key, not an obsolete fixed choice count.
-        let testedChoices=0,testedTyped=0;
-        for(let n=0;n<40&&(n<8||!testedChoices||!testedTyped);n++){
+        let testedChoices=0,testedTyped=0,testedOpen=0;
+        for(let n=0;n<40&&!testedTyped;n++){
           const item=await page.evaluate(()=>courseState().session.items[courseState().session.pos]);
           const field=page.locator('#lessonAnswer');
-          if(!item.model||!item.exact)break;
+          assert.ok(item&&item.stage<=1,'expected grammar practice or Build a Sentence');
           const correct=n%2===1;
+          let expected;
           if(item.choices){
             assert.equal(await field.locator('option').count(),item.choices.length+1);
-            await field.selectOption(correct?item.model:item.choices.find(x=>x!==item.model));testedChoices++;
+            await field.selectOption(correct?item.model:item.choices.find(x=>x!==item.model));testedChoices++;expected=correct;
+          }else if(item.exact&&item.model){
+            assert.match(item.title,/Build a Sentence/);
+            await field.fill(item.model);testedTyped++;expected=true;
           }else{
-            await field.fill(correct?item.model:'unrelated incorrect answer');testedTyped++;
+            assert.equal(item.grammarItemId,'W1');
+            await field.fill('Yesterday I went to college. I studied English and finished my homework.');testedOpen++;expected=null;
           }
           await page.getByRole('button',{name:'Проверить',exact:true}).click();
-          const fb=correct?'.correct-answer':'.wrong-answer';
-          assert.ok(await page.locator('#box '+fb).isVisible());
-          if(!correct)assert.match(await page.locator('#box .correct-model').innerText(),/Правильный ответ/);
-          assert.equal(await page.evaluate(()=>courseState().session.feedback.ok),correct);
+          if(expected===null){
+            assert.ok(await page.locator('#box .self-review.ai-only-review').isVisible());
+            assert.ok(await page.getByRole('button',{name:'Получить AI-разбор',exact:true}).isVisible());
+            assert.equal(await page.locator('#box .correct-answer,#box .wrong-answer').count(),0);
+          }else{
+            assert.ok(await page.locator('#box '+(expected?'.correct-answer':'.wrong-answer')).isVisible());
+            if(!expected)assert.match(await page.locator('#box .correct-model').innerText(),/Правильный ответ/);
+          }
+          assert.equal(await page.evaluate(()=>courseState().session.feedback.ok),expected);
           await page.getByRole('button',{name:'Дальше',exact:true}).click();
         }
-        assert.ok(testedChoices>0&&testedTyped>0,'Past Simple includes typed and multiple-choice exercises');
+        assert.equal(testedChoices,24,'all closed Past Simple bank items');
+        assert.equal(testedOpen,1,'open grammar response remains pending AI');
+        assert.equal(testedTyped,1,'typed Build a Sentence transfer');
         // The full lecture is asserted before the exercises above.
 
         assert.match(await page.locator('#box').innerText(),/\u0421\u0435\u0433\u043e\u0434\u043d\u044f \u0438\u0437\u0443\u0447\u0430\u0435\u043c:|\u0442\u0440\u0435\u043d\u0438\u0440\u0443\u0435\u043c:/);

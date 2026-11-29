@@ -61,6 +61,31 @@ const sdk=`window.supabase={createClient(){
   await a.getByRole('button',{name:'В админ-панель'}).click();await a.getByRole('button',{name:'В учебный кабинет'}).click();await a.locator('main:not([inert])').waitFor({state:'attached'});
   await b.getByRole('button',{name:'Проверить доступ'}).click();await enter(b);
   for(const [p,id,level] of [[a,A,'A1'],[b,B,'B1']])assert.deepEqual(await p.evaluate(()=>({id:activeProfile,topic:db.personalPlan.entries[0].grammarId,h:db.h.length})),{id,topic:level+'-01',h:0});
+  // Run the actual generated candidate after verified enrollment. Both
+  // identities are synthetic; use the real navigation for all 11 routes.
+  const visual=[];
+  for(const [p,owner] of [[a,A],[b,B]])for(const width of [320,360,390,430,768,1024,1280,1440])for(const theme of ['light','dark']){
+   await p.setViewportSize({width,height:900});
+   await p.evaluate(theme=>applyTheme(theme),theme);
+   assert.equal(await p.locator('html').getAttribute('data-theme'),theme);
+   for(let route=0;route<11;route++){
+    const menu=p.locator('#mobileMenuToggle');if(await menu.isVisible()&&await menu.getAttribute('aria-expanded')!=='true')await menu.click();
+    const nav=p.locator('#nav button[onclick="go('+route+')"]');await nav.click();
+    assert.equal(await nav.getAttribute('aria-current'),'page');
+    const g=await p.evaluate(()=>{
+     const root=document.documentElement,app=document.querySelector('#app');
+     const clipped=[...app.querySelectorAll('h1,h2,h3')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,80));
+     return {scroll:root.scrollWidth,width:innerWidth,heading:app.querySelector('h1,h2')?.textContent||'',clipped,pageColor:getComputedStyle(root).getPropertyValue('--page').trim(),hero:app.querySelector('.study-hero')?.getBoundingClientRect().height||null};
+    });
+    assert.equal(g.pageColor,theme==='light'?'#f3f7fd':'#141d2e');
+    assert.ok(g.scroll<=width+1&&g.heading&&!g.clipped.length,JSON.stringify({owner,width,theme,route,...g}));
+    if(route===0)assert.ok(g.hero>=230,'V5 hero geometry');
+    visual.push({width,theme,route});
+   }
+  }
+  assert.equal(visual.length,352);console.log('PASS 352 generated-candidate visual states, two roles, eight widths, both themes, eleven routes');
+  await a.setViewportSize({width:1440,height:900});await b.setViewportSize({width:390,height:900});
+  await a.evaluate(()=>go(0));await b.evaluate(()=>go(0));
   await a.evaluate(async()=>{db.topics.push('Synthetic owner-only topic');persist();await syncNow()});
   assert.ok(tables.learning_progress.find(r=>r.user_id===A).state.topics.includes('Synthetic owner-only topic'));
   assert.ok(!tables.learning_progress.find(r=>r.user_id===B)?.state.topics.includes('Synthetic owner-only topic'));
