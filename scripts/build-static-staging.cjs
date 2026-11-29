@@ -2,13 +2,18 @@
 // Delivery rehearsal only: materialize the generated app as ordinary static
 // files, not the legacy index/cloud.js or a Node preview server. No deployment.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
-const {generate,modules}=require('./staging-cloud-entry.cjs');
+const {generate,generateRelease,modules}=require('./staging-cloud-entry.cjs');
 const {entryAssets,checkedFile,practiceAudio}=require('./public-assets.cjs');
 const {inventory}=require('./exam-audio-inventory.cjs');
 const {preflight}=require('./release-preflight.cjs');
 const root=path.resolve(__dirname,'..');
 function build({url,key,output},base=root){
- const candidate=generate({url,key},base); // unchanged strict staging-only guard
+ return materialize(generate({url,key},base),output,base,'static-staging-rehearsal');
+}
+function buildApprovedRelease({url,key,output,approval,sourceSha},base=root){
+ return materialize(generateRelease({url,key,approval,sourceSha},base),output,base,'static-approved-release');
+}
+function materialize(candidate,output,base,mode){
  const proof=preflight(base);
  if(!proof.staticPackagingReady||proof.releaseApproved!==false)throw Error('Static rehearsal preflight failed');
  const target=path.resolve(output);
@@ -50,11 +55,11 @@ function build({url,key,output},base=root){
   }
   fs.renameSync(tmp,target);
  }finally{if(fs.existsSync(tmp))fs.rmSync(tmp,{recursive:true,force:true});}
- return {output:target,files:[...entries.keys()].sort(),mode:'static-staging-rehearsal',releaseApproved:false};
+ return {output:target,files:[...entries.keys()].sort(),mode,releaseApproved:mode==='static-approved-release'};
 }
 if(require.main===module){
  if(!process.argv.includes('--rehearsal'))throw Error('Explicit --rehearsal required; production publication unavailable');
  const b=build({url:process.env.SB_STAGING_URL,key:process.env.SB_STAGING_PUBLISHABLE_KEY,output:path.join(root,'_static-staging')});
  console.log('Prepared '+b.files.length+' ordinary static files; no deployment. No production authorization.');
 }
-module.exports={build};
+module.exports={build,buildApprovedRelease};

@@ -20,7 +20,11 @@ function generateGrammarEngine(base=root){
  return generated;
 }
 function generate({url,key},base=root){
- const c=config(url,key);
+ return generateFromConfig(config(url,key),base);
+}
+// Pure generation, no network/DB/publish. Only the separately guarded
+// release exporter may supply the exact production origin.
+function generateFromConfig(c,base){
  let cloud=fs.readFileSync(path.join(base,'cloud.js'),'utf8'),html=fs.readFileSync(path.join(base,'index.html'),'utf8');
  const client=cloud.split('\n').find(l=>l.startsWith('const cloud = supabase.createClient('));
  if(!client)throw Error('Client anchor missing');
@@ -51,4 +55,12 @@ function generate({url,key},base=root){
  html=replaceOnce(html,'<body>','<link rel="stylesheet" href="database/staging/v5-finish.css"><link rel="stylesheet" href="database/staging/first-run.css"><body>');
  return {html,cloud,grammarEngine:generateGrammarEngine(base),config:c};
 }
-module.exports={generate,config,modules,generateGrammarEngine};
+function generateRelease({url,key,approval,sourceSha},base=root){
+ // Staging callers remain unable to use production. This creates only static
+ // bytes, not a publication; the operator must separately authorize deployment.
+ const {validateApproval}=require('./release-approval.cjs');
+ validateApproval(approval,sourceSha);
+ if(url!==production||typeof key!=='string'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('Release requires exact working project and public publishable key');
+ return generateFromConfig({url,key},base);
+}
+module.exports={generate,generateRelease,config,modules,generateGrammarEngine};
