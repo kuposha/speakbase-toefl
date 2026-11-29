@@ -97,13 +97,18 @@ const sdk=`window.supabase={createClient(){
     const menu=p.locator('#mobileMenuToggle');if(await menu.isVisible()&&await menu.getAttribute('aria-expanded')!=='true')await menu.click();
     const nav=p.locator('#nav button[onclick="go('+route+')"]');await nav.click();
     assert.equal(await nav.getAttribute('aria-current'),'page');
+    await p.waitForFunction(()=>window.scrollY<=1);
     const g=await p.evaluate(()=>{
      const root=document.documentElement,app=document.querySelector('#app');
      const clipped=[...app.querySelectorAll('h1,h2,h3')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,80));
-     return {scroll:root.scrollWidth,width:innerWidth,heading:app.querySelector('h1,h2')?.textContent||'',clipped,pageColor:getComputedStyle(root).getPropertyValue('--page').trim(),hero:app.querySelector('.study-hero')?.getBoundingClientRect().height||null};
+     const heading=app.querySelector('h1,h2');
+     const bars=[document.querySelector('main>header'),document.querySelector('body>aside .brand')].filter(e=>e&&['fixed','sticky'].includes(getComputedStyle(e).position)&&e.getBoundingClientRect().height>0&&e.getBoundingClientRect().top<=1);
+     const headerBottom=Math.max(0,...bars.map(e=>e.getBoundingClientRect().bottom));
+     return {scroll:root.scrollWidth,width:innerWidth,heading:heading?.textContent||'',headingTop:heading?.getBoundingClientRect().top??-1,headerBottom,scrollY:window.scrollY,clipped,pageColor:getComputedStyle(root).getPropertyValue('--page').trim(),hero:app.querySelector('.study-hero')?.getBoundingClientRect().height||null};
     });
     assert.equal(g.pageColor,theme==='light'?'#f3f7fd':'#101a2b');
     assert.ok(g.scroll<=width+1&&g.heading&&!g.clipped.length,JSON.stringify({owner,width,theme,route,...g}));
+    assert.ok(g.scrollY<=1&&g.headingTop>=g.headerBottom-1,'Heading hidden by navigation: '+JSON.stringify({owner,width,theme,route,...g}));
     if(route===0)assert.ok(g.hero>=288,'V5 hero geometry');
     visual.push({width,theme,route,...g});
     if(artifactDir&&owner===A&&[390,1440].includes(width)&&[0,1,2,3,8,9].includes(route))await p.screenshot({path:path.join(artifactDir,theme+'-'+width+'-route'+route+'.png')});

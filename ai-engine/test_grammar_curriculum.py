@@ -16,7 +16,7 @@ class CurriculumContract(unittest.TestCase):
         return app.CurriculumAnswer(lesson_id=lesson, item_id=key, prompt=item["prompt"], source=item.get("source",""), response=text)
 
     def result(self):
-        return dict(task_fulfilment=5, grammar_accuracy=5, naturalness=5, target_control=5,
+        return dict(task_relevance="complete", task_fulfilment=5, grammar_accuracy=5, naturalness=5, target_control=5,
                     strengths=[], issues=[], overall_feedback="Задание выполнено.",
                     improved_version="I study every day.", next_step="Повтори правило.")
 
@@ -41,10 +41,24 @@ class CurriculumContract(unittest.TestCase):
         self.assertEqual(post.call_count, 378)
 
     @patch.object(app.requests, "post")
+    def test_relevance_gate_preserves_language_grade(self, post):
+        payload = self.answer("A1-05", "E5", "Water freezes at zero degrees.")
+        post.return_value = self.serve({**self.result(), "task_relevance": "none",
+                                        "task_fulfilment": 1, "target_control": 3,
+                                        "improved_version": payload.response})
+        result = app.evaluate_curriculum(payload, "test")
+        self.assertEqual(result["task_fulfilment"], 0)
+        self.assertEqual(result["grammar_accuracy"], 5)
+        self.assertEqual(result["issues"], [])
+        self.assertEqual(result["task_relevance"], "none")
+        post.return_value = self.serve({**self.result(), "task_relevance": "partial", "task_fulfilment": 2})
+        self.assertEqual(app.evaluate_curriculum(self.answer("A1-05", "E5"), "test")["task_fulfilment"], 2)
+
+    @patch.object(app.requests, "post")
     def test_invalid_feedback(self, post):
         payload = self.answer("A1-05", "E5")
         issue = dict(quote="study", explanation="Нарушено согласование.", rule="Согласование", correction="studies", severity="major")
-        for update in [dict(target_control=True), dict(next_step=""), dict(overall_feedback="Good"),
+        for update in [dict(target_control=True), dict(task_relevance="unknown"), dict(task_fulfilment=0), dict(next_step=""), dict(overall_feedback="Good"),
                        dict(issues=[dict(issue, quote="studiez")]), dict(issues=[dict(issue, severity="high")])]:
             post.return_value = self.serve({**self.result(), **update})
             with self.assertRaises(app.HTTPException) as error:

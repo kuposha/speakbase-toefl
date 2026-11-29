@@ -359,6 +359,10 @@ def assess_grammar_response(payload, lesson=None, item=None):
     level, control_field, target_description, target_feature = target
     schema = grammar_review_schema(control_field)
     if item:
+        # Keep language correctness separate from evidence of doing this task.
+        # The model must explicitly classify relevance before the score gate.
+        schema["properties"]["task_relevance"] = {"type": "string", "enum": ["none", "partial", "complete"]}
+        schema["required"].append("task_relevance")
         issue = schema["properties"]["issues"]["items"]
         issue["properties"]["severity"] = {"type": "string", "enum": ["major", "minor"]}
         issue["required"].append("severity")
@@ -384,6 +388,10 @@ def assess_grammar_response(payload, lesson=None, item=None):
                    "Assess lexical meaning in context. Do not mark style preferences or valid dialect variants as errors. "
                    "When a generic rubric mentions translation, focus or a model, the explicit task takes precedence. Do not require an unrequested translation. Use Russian for feedback, rule, explanation and next step. Give English corrections. "
                    "Use 5 for complete control, 3 for partial control, 1 for minimal evidence, 0 for none. "
+                   "Classify task_relevance independently: none = no requested communicative content, partial = at least one requested point or action actually attempted, complete = all requested content attempted. "
+                   "A fluent English sentence that uses the target tense but describes something entirely different from the explicit task is NONE, not partial. A statement of a scientific property is not evidence of describing someone's habit. "
+                   "For NONE set task_fulfilment to 0; grammar_accuracy may still be high. For PARTIAL, judge the actual evidence; do not reward unrelated language alone. "
+                   "Keep overall_feedback and next_step to one or two short sentences each, strengths to at most two short observations. "
                    "For missing content explain the omission outside issues. Recommend a concrete rule from this lesson.")
     user = (
         "LESSON: " + payload.lesson_id + " — " + (lesson["title"] if item else payload.topic) +
@@ -396,6 +404,12 @@ def assess_grammar_response(payload, lesson=None, item=None):
     def validate(parsed):
         validate_assessment(parsed, schema, payload.response)
         if item:
+            # Deterministic consistency with the model's explicit relevance
+            # classification, not a keyword rule or an invented grammar grade.
+            if parsed["task_relevance"] == "none":
+                parsed["task_fulfilment"] = 0
+            elif parsed["task_relevance"] == "complete" and parsed["task_fulfilment"] == 0:
+                raise ValueError("Contradictory task relevance")
             if parsed["issues"] and all(parsed[k] == 5 for k in ("task_fulfilment", "target_control", "grammar_accuracy", "naturalness")):
                 raise ValueError("Perfect scores conflict with reported errors")
             explanations = [parsed["overall_feedback"], parsed["next_step"]]

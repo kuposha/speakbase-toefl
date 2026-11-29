@@ -98,7 +98,10 @@ def main():
     parser.add_argument('--suite',choices=('all','grammar','speaking','writing'),default='all')
     parser.add_argument('--output',type=Path,required=True,help='New private JSONL path; existing files are not overwritten')
     parser.add_argument('--remaining-from',type=Path,help='Previous synthetic JSONL; run every case not previously passed')
+    parser.add_argument('--grammar-lesson', choices=sorted({lesson for lesson,_ in grammar.CASES}), help='Run one independent grammar lesson shard; full criteria unchanged')
     args=parser.parse_args()
+    if args.grammar_lesson and args.suite != 'grammar':
+        parser.error('--grammar-lesson requires --suite grammar')
     token=os.environ.get('SPEAKBASE_AI_TOKEN','')
     if not token: parser.error('Set SPEAKBASE_AI_TOKEN privately before running. No requests sent.')
     only_ids=None
@@ -108,6 +111,9 @@ def main():
             parser.error('Previous artifact must be the same synthetic suite')
         passed={row.get('id') for row in previous if row.get('event')=='case' and row.get('status')=='pass'}
         only_ids={job[2]['id'] for job in jobs(args.suite)}-passed
+    if args.grammar_lesson:
+        shard={job[2]['id'] for job in jobs('grammar') if job[2]['payload']['lesson_id']==args.grammar_lesson}
+        only_ids=shard if only_ids is None else only_ids & shard
     with args.output.open('x',encoding='utf-8') as output:
         code,counts=run(args.suite,output,token,only_ids=only_ids)
         output.write(json.dumps({'event':'summary',**counts,'humanReviewRequired':True})+'\n')

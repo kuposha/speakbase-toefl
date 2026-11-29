@@ -16,6 +16,17 @@ const stagedEditorialCheck=SpeakBaseReviewedContent.install({
 const stagedAccess=SpeakBaseAccountAccess.create(cloud,APP_URL);
 let stagedComponent=null,stagedRole=null,stagedAdminGeneration=0;
 const originalForm=form,originalPersist=persist,originalSwitcher=switcher;
+// The legacy helper aligned h1 to the viewport's absolute top, where the
+// fixed header covered it. Preserve focus for keyboard users, but use the
+// page's actual top (which already reserves space for the header).
+focusPageContent=function(){
+ const main=document.querySelector('main');
+ if(!main||main.inert||document.querySelector('#modal')?.open)return;
+ const target=document.querySelector('#app h1')||document.querySelector('#app');
+ if(!target)return;
+ target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:'instant'});
+};
 function stageClear(){++stagedAdminGeneration;stagedComponent?.dispose();stagedComponent=null;gate.replaceChildren();gate.classList.remove('sb-first-run');delete gate.dataset.frScreen}
 function stageLock(){if(document.querySelector('#modal')?.open)closeModal();endMediaView();lock()}
 function stageReveal(){stageClear();gate.remove();document.querySelector('main').inert=false;document.querySelector('aside').inert=false;render()}
