@@ -1,0 +1,54 @@
+name: Reproduce outstanding release regressions (synthetic only)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/release-regressions.yml'
+      - 'scripts/release-regression-network-guard.cjs'
+      - 'test-browser.cjs'
+      - 'test-design-v5.cjs'
+      - 'test-exam-browser.cjs'
+      - 'test-grammar-a101-lesson.cjs'
+      - 'test-grammar-a102-engine.cjs'
+      - 'test-mobile-header.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        test:
+          - test-browser.cjs
+          - test-design-v5.cjs
+          - test-exam-browser.cjs
+          - test-grammar-a101-lesson.cjs
+          - test-grammar-a102-engine.cjs
+          - test-mobile-header.cjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned Chromium dependency
+        if: matrix.test != 'test-design-v5.cjs'
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Run existing test without rewriting its assertions
+        env:
+          TEST: ${{ matrix.test }}
+        run: |
+          if [ "$TEST" = test-design-v5.cjs ]; then
+            node "$TEST"
+          else
+            export EDGE_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
+            node --require ./scripts/release-regression-network-guard.cjs "$TEST"
+          fi
