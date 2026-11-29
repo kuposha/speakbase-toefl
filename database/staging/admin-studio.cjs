@@ -10,18 +10,18 @@
    grammar:()=>ids.map(id=>({key:id,label:id+' · '+grammar(id).title})),
    exam:(form,section)=>exam(form-1,skills.indexOf(section)).map((item,i)=>({key:'form-'+form+'-'+section+'-'+(i+1),label:(i+1)+'. '+(item.type||section)+' — '+String(item.ask||item.source||'').slice(0,100)})),
    async read(kind,key){
-    let fields;
+    let fields,theoryBoundary;
     if(kind==='grammar'){
      if(!ids.includes(key))throw Error('Неизвестный урок');
      const c=grammar(key);fields={title:c.title};
      // Only actual Markdown is editable, never an HTML rendering of a pilot.
-     if(typeof c.markdown==='string')fields.theory=c.markdown;
+     const theory=root.SpeakBaseReviewedContent?.grammarTheory(c);if(theory){fields.theory=theory.text;theoryBoundary={start:theory.start,end:theory.end}}
     }else if(kind==='exam'){
      const m=/^form-([1-9]|1[0-9]|2[0-4])-(reading|listening|writing|speaking)-([1-9][0-9]*)$/.exec(key);
      const item=m&&exam(Number(m[1])-1,skills.indexOf(m[2]))[Number(m[3])-1];if(!item)throw Error('Неизвестное задание');
      fields=Object.fromEntries([['prompt',item.ask],['source',item.source],['answer',item.answer],['explanation',item.why]].filter(([,v])=>typeof v==='string'&&v.length));
     }else throw Error('Неизвестный банк');
-    return {key,fields,base_revision:await fingerprint({kind,key,fields})};
+    return {key,fields,theoryBoundary,base_revision:await fingerprint({kind,key,fields,...(kind==='grammar'&&theoryBoundary?{practice:grammar(key).items,markdown:grammar(key).markdown}:{})})};
    }
   };
  }
@@ -135,7 +135,7 @@
     if(selections.length)s.p.append(button('Собрать проверенный кандидат',()=>run(s,async()=>{
      const selected=selections.filter(x=>x.check.checked).map(x=>({draft:x.d,reviewed:true,reviewNote:x.note.value}));
      const bundle=await root.SpeakBaseReviewedContent.compile(catalog,selected);if(!s.valid())return;
-     const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='speakbase-reviewed-explanations.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);s.status.textContent='Кандидат '+bundle.releaseId.slice(0,12)+' подготовлен. Разрешение на публикацию не выдано.';
+     const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=bundle.version===2?'speakbase-reviewed-content.json':'speakbase-reviewed-explanations.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);s.status.textContent='Кандидат '+bundle.releaseId.slice(0,12)+' подготовлен. Разрешение на публикацию не выдано.';
     })));
     if(!drafts.length)s.p.append(node('p','Нет редакторских черновиков.'));
     if(drafts.length)s.p.append(button('Скачать черновики JSON',()=>run(s,async()=>{const latest=await access.listEditorialDrafts();const sourceChecks=await Promise.all(latest.map(async d=>({id:d.id,status:await reviewDraft(d)})));if(!s.valid())return;const blob=new Blob([JSON.stringify({kind:'speakbase-editorial-proposals',version:1,drafts:latest,sourceChecks,publicationAuthorized:false},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='speakbase-editorial-proposals.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})));

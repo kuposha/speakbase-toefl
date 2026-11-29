@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),{compile,verify,stamp,apply,install}=require('./reviewed-content.cjs');
+const assert=require('node:assert/strict'),{compile,verify,stamp,apply,install,grammarTheory,installDaily}=require('./reviewed-content.cjs');
 const source={ask:'Question',answer:'key',audio:'same.wav',source:'Text',why:'Original'};
 const catalog={read:async(kind,key)=>({fields:{explanation:'Original'},base_revision:'a'.repeat(64)})};
 const d={id:'draft-1',kind:'exam',field:'explanation',target_key:'form-1-reading-1',base_revision:'a'.repeat(64),original_text:'Original',proposed_text:'Reviewed explanation',reason:'Clarify rationale'};
@@ -26,5 +26,17 @@ const selection=(draft=d)=>({draft,reviewed:true,reviewNote:'Verified against so
  let active=null,start,begin,read,notices=[];
  const engine={start(){active={form:0,sections:[0],answers:{}};begin()},begin(){assert.equal(active.editorialSnapshot.releaseId,bundle.releaseId)},read:()=>[source],setStart:f=>start=f,setBegin:f=>begin=f,setRead:f=>read=f,active:()=>active,route:()=>({}),notice:v=>notices.push(v)};
  await install({catalog,bundle,engine});start();assert.equal(read(active,0)[0].why,d.proposed_text);assert.equal(read(historical,0)[0].why,'Original');
+ const config={markdown:'Intro\n## 4. Полный конспект\nOriginal grammar\n## 7. Практика\nUnchanged exercises',items:[{answer:'key'}]};
+ const theory=grammarTheory(config),grammarCatalog={read:async()=>({fields:{theory:theory.text},theoryBoundary:theory,base_revision:'c'.repeat(64)})};
+ const gd={...d,id:'grammar-draft',kind:'grammar',field:'theory',target_key:'A1-03',base_revision:'c'.repeat(64),original_text:theory.text,proposed_text:'## 4. Полный конспект\nReviewed grammar\n'};
+ const gb=await compile(grammarCatalog,[selection(gd)]);assert.equal(gb.version,2);assert.deepEqual(await verify(grammarCatalog,gb),gb);
+ await assert.rejects(compile(grammarCatalog,[selection({...gd,proposed_text:gd.proposed_text+'## 7. Практика'})]),/раздел упражнений/);
+ await assert.rejects(compile(grammarCatalog,[selection({...gd,proposed_text:'No heading'})]),/начало конспекта/);
+ const mix=await compile({read:(kind,key)=>kind==='grammar'?grammarCatalog.read():catalog.read(kind,key)},[selection(gd),selection(d)]);assert.equal(mix.version,2);const mixedAttempt={form:0,sections:[0],answers:{}};stamp(mixedAttempt,mix);assert.equal(mixedAttempt.editorialSnapshot.patches.length,1);
+ let currentTheory=()=> 'Original HTML',capture;
+ const dailyEngine={capture:s=>s.theorySnapshot??=(currentTheory(s.grammarId,true)),setCapture:f=>capture=f,config:()=>config,getTheory:()=>currentTheory,setTheory:f=>currentTheory=f,render:(id,markdown)=>markdown};
+ installDaily({bundle:gb,engine:dailyEngine});
+ const oldDaily={grammarId:'A1-03',theorySnapshot:'Old captured theory',answers:[]};assert.equal(capture(oldDaily),'Old captured theory');assert.equal(oldDaily.editorialTheory,undefined);
+ const newDaily={grammarId:'A1-03',answers:[]};assert.equal(capture(newDaily),gd.proposed_text);assert.equal(newDaily.editorialTheory.releaseId,gb.releaseId);assert.equal(currentTheory(),'Original HTML');assert.equal(config.items[0].answer,'key');
  console.log('PASS reviewed content: explicit review, stable hash, stale/duplicate/tampered rejection, no key/audio change, old attempts preserved, new snapshot, adaptive route mapping');
 })().catch(e=>{console.error(e);process.exitCode=1});
