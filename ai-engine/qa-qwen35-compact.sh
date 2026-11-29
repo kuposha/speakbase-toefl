@@ -18,7 +18,7 @@ curl -fsS http://127.0.0.1:11434/api/tags > "$out/model-provenance.json"
 python - "$out/model-provenance.json" <<'PY'
 import json,sys
 data=json.load(open(sys.argv[1]))
-assert any(m['name']=='qwen3.5:4b-q4_K_M' and m['digest'].startswith('d8b0f5e9760c') and m['size'] <= 4_000_000_000 for m in data['models']), 'Unexpected model revision or size; review first'
+assert any(m['name']=='qwen3.5:4b-q4_K_M' and m['digest']=='d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04' and m['size'] <= 4_000_000_000 for m in data['models']), 'Unexpected model revision or size; review first'
 PY
 python -c 'import logging,uvicorn; logging.getLogger("speakbase.inference").setLevel(logging.INFO); logging.basicConfig(level=logging.INFO,format="%(message)s"); uvicorn.run("app:app",host="127.0.0.1",port=8765)' > "$RUNNER_TEMP/ai-server.log" 2>&1 &
 pid=$!
