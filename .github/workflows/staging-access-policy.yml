@@ -75,6 +75,8 @@ jobs:
         run: node database/staging/cloud-entry-test.cjs
       - name: Verify isolated cloud candidate entry build
         run: node database/staging/cloud-candidate-build-test.cjs
+      - name: Exercise generated cloud candidate with synthetic SDK and real sync client
+        run: node database/staging/cloud-candidate-browser-test.cjs
       - name: Verify independent UUID account binding
         run: node database/staging/account-identity-test.cjs
       - name: Exercise integrated first-run, learning and admin host (synthetic only)

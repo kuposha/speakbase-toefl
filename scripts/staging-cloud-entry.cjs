@@ -24,7 +24,7 @@ function generate({url,key},base=root){
  cloud=replaceOnce(cloud,"for(const field of ['draft','exam','course','examStudio','reviewSchedule'])","for(const field of ['draft','exam','course','examStudio','reviewSchedule','personalPlan'])");
  const hook=fs.readFileSync(path.join(base,'database/staging/cloud-host.cjs'),'utf8');
  cloud=replaceOnce(cloud,'// Keep the app locked while restoring the existing session;',hook+'\n// Keep the app locked while restoring the existing session;');
- cloud=replaceOnce(cloud,"cloud.auth.onAuthStateChange((event,session)=>{","cloud.auth.onAuthStateChange((event,session)=>{\n const stagedChanged=stageEntry.authEvent(event,session);\n if(stagedChanged&&!cloudUser&&event==='SIGNED_IN'){++authGeneration;location.reload();return}");
+ cloud=replaceOnce(cloud,"cloud.auth.onAuthStateChange((event,session)=>{","cloud.auth.onAuthStateChange((event,session)=>{\n const stagedChanged=!(event==='PASSWORD_RECOVERY'&&cloudUser?.id===session?.user?.id)&&stageEntry.authEvent(event,session);\n if(stagedChanged&&!cloudUser&&event==='SIGNED_IN'){++authGeneration;location.reload();return}");
  // Keep all engine modules available before the asynchronous cloud boot.
  const cloudTag=html.match(/<script src="cloud\.js\?[^"]+"><\/script>/)?.[0];
  if(!cloudTag)throw Error('Missing cloud entry');

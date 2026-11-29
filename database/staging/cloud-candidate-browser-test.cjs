@@ -1,0 +1,75 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require('playwright-core'),{start}=require('../../scripts/staging-cloud-preview.cjs');
+const A='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',B='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const users={[A]:{id:A,email:'admin@example.test',email_confirmed_at:'2026-11-29T00:00:00Z'},[B]:{id:B,email:'student@example.test',email_confirmed_at:'2026-11-29T00:00:00Z'}};
+const tables={speakbase_admin_memberships:[{user_id:A}],speakbase_access_requests:[{user_id:A,display_name:'Admin fixture'},{user_id:B,display_name:'Student fixture'}],speakbase_lifetime_grants:[{user_id:A,access_kind:'lifetime'}],speakbase_initial_setup:[{user_id:A,settings:{version:1,goal:'general',level:'A1',targetLevel:'C1',minutes:90,days:6,timezone:'UTC',startDate:'2026-11-29',examDate:null}},{user_id:B,settings:{version:1,goal:'general',level:'B1',targetLevel:'C1',minutes:90,days:6,timezone:'UTC',startDate:'2026-11-29',examDate:null}}],learning_progress:[],speakbase_editorial_drafts:[]};
+const calls=[];
+function rpc({method,id,table,op,filters,payload,single}){
+ if(method==='signin')return {data:{user:users[id]},error:null};
+ if(method==='user')return {data:{user:users[id]||null},error:null};
+ assert.equal(method,'query');assert.ok(users[id]);const rows=tables[table];assert.ok(rows,table);
+ calls.push({id,table,op});
+ const admin=tables.speakbase_admin_memberships.some(x=>x.user_id===id),entitled=tables.speakbase_lifetime_grants.some(x=>x.user_id===id);
+ if(table==='learning_progress')assert.ok(entitled,'Progress read/write before entitlement');
+ const own=row=>row.user_id===id;
+ const allowed=row=>table==='speakbase_admin_memberships'||table==='speakbase_initial_setup'||table==='learning_progress'?own(row):table==='speakbase_editorial_drafts'?admin:admin||own(row);
+ const match=row=>allowed(row)&&filters.every(([k,v])=>row[k]===v);
+ let data;
+ if(op==='insert'){
+  assert.ok(payload&&typeof payload==='object');
+  if(table==='speakbase_lifetime_grants'){assert.ok(admin);data={...payload,access_kind:'lifetime'};}
+  else if(table==='learning_progress'){assert.equal(payload.user_id,id);data={...payload};}
+  else throw Error('Unexpected insert '+table);
+  if(rows.some(r=>r.user_id===data.user_id))return {data:null,error:{code:'23505',message:'Duplicate fixture row'}};
+  rows.push(data);data=[data];
+ }else if(op==='update'){
+  assert.equal(table,'learning_progress');data=rows.filter(match);for(const row of data)Object.assign(row,payload);
+ }else data=rows.filter(match);
+ return {data:single?data[0]||null:data,error:null};
+}
+// Fake the SDK boundary, not the cloud client or UI. All requests are
+// intercepted by Playwright and no external network is permitted.
+const sdk=`window.supabase={createClient(){
+ let callback=()=>{};const current=()=>sessionStorage.getItem('fixture.uuid');
+ const call=(method,extra={})=>fixtureRpc({method,id:current(),...extra});
+ const auth={getUser:()=>call('user'),getSession:async()=>({data:{session:current()?{user:(await call('user')).data.user}:null}}),onAuthStateChange:fn=>{callback=fn;return {data:{subscription:{unsubscribe(){}}}}},signInWithPassword:async ({email})=>{const id=email.startsWith('admin')?'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa':'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';sessionStorage.setItem('fixture.uuid',id);const r=await call('signin');callback('SIGNED_IN',{user:r.data.user});return r},signOut:async()=>{sessionStorage.removeItem('fixture.uuid');callback('SIGNED_OUT',null);return {error:null}}};
+ function from(table){let op='select',filters=[],payload;
+ const execute=single=>call('query',{table,op,filters,payload,single});
+ const q={select(){return q},eq(k,v){filters.push([k,v]);return q},order(){return q},limit(){return q},insert(v){op='insert';payload=v;return q},update(v){op='update';payload=v;return q},maybeSingle(){return execute(true)},single(){return execute(true)},then(resolve,reject){return execute(false).then(resolve,reject)}};return q}
+ return {auth,from,storage:{from(){throw Error('Unexpected Storage operation in fixture')}}};
+}};`;
+(async()=>{
+ const server=start({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',port:0});await new Promise(ok=>server.once('listening',ok));
+ const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(),errors=[];
+ async function login(email,width){
+  const page=await browser.newPage({viewport:{width,height:900}});page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('fixtureRpc',rpc);
+  await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/'))return route.abort();if(new URL(url).pathname==='/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
+  await page.goto(origin);await page.locator('input[name=email]').fill(email);await page.locator('input[name=password]').fill('fixture-only-password');await page.getByRole('button',{name:'Войти',exact:true}).click();
+  return page;
+ }
+ async function enter(page){
+  await page.getByRole('button',{name:'Перейти к обучению'}).click();
+  await page.locator('main:not([inert])').waitFor({state:'attached'});
+ }
+ try{
+  const a=await login(users[A].email,1440),b=await login(users[B].email,390);
+  await b.getByRole('heading',{name:'Заявка на рассмотрении'}).waitFor();
+  assert.ok(!calls.some(c=>c.id===B&&c.table==='learning_progress'));
+  await enter(a);
+  await a.locator('#profileSelect').click();await a.getByRole('button',{name:'Админ-панель',exact:true}).click();
+  await a.getByRole('button',{name:/Пользователи/}).click();a.once('dialog',d=>d.accept());await a.getByRole('button',{name:'Выдать бессрочный доступ'}).click();await a.getByText('Бессрочный доступ',{exact:true}).last().waitFor();
+  await a.getByRole('button',{name:'В админ-панель'}).click();await a.getByRole('button',{name:'В учебный кабинет'}).click();await a.locator('main:not([inert])').waitFor({state:'attached'});
+  await b.getByRole('button',{name:'Проверить доступ'}).click();await enter(b);
+  for(const [p,id,level] of [[a,A,'A1'],[b,B,'B1']])assert.deepEqual(await p.evaluate(()=>({id:activeProfile,topic:db.personalPlan.entries[0].grammarId,h:db.h.length})),{id,topic:level+'-01',h:0});
+  await a.evaluate(async()=>{db.topics.push('Synthetic owner-only topic');persist();await syncNow()});
+  assert.ok(tables.learning_progress.find(r=>r.user_id===A).state.topics.includes('Synthetic owner-only topic'));
+  assert.ok(!tables.learning_progress.find(r=>r.user_id===B)?.state.topics.includes('Synthetic owner-only topic'));
+  const second=await login(users[A].email,390);await enter(second);
+  assert.ok(await second.evaluate(()=>db.topics.includes('Synthetic owner-only topic')));
+  await b.locator('#profileSelect').click();assert.equal(await b.getByRole('button',{name:'Админ-панель',exact:true}).count(),0);
+  assert.equal(await b.getByRole('button',{name:'Скачать именную копию прогресса (JSON)'}).count(),1);
+  await b.getByRole('button',{name:'Выйти / сменить аккаунт'}).click();await b.locator('input[name=email]').waitFor();
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close();await new Promise(ok=>server.close(ok))}
+ console.log('PASS generated cloud candidate with synthetic SDK: entitlement gate, admin grant, UUID onboarding, actual sync code, second device, role menu, logout');
+})().catch(e=>{console.error(e);process.exitCode=1});
