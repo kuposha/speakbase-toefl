@@ -1,10 +1,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const c=vm.createContext({});
-for(const name of ['exam-reading-academic.js','exam-reading-data.js'])vm.runInContext(fs.readFileSync(name,'utf8'),c);
+for(const name of ['exam-reading-academic.js','exam-reading-data.js','exam-listening-data.js','exam-listening-extra.js','exam-listening-init.js','exam-writing-data.js','exam-speaking-data.js','exam-history-data.js'])vm.runInContext(fs.readFileSync(name,'utf8'),c);
 const runner=fs.readFileSync(process.env.SPEAKBASE_EXAM_RUNNER||'exam-studio.js','utf8');
-const start=runner.indexOf('const examBankVersion='),end=runner.indexOf('function examCounts',start);
-assert.ok(start>=0&&end>start);
-vm.runInContext('function examItems(form,section){return readingPracticeForms[form]}\n'+runner.slice(start,end),c);
+const end=runner.indexOf('function examCounts');
+assert.ok(end>0);
+vm.runInContext(runner.slice(0,end),c);
 const stats=vm.runInContext(`JSON.stringify((()=>{
  const revisions=[readingRevision20261126Packet2,readingRevision20261126Packet3,readingRevision20261126Packet4,readingRevision20261126Packet5,readingRevision20261126Packet6,readingRevision20261126Packet7,readingRevision20261126Packet8];
  const versions=revisions.map(r=>r.previousBankVersion).concat(revisions.at(-1).proposedBankVersion);
