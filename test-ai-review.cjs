@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const values=new Map();
 const localStorage={getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,String(value))};
 const fields={aiEndpoint:{value:'http://127.0.0.1:8765'},aiToken:{value:'test-token'},aiConnectionStatus:{textContent:''}};
-const writingResult={practice_estimate:4,criteria:{task_fulfilment:4,elaboration:4,organization_register:4,grammar:3,vocabulary:4},strengths:['Clear purpose'],issues:[],next_steps:['Add one specific detail'],disclaimer:'Practice estimate only.'};
+const writingResult={task_type:"write_email",practice_estimate:4,criteria:{task_fulfilment:4,elaboration:4,organization_register:4,grammar:3,vocabulary:4},strengths:['Clear purpose'],issues:[],next_steps:['Add one specific detail'],disclaimer:'Practice estimate only.'};
 const sandbox={
   localStorage,
   document:{getElementById:id=>fields[id]||null},
@@ -22,10 +22,10 @@ const sandbox={
   examSections:[{skill:3},{skill:1},{skill:2},{skill:0}],
   examItems:()=>[{type:'Write an Email',source:'Write an email to the coordinator.',ask:'Explain the delay and request a new date.'}],
   fetch:async()=>({ok:true,json:async()=>writingResult}),
-  console,Blob,FormData,Date,Number,String,Math,Object,Array,Set,Map,JSON
+  console,Blob,FormData,AbortController,setTimeout,clearTimeout,Date,Number,String,Math,Object,Array,Set,Map,JSON
 };
 sandbox.window=sandbox;
-vm.createContext(sandbox);
+sandbox.examAttemptItems=(attempt,section)=>sandbox.examItems(attempt.form,section); vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync('ai-review.js','utf8'),sandbox);
 
 assert.equal(typeof sandbox.configureAI,'function');
@@ -71,7 +71,7 @@ assert.equal(localStorage.getItem('speakbase.ai.token'),'test-token');
   sandbox.fetch=async(url,options)=>{
     if(url.endsWith('/api/speaking')){
       sentFilename=options.body.get('file').name;
-      return {ok:true,json:async()=>({practice_estimate:4,task_type:'interview',reliable:true,pronunciation:{scores:{accuracy:80,fluency:72,prosodic:75},unclear_words:['schedule'],audio_quality:{duration:12,snr_db:31,issues:[]}},transcript:'Practice helped me improve.',pronunciation_assessed:true,disclaimer:'Practice only.'})};
+      return {ok:true,json:async()=>({practice_estimate:4,task_type:'interview',criteria:{task_response:4,elaboration:4,coherence:4,grammar_vocabulary:4},strengths:[],issues:[],next_steps:[],reliable:true,pronunciation:{scores:{accuracy:80,fluency:72,prosodic:75},unclear_words:['schedule'],audio_quality:{duration:12,snr_db:31,issues:[]}},transcript:'Practice helped me improve.',pronunciation_assessed:true,disclaimer:'Practice only.'})};
     }
     return {ok:true,json:async()=>({})};
   };
@@ -84,5 +84,29 @@ assert.equal(localStorage.getItem('speakbase.ai.token'),'test-token');
   assert.ok(speakingOutput.innerHTML.includes('schedule'));
   assert.equal(sandbox.db.h[1].aiReview.practice_estimate,4);
   assert.equal(sandbox.lastScheduledItem.skill,0);
+  // Wrong task, fabricated quotations, incomplete criteria and ungrounded scores cannot overwrite a valid review.
+  const saved=sandbox.db.h[0].aiReview, before=sandbox.persisted;
+  for(const wrong of [
+    {...writingResult,task_type:'academic_discussion'},
+    {...writingResult,issues:[{quote:'not in the response',issue:'error',suggestion:'fix'}]},
+    {...writingResult,criteria:{grammar:5}},
+    {...writingResult,criteria:{...writingResult.criteria,task_fulfilment:0}},
+    {...writingResult,pronunciation_assessed:true},
+    {...writingResult,rubric_version:'writing-practice-2',criteria:{...writingResult.criteria,task_fulfilment:2},practice_estimate:4}
+  ]){
+    sandbox.fetch=async()=>({ok:true,json:async()=>wrong});await sandbox.runAutomaticReview(button);
+    assert.equal(sandbox.db.h[0].aiReview,saved);assert.equal(sandbox.persisted,before);assert.match(output.innerHTML,/неполный/);assert.match(output.innerHTML,/4\/5/);
+  }
+  sandbox.fetch=async()=>({ok:true,json:async()=>({...writingResult,rubric_version:'writing-practice-2',criteria:{...writingResult.criteria,task_fulfilment:2},practice_estimate:2})});
+  await sandbox.runAutomaticReview(button);assert.equal(sandbox.db.h[0].aiReview.practice_estimate,2);
+  const spoken=sandbox.db.h[1].aiReview;
+  sandbox.fetch=async()=>({ok:true,json:async()=>({task_type:'interview',reliable:false,practice_estimate:null,pronunciation:{reasons:['Noise'],scores:{}}})});
+  await sandbox.runAutomaticReview(speakingButton);assert.equal(sandbox.db.h[1].aiReview,spoken);assert.match(speakingOutput.innerHTML,/Предыдущий разбор сохранён/);
+  // Text-only repetition reports word matches, not acoustic scores.
+  sandbox.db.h.push({q:{skill:0,repeat:true,source:'Take the blue bus.',ask:'Repeat the sentence.'},a:'Take the bus.'});
+  const repeatOutput={innerHTML:''};const repeatForm={dataset:{source:'practice',record:'2',key:''},querySelector:s=>s==='.ai-review-output'?repeatOutput:null};const repeatButton={disabled:false,closest:()=>repeatForm};
+  sandbox.fetch=async(url)=>{assert.match(url,/speaking-text$/);return {ok:true,json:async()=>({task_type:'listen_repeat',practice_estimate:4,pronunciation_assessed:false,exactness_percent:75,word_error_rate:.25,word_alignment:[{kind:'missing',expected:'blue',heard:''}]})}};
+  await sandbox.runAutomaticReview(repeatButton);assert.equal(sandbox.db.h[2].aiReview.exactness_percent,75);assert.match(repeatOutput.innerHTML,/Пропущено: blue/);assert.match(repeatOutput.innerHTML,/75%/);assert.doesNotMatch(repeatOutput.innerHTML,/\/100/);
+  console.log('PASS 7 additional review-integrity / transcript scenarios');
   console.log('AI review interface QA passed: token-protected health check, Writing, exam-history mapping, Speaking audio upload, prosody display and saved review scheduling.');
 })().catch(error=>{console.error(error);process.exitCode=1});

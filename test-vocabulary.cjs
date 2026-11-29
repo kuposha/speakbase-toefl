@@ -30,11 +30,11 @@ assert.equal(new Set(merged.map(x=>x.category)).size,23,'full dictionary categor
 const academicStarter=['retention','retrieval','distributed','availability','effectiveness','increasingly','access','approach','evidence','previous','suggest','engage'];for(const word of academicStarter){assert.ok(starter.some(x=>x[2]===word),'TOEFL Academic Vocabulary Starter includes '+word);assert.ok(app.includes('\"'+word+'\":\"'),'contextual example exists for '+word);}
 
 assert.ok(app.includes('const fullVocabularySeed=(()=>{')&&app.includes('thematicVocabulary.forEach'),'thematic vocabulary is connected to the dictionary');
-assert.ok(app.includes('function ensureVocabulary()')&&app.includes('function render(){ensureVocabulary();'),'both profiles receive the shared bank on first render');
+assert.ok(app.includes('function ensureVocabulary()')&&app.includes('function render(){refreshStudyDate();ensureVocabulary();'),'both profiles receive the shared bank on first render');
 assert.ok(app.includes("activeProfile==='marina'?'speakbase.v1':'speakbase.v1.vladlen'"),'Marina and Vladlen retain separate progress stores');
 assert.ok(app.includes('VOCAB_PAGE_SIZE=30')&&app.includes('function showMoreVocabulary()'),'large dictionary is paginated for mobile performance');
 assert.ok(app.includes("vocabularyFilter==='due'&&vocabularyDue(w)"),'due filter uses the shared scheduling predicate');
-const reviewCtx={today:'2026-11-25',db:{vocabulary:[{id:1,status:'new',interval:0,nextReview:null}]},persist(){},refreshVocabulary(){},shift(date,days){const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}};
+const reviewCtx={dayKey(){return reviewCtx.today},today:'2026-11-25',db:{vocabulary:[{id:1,status:'new',interval:0,nextReview:null}]},persist(){},refreshVocabulary(){},shift(date,days){const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}};
 vm.createContext(reviewCtx);
 for(const [start,end] of [['function vocabularyDue','function vocabularyView'],['function setVocabularyStatus','function addVocabularyWord']]){
  const a=app.indexOf(start),b=app.indexOf(end,a+1);assert.ok(a>=0&&b>a);vm.runInContext(app.slice(a,b),reviewCtx);

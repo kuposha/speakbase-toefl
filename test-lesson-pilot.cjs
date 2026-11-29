@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('daily-grammar.js','utf8'),course=fs.readFileSync('course.js','utf8');
+const config=JSON.parse(fs.readFileSync('materials/grammar-reviewed/A2-01.json','utf8'));
+const ctx=vm.createContext({dailyGrammarConfig:()=>config,window:{GrammarLessonEngine:{theory:()=>'<p>Original theory</p>'}},esc:String});
+vm.runInContext(src.slice(src.indexOf('function dailyTheory('),src.indexOf('function revisitDailyTheory(')),ctx);
+assert.equal(config.items.length,25);for(const item of config.items)assert.ok(ctx.pastSimpleInstruction(item.id).length>10,item.id);
+assert.equal(ctx.pastSimpleInstruction('unknown'),'');assert.match(ctx.pastSimpleInstruction('W1'),/квадратными скобками/);
+const theory=ctx.dailyTheory('A2-01');assert.equal((theory.match(/<tbody>/g)||[]).length,1);assert.equal((theory.match(/<tr>/g)||[]).length,11);assert.match(theory,/<td>go<\/td><td>went<\/td><td>gone<\/td>/);assert.equal(ctx.dailyTheory('A2-02'),'<p>Original theory</p>');
+assert.match(src,/instructionRu:lesson.id==='A2-01'\?pastSimpleInstruction/);assert.match(course,/let translation=i.instructionRu/);assert.doesNotMatch(course,/в проверяемых конструкциях ошибок не найдено/);assert.match(course,/Полная правильность ответа не подтверждена/);assert.match(course,/Открытые ответы не входят в долю верных/);
+console.log('PASS Past Simple pilot: 25 instructions, 10 verb rows, scoped theory and explicit unscored response. VM and static checks.');
