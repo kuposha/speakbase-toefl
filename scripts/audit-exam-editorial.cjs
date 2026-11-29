@@ -51,12 +51,13 @@ function selfTest(){
  assert.equal(analyze([[[mk(1),mk(1,1)]]]).summary.normalized_duplicate_item,1);
  assert.ok(!analyze([[Array.from({length:8},(_,i)=>mk(i,i%4))]]).queue.length);
 }
-function reviewPilot(forms){
- const pilot=JSON.parse(fs.readFileSync(path.join(root,'qa/listening-distractor-pilot.json'),'utf8'));
+function reviewPilot(forms,filename){
+ const pilot=JSON.parse(fs.readFileSync(path.join(root,'qa/'+filename),'utf8'));
  assert.equal(pilot.baseBankVersion,'20261128-speaking29');assert.equal(pilot.items.length,30);
  assert.deepEqual(pilot.items.map(r=>r.pos),Array.from({length:30},(_,i)=>i+17));
- const before=forms[0][1].slice(17),after=pilot.items.map((row,i)=>{
-  const old=before[i];assert.equal(row.form,0);assert.equal(row.source,old.source);assert.equal(row.ask,old.ask);assert.equal(row.answer,old.answer);
+ assert.ok(Number.isInteger(pilot.form)&&pilot.form>=1&&pilot.form<=24);
+ const before=forms[pilot.form-1][1].slice(17),after=pilot.items.map((row,i)=>{
+  const old=before[i];assert.equal(row.form,pilot.form-1);assert.equal(row.source,old.source);assert.equal(row.ask,old.ask);assert.equal(row.answer,old.answer);
   assert.deepEqual([...row.originalDistractors].sort(),old.options.filter(x=>x!==old.answer).sort());
   assert.equal(row.distractors.length,3);assert.ok(row.rationale.trim());
   let n=0;const options=old.options.map(x=>x===old.answer?x:row.distractors[n++]);
@@ -69,7 +70,7 @@ function reviewPilot(forms){
  assert.ok(total(next,'uniqueShortest')<total(prev,'uniqueShortest'),'Pilot did not reduce shortest-answer cue');
  assert.ok(total(next,'uniqueShortest')<=9&&total(next,'uniqueLongest')<=9,'Pilot must not exchange a shortest cue for a longest cue');
  for(const k of Object.keys(prev)){assert.deepEqual(next[k].positions,prev[k].positions);assert.equal(next[k].total,prev[k].total);}
- return {status:pilot.status,items:30,before:prev,after:next,shortestBefore:total(prev,'uniqueShortest'),shortestAfter:total(next,'uniqueShortest'),longestBefore:total(prev,'uniqueLongest'),longestAfter:total(next,'uniqueLongest')};
+ return {form:pilot.form,status:pilot.status,items:30,before:prev,after:next,shortestBefore:total(prev,'uniqueShortest'),shortestAfter:total(next,'uniqueShortest'),longestBefore:total(prev,'uniqueLongest'),longestAfter:total(next,'uniqueLongest')};
 }
 function main(){
  selfTest();
@@ -79,11 +80,15 @@ function main(){
  const forms=JSON.parse(vm.runInContext('JSON.stringify(Array.from({length:24},(_,f)=>Array.from({length:4},(_,s)=>examItems(f,s))))',c));
  assert.equal(forms.length,24);assert.equal(forms.flat(2).length,2880);
  const report={bankVersion:vm.runInContext('examBankVersion',c),forms:24,items:2880,scope:'Active fixed bank; adaptive tails reuse these items. Heuristic signals only, not verified errors or calibration.',...analyze(forms)};
- report.pilot=reviewPilot(forms);
+ const filenames=['listening-distractor-pilot.json',...fs.readdirSync(path.join(root,'qa')).filter(name=>/^listening-distractor-form-\d{2}\.json$/.test(name)).sort()];
+ report.pilots=filenames.map(filename=>reviewPilot(forms,filename));
+ assert.equal(new Set(report.pilots.map(p=>p.form)).size,report.pilots.length);
+ report.pilot=report.pilots[0];
+ report.pilotTotals={forms:report.pilots.length,items:report.pilots.length*30,shortestBefore:report.pilots.reduce((n,p)=>n+p.shortestBefore,0),shortestAfter:report.pilots.reduce((n,p)=>n+p.shortestAfter,0),longestBefore:report.pilots.reduce((n,p)=>n+p.longestBefore,0),longestAfter:report.pilots.reduce((n,p)=>n+p.longestAfter,0)};
  report.choiceItems=Object.values(report.byType).reduce((n,b)=>n+b.total,0);
  const dest=process.env.QA_EXAM_REPORT||path.join(root,'qa-exam-editorial.json');
  fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');
- console.log(JSON.stringify({bankVersion:report.bankVersion,choiceItems:report.choiceItems,byType:report.byType,summary:report.summary,pilot:report.pilot,firstFlags:report.queue.filter(x=>x.kind!=='correct_option_uniquely_shortest').slice(0,12)},null,2));
+ console.log(JSON.stringify({bankVersion:report.bankVersion,choiceItems:report.choiceItems,byType:report.byType,summary:report.summary,pilotTotals:report.pilotTotals,pilots:report.pilots,firstFlags:report.queue.filter(x=>x.kind!=='correct_option_uniquely_shortest').slice(0,12)},null,2));
 }
 if(require.main===module)main();
 module.exports={analyze,normalize,overlap,selfTest};

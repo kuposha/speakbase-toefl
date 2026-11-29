@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 3,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 2,
+      "pos": 17,
+      "source": "Student: I'd like to join the photography course, but I've never used a manual camera.\nInstructor: That's all right. The first two sessions cover the basic controls. You can borrow a camera from us, but you must reserve it before class.\nStudent: Perfect. I'll make a reservation today.",
+      "ask": "What is the student's concern?",
+      "answer": "Lack of experience with a manual camera.",
+      "originalDistractors": [
+        "Uncertainty about reserving a camera for every session.",
+        "Concern that the first two sessions use digital editing tools.",
+        "Difficulty choosing between the course's two levels."
+      ],
+      "distractors": [
+        "Difficulty reserving a camera.",
+        "Uncertainty about course levels.",
+        "Concern that the first sessions involve editing rather than photography."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student says they have never used a manual camera. The instructor reassures them that the opening sessions teach basic controls."
+    },
+    {
+      "form": 2,
+      "pos": 18,
+      "source": "Student: I'd like to join the photography course, but I've never used a manual camera.\nInstructor: That's all right. The first two sessions cover the basic controls. You can borrow a camera from us, but you must reserve it before class.\nStudent: Perfect. I'll make a reservation today.",
+      "ask": "What must the student do before class?",
+      "answer": "Reserve a camera.",
+      "originalDistractors": [
+        "Attend the first two sessions before borrowing equipment.",
+        "Demonstrate the camera controls to the instructor.",
+        "Reserve a place in the advanced photography group."
+      ],
+      "distractors": [
+        "Buy a camera.",
+        "Complete the first session.",
+        "Demonstrate the camera controls to the instructor."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The instructor permits borrowing a camera but specifies that it must be reserved before class. The student agrees to arrange the reservation today."
+    },
+    {
+      "form": 2,
+      "pos": 19,
+      "source": "A: We have twenty people registered for the discussion, but only twelve chairs.\nB: The room across the corridor has spare chairs. I'll ask its supervisor before moving them.\nA: Good. Please leave enough space near the entrance for anyone who uses a wheelchair.",
+      "ask": "What problem do the speakers face?",
+      "answer": "There are too few chairs.",
+      "originalDistractors": [
+        "The registered participants cannot use the assigned room.",
+        "The discussion requires a supervisor who is unavailable.",
+        "The spare chairs have already been reserved for another event."
+      ],
+      "distractors": [
+        "The room is inaccessible.",
+        "The supervisor is absent.",
+        "The spare chairs are reserved for another event."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: There are twenty registered participants but only twelve chairs. The mismatch creates a seating shortage, which B proposes solving with spare chairs."
+    },
+    {
+      "form": 2,
+      "pos": 20,
+      "source": "A: We have twenty people registered for the discussion, but only twelve chairs.\nB: The room across the corridor has spare chairs. I'll ask its supervisor before moving them.\nA: Good. Please leave enough space near the entrance for anyone who uses a wheelchair.",
+      "ask": "What does A ask B to consider?",
+      "answer": "Keeping the entrance accessible.",
+      "originalDistractors": [
+        "Keeping the extra chairs close to the entrance.",
+        "Leaving the original twelve chairs in the other room.",
+        "Asking participants who need assistance to arrive earlier."
+      ],
+      "distractors": [
+        "Arranging chairs near the entrance.",
+        "Moving the original chairs.",
+        "Asking wheelchair users to arrive earlier."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A asks B to leave sufficient space near the entrance for wheelchair users, meaning the seating arrangement must preserve access."
+    },
+    {
+      "form": 2,
+      "pos": 21,
+      "source": "Student: I submitted my essay last night, but the system shows the wrong filename.\nTutor: The upload history records the file size and submission time. Send me the correct filename and a screenshot of the confirmation. I'll check whether it is the right document.\nStudent: I'll email those now.",
+      "ask": "Why is the student worried?",
+      "answer": "The submission displays an unexpected filename.",
+      "originalDistractors": [
+        "The confirmation displays an unexpected submission time.",
+        "The system reports a missing file instead of an upload.",
+        "The file size shown in the history is incorrect."
+      ],
+      "distractors": [
+        "The upload is missing.",
+        "The submission time is incorrect.",
+        "The file size shown in the history is incorrect."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student says the system displays the wrong filename. The tutor suggests checking the upload history to determine whether the document itself is correct."
+    },
+    {
+      "form": 2,
+      "pos": 22,
+      "source": "Student: I submitted my essay last night, but the system shows the wrong filename.\nTutor: The upload history records the file size and submission time. Send me the correct filename and a screenshot of the confirmation. I'll check whether it is the right document.\nStudent: I'll email those now.",
+      "ask": "What does the tutor request?",
+      "answer": "Information identifying the upload.",
+      "originalDistractors": [
+        "A complete new submission through the system.",
+        "A screenshot of the essay's first page only.",
+        "A list of the files submitted by other students."
+      ],
+      "distractors": [
+        "A new submission.",
+        "The essay's first page.",
+        "A list of the files submitted by other students."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor requests the correct filename and a screenshot of the confirmation, which together help identify and check the existing upload."
+    },
+    {
+      "form": 2,
+      "pos": 23,
+      "source": "Visitor: Is the museum café open during the renovation?\nEmployee: The main café is closed, but there's a temporary kiosk in the courtyard. It serves drinks and sandwiches, not hot meals.\nVisitor: That's fine. We just need something light before the tour.",
+      "ask": "What is the visitor trying to find out?",
+      "answer": "Whether refreshments are available.",
+      "originalDistractors": [
+        "Whether the café renovation is complete.",
+        "Whether the tour includes a meal.",
+        "Whether visitors may eat inside the exhibition rooms."
+      ],
+      "distractors": [
+        "Whether renovation has finished.",
+        "Whether lunch is included.",
+        "Whether visitors may eat inside the exhibition rooms."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The visitor asks if the museum café is open. The employee explains the alternative refreshments available from a courtyard kiosk."
+    },
+    {
+      "form": 2,
+      "pos": 24,
+      "source": "Visitor: Is the museum café open during the renovation?\nEmployee: The main café is closed, but there's a temporary kiosk in the courtyard. It serves drinks and sandwiches, not hot meals.\nVisitor: That's fine. We just need something light before the tour.",
+      "ask": "What can the visitor purchase?",
+      "answer": "A sandwich at the courtyard kiosk.",
+      "originalDistractors": [
+        "A hot lunch in the renovated main café.",
+        "A cooked meal at the courtyard kiosk.",
+        "A sandwich inside the closed main café."
+      ],
+      "distractors": [
+        "A cooked meal at the kiosk.",
+        "A drink in the main café.",
+        "A hot lunch inside the renovated main café."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The temporary courtyard kiosk offers drinks and sandwiches but no hot meals. The visitor only needs a light refreshment before the tour."
+    },
+    {
+      "form": 2,
+      "pos": 25,
+      "source": "A: I thought we agreed to use the blue design for the poster.\nB: The printer said its contrast is too low for the small lettering. I made a lighter version, but we haven't chosen it yet.\nA: Let's print a small sample before we decide.",
+      "ask": "Why did B revise the design?",
+      "answer": "The lettering may be difficult to read.",
+      "originalDistractors": [
+        "The printer cannot reproduce the blue colour.",
+        "The poster needs more information in the small lettering.",
+        "The original design uses the wrong paper size."
+      ],
+      "distractors": [
+        "The blue ink is unavailable.",
+        "The paper size is wrong.",
+        "The printer needs more information in the small lettering."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The printer identifies low contrast for the small lettering. B creates a lighter version to improve readability rather than to address paper size or content."
+    },
+    {
+      "form": 2,
+      "pos": 26,
+      "source": "A: I thought we agreed to use the blue design for the poster.\nB: The printer said its contrast is too low for the small lettering. I made a lighter version, but we haven't chosen it yet.\nA: Let's print a small sample before we decide.",
+      "ask": "What do they decide to do?",
+      "answer": "Test a printed sample.",
+      "originalDistractors": [
+        "Approve the lighter design immediately.",
+        "Ask the printer to choose the final design.",
+        "Increase the text size without testing either design."
+      ],
+      "distractors": [
+        "Approve the lighter design.",
+        "Ask the printer to choose.",
+        "Increase the text size without testing either design."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A proposes printing a small sample before making the decision. A test print will allow the speakers to evaluate readability rather than select a design immediately."
+    },
+    {
+      "form": 2,
+      "pos": 27,
+      "source": "The library is introducing a quiet study floor during examination week. On the fourth floor, phone calls and group discussions will not be permitted. Collaborative workspaces on the ground floor will remain available without reservation. Students who need to attend online meetings should use the small booths near reception.",
+      "ask": "Where should students hold group discussions?",
+      "answer": "On the ground floor.",
+      "originalDistractors": [
+        "On the fourth floor during examination week.",
+        "In the small booths near reception.",
+        "In a reserved room upstairs."
+      ],
+      "distractors": [
+        "On the fourth floor.",
+        "Near reception.",
+        "In a reserved study room upstairs."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The fourth floor is designated quiet; collaborative workspaces on the ground floor remain available without requiring a reservation."
+    },
+    {
+      "form": 2,
+      "pos": 28,
+      "source": "The library is introducing a quiet study floor during examination week. On the fourth floor, phone calls and group discussions will not be permitted. Collaborative workspaces on the ground floor will remain available without reservation. Students who need to attend online meetings should use the small booths near reception.",
+      "ask": "Who should use the small booths?",
+      "answer": "Students attending online meetings.",
+      "originalDistractors": [
+        "Students working on group projects in person.",
+        "Students making silent individual study plans.",
+        "Students who need a collaborative workspace for several people."
+      ],
+      "distractors": [
+        "Individual readers.",
+        "Students working in groups.",
+        "Students who need a collaborative workspace for several people."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The library identifies the booths near reception as the appropriate place for students who must participate in online meetings."
+    },
+    {
+      "form": 2,
+      "pos": 29,
+      "source": "The engineering department is holding a demonstration of its new testing equipment on Wednesday. The demonstration will start at eleven, but anyone who wants to handle the equipment must attend a short safety briefing at ten thirty. Visitors who only wish to watch may arrive at eleven.",
+      "ask": "Who needs to arrive early?",
+      "answer": "People intending to use the equipment.",
+      "originalDistractors": [
+        "Everyone attending the demonstration, including spectators.",
+        "Only visitors who have used the equipment before.",
+        "People who will observe the demonstration without handling anything."
+      ],
+      "distractors": [
+        "Visitors who only watch.",
+        "Everyone attending the demonstration.",
+        "Visitors who have used the equipment before."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Those intending to handle the equipment must arrive for the 10:30 safety briefing. Spectators can arrive when the demonstration starts at eleven."
+    },
+    {
+      "form": 2,
+      "pos": 30,
+      "source": "The engineering department is holding a demonstration of its new testing equipment on Wednesday. The demonstration will start at eleven, but anyone who wants to handle the equipment must attend a short safety briefing at ten thirty. Visitors who only wish to watch may arrive at eleven.",
+      "ask": "What takes place at ten thirty?",
+      "answer": "A safety briefing.",
+      "originalDistractors": [
+        "The demonstration of the new testing equipment.",
+        "A practice period for all spectators.",
+        "Registration for a later equipment demonstration."
+      ],
+      "distractors": [
+        "Equipment registration.",
+        "The main demonstration.",
+        "A practice period for all spectators."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The safety briefing begins at ten thirty and precedes the eleven o'clock demonstration; it is required for hands-on participants."
+    },
+    {
+      "form": 2,
+      "pos": 31,
+      "source": "The university swimming pool will reopen on Monday after maintenance. The deep end will remain closed for another week while the final checks are completed. Swimming lessons for beginners will resume as normal in the shallow end. Advanced diving sessions will be rescheduled.",
+      "ask": "Which activity is still affected?",
+      "answer": "Advanced diving.",
+      "originalDistractors": [
+        "Beginner swimming lessons.",
+        "Recreational swimming in the shallow end.",
+        "Swimming lessons scheduled after the final checks."
+      ],
+      "distractors": [
+        "Beginner lessons.",
+        "Shallow-end swimming.",
+        "Lessons scheduled after the final checks."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The pool reopens and beginner lessons resume in the shallow end, but the deep end stays closed and advanced diving must be rescheduled."
+    },
+    {
+      "form": 2,
+      "pos": 32,
+      "source": "The university swimming pool will reopen on Monday after maintenance. The deep end will remain closed for another week while the final checks are completed. Swimming lessons for beginners will resume as normal in the shallow end. Advanced diving sessions will be rescheduled.",
+      "ask": "Why is the deep end unavailable?",
+      "answer": "Final maintenance checks are pending.",
+      "originalDistractors": [
+        "The deep end is reserved for beginner classes.",
+        "Advanced diving instructors are unavailable for a week.",
+        "The pool is waiting for new class registrations."
+      ],
+      "distractors": [
+        "Beginner classes need it.",
+        "Diving instructors are absent.",
+        "The pool is waiting for new class registrations."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The final maintenance checks have not yet been completed in the deep end, so that part remains unavailable for another week."
+    },
+    {
+      "form": 2,
+      "pos": 33,
+      "source": "Applications for the summer volunteering programme close on the fifteenth. Please submit one reference from a teacher or employer together with your application. If the reference is delayed, submit the application on time and ask the referee to send the document separately within five days.",
+      "ask": "What should applicants include?",
+      "answer": "A reference.",
+      "originalDistractors": [
+        "A list of every previous volunteer activity.",
+        "A reference from both a teacher and an employer.",
+        "A separate reference submitted five days before applying."
+      ],
+      "distractors": [
+        "A résumé.",
+        "Two references.",
+        "A list of every previous volunteer activity."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The application must include one reference from a teacher or an employer, not one from each, with a specific exception for delayed references."
+    },
+    {
+      "form": 2,
+      "pos": 34,
+      "source": "Applications for the summer volunteering programme close on the fifteenth. Please submit one reference from a teacher or employer together with your application. If the reference is delayed, submit the application on time and ask the referee to send the document separately within five days.",
+      "ask": "What should someone do if a reference is delayed?",
+      "answer": "Apply on time and arrange later delivery.",
+      "originalDistractors": [
+        "Wait for the reference and submit the application five days late.",
+        "Submit only the reference by the fifteenth and apply later.",
+        "Submit the application on time and provide the reference at any future date."
+      ],
+      "distractors": [
+        "Wait for the reference.",
+        "Submit only the reference first.",
+        "Submit the application on time and provide the reference whenever convenient."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The applicant should meet the original application deadline even without the reference, then arrange separate delivery of the document within five days."
+    },
+    {
+      "form": 2,
+      "pos": 35,
+      "source": "Many people assume that a larger animal must have a proportionally larger surface area. In fact, when an object increases in size, its volume grows more rapidly than its surface area. This relationship affects how animals exchange heat with their environment. Smaller mammals tend to lose heat relatively quickly because they have more surface area for each unit of body volume. Larger animals may retain heat more easily, although insulation and behaviour also matter. For example, a small mammal can reduce heat loss by sheltering in a burrow. Biologists therefore combine geometry with information about an animal's environment and adaptations.",
+      "ask": "What relationship is discussed?",
+      "answer": "Surface area and volume as size changes.",
+      "originalDistractors": [
+        "How the mass of an animal affects its ability to move.",
+        "How insulation changes the absolute volume of an animal.",
+        "How an animal's shape determines its preferred habitat."
+      ],
+      "distractors": [
+        "Body mass and movement.",
+        "The effect of insulation on body volume.",
+        "How an animal's shape determines its preferred habitat."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture explains that volume increases faster than surface area as size increases and links that relationship to heat exchange."
+    },
+    {
+      "form": 2,
+      "pos": 36,
+      "source": "Many people assume that a larger animal must have a proportionally larger surface area. In fact, when an object increases in size, its volume grows more rapidly than its surface area. This relationship affects how animals exchange heat with their environment. Smaller mammals tend to lose heat relatively quickly because they have more surface area for each unit of body volume. Larger animals may retain heat more easily, although insulation and behaviour also matter. For example, a small mammal can reduce heat loss by sheltering in a burrow. Biologists therefore combine geometry with information about an animal's environment and adaptations.",
+      "ask": "Why do small mammals tend to lose heat relatively quickly?",
+      "answer": "Their surface area is large relative to volume.",
+      "originalDistractors": [
+        "They have greater total surface area than larger mammals.",
+        "They have a higher body volume for each unit of surface area.",
+        "They always have less effective insulation than large mammals."
+      ],
+      "distractors": [
+        "They have larger total surface areas.",
+        "They have higher volume relative to area.",
+        "They always have less effective insulation than large mammals."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Small mammals have more surface area per unit of volume, allowing relatively rapid heat exchange with the surroundings."
+    },
+    {
+      "form": 2,
+      "pos": 37,
+      "source": "Many people assume that a larger animal must have a proportionally larger surface area. In fact, when an object increases in size, its volume grows more rapidly than its surface area. This relationship affects how animals exchange heat with their environment. Smaller mammals tend to lose heat relatively quickly because they have more surface area for each unit of body volume. Larger animals may retain heat more easily, although insulation and behaviour also matter. For example, a small mammal can reduce heat loss by sheltering in a burrow. Biologists therefore combine geometry with information about an animal's environment and adaptations.",
+      "ask": "Why mention a burrow?",
+      "answer": "To illustrate a behavioural way to reduce heat loss.",
+      "originalDistractors": [
+        "To demonstrate that small mammals have greater body volume underground.",
+        "To explain why insulation is irrelevant to animals living underground.",
+        "To compare the size of burrows used by different species."
+      ],
+      "distractors": [
+        "To compare burrow sizes.",
+        "To explain why insulation is irrelevant underground.",
+        "To demonstrate that small mammals have greater body volume underground."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Sheltering in a burrow illustrates how behaviour can reduce heat loss even when a small animal has an unfavourable surface-to-volume ratio."
+    },
+    {
+      "form": 2,
+      "pos": 38,
+      "source": "Many people assume that a larger animal must have a proportionally larger surface area. In fact, when an object increases in size, its volume grows more rapidly than its surface area. This relationship affects how animals exchange heat with their environment. Smaller mammals tend to lose heat relatively quickly because they have more surface area for each unit of body volume. Larger animals may retain heat more easily, although insulation and behaviour also matter. For example, a small mammal can reduce heat loss by sheltering in a burrow. Biologists therefore combine geometry with information about an animal's environment and adaptations.",
+      "ask": "What does the lecturer suggest about geometry?",
+      "answer": "It is useful but not the only factor.",
+      "originalDistractors": [
+        "It predicts every animal's heat loss without other information.",
+        "It is relevant only when comparing animals of identical size.",
+        "It should be replaced entirely by observations of behaviour."
+      ],
+      "distractors": [
+        "It predicts all heat loss.",
+        "It matters only for identical sizes.",
+        "It should be replaced entirely by observations of behaviour."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Geometry explains a general tendency, but the lecturer also considers insulation, behaviour, environment and other adaptations."
+    },
+    {
+      "form": 2,
+      "pos": 39,
+      "source": "When a sound reaches a person, it may travel directly from its source or reflect from surrounding surfaces. A large hall with hard walls can produce many reflections that continue after the original sound stops. This persistence is known as reverberation. A certain amount of reverberation may enrich music, but too much can make speech difficult to understand because successive sounds overlap. Designers use absorbent panels, curtains and other materials to control reflections. The ideal acoustic environment depends on whether the space is intended for a concert, a classroom or another activity.",
+      "ask": "What is the talk about?",
+      "answer": "How reflected sound affects room acoustics.",
+      "originalDistractors": [
+        "How to measure the distance between a speaker and listener.",
+        "How sound volume changes as musical instruments age.",
+        "How different materials generate sound in a room."
+      ],
+      "distractors": [
+        "How instruments produce sound.",
+        "The measurement of sound volume.",
+        "How to measure the distance between a speaker and listener."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture concerns sound reflections, their persistence, and the way acoustic design balances those effects for different uses."
+    },
+    {
+      "form": 2,
+      "pos": 40,
+      "source": "When a sound reaches a person, it may travel directly from its source or reflect from surrounding surfaces. A large hall with hard walls can produce many reflections that continue after the original sound stops. This persistence is known as reverberation. A certain amount of reverberation may enrich music, but too much can make speech difficult to understand because successive sounds overlap. Designers use absorbent panels, curtains and other materials to control reflections. The ideal acoustic environment depends on whether the space is intended for a concert, a classroom or another activity.",
+      "ask": "What is reverberation?",
+      "answer": "Sound that persists because of reflections.",
+      "originalDistractors": [
+        "An increase in the frequency of a sound after it stops.",
+        "A direct sound that reaches a listener before its reflections.",
+        "The absorption of sound by curtains and panels."
+      ],
+      "distractors": [
+        "Sound arriving directly.",
+        "The absorption of sound by curtains.",
+        "An increase in frequency after the sound stops."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Reverberation is the continued presence of reflected sound after the original source stops producing it."
+    },
+    {
+      "form": 2,
+      "pos": 41,
+      "source": "When a sound reaches a person, it may travel directly from its source or reflect from surrounding surfaces. A large hall with hard walls can produce many reflections that continue after the original sound stops. This persistence is known as reverberation. A certain amount of reverberation may enrich music, but too much can make speech difficult to understand because successive sounds overlap. Designers use absorbent panels, curtains and other materials to control reflections. The ideal acoustic environment depends on whether the space is intended for a concert, a classroom or another activity.",
+      "ask": "Why can excessive reverberation reduce speech clarity?",
+      "answer": "Successive sounds overlap.",
+      "originalDistractors": [
+        "Reflections remove the original sound before it reaches listeners.",
+        "Hard surfaces prevent any sound from reaching the back of a hall.",
+        "The reflected sound always has a lower pitch than the speaker."
+      ],
+      "distractors": [
+        "Sounds lose pitch.",
+        "Direct sound disappears.",
+        "Hard surfaces prevent sound from reaching distant listeners."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Excessive reflections persist long enough to overlap successive sounds, making separate parts of speech harder to distinguish."
+    },
+    {
+      "form": 2,
+      "pos": 42,
+      "source": "When a sound reaches a person, it may travel directly from its source or reflect from surrounding surfaces. A large hall with hard walls can produce many reflections that continue after the original sound stops. This persistence is known as reverberation. A certain amount of reverberation may enrich music, but too much can make speech difficult to understand because successive sounds overlap. Designers use absorbent panels, curtains and other materials to control reflections. The ideal acoustic environment depends on whether the space is intended for a concert, a classroom or another activity.",
+      "ask": "How do designers choose acoustic treatments?",
+      "answer": "According to the intended use of the space.",
+      "originalDistractors": [
+        "Use the same amount of absorption in every room.",
+        "Maximise reverberation regardless of the activity.",
+        "Choose treatments solely by the size of the room."
+      ],
+      "distractors": [
+        "According to room size alone.",
+        "Use the same absorption everywhere.",
+        "Maximise reverberation regardless of the activity intended for the space."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The desired amount of reflection depends on whether the room is used for music, classroom speech or another activity."
+    },
+    {
+      "form": 2,
+      "pos": 43,
+      "source": "A city's street network can influence the movement of people as well as the movement of emergency vehicles. A network with several alternative routes is often more resilient when one road becomes blocked. However, building additional roads is expensive and can create other problems, such as more space being occupied by traffic infrastructure. Planners sometimes improve resilience by connecting existing streets, supporting cycling routes or providing public transport alternatives. The objective is to ensure that essential journeys can continue even when one part of the network fails. This approach differs from simply increasing the speed of travel under ideal conditions.",
+      "ask": "What is the lecturer's main focus?",
+      "answer": "Resilience of urban travel networks.",
+      "originalDistractors": [
+        "Increasing the maximum travel speed on urban roads.",
+        "Reducing construction costs by removing alternative routes.",
+        "Estimating traffic volume when all roads are open."
+      ],
+      "distractors": [
+        "Maximum road speeds.",
+        "Traffic volume under normal conditions.",
+        "Reducing construction costs by removing alternative routes."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk focuses on how a network can maintain important journeys when some of its routes become unavailable."
+    },
+    {
+      "form": 2,
+      "pos": 44,
+      "source": "A city's street network can influence the movement of people as well as the movement of emergency vehicles. A network with several alternative routes is often more resilient when one road becomes blocked. However, building additional roads is expensive and can create other problems, such as more space being occupied by traffic infrastructure. Planners sometimes improve resilience by connecting existing streets, supporting cycling routes or providing public transport alternatives. The objective is to ensure that essential journeys can continue even when one part of the network fails. This approach differs from simply increasing the speed of travel under ideal conditions.",
+      "ask": "What benefit do alternative routes offer?",
+      "answer": "Journeys can continue when a route is blocked.",
+      "originalDistractors": [
+        "They ensure every journey has the same travel time.",
+        "They remove the need for public transport.",
+        "They allow road construction to continue without extra costs."
+      ],
+      "distractors": [
+        "Travel times become identical.",
+        "Public transport becomes unnecessary.",
+        "They allow road construction to continue without extra costs."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: When a road is blocked, alternative routes allow people and emergency vehicles to reach destinations by another path."
+    },
+    {
+      "form": 2,
+      "pos": 45,
+      "source": "A city's street network can influence the movement of people as well as the movement of emergency vehicles. A network with several alternative routes is often more resilient when one road becomes blocked. However, building additional roads is expensive and can create other problems, such as more space being occupied by traffic infrastructure. Planners sometimes improve resilience by connecting existing streets, supporting cycling routes or providing public transport alternatives. The objective is to ensure that essential journeys can continue even when one part of the network fails. This approach differs from simply increasing the speed of travel under ideal conditions.",
+      "ask": "Why does the lecturer mention the cost of roads?",
+      "answer": "To explain a trade-off in adding infrastructure.",
+      "originalDistractors": [
+        "To argue that new roads are the only way to improve travel.",
+        "To explain why traffic infrastructure occupies no valuable space.",
+        "To show that connecting existing streets always costs more."
+      ],
+      "distractors": [
+        "To justify removing existing roads.",
+        "To show why new roads are the only solution.",
+        "To explain why traffic infrastructure occupies no valuable space."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Additional roads may provide resilience but require money and space; the lecturer contrasts those costs with other ways to improve connections."
+    },
+    {
+      "form": 2,
+      "pos": 46,
+      "source": "A city's street network can influence the movement of people as well as the movement of emergency vehicles. A network with several alternative routes is often more resilient when one road becomes blocked. However, building additional roads is expensive and can create other problems, such as more space being occupied by traffic infrastructure. Planners sometimes improve resilience by connecting existing streets, supporting cycling routes or providing public transport alternatives. The objective is to ensure that essential journeys can continue even when one part of the network fails. This approach differs from simply increasing the speed of travel under ideal conditions.",
+      "ask": "What is the goal of resilience planning?",
+      "answer": "Maintain essential journeys during disruptions.",
+      "originalDistractors": [
+        "Maximise travel speed when every route is open.",
+        "Make every road equally busy throughout the day.",
+        "Eliminate the use of alternative transport during disruptions."
+      ],
+      "distractors": [
+        "Maximise normal travel speeds.",
+        "Make every road equally busy.",
+        "Eliminate the use of alternative transport during disruptions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Resilience planning prioritises maintaining essential journeys when part of the transport network fails, not just speed in normal conditions."
+    }
+  ]
+}
