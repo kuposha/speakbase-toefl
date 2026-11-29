@@ -1,0 +1,82 @@
+name: Full package 42 release-candidate QA (no deployment)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/full-package42-qa.yml'
+      - 'scripts/run-all-regressions.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Confirm 91 editable snapshots and lectures
+        run: |
+          node test-grammar-reviewed.cjs
+          node test-grammar-source-navigation.cjs
+          node test-grammar-content-integrity.cjs
+          node scripts/verify-package42-entry.cjs
+      - name: Rebuild from editable sources in disposable checkout
+        run: |
+          node build-grammar-curriculum.cjs
+          git diff --exit-code -- grammar-curriculum-bulk-data.js materials/grammar-lessons
+          node test-grammar-reviewed.cjs
+  regressions:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1423608f8de28254efbb8d3e3e4d5aaf262275e2
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            audio/exam-speaking-29
+            qa
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate candidate audio in disposable checkout only
+        run: |
+          test ! -e audio/exam-speaking-29
+          cp -a ../candidate/audio/exam-speaking-29 audio/
+          node scripts/check-speaking29-audio.cjs
+          node scripts/check-original-audio.cjs
+          node -e "const r=require('./audio/exam-speaking-29/generation-log.json');if(r.humanListeningReview!=='pending')process.exit(1)"
+          node scripts/release-preflight.cjs > "$RUNNER_TEMP/candidate-preflight.json"
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Run 71 non-production Node suites with no external network
+        run: |
+          node_path="$(command -v node)"
+          edge_path="$(node -p "require('playwright-core').chromium.executablePath()")"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" EDGE_PATH="$3" QA_REPORT="$4" "$5" scripts/run-all-regressions.cjs' _ "$HOME" "$PATH" "$edge_path" "$RUNNER_TEMP/qa-full-regression.json" "$node_path"
+      - name: Preserve regression results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package42-full-regression
+          path: |
+            ${{ runner.temp }}/qa-full-regression.json
+            ${{ runner.temp }}/candidate-preflight.json
+          if-no-files-found: warn
