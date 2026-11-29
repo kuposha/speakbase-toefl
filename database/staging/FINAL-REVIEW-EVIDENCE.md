@@ -58,3 +58,8 @@ Hardened browser AI settings and requests: exact origin only, HTTPS except expli
 
 
 Qwen3.5 gate 46312211350 finished 3/4 machine checks: both Grammar alternatives and W16 partial Writing pass; W14 blocked HTTP 503 after rejected correction_language output and ReadTimeout (artifacts 15330602724, 15329639337). Manual inspection of W16 nevertheless found missing task points described as language errors. Added narrow structural rejection of explicitly missing-content advice in issues, shorter bounded Writing repair (except invalid JSON), and independent unit cases for missing requirements and legitimate imperative corrections. No rubric thresholds changed. Corrected the package42 reviewed entry hash for the intentional AI client transport update (40/41 mismatch in initial integration run; actual new Git blob 0139422). Re-run exact same four gate cases, then full 112 only on gate pass. No model deployment; no runtime hardware tests.
+
+
+## Mobile finishing review
+
+Inspected current generated-candidate screenshots artifact 15330831353 (CI 46313093935). 352 measured states: zero horizontal overflow and minimum heading clearance 32px. Mobile snapshots showed truncated sync text and hamburger width below 44px (older important overrides). Candidate-only CSS now restores 44px touch width and a wrapping readable sync status; existing theme, account data and learning content unchanged. New browser checks assert separate 44px menu/theme/profile targets and untruncated long conflict status on all mobile widths in both themes and roles. Screenshots disable CSS animations to avoid capturing the transient palette during theme switches. Full visual/user acceptance not claimed; current regression pending.

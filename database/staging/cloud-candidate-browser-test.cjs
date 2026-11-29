@@ -122,7 +122,24 @@ const sdk=`window.supabase={createClient(){
     assert.equal(g.pageColor,theme==='light'?'#f3f7fd':'#101a2b');
     assert.ok(g.scroll<=width+1&&g.heading&&!g.clipped.length,JSON.stringify({owner,width,theme,route,...g}));
     assert.ok(g.scrollY<=1&&g.headingTop>=g.headerBottom-1,'Heading hidden by navigation: '+JSON.stringify({owner,width,theme,route,...g}));
-    if(route===0)assert.ok(g.hero>=288,'V5 hero geometry');
+    if(route===0){
+     assert.ok(g.hero>=288,'V5 hero geometry');
+     if(width<=810){
+      const controls=await p.evaluate(()=>{
+       const rect=selector=>{const e=document.querySelector(selector),r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
+       const status=document.querySelector('header .sync-status'),old=status.textContent;
+       const probe='Изменения на двух устройствах · открой меню профиля';
+       status.textContent=probe;
+       const sync={clientWidth:status.clientWidth,scrollWidth:status.scrollWidth,clientHeight:status.clientHeight,scrollHeight:status.scrollHeight};
+       status.textContent=old;
+       return {menu:rect('#mobileMenuToggle'),theme:rect('#themeToggle'),profile:rect('#profileSelect'),sync};
+      });
+      const {menu,theme,profile,sync}=controls;
+      for(const r of [menu,theme,profile])assert.ok(r.width>=43.5&&r.height>=43.5&&r.left>=-1&&r.right<=width+1,'Mobile touch target '+JSON.stringify({width,theme,controls}));
+      assert.ok(menu.right<=theme.left||theme.right<=menu.left||menu.bottom<=theme.top||theme.bottom<=menu.top,'Header controls overlap '+JSON.stringify(controls));
+      assert.ok(sync.clientWidth>0&&sync.scrollWidth<=sync.clientWidth+1&&sync.scrollHeight<=sync.clientHeight+1,'Sync status clipped '+JSON.stringify({width,sync}));
+     }
+    }
     if(route===0||route===1)assert.equal(await p.locator('#app .study-hero .hero-art').count(),1,'Original V5 hero illustration');
     if(route===1){
      assert.equal(await p.locator('#app .calendar-weekdays span').count(),7,'Full week labels');
@@ -130,7 +147,7 @@ const sdk=`window.supabase={createClient(){
      assert.ok([35,42].includes(dates),'Complete month grid');
     }
     visual.push({width,theme,route,...g});
-    if(artifactDir&&owner===A&&[390,1440].includes(width)&&[0,1,2,3,8,9].includes(route))await p.screenshot({path:path.join(artifactDir,theme+'-'+width+'-route'+route+'.png')});
+    if(artifactDir&&owner===A&&[390,1440].includes(width)&&[0,1,2,3,8,9].includes(route))await p.screenshot({path:path.join(artifactDir,theme+'-'+width+'-route'+route+'.png'),animations:'disabled'});
    }
   }
   if(artifactDir)fs.writeFileSync(path.join(artifactDir,'report.json'),JSON.stringify(visual,null,2));
