@@ -146,3 +146,8 @@ A2-04–06: all 72 closed prompts/options/keys/rationales and three open rubrics
 ## 29.11.2026 — Original spec reconciliation
 
 Оригинальные ТЗ и V5 предоставлены заново. Матрица из 39 требований: SPEC-ACCEPTANCE-MATRIX.md. Приоритеты R15/R16/R23/R30/R49 (регистрация, серверные роли, чистый старт, индивидуальная программа, админ-панель). Марина — админ; Владлен — ученик; оба полный бессрочный доступ; Маша — UX-приёмка. Реальные данные не сбрасывать. 87/95 наборов общего аудита пройдены, 6 ошибок, 2 ручные проверки. Не повторять тотальный аудит 94 грамматических лекций; коммерческий блок исключён. Публикация только после явного разрешения владельца. Сверка скриншотов в локальном Chromium заблокирована, требуется отдельная визуальная приёмка.
+
+
+## R16 staging access contract
+
+Added a proposed server-side roles and lifetime-access SQL contract and disposable PostgreSQL role tests under database/staging. No production migration or account creation. Separate admin membership, own access request, immutable lifetime grant. Actual Auth/REST/Storage and frontend integration remain separate gates.

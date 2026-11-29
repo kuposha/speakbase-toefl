@@ -1,0 +1,39 @@
+name: Staging account access policy QA (no production)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - 'database/staging/**'
+      - '.github/workflows/staging-access-policy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-local-test
+          POSTGRES_DB: speakbase_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d speakbase_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply proposed schema and execute direct role tests
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/auth-fixture.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/access-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/access-policy-test.sql

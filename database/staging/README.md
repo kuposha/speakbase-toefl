@@ -1,0 +1,29 @@
+# R16: server-side access contract (staging only)
+
+This proposal is deliberately separate from the current production schema. It adds
+three independent tables, and never modifies learning_progress, Storage policies,
+existing accounts, or auth.users. Do not execute on production. The application
+is not switched over yet.
+
+- Admin membership is a separate trusted operator-controlled record. No browser
+  account can insert it, including an existing admin. Self-service auth metadata
+  cannot change privileges. No SECURITY DEFINER functions.
+- A confirmed, non-anonymous user submits their own access request with display
+  name. An admin can list these requests and grant lifetime access once per user.
+- Lifetime grant has no expiration or charge. Only the owner and administrator
+  can read grants. The grant's actor and timestamp are DB-generated; authenticated
+  users cannot modify or delete grants.
+- The admin's authority does not grant access to somebody else's private
+  progress, recordings or files. The existing owner-only rules remain unchanged.
+- Bootstrap final admin via trusted operator using verified user UUID after
+  approval. Use separate synthetic accounts for staging. No credentials in Git.
+- Before a production migration: test real Supabase Auth email confirmation and
+  REST/Storage denial, verify actual grants and RLS with advisors, back up schema
+  and data, approve migration/rollback, integrate the authenticated frontend and
+  onboarding. Plain Postgres policy tests use synthetic Auth claims; they are
+  not full Supabase integration tests. No claim that public GitHub Pages assets
+  are paywalled or that a public repo protects answer keys.
+
+Next: registration and onboarding UI must use server access requests and verify
+the entitlement against current session user; no role selection in the UI.
+Legacy accounts remain usable until approved migration. No publish from staging.
