@@ -99,12 +99,20 @@ def main():
     parser.add_argument('--output',type=Path,required=True,help='New private JSONL path; existing files are not overwritten')
     parser.add_argument('--remaining-from',type=Path,help='Previous synthetic JSONL; run every case not previously passed')
     parser.add_argument('--grammar-lesson', choices=sorted({lesson for lesson,_ in grammar.CASES}), help='Run one independent grammar lesson shard; full criteria unchanged')
+    parser.add_argument('--case-id', action='append', help='Exact synthetic case ID; repeat to select a diagnostic subset')
     args=parser.parse_args()
     if args.grammar_lesson and args.suite != 'grammar':
         parser.error('--grammar-lesson requires --suite grammar')
     token=os.environ.get('SPEAKBASE_AI_TOKEN','')
     if not token: parser.error('Set SPEAKBASE_AI_TOKEN privately before running. No requests sent.')
     only_ids=None
+    if args.case_id and (args.remaining_from or args.grammar_lesson):
+        parser.error('--case-id cannot be combined with other selectors')
+    if args.case_id:
+        available={job[2]['id'] for job in jobs(args.suite)}
+        if len(set(args.case_id))!=len(args.case_id) or not set(args.case_id)<=available:
+            parser.error('Unknown or duplicate case ID in selected suite')
+        only_ids=set(args.case_id)
     if args.remaining_from:
         previous=[json.loads(line) for line in args.remaining_from.read_text(encoding='utf-8').splitlines() if line.strip()]
         if not any(row.get('event')=='start' and row.get('syntheticOnly') is True and row.get('suite')==args.suite for row in previous):
