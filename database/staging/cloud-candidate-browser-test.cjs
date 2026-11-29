@@ -63,7 +63,8 @@ const sdk=`window.supabase={createClient(){
   for(const [p,id,level] of [[a,A,'A1'],[b,B,'B1']])assert.deepEqual(await p.evaluate(()=>({id:activeProfile,topic:db.personalPlan.entries[0].grammarId,h:db.h.length})),{id,topic:level+'-01',h:0});
   // Run the actual generated candidate after verified enrollment. Both
   // identities are synthetic; use the real navigation for all 11 routes.
-  const visual=[];
+  const visual=[],fs=require('node:fs'),path=require('node:path'),artifactDir=process.env.QA_CANDIDATE_VISUAL_DIR;
+  if(artifactDir)fs.mkdirSync(artifactDir,{recursive:true});
   for(const [p,owner] of [[a,A],[b,B]])for(const width of [320,360,390,430,768,1024,1280,1440])for(const theme of ['light','dark']){
    await p.setViewportSize({width,height:900});
    await p.evaluate(theme=>applyTheme(theme),theme);
@@ -77,12 +78,14 @@ const sdk=`window.supabase={createClient(){
      const clipped=[...app.querySelectorAll('h1,h2,h3')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,80));
      return {scroll:root.scrollWidth,width:innerWidth,heading:app.querySelector('h1,h2')?.textContent||'',clipped,pageColor:getComputedStyle(root).getPropertyValue('--page').trim(),hero:app.querySelector('.study-hero')?.getBoundingClientRect().height||null};
     });
-    assert.equal(g.pageColor,theme==='light'?'#f3f7fd':'#141d2e');
+    assert.equal(g.pageColor,theme==='light'?'#f3f7fd':'#101a2b');
     assert.ok(g.scroll<=width+1&&g.heading&&!g.clipped.length,JSON.stringify({owner,width,theme,route,...g}));
-    if(route===0)assert.ok(g.hero>=230,'V5 hero geometry');
-    visual.push({width,theme,route});
+    if(route===0)assert.ok(g.hero>=288,'V5 hero geometry');
+    visual.push({width,theme,route,...g});
+    if(artifactDir&&owner===A&&[390,1440].includes(width)&&[0,1,2,3,8,9].includes(route))await p.screenshot({path:path.join(artifactDir,theme+'-'+width+'-route'+route+'.png')});
    }
   }
+  if(artifactDir)fs.writeFileSync(path.join(artifactDir,'report.json'),JSON.stringify(visual,null,2));
   assert.equal(visual.length,352);console.log('PASS 352 generated-candidate visual states, two roles, eight widths, both themes, eleven routes');
   await a.setViewportSize({width:1440,height:900});await b.setViewportSize({width:390,height:900});
   await a.evaluate(()=>go(0));await b.evaluate(()=>go(0));

@@ -6,16 +6,16 @@
  --hero-bg:linear-gradient(116deg,#1745b4 0%,#2563df 57%,#148db5 100%);
 }
 :root[data-theme="dark"]{
- --page:#141d2e;--sidebar:#202c40;--surface:#202c40;--panel:#202c40;
- --ink:#edf5ff;--text:#edf5ff;--muted:#b4c5dc;--line:#3a4b64;
- --surface-raised:#2c4161;--shadow-card:0 10px 24px #080f201a;
- --mint:#204b48;--mint-ink:#99ead5;--sky:#263f59;--sky-ink:#b8dfff;
+ --page:#101a2b;--sidebar:#18263c;--surface:#18263c;--panel:#18263c;
+ --ink:#f2f6fe;--text:#f2f6fe;--muted:#b6c8e0;--line:#34465f;
+ --surface-raised:#243c5d;--shadow-card:0 12px 35px #00000012;
+ --mint:#174c42;--mint-ink:#a4f0d2;--sky:#21465d;--sky-ink:#a9e3ff;
 }
 :root[data-theme] body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 :root[data-theme] main .intro h1{font-size:clamp(28px,3vw,39px);line-height:1.13;font-weight:800;letter-spacing:-1.45px}
 :root[data-theme] main .intro .eyebrow{font-size:12px;letter-spacing:1.35px;font-weight:800;color:var(--accent)}
 :root[data-theme] #app .panel{border-radius:20px;box-shadow:var(--shadow-card)}
-:root[data-theme] #app .study-hero{min-height:240px;padding:29px;border-radius:25px;box-shadow:0 16px 32px #1e60d522}
+:root[data-theme] #app .study-hero{min-height:288px;padding:29px;border-radius:25px;box-shadow:0 16px 32px #1e60d522}
 :root[data-theme] #app .study-hero h2{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1.13;letter-spacing:-1.2px}
 :root[data-theme] #app .dashboard-metrics{gap:18px}
 :root[data-theme] #app .dashboard-metrics .metric-card{padding:23px}
@@ -42,7 +42,7 @@
 }
 @media(max-width:560px){
  :root[data-theme] #app .panel{border-radius:17px}
- :root[data-theme] #app .study-hero{padding:22px;min-height:230px;border-radius:21px}
+ :root[data-theme] #app .study-hero{padding:22px;min-height:288px;border-radius:21px}
  :root[data-theme] #app .metric-number{font-size:29px}
  :root[data-theme] #app .metric-number small{font-size:14px}
  :root[data-theme] #app .metric-icon{width:42px;height:42px;flex-basis:42px}
@@ -50,3 +50,10 @@
 }
 @media(max-width:360px){:root[data-theme] #app .dashboard-metrics .metric-card{padding:14px}}
 @media(prefers-reduced-motion:reduce){:root[data-theme] *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Match the prototype's continuous desktop top bar: retain route breadcrumb,
+   and let the existing brand and header share the same horizontal boundary. */
+@media(min-width:811px){
+ :root[data-theme] body>aside .brand{height:76px;background:var(--surface);border-bottom:1px solid var(--line);align-items:center}
+ :root[data-theme] body>main>header{border-bottom-color:var(--line)}
+}

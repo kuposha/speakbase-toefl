@@ -37,7 +37,8 @@ function generate({url,key},base=root){
  if(!cloudTag)throw Error('Missing cloud entry');
  html=replaceOnce(html,cloudTag,'');
  html=replaceOnce(html,'</body>',modules.map(n=>'<script src="database/staging/'+n+'"></script>').join('')+'<script src="editorial-candidate.js"></script><script src="cloud.js"></script></body>');
- html=replaceOnce(html,'</head>','<link rel="stylesheet" href="database/staging/v5-finish.css"><link rel="stylesheet" href="database/staging/first-run.css"></head>');
+ // HTML5 permits an implicit head; insert the styles before the unique body opening.
+ html=replaceOnce(html,'<body>','<link rel="stylesheet" href="database/staging/v5-finish.css"><link rel="stylesheet" href="database/staging/first-run.css"><body>');
  return {html,cloud,grammarEngine:generateGrammarEngine(base),config:c};
 }
 module.exports={generate,config,modules,generateGrammarEngine};

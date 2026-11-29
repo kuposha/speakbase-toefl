@@ -208,7 +208,14 @@ async function run() {
         await page.waitForFunction(()=>document.querySelector('#listenback')?.src.startsWith('blob:'));
         await page.locator('#listenback').evaluate(a=>a.play());
         await page.waitForFunction(()=>document.querySelector('#listenback').currentTime>0);
-        await page.reload();await nav(2);await click('[onclick="resume()"]');
+        await page.reload();await nav(0);
+        await click('[onclick="openDrafts()"]');
+        const pendingSpeaking=page.locator('#box .panel').filter({hasText:'Текущая тренировка'});
+        assert.equal(await pendingSpeaking.count(),1,'saved recording belongs to one active practice');
+        await pendingSpeaking.getByRole('button',{name:'Продолжить',exact:true}).click();
+        await page.locator('#listenback').waitFor({state:'visible'});
+        await page.waitForFunction(()=>document.querySelector('#listenback')?.src.startsWith('blob:'));
+        assert.ok(await page.evaluate(()=>!!db.draft?.q?.audioId),'recording id restored with draft');
         assert.match(await page.locator('#answer').inputValue(),/weekly schedule/);
         await click('#answerForm .primary');await page.waitForFunction(()=>document.querySelector('#savedAudio')?.src.startsWith('blob:'));
         assert.match(await page.locator('#box').innerText(),/\u0420\u0430\u0437\u0431\u043e\u0440 \u043e\u0442\u0432\u0435\u0442\u0430/);
