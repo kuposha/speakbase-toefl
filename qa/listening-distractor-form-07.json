@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 7,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 6,
+      "pos": 17,
+      "source": "Student: My practice interview is booked for a marketing position, but I've decided to apply for an engineering placement.\nAdviser: Send the new advertisement tonight and I'll adapt our questions.\nStudent: Great, the appointment time is still suitable.",
+      "ask": "Why does the student contact the adviser?",
+      "answer": "The intended job has changed.",
+      "originalDistractors": [
+        "The student needs a later appointment.",
+        "The original advertisement has been withdrawn.",
+        "The adviser suggested applying for two placements."
+      ],
+      "distractors": [
+        "The appointment time is unsuitable.",
+        "The original advertisement was withdrawn.",
+        "The adviser suggested applying for two placements."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student is now targeting engineering rather than marketing and needs the practice interview to reflect that change."
+    },
+    {
+      "form": 6,
+      "pos": 18,
+      "source": "Student: My practice interview is booked for a marketing position, but I've decided to apply for an engineering placement.\nAdviser: Send the new advertisement tonight and I'll adapt our questions.\nStudent: Great, the appointment time is still suitable.",
+      "ask": "What will the adviser modify?",
+      "answer": "The practice questions.",
+      "originalDistractors": [
+        "The scheduled interview time.",
+        "The engineering application itself.",
+        "The list of available placements."
+      ],
+      "distractors": [
+        "The appointment time.",
+        "The actual application.",
+        "The list of available placements."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The adviser asks for the new advertisement so that the interview questions can be tailored to the engineering role; the appointment time stays the same."
+    },
+    {
+      "form": 6,
+      "pos": 19,
+      "source": "A: The thermometer readings seem inconsistent.\nB: I noticed we placed one sensor beside a sunny window and the other in shade. Let's move both to the same location for comparison.\nA: Good idea, then we can repeat the trial.",
+      "ask": "What may explain the inconsistency?",
+      "answer": "The sensors were in different conditions.",
+      "originalDistractors": [
+        "One sensor was recording at a later time.",
+        "The sensors had been set to different temperature scales.",
+        "The readings were taken after the sensors had been moved."
+      ],
+      "distractors": [
+        "The recording times differed.",
+        "The scales were different.",
+        "The readings were taken after the sensors had been moved."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B identifies the sunny window and the shaded location as different exposure conditions, which may account for the difference between readings."
+    },
+    {
+      "form": 6,
+      "pos": 20,
+      "source": "A: The thermometer readings seem inconsistent.\nB: I noticed we placed one sensor beside a sunny window and the other in shade. Let's move both to the same location for comparison.\nA: Good idea, then we can repeat the trial.",
+      "ask": "What will they do next?",
+      "answer": "Test the sensors in the same place.",
+      "originalDistractors": [
+        "Move only the sensor in the shade.",
+        "Compare each sensor with an earlier reading.",
+        "Record readings at the window and in the shade again."
+      ],
+      "distractors": [
+        "Move only one sensor.",
+        "Compare with earlier readings.",
+        "Record readings at the window and in the shade again."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: They decide to place both sensors together and repeat the trial to remove the difference in exposure before comparing them."
+    },
+    {
+      "form": 6,
+      "pos": 21,
+      "source": "Student: I lost my campus card, but I need to borrow a book today.\nLibrarian: Show another photo ID and I can access your record. Report the missing card to security so nobody else can use it.\nStudent: I'll do both.",
+      "ask": "How can the student borrow a book?",
+      "answer": "Show alternative photographic identification.",
+      "originalDistractors": [
+        "Present the security report instead of ID.",
+        "Ask security to issue a temporary borrowing pass.",
+        "Have the librarian look up the record without any ID."
+      ],
+      "distractors": [
+        "Present the security report.",
+        "Request a borrowing pass.",
+        "Have the librarian look up the record without any ID."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The librarian can retrieve the student's account if the student presents another form of photo identification, despite the missing campus card."
+    },
+    {
+      "form": 6,
+      "pos": 22,
+      "source": "Student: I lost my campus card, but I need to borrow a book today.\nLibrarian: Show another photo ID and I can access your record. Report the missing card to security so nobody else can use it.\nStudent: I'll do both.",
+      "ask": "Why contact security?",
+      "answer": "To prevent misuse of the lost card.",
+      "originalDistractors": [
+        "To arrange a replacement book loan.",
+        "To obtain permission to use another photo ID.",
+        "To confirm the student's library membership."
+      ],
+      "distractors": [
+        "To arrange a loan.",
+        "To obtain replacement identification.",
+        "To confirm the student's library membership."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The librarian asks the student to report the missing card so it cannot be used by another person; borrowing is handled separately by the librarian."
+    },
+    {
+      "form": 6,
+      "pos": 23,
+      "source": "A: Our presentation is fourteen minutes and the limit is ten.\nB: The background section takes five minutes. We could summarise it in two, then cut one example from the conclusion.\nA: Let's practise the revised version.",
+      "ask": "What is the problem?",
+      "answer": "The presentation exceeds the time limit.",
+      "originalDistractors": [
+        "The background section needs more detail.",
+        "The presentation slot has been moved.",
+        "The conclusion contains fewer examples than required."
+      ],
+      "distractors": [
+        "The background lacks detail.",
+        "The time slot has changed.",
+        "The conclusion contains fewer examples than required."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Their talk lasts fourteen minutes although they have only ten, so the existing presentation must be shortened."
+    },
+    {
+      "form": 6,
+      "pos": 24,
+      "source": "A: Our presentation is fourteen minutes and the limit is ten.\nB: The background section takes five minutes. We could summarise it in two, then cut one example from the conclusion.\nA: Let's practise the revised version.",
+      "ask": "Which part will be shortened most?",
+      "answer": "The background section.",
+      "originalDistractors": [
+        "The conclusion.",
+        "The examples in the main section.",
+        "The transition into the background."
+      ],
+      "distractors": [
+        "The conclusion.",
+        "The main examples.",
+        "The transition into the background."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B proposes reducing the five-minute background to two minutes and removing just one concluding example, so the larger planned cut is in the background."
+    },
+    {
+      "form": 6,
+      "pos": 25,
+      "source": "Customer: I ordered a desk with drawers, but the delivered model has shelves instead.\nEmployee: The order number matches the drawer model. I'll arrange an exchange. Please keep the packaging so the driver can collect it safely.\nCustomer: That's fine.",
+      "ask": "What mistake occurred?",
+      "answer": "The wrong desk model arrived.",
+      "originalDistractors": [
+        "The drawer model was ordered but not yet dispatched.",
+        "The desk arrived with a missing shelf.",
+        "The order record specifies a different model from the customer's request."
+      ],
+      "distractors": [
+        "The desk lacks a shelf.",
+        "The order was delayed.",
+        "The order record specifies a different model from the customer's request."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The employee confirms the order number belongs to the drawer model, but the desk delivered has shelves, so the mistake occurred in fulfillment."
+    },
+    {
+      "form": 6,
+      "pos": 26,
+      "source": "Customer: I ordered a desk with drawers, but the delivered model has shelves instead.\nEmployee: The order number matches the drawer model. I'll arrange an exchange. Please keep the packaging so the driver can collect it safely.\nCustomer: That's fine.",
+      "ask": "What should the customer keep?",
+      "answer": "The packaging.",
+      "originalDistractors": [
+        "The assembly instructions.",
+        "The desk's removable shelves.",
+        "The order confirmation for the driver."
+      ],
+      "distractors": [
+        "The instructions.",
+        "The shelves.",
+        "The order confirmation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The employee specifically asks the customer to retain the packaging so the driver can collect the wrong desk safely during the exchange."
+    },
+    {
+      "form": 6,
+      "pos": 27,
+      "source": "The sports centre will host a beginner climbing session on Saturday. All necessary equipment is provided, but participants should wear flexible clothing and arrive fifteen minutes early for a safety introduction. Anyone under eighteen must bring the required guardian permission form.",
+      "ask": "What is provided?",
+      "answer": "Climbing equipment.",
+      "originalDistractors": [
+        "Flexible clothing for every participant.",
+        "Guardian permission forms for all participants.",
+        "Transportation to the sports centre."
+      ],
+      "distractors": [
+        "Flexible clothing.",
+        "Permission forms.",
+        "Transportation to the sports centre."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The sports centre supplies all climbing equipment, while participants are responsible for suitable clothing and any required guardian permission form."
+    },
+    {
+      "form": 6,
+      "pos": 28,
+      "source": "The sports centre will host a beginner climbing session on Saturday. All necessary equipment is provided, but participants should wear flexible clothing and arrive fifteen minutes early for a safety introduction. Anyone under eighteen must bring the required guardian permission form.",
+      "ask": "Why arrive early?",
+      "answer": "For a safety introduction.",
+      "originalDistractors": [
+        "To collect clothing from the sports centre.",
+        "To complete a preliminary climbing exercise without instruction.",
+        "To reserve equipment before the main session begins."
+      ],
+      "distractors": [
+        "To collect clothing.",
+        "To reserve equipment.",
+        "To complete a preliminary climbing exercise without instruction."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants must arrive fifteen minutes before the beginner climbing session for a safety introduction, not to obtain equipment independently."
+    },
+    {
+      "form": 6,
+      "pos": 29,
+      "source": "The language laboratory computers will be unavailable on Friday morning for an update. Students can still access the online exercises from their own devices. Headsets may be borrowed from reception, but must be returned before closing time.",
+      "ask": "What remains accessible?",
+      "answer": "Online exercises from personal devices.",
+      "originalDistractors": [
+        "The laboratory computers through a remote connection.",
+        "The laboratory computers during the update if students bring headsets.",
+        "Only previously downloaded exercises without internet access."
+      ],
+      "distractors": [
+        "Remote laboratory computers.",
+        "Offline exercises only.",
+        "The laboratory computers during the update if students bring headsets."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Although the laboratory computers will be unavailable Friday morning, students can access the online exercises using their own devices."
+    },
+    {
+      "form": 6,
+      "pos": 30,
+      "source": "The language laboratory computers will be unavailable on Friday morning for an update. Students can still access the online exercises from their own devices. Headsets may be borrowed from reception, but must be returned before closing time.",
+      "ask": "What condition applies to headsets?",
+      "answer": "Return them before closing.",
+      "originalDistractors": [
+        "They must be reserved before Friday morning.",
+        "They can only be used with laboratory computers.",
+        "They must be returned before the next day's opening time."
+      ],
+      "distractors": [
+        "Reserve them in advance.",
+        "Use them only in the laboratory.",
+        "They must be returned before the next day's opening time."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students may borrow headsets from reception, provided they return them before closing time that day."
+    },
+    {
+      "form": 6,
+      "pos": 31,
+      "source": "A careers workshop next Wednesday will focus on writing a concise CV. Bring a draft if you have one, but attendance is open to students who have not started. Individual feedback sessions will be offered separately after the workshop through the booking system.",
+      "ask": "Who can attend?",
+      "answer": "Students with or without a draft.",
+      "originalDistractors": [
+        "Only students who have finished their CV draft.",
+        "Only students with an individual consultation booking.",
+        "Students who have already received feedback on a CV."
+      ],
+      "distractors": [
+        "Students with finished drafts.",
+        "Students with feedback bookings.",
+        "Students who have already received feedback on a CV."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The careers workshop is open even to students who have not started a CV; a draft is useful to bring but is not an admission requirement."
+    },
+    {
+      "form": 6,
+      "pos": 32,
+      "source": "A careers workshop next Wednesday will focus on writing a concise CV. Bring a draft if you have one, but attendance is open to students who have not started. Individual feedback sessions will be offered separately after the workshop through the booking system.",
+      "ask": "How can students obtain individual feedback?",
+      "answer": "Book a separate session.",
+      "originalDistractors": [
+        "Ask the workshop leader to review each draft during the group workshop.",
+        "Submit a draft with the workshop registration form.",
+        "Wait for written comments to be sent to every attendee automatically."
+      ],
+      "distractors": [
+        "Submit a CV draft.",
+        "Wait for written comments.",
+        "Ask the workshop leader to review each draft during the group workshop."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The announcement says individual feedback will be offered separately and must be arranged through the booking system after the workshop."
+    },
+    {
+      "form": 6,
+      "pos": 33,
+      "source": "The main entrance to the exhibition closes at seven tonight, one hour before the exhibition itself ends. Visitors already inside may stay until eight. Anyone arriving after seven should return during tomorrow's opening hours rather than use the staff entrance.",
+      "ask": "When does the exhibition end?",
+      "answer": "Eight tonight.",
+      "originalDistractors": [
+        "Seven tonight.",
+        "Seven tomorrow evening.",
+        "One hour after tomorrow's opening time."
+      ],
+      "distractors": [
+        "Seven tonight.",
+        "Eight tomorrow.",
+        "Seven tomorrow evening."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The main entrance closes at seven, but the exhibition continues for another hour until eight for visitors who have already entered."
+    },
+    {
+      "form": 6,
+      "pos": 34,
+      "source": "The main entrance to the exhibition closes at seven tonight, one hour before the exhibition itself ends. Visitors already inside may stay until eight. Anyone arriving after seven should return during tomorrow's opening hours rather than use the staff entrance.",
+      "ask": "Who can remain after seven?",
+      "answer": "Visitors already inside.",
+      "originalDistractors": [
+        "Visitors who arrive at the main entrance between seven and eight.",
+        "Visitors who have permission to enter through the staff door.",
+        "Visitors with an advance booking for tomorrow."
+      ],
+      "distractors": [
+        "New arrivals.",
+        "Staff-door users.",
+        "Visitors with an advance booking for tomorrow."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: People already inside when the main entrance closes at seven may stay until eight; new arrivals after seven must return another day."
+    },
+    {
+      "form": 6,
+      "pos": 35,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "Why can a steel ship float?",
+      "answer": "Its overall shape and air-filled volume reduce average density.",
+      "originalDistractors": [
+        "Steel becomes less dense when it is placed in water.",
+        "The cargo inside a steel ship exerts an upward force.",
+        "The ship's steel hull does not displace any water."
+      ],
+      "distractors": [
+        "Steel becomes less dense in water.",
+        "Cargo creates an upward force.",
+        "The ship's steel hull does not displace any water."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The hull encloses a large air-filled volume, reducing the average density enough to displace the water needed for flotation."
+    },
+    {
+      "form": 6,
+      "pos": 36,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "What happens when cargo is added?",
+      "answer": "The ship displaces more water and sits lower.",
+      "originalDistractors": [
+        "It displaces less water and rises higher.",
+        "It sits at the same height but displaces heavier water.",
+        "It rises because the average density decreases."
+      ],
+      "distractors": [
+        "The ship rises and displaces less water.",
+        "It rises because density decreases.",
+        "It sits at the same height but displaces heavier water."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Adding cargo increases the weight to be supported, so the ship sits lower and displaces more water."
+    },
+    {
+      "form": 6,
+      "pos": 37,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "What does the lecturer say about displaced water?",
+      "answer": "Its weight relates to the upward force.",
+      "originalDistractors": [
+        "Its volume alone determines the ship's total weight.",
+        "Its weight is unrelated to the force acting on the hull.",
+        "Its weight decreases whenever the ship is loaded."
+      ],
+      "distractors": [
+        "Its volume alone determines total weight.",
+        "Its weight decreases during loading.",
+        "Its weight is unrelated to the force acting on the hull."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer relates the weight of the displaced water to the upward force supporting the floating object."
+    },
+    {
+      "form": 6,
+      "pos": 38,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "Why calculate loading limits?",
+      "answer": "To maintain a safe margin above the water.",
+      "originalDistractors": [
+        "To maximise cargo weight without considering deck height.",
+        "To ensure the ship displaces the smallest volume of water possible.",
+        "To keep the ship at the same depth regardless of cargo."
+      ],
+      "distractors": [
+        "To maximise cargo weight.",
+        "To keep the ship at constant depth.",
+        "To ensure the ship displaces the smallest volume of water possible."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Safe loading limits preserve sufficient clearance between the water and deck when additional weight makes the vessel sit lower."
+    },
+    {
+      "form": 6,
+      "pos": 39,
+      "source": "A newspaper's headline and its article serve different purposes. A headline must convey a topic quickly within a limited space, while the article can explain qualifications and context. Readers who rely only on headlines may form conclusions that the full article does not support. For instance, a headline describing a study as a breakthrough may omit that the experiment involved a small sample. Media researchers examine how presentation influences readers' interpretation. They may compare reactions to the same article with different headlines to isolate the effect of wording.",
+      "ask": "What distinction is made?",
+      "answer": "A headline summarises briefly while an article supplies context.",
+      "originalDistractors": [
+        "A headline gives detailed context while the article states a topic briefly.",
+        "A headline and its article must provide exactly the same information.",
+        "An article is mainly intended to repeat the headline in different words."
+      ],
+      "distractors": [
+        "A headline provides detailed context while the article only summarises.",
+        "Both provide identical information.",
+        "An article is mainly intended to repeat the headline in different words."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The headline communicates a topic quickly within limited space, whereas the article can provide qualifications and additional context."
+    },
+    {
+      "form": 6,
+      "pos": 40,
+      "source": "A newspaper's headline and its article serve different purposes. A headline must convey a topic quickly within a limited space, while the article can explain qualifications and context. Readers who rely only on headlines may form conclusions that the full article does not support. For instance, a headline describing a study as a breakthrough may omit that the experiment involved a small sample. Media researchers examine how presentation influences readers' interpretation. They may compare reactions to the same article with different headlines to isolate the effect of wording.",
+      "ask": "Why mention a small sample?",
+      "answer": "To illustrate an important qualification a headline may omit.",
+      "originalDistractors": [
+        "To argue that a small experiment can never produce useful findings.",
+        "To show how readers calculate a study's sample size from its headline.",
+        "To illustrate why headline length determines study quality."
+      ],
+      "distractors": [
+        "To show that small experiments are never useful.",
+        "To connect headline length with study quality.",
+        "To show how readers calculate a study's sample size from its headline."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A headline calling a study a breakthrough may omit that it involved few participants, an important qualification provided by the article."
+    },
+    {
+      "form": 6,
+      "pos": 41,
+      "source": "A newspaper's headline and its article serve different purposes. A headline must convey a topic quickly within a limited space, while the article can explain qualifications and context. Readers who rely only on headlines may form conclusions that the full article does not support. For instance, a headline describing a study as a breakthrough may omit that the experiment involved a small sample. Media researchers examine how presentation influences readers' interpretation. They may compare reactions to the same article with different headlines to isolate the effect of wording.",
+      "ask": "How can researchers isolate headline effects?",
+      "answer": "Vary the headline while keeping the article constant.",
+      "originalDistractors": [
+        "Vary both the article and headline for every participant.",
+        "Compare readers' reactions to articles on unrelated subjects.",
+        "Keep the headline unchanged and vary the sample size of the study."
+      ],
+      "distractors": [
+        "Change both headline and article.",
+        "Compare unrelated articles.",
+        "Keep the headline unchanged and vary the sample size of the study."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Keeping the article constant while changing only the headline allows researchers to attribute differences in reactions to headline wording."
+    },
+    {
+      "form": 6,
+      "pos": 42,
+      "source": "A newspaper's headline and its article serve different purposes. A headline must convey a topic quickly within a limited space, while the article can explain qualifications and context. Readers who rely only on headlines may form conclusions that the full article does not support. For instance, a headline describing a study as a breakthrough may omit that the experiment involved a small sample. Media researchers examine how presentation influences readers' interpretation. They may compare reactions to the same article with different headlines to isolate the effect of wording.",
+      "ask": "What risk does relying on headlines create?",
+      "answer": "Readers may draw unsupported conclusions.",
+      "originalDistractors": [
+        "Readers may learn more qualifications than the article contains.",
+        "Readers may become unable to recognise the topic of an article.",
+        "Readers may automatically consult every source before forming an opinion."
+      ],
+      "distractors": [
+        "Readers may learn more qualifications.",
+        "Readers may miss the topic.",
+        "Readers may automatically consult every source before forming an opinion."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If a headline omits important context, readers may reach conclusions that the full article does not actually justify."
+    },
+    {
+      "form": 6,
+      "pos": 43,
+      "source": "A plant growing near a window may gradually bend toward the light. This response is known as phototropism. It involves differences in growth on opposite sides of the stem, rather than the plant moving its roots to a new location. Bending can improve a plant's access to light needed for photosynthesis. Researchers can investigate the response by changing the direction of illumination and recording stem growth over time. Rotating a pot every few days may produce a more even shape in a household plant, although different species respond at different rates.",
+      "ask": "What is phototropism?",
+      "answer": "Growth in response to directional light.",
+      "originalDistractors": [
+        "The movement of a plant's roots toward water.",
+        "The production of energy from light in a leaf.",
+        "The growth of stems at identical rates on both sides."
+      ],
+      "distractors": [
+        "Roots moving toward water.",
+        "Energy production in a leaf.",
+        "The growth of stems at identical rates on both sides."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Phototropism is a directional growth response to light, illustrated by a plant bending toward a window."
+    },
+    {
+      "form": 6,
+      "pos": 44,
+      "source": "A plant growing near a window may gradually bend toward the light. This response is known as phototropism. It involves differences in growth on opposite sides of the stem, rather than the plant moving its roots to a new location. Bending can improve a plant's access to light needed for photosynthesis. Researchers can investigate the response by changing the direction of illumination and recording stem growth over time. Rotating a pot every few days may produce a more even shape in a household plant, although different species respond at different rates.",
+      "ask": "What produces the bending described?",
+      "answer": "Unequal growth on opposite sides of the stem.",
+      "originalDistractors": [
+        "Movement of the roots toward the light source.",
+        "Equal growth on both sides of the stem.",
+        "A change in leaf colour without a change in growth."
+      ],
+      "distractors": [
+        "Roots moving toward light.",
+        "Equal growth on both sides.",
+        "A change in leaf colour without a change in growth."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The stem bends because its opposite sides grow at different rates, not because the whole plant moves its roots."
+    },
+    {
+      "form": 6,
+      "pos": 45,
+      "source": "A plant growing near a window may gradually bend toward the light. This response is known as phototropism. It involves differences in growth on opposite sides of the stem, rather than the plant moving its roots to a new location. Bending can improve a plant's access to light needed for photosynthesis. Researchers can investigate the response by changing the direction of illumination and recording stem growth over time. Rotating a pot every few days may produce a more even shape in a household plant, although different species respond at different rates.",
+      "ask": "How can researchers test the response?",
+      "answer": "Change light direction and observe growth.",
+      "originalDistractors": [
+        "Keep illumination constant and measure the depth of roots.",
+        "Change the pot size without altering illumination.",
+        "Compare the colour of leaves before moving the roots."
+      ],
+      "distractors": [
+        "Keep illumination constant.",
+        "Change the pot size.",
+        "Compare the colour of leaves before moving the roots."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Researchers manipulate the direction of illumination and observe changes in stem growth over time to study the response."
+    },
+    {
+      "form": 6,
+      "pos": 46,
+      "source": "A plant growing near a window may gradually bend toward the light. This response is known as phototropism. It involves differences in growth on opposite sides of the stem, rather than the plant moving its roots to a new location. Bending can improve a plant's access to light needed for photosynthesis. Researchers can investigate the response by changing the direction of illumination and recording stem growth over time. Rotating a pot every few days may produce a more even shape in a household plant, although different species respond at different rates.",
+      "ask": "Why might someone rotate a household plant?",
+      "answer": "To encourage more even growth.",
+      "originalDistractors": [
+        "To make the plant stop responding to light.",
+        "To increase the rate of root movement toward the window.",
+        "To ensure every species grows at an identical speed."
+      ],
+      "distractors": [
+        "To stop responses to light.",
+        "To increase root movement.",
+        "To ensure every species grows at an identical speed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Rotating a pot changes which side receives light, potentially producing a more even shape, although species respond at different rates."
+    }
+  ]
+}

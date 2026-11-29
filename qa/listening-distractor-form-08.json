@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 8,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 7,
+      "pos": 17,
+      "source": "Student: The online exercise says my answer is incorrect, but the textbook gives the same result.\nTutor: The system expects the answer rounded to two decimal places. Try entering three point one four rather than the longer value.\nStudent: I see; the method was correct.",
+      "ask": "Why was the answer rejected?",
+      "answer": "It was not rounded as required.",
+      "originalDistractors": [
+        "The system expects more decimal places.",
+        "The textbook uses a different formula.",
+        "The result was entered as a fraction instead of a decimal."
+      ],
+      "distractors": [
+        "It needed more decimal places.",
+        "The textbook uses another formula.",
+        "The result was entered as a fraction instead of a decimal."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor confirms that the exercise requires two decimal places. The longer numerical answer is rejected because of precision, not the calculation method."
+    },
+    {
+      "form": 7,
+      "pos": 18,
+      "source": "Student: The online exercise says my answer is incorrect, but the textbook gives the same result.\nTutor: The system expects the answer rounded to two decimal places. Try entering three point one four rather than the longer value.\nStudent: I see; the method was correct.",
+      "ask": "What should the student change?",
+      "answer": "The numerical format.",
+      "originalDistractors": [
+        "The calculation procedure.",
+        "The target value in the textbook.",
+        "The unit of measurement."
+      ],
+      "distractors": [
+        "The calculation method.",
+        "The measurement unit.",
+        "The target value in the textbook."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Entering 3.14 rather than the longer value changes the presentation of the answer to meet the required precision."
+    },
+    {
+      "form": 7,
+      "pos": 19,
+      "source": "A: The guests arrive in forty minutes, but the projector won't connect to my laptop.\nB: We can use the room's desktop computer. Send me the slides and I'll test them there.\nA: I'll also bring a PDF copy in case the formatting changes.",
+      "ask": "What is the immediate difficulty?",
+      "answer": "The laptop cannot connect to the projector.",
+      "originalDistractors": [
+        "The room computer cannot open the slides.",
+        "The guest arrival time has changed.",
+        "The projector displays the slides with altered formatting."
+      ],
+      "distractors": [
+        "The desktop cannot open the slides.",
+        "The guest arrival time has changed.",
+        "The projector displays the slides with altered formatting."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A reports the laptop cannot connect to the projector. The desktop is a workaround, and the PDF addresses a separate potential formatting problem."
+    },
+    {
+      "form": 7,
+      "pos": 20,
+      "source": "A: The guests arrive in forty minutes, but the projector won't connect to my laptop.\nB: We can use the room's desktop computer. Send me the slides and I'll test them there.\nA: I'll also bring a PDF copy in case the formatting changes.",
+      "ask": "Why bring a PDF?",
+      "answer": "To have a backup if formatting changes.",
+      "originalDistractors": [
+        "To check the projector's connection settings.",
+        "To send an editable version to B.",
+        "To have a version suitable for updating slides at the last minute."
+      ],
+      "distractors": [
+        "To test connection settings.",
+        "To send an editable version.",
+        "To have a version suitable for updating slides at the last minute."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A explicitly wants a PDF as a fallback if the slide formatting changes on the alternative computer, not because the content needs editing."
+    },
+    {
+      "form": 7,
+      "pos": 21,
+      "source": "Student: I volunteered to help with the festival, but I'm only free on Sunday.\nOrganiser: Most setup happens Saturday, but we need people to clear the hall on Sunday afternoon. Would that work?\nStudent: Yes, I can stay until five.",
+      "ask": "Which task is available on Sunday?",
+      "answer": "Clearing the hall.",
+      "originalDistractors": [
+        "Preparing the hall before the opening.",
+        "Welcoming visitors at the entrance.",
+        "Helping the Saturday setup team."
+      ],
+      "distractors": [
+        "Preparing the hall.",
+        "Welcoming visitors.",
+        "Helping the Saturday setup team."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The organiser explains that most setup is on Saturday and offers the Sunday afternoon hall clearance instead."
+    },
+    {
+      "form": 7,
+      "pos": 22,
+      "source": "Student: I volunteered to help with the festival, but I'm only free on Sunday.\nOrganiser: Most setup happens Saturday, but we need people to clear the hall on Sunday afternoon. Would that work?\nStudent: Yes, I can stay until five.",
+      "ask": "What restriction does the student have?",
+      "answer": "Availability ends at five.",
+      "originalDistractors": [
+        "The student can only work on Saturday morning.",
+        "The student must leave before the hall clearance begins.",
+        "The student is available for the entire Sunday evening."
+      ],
+      "distractors": [
+        "Availability ends at noon.",
+        "Only Saturday is possible.",
+        "The student must leave before the hall clearance begins."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student agrees to Sunday clearance but can remain only until five, establishing the end of their availability."
+    },
+    {
+      "form": 7,
+      "pos": 23,
+      "source": "A: I copied the figures from the graph into our table.\nB: Did you notice the vertical scale is in thousands? The table header says individual units.\nA: Good catch. I'll multiply the values and add the correct label.",
+      "ask": "What error did B notice?",
+      "answer": "The units in the table do not match the graph.",
+      "originalDistractors": [
+        "The graph's vertical scale was copied into the table header.",
+        "The figures were rounded to the nearest thousand.",
+        "The table combines figures from two different graphs."
+      ],
+      "distractors": [
+        "The values were rounded to thousands.",
+        "The table combines two graphs.",
+        "The graph's vertical scale was copied into the table header."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The graph expresses values in thousands while the table labels them as individual units. The numbers therefore need conversion and the units need clarification."
+    },
+    {
+      "form": 7,
+      "pos": 24,
+      "source": "A: I copied the figures from the graph into our table.\nB: Did you notice the vertical scale is in thousands? The table header says individual units.\nA: Good catch. I'll multiply the values and add the correct label.",
+      "ask": "What will A change?",
+      "answer": "The values and unit label.",
+      "originalDistractors": [
+        "The graph's scale without changing the table.",
+        "The table heading without adjusting the values.",
+        "The table's row order and rounding method."
+      ],
+      "distractors": [
+        "The graph's scale.",
+        "Only the table heading.",
+        "The table's row order and rounding method."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A plans to multiply the copied numbers and correct the label, addressing both the numerical conversion and the description of units."
+    },
+    {
+      "form": 7,
+      "pos": 25,
+      "source": "Student: Can I collect my certificate on behalf of my classmate?\nAdministrator: Only if she sends written authorisation and you show your identification. Otherwise she must collect it herself.\nStudent: I'll ask her to email you before I return.",
+      "ask": "What is required to collect another person's certificate?",
+      "answer": "Written permission and identification.",
+      "originalDistractors": [
+        "A certificate number and a copy of the classmate's ID.",
+        "The classmate's spoken permission and the original application.",
+        "Written permission without identification from the collector."
+      ],
+      "distractors": [
+        "A certificate number.",
+        "Verbal permission only.",
+        "Written permission without identification from the collector."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The administrator specifies two conditions for collection on behalf of someone else: written authorization from the classmate and identification from the collector."
+    },
+    {
+      "form": 7,
+      "pos": 26,
+      "source": "Student: Can I collect my certificate on behalf of my classmate?\nAdministrator: Only if she sends written authorisation and you show your identification. Otherwise she must collect it herself.\nStudent: I'll ask her to email you before I return.",
+      "ask": "What will the student do first?",
+      "answer": "Ask the classmate to send permission.",
+      "originalDistractors": [
+        "Show the administrator the classmate's certificate number.",
+        "Ask the administrator to mail both certificates.",
+        "Return with identification before contacting the classmate."
+      ],
+      "distractors": [
+        "Provide a certificate number.",
+        "Request delivery by post.",
+        "Return with identification before contacting the classmate."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student says they will ask the classmate to email the administrator before returning, so arranging permission comes first."
+    },
+    {
+      "form": 7,
+      "pos": 27,
+      "source": "The workshop on repairing household items starts at eleven in the community centre. Participants may bring one small non-electrical item, such as a torn bag or loose chair joint. Please do not bring appliances requiring mains electricity; the workshop is not equipped for electrical repairs.",
+      "ask": "What can participants bring?",
+      "answer": "A small non-electrical item.",
+      "originalDistractors": [
+        "Several small electrical appliances needing simple repairs.",
+        "One large piece of furniture needing a structural repair.",
+        "One small appliance that requires mains electricity."
+      ],
+      "distractors": [
+        "A small electrical appliance.",
+        "Several household items.",
+        "One large piece of furniture needing a structural repair."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants may bring one small non-electrical object, such as a torn bag or loose chair joint; mains-powered appliances are explicitly excluded."
+    },
+    {
+      "form": 7,
+      "pos": 28,
+      "source": "The workshop on repairing household items starts at eleven in the community centre. Participants may bring one small non-electrical item, such as a torn bag or loose chair joint. Please do not bring appliances requiring mains electricity; the workshop is not equipped for electrical repairs.",
+      "ask": "Why are electrical appliances excluded?",
+      "answer": "The workshop lacks suitable repair facilities.",
+      "originalDistractors": [
+        "Electrical repairs take longer than all non-electrical repairs.",
+        "The centre is reserved for electrical training on a different day.",
+        "Participants are expected to bring their own electrical testing equipment."
+      ],
+      "distractors": [
+        "Electrical repairs take longer.",
+        "Participants lack experience.",
+        "The centre is reserved for electrical training on a different day."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The workshop is not equipped to undertake electrical repairs, so it only accepts suitable non-electrical household items."
+    },
+    {
+      "form": 7,
+      "pos": 29,
+      "source": "The university bus service will operate an additional departure at seven thirty on Monday mornings this month. It is intended to reduce crowding on the eight o'clock bus. No extra ticket is required, and the new departure follows the normal route.",
+      "ask": "Why add a departure?",
+      "answer": "To reduce crowding.",
+      "originalDistractors": [
+        "To shorten the journey along the usual bus route.",
+        "To provide a new service to an area without public transport.",
+        "To replace the eight o'clock departure for the whole month."
+      ],
+      "distractors": [
+        "To shorten journeys.",
+        "To serve a new area.",
+        "To replace the eight o'clock departure for the whole month."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The additional seven-thirty bus is intended to relieve crowding on the existing eight o'clock departure, not replace that service."
+    },
+    {
+      "form": 7,
+      "pos": 30,
+      "source": "The university bus service will operate an additional departure at seven thirty on Monday mornings this month. It is intended to reduce crowding on the eight o'clock bus. No extra ticket is required, and the new departure follows the normal route.",
+      "ask": "What remains unchanged?",
+      "answer": "The usual route and ticket arrangements.",
+      "originalDistractors": [
+        "The departure times of every service on Monday mornings.",
+        "The number of passengers on the eight o'clock departure.",
+        "The number of buses in service this month."
+      ],
+      "distractors": [
+        "All departure times.",
+        "The number of buses.",
+        "The number of passengers on the eight o'clock departure."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The new bus follows the normal route and requires no extra ticket; the departure timetable changes by adding another service."
+    },
+    {
+      "form": 7,
+      "pos": 31,
+      "source": "The writing centre has introduced a group session on organising research essays. Participants should bring an outline or a research question. The session focuses on planning rather than grammar correction, so students seeking sentence-level feedback should book an individual consultation.",
+      "ask": "What is the group's focus?",
+      "answer": "Organising and planning essays.",
+      "originalDistractors": [
+        "Correcting grammatical errors in finished essays.",
+        "Evaluating completed research projects against marking criteria.",
+        "Finding and formatting references for research reports."
+      ],
+      "distractors": [
+        "Correcting grammar.",
+        "Formatting references.",
+        "Evaluating completed research projects against marking criteria."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The writing-centre group session helps organise research essays and develop plans from outlines or research questions, rather than correcting sentences."
+    },
+    {
+      "form": 7,
+      "pos": 32,
+      "source": "The writing centre has introduced a group session on organising research essays. Participants should bring an outline or a research question. The session focuses on planning rather than grammar correction, so students seeking sentence-level feedback should book an individual consultation.",
+      "ask": "Who should book an individual consultation?",
+      "answer": "Students needing sentence-level feedback.",
+      "originalDistractors": [
+        "Students who have not yet written a research essay outline.",
+        "Students who want help choosing a research question.",
+        "Students who need advice on the overall organisation of an essay."
+      ],
+      "distractors": [
+        "Students without an outline.",
+        "Students choosing a topic.",
+        "Students who need advice on the overall organisation of an essay."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students seeking feedback on individual sentences should book a separate consultation, because the group session concentrates on planning and organisation."
+    },
+    {
+      "form": 7,
+      "pos": 33,
+      "source": "A notice for residents of the north accommodation block: water will be unavailable from nine until eleven on Thursday while a valve is replaced. Please fill drinking water containers beforehand. The laundry room in the south block will remain open during the work.",
+      "ask": "When is water unavailable?",
+      "answer": "Thursday from nine to eleven.",
+      "originalDistractors": [
+        "Wednesday from nine to eleven.",
+        "Thursday from eleven until one.",
+        "Thursday from seven until nine."
+      ],
+      "distractors": [
+        "Wednesday from nine to eleven.",
+        "Thursday from eleven until one.",
+        "Thursday from seven until nine."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The north accommodation block will have no water from nine to eleven on Thursday while the valve is replaced."
+    },
+    {
+      "form": 7,
+      "pos": 34,
+      "source": "A notice for residents of the north accommodation block: water will be unavailable from nine until eleven on Thursday while a valve is replaced. Please fill drinking water containers beforehand. The laundry room in the south block will remain open during the work.",
+      "ask": "What should residents do in advance?",
+      "answer": "Store drinking water.",
+      "originalDistractors": [
+        "Move their laundry to the south block the day before.",
+        "Collect drinking water from the south laundry room during the closure.",
+        "Arrange to have their water containers filled after eleven."
+      ],
+      "distractors": [
+        "Move their laundry.",
+        "Collect water during closure.",
+        "Arrange to have their water containers filled after eleven."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Residents are asked to fill drinking-water containers beforehand so they have a supply during the two-hour interruption."
+    },
+    {
+      "form": 7,
+      "pos": 35,
+      "source": "Scientists use the term renewable resource to describe something that can be replenished over a relevant period. This does not mean the resource is unlimited. A fish population may reproduce each year, but if people remove fish faster than the population can replace them, its size will decline. Sustainable management therefore considers both the rate of extraction and the rate of regeneration. The same principle applies to forests and groundwater, though their replenishment times differ. Monitoring is important because changes in temperature, habitat or rainfall can affect the rate at which resources recover.",
+      "ask": "What is the central idea?",
+      "answer": "Renewable resources can be depleted if use exceeds recovery.",
+      "originalDistractors": [
+        "Renewable resources recover at a fixed rate regardless of use.",
+        "Renewable resources can be used without monitoring extraction.",
+        "A resource is renewable only if it recovers within one year."
+      ],
+      "distractors": [
+        "Renewable resources recover at a fixed rate.",
+        "Extraction need not be monitored.",
+        "A resource is renewable only if it recovers within one year."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A resource may regenerate, but its available quantity declines when extraction exceeds the rate at which it is replenished."
+    },
+    {
+      "form": 7,
+      "pos": 36,
+      "source": "Scientists use the term renewable resource to describe something that can be replenished over a relevant period. This does not mean the resource is unlimited. A fish population may reproduce each year, but if people remove fish faster than the population can replace them, its size will decline. Sustainable management therefore considers both the rate of extraction and the rate of regeneration. The same principle applies to forests and groundwater, though their replenishment times differ. Monitoring is important because changes in temperature, habitat or rainfall can affect the rate at which resources recover.",
+      "ask": "Why mention a fish population?",
+      "answer": "To illustrate the balance between removal and reproduction.",
+      "originalDistractors": [
+        "To show that all renewable resources recover annually.",
+        "To compare the recovery times of fish and groundwater directly.",
+        "To demonstrate that environmental conditions do not affect reproduction."
+      ],
+      "distractors": [
+        "To show that recovery always takes one year.",
+        "To compare fish with groundwater.",
+        "To demonstrate that environmental conditions do not affect reproduction."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Fish reproduce, but a population shrinks when removal exceeds replacement; this illustrates the need to balance use and recovery."
+    },
+    {
+      "form": 7,
+      "pos": 37,
+      "source": "Scientists use the term renewable resource to describe something that can be replenished over a relevant period. This does not mean the resource is unlimited. A fish population may reproduce each year, but if people remove fish faster than the population can replace them, its size will decline. Sustainable management therefore considers both the rate of extraction and the rate of regeneration. The same principle applies to forests and groundwater, though their replenishment times differ. Monitoring is important because changes in temperature, habitat or rainfall can affect the rate at which resources recover.",
+      "ask": "What does sustainable management compare?",
+      "answer": "Extraction and regeneration rates.",
+      "originalDistractors": [
+        "The market prices of renewable and nonrenewable resources.",
+        "The total quantity of resources extracted in different countries.",
+        "The time required for all resources to recover at an identical rate."
+      ],
+      "distractors": [
+        "Resource prices.",
+        "National extraction totals.",
+        "The time required for all resources to recover at an identical rate."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Sustainable management compares the rate of removal with the rate of regeneration, rather than assuming that a renewable supply is unlimited."
+    },
+    {
+      "form": 7,
+      "pos": 38,
+      "source": "Scientists use the term renewable resource to describe something that can be replenished over a relevant period. This does not mean the resource is unlimited. A fish population may reproduce each year, but if people remove fish faster than the population can replace them, its size will decline. Sustainable management therefore considers both the rate of extraction and the rate of regeneration. The same principle applies to forests and groundwater, though their replenishment times differ. Monitoring is important because changes in temperature, habitat or rainfall can affect the rate at which resources recover.",
+      "ask": "Why is monitoring needed?",
+      "answer": "Recovery rates can change with environmental conditions.",
+      "originalDistractors": [
+        "Resource extraction is independent of environmental conditions.",
+        "All renewable resources recover at the same speed.",
+        "Monitoring can prevent every change in temperature and rainfall."
+      ],
+      "distractors": [
+        "Extraction is independent of weather.",
+        "Resources recover equally quickly.",
+        "Monitoring can prevent every change in temperature and rainfall."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Environmental changes such as rainfall or habitat conditions can alter replenishment rates, so managers need updated observations."
+    },
+    {
+      "form": 7,
+      "pos": 39,
+      "source": "When a photographer adjusts an aperture, they change the size of the opening through which light enters a camera. A larger opening allows more light to reach the sensor, which can be useful in dim conditions. It can also reduce the range of distances that appear sharply focused. A smaller opening generally increases that range but admits less light, so a longer exposure or other adjustment may be necessary. Photographers select aperture according to both lighting and the visual result they want. A portrait and a landscape may therefore require different choices even on the same day.",
+      "ask": "What control is explained?",
+      "answer": "Camera aperture.",
+      "originalDistractors": [
+        "Camera shutter speed.",
+        "Camera sensor size.",
+        "Camera focal length."
+      ],
+      "distractors": [
+        "Camera shutter speed.",
+        "Camera sensor size.",
+        "Camera focal length."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The aperture is the opening that controls how much light reaches the camera sensor and affects the range of sharp focus."
+    },
+    {
+      "form": 7,
+      "pos": 40,
+      "source": "When a photographer adjusts an aperture, they change the size of the opening through which light enters a camera. A larger opening allows more light to reach the sensor, which can be useful in dim conditions. It can also reduce the range of distances that appear sharply focused. A smaller opening generally increases that range but admits less light, so a longer exposure or other adjustment may be necessary. Photographers select aperture according to both lighting and the visual result they want. A portrait and a landscape may therefore require different choices even on the same day.",
+      "ask": "Why use a larger aperture in dim conditions?",
+      "answer": "It allows more light to enter.",
+      "originalDistractors": [
+        "It makes more distances appear sharply focused.",
+        "It automatically increases exposure time.",
+        "It reduces the amount of light reaching the sensor."
+      ],
+      "distractors": [
+        "It increases focus range.",
+        "It lengthens exposure automatically.",
+        "It reduces the amount of light reaching the sensor."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A larger aperture admits more light, which helps when illumination is limited, although the range of sharp focus can be reduced."
+    },
+    {
+      "form": 7,
+      "pos": 41,
+      "source": "When a photographer adjusts an aperture, they change the size of the opening through which light enters a camera. A larger opening allows more light to reach the sensor, which can be useful in dim conditions. It can also reduce the range of distances that appear sharply focused. A smaller opening generally increases that range but admits less light, so a longer exposure or other adjustment may be necessary. Photographers select aperture according to both lighting and the visual result they want. A portrait and a landscape may therefore require different choices even on the same day.",
+      "ask": "What trade-off accompanies a smaller opening?",
+      "answer": "Greater depth of focus but less incoming light.",
+      "originalDistractors": [
+        "Less depth of focus and more incoming light.",
+        "Greater depth of focus and more incoming light.",
+        "Less depth of focus without a change in incoming light."
+      ],
+      "distractors": [
+        "Less focus range and more light.",
+        "More focus range and more light.",
+        "Less depth of focus without a change in incoming light."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A smaller opening generally increases the range of distances in focus but allows less light through, potentially requiring a longer exposure."
+    },
+    {
+      "form": 7,
+      "pos": 42,
+      "source": "When a photographer adjusts an aperture, they change the size of the opening through which light enters a camera. A larger opening allows more light to reach the sensor, which can be useful in dim conditions. It can also reduce the range of distances that appear sharply focused. A smaller opening generally increases that range but admits less light, so a longer exposure or other adjustment may be necessary. Photographers select aperture according to both lighting and the visual result they want. A portrait and a landscape may therefore require different choices even on the same day.",
+      "ask": "Why mention portraits and landscapes?",
+      "answer": "They may require different focus and lighting choices.",
+      "originalDistractors": [
+        "They demonstrate that identical lighting always requires identical apertures.",
+        "They illustrate that every photographer should use a smaller aperture.",
+        "They show how sensor size changes between photographic subjects."
+      ],
+      "distractors": [
+        "Identical light always requires identical apertures.",
+        "A smaller aperture is always preferable.",
+        "They show how sensor size changes between photographic subjects."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Portraits and landscapes can have different desired focus ranges, so the aperture choice depends on the visual goal as well as available light."
+    },
+    {
+      "form": 7,
+      "pos": 43,
+      "source": "In a discussion, disagreement can be useful when participants explain the reasons behind their positions. Simply repeating an opinion, however, rarely helps the group identify the source of conflict. One technique is to restate another person's argument before responding to it. This makes misunderstandings easier to identify and gives the other speaker a chance to correct the interpretation. Participants may then discover that they agree on the goal but disagree about the method. The technique does not require them to abandon their own view; it helps them respond to the actual argument rather than to an assumption.",
+      "ask": "What is the lecturer's recommendation?",
+      "answer": "Restate another person's argument before responding.",
+      "originalDistractors": [
+        "Repeat one's own position until the other speaker agrees.",
+        "Avoid discussing the reasons behind disagreements.",
+        "Respond immediately without checking one's interpretation."
+      ],
+      "distractors": [
+        "Repeat one's own view.",
+        "Avoid explaining disagreements.",
+        "Respond immediately without checking one's interpretation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The proposed technique is to restate the other participant's argument before responding, allowing the speaker to correct a misunderstanding."
+    },
+    {
+      "form": 7,
+      "pos": 44,
+      "source": "In a discussion, disagreement can be useful when participants explain the reasons behind their positions. Simply repeating an opinion, however, rarely helps the group identify the source of conflict. One technique is to restate another person's argument before responding to it. This makes misunderstandings easier to identify and gives the other speaker a chance to correct the interpretation. Participants may then discover that they agree on the goal but disagree about the method. The technique does not require them to abandon their own view; it helps them respond to the actual argument rather than to an assumption.",
+      "ask": "What benefit does restating provide?",
+      "answer": "Misunderstandings can be identified and corrected.",
+      "originalDistractors": [
+        "It guarantees that both participants will adopt the same method.",
+        "It allows people to avoid explaining their reasoning.",
+        "It eliminates every disagreement about the group's goals."
+      ],
+      "distractors": [
+        "It guarantees agreement.",
+        "It avoids explaining reasons.",
+        "It eliminates every disagreement about the group's goals."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Restating an argument makes misunderstandings visible and gives its original speaker an opportunity to correct the interpretation."
+    },
+    {
+      "form": 7,
+      "pos": 45,
+      "source": "In a discussion, disagreement can be useful when participants explain the reasons behind their positions. Simply repeating an opinion, however, rarely helps the group identify the source of conflict. One technique is to restate another person's argument before responding to it. This makes misunderstandings easier to identify and gives the other speaker a chance to correct the interpretation. Participants may then discover that they agree on the goal but disagree about the method. The technique does not require them to abandon their own view; it helps them respond to the actual argument rather than to an assumption.",
+      "ask": "What may participants discover?",
+      "answer": "They share a goal but prefer different methods.",
+      "originalDistractors": [
+        "They disagree about their goal but have identical methods.",
+        "They must abandon their original goal to continue discussing.",
+        "They have no reason to explain their different positions."
+      ],
+      "distractors": [
+        "Different goals but identical methods.",
+        "They must abandon their goal.",
+        "They have no reason to explain their different positions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants may realise that they want the same outcome but disagree about how to achieve it, clarifying the actual source of conflict."
+    },
+    {
+      "form": 7,
+      "pos": 46,
+      "source": "In a discussion, disagreement can be useful when participants explain the reasons behind their positions. Simply repeating an opinion, however, rarely helps the group identify the source of conflict. One technique is to restate another person's argument before responding to it. This makes misunderstandings easier to identify and gives the other speaker a chance to correct the interpretation. Participants may then discover that they agree on the goal but disagree about the method. The technique does not require them to abandon their own view; it helps them respond to the actual argument rather than to an assumption.",
+      "ask": "Does the technique require abandoning one's position?",
+      "answer": "No, it supports more accurate responses.",
+      "originalDistractors": [
+        "Yes, because the technique requires accepting the other argument.",
+        "Yes, because participants must reach complete agreement before responding.",
+        "No, because participants need not listen to opposing reasoning."
+      ],
+      "distractors": [
+        "Yes, they must accept the argument.",
+        "Yes, agreement is required.",
+        "No, because participants need not listen to opposing reasoning."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Restating does not require surrendering one's opinion; its purpose is to make the subsequent response address the actual argument."
+    }
+  ]
+}
