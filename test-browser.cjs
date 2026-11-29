@@ -223,7 +223,14 @@ async function run() {
         assert.match(await page.locator('#answer').inputValue(),/weekly schedule/);
         await click('#answerForm .primary');await page.waitForFunction(()=>document.querySelector('#savedAudio')?.src.startsWith('blob:'));
         assert.match(await page.locator('#box').innerText(),/\u0420\u0430\u0437\u0431\u043e\u0440 \u043e\u0442\u0432\u0435\u0442\u0430/);
-        await click('#close');await nav(6);await page.locator('#app .task').last().click();
+        await click('#close');await nav(6);
+        const speakingHistory=await page.evaluate(()=>db.h.map((x,index)=>({x,index})).filter(({x})=>x.q.skill===0&&x.q.audioId&&x.a==='I follow a weekly schedule because it helps me focus.').map(({index})=>index));
+        assert.equal(speakingHistory.length,1,'specific recorded answer preserved once in history');
+        const recordedRow=page.locator('#app button[onclick="review('+speakingHistory[0]+')"]');
+        assert.equal(await recordedRow.count(),1);
+        await recordedRow.click();
+        await page.waitForFunction(()=>document.querySelector('#savedAudio')?.src.startsWith('blob:'));
+        assert.ok(await page.locator('#savedAudio').isVisible(),'recording playable from answer history');
         assert.match(await page.locator('#box').innerText(),/weekly schedule/);
         await click('#close');
         // Speaking is a multi-item practice set. Resume the saved review,
