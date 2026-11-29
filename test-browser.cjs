@@ -42,8 +42,8 @@ async function run() {
         const click = sel=>page.locator(sel).click();
         await click('#themeToggle');
         assert.equal(await page.locator('html').getAttribute('data-theme'),'light','theme button should enable light mode');
-        assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--page').trim()),'#f0f7ff','light theme should apply its light surface token');
-        await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(240, 247, 255)');
+        assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--page').trim()),'#f3f7fd','light theme should apply its light surface token');
+        await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(243, 247, 253)');
         await page.reload();
         assert.equal(await page.locator('html').getAttribute('data-theme'),'light','theme choice should survive reload');
         for(let i=0; i<11; i++) {

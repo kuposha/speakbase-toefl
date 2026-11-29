@@ -59,7 +59,7 @@ const resources=new Set(['/','/index.html','/style.css','/mobile.css','/design-v
       return {practice:validAiScore(db.h[0]),writing:validAiScore(a['2-'+writePos]),speaking:validAiScore(a['3-'+speakPos]),correct:[a['2-'+writePos].correct,a['3-'+speakPos].correct],writingCount:insights.skills[2].aiReviewCount,speakingCount:insights.skills[0].aiReviewCount};
     },examSetup);
     assert.deepEqual(saved,{practice:4,writing:5,speaking:null,correct:[null,null],writingCount:2,speakingCount:0});
-    await page.evaluate(()=>{page=0;render()});
+    await page.evaluate(()=>{page=4;render()});
     assert.ok(await page.locator('.learning-plan').isVisible());
     assert.equal(errors.length,0,errors.join('; '));
     console.log('Learning browser QA passed: AI-only open-response UI, synthetic reliable scores persist, unreliable scores excluded, analytics render, zero page errors. No real inference.');

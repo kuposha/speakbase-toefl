@@ -51,7 +51,7 @@ async function run() {
       await page.locator('.lesson-theory-footer').getByRole('button',{name:'К упражнениям',exact:true}).click();
       await page.locator('#lessonAnswer').selectOption({label:'a semicolon'});
       await page.getByRole('button',{name:'Вернуться к конспекту'}).click();
-      await page.getByRole('button',{name:'Вернуться к заданию'}).click();
+      await page.locator('.lesson-theory-footer').getByRole('button',{name:'Вернуться к заданию'}).click();
       assert.equal(await page.locator('#lessonAnswer').inputValue(),'a semicolon');
       await page.getByRole('button',{name:'Проверить',exact:true}).click();
       assert.equal(await page.locator('#modal .is-correct').first().isVisible(),true);
