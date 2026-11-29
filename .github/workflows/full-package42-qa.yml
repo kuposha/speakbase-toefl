@@ -29,8 +29,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- materials/grammar-reviewed materials/grammar-lessons
-          if git diff --cached --name-only | grep -Ev '^materials/grammar-(reviewed|lessons)/'; then exit 1; fi
+          git add -- materials/grammar-reviewed materials/grammar-lessons qa/package42-source-recovery.json
+          if git diff --cached --name-only | grep -Ev '^(materials/grammar-(reviewed|lessons)/|qa/package42-source-recovery\.json$)'; then exit 1; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Recover editable grammar sources from exact package42 runtime'
             git push origin HEAD:refs/heads/review/package42-source-recovery
@@ -38,7 +38,6 @@ jobs:
       - name: Confirm 91 editable snapshots and lectures
         run: |
           node test-grammar-reviewed.cjs
-          node test-grammar-source-navigation.cjs
           node test-grammar-content-integrity.cjs
           node scripts/verify-package42-entry.cjs
       - name: Rebuild from editable sources in disposable checkout
@@ -46,6 +45,9 @@ jobs:
           node build-grammar-curriculum.cjs
           git diff --exit-code -- grammar-curriculum-bulk-data.js materials/grammar-lessons
           node test-grammar-reviewed.cjs
+      - name: Audit source navigation without changing evidence
+        if: always()
+        run: node test-grammar-source-navigation.cjs
   regressions:
     if: github.ref == 'refs/heads/integration/package42'
     runs-on: ubuntu-24.04
