@@ -93,3 +93,6 @@ Added a teacher-authored English task gloss tied to exact server catalog lesson/
 
 
 Listening editorial work: forms 2 and 3, 60 further comprehension items (conversation, announcements, academic talks). Alternatives revised against actual transcripts; correct answer, source, explanations, audio, bank version and old attempts untouched. Direct counts: form 2 unique-shortest 23→0, unique-longest 0→1; form 3 unique-shortest 25→0, unique-longest 0→0. Including form 1, 90/720 comprehension items now have a review-only proposal. Expanded audit discovers each separate file and checks exact original active source and answer; CI pending. No changes to active bank until controlled versioning and quality review.
+
+
+Listening editorial work: forms 4–6, 90 additional comprehension items. Transcript-based review-only proposals preserve all current question wording, answers, recordings and explanations. Form 4: uniquely shortest 26→1, uniquely longest 0→0. Form 5: uniquely shortest 22→1, uniquely longest 1→1. Form 6: uniquely shortest 27→0, uniquely longest 0→0. Total 180/720 proposed items; not activated. CI pending. No claims of independent calibration.

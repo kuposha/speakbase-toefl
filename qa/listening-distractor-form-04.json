@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 4,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 3,
+      "pos": 17,
+      "source": "Student: My project partner has moved to another seminar group, but our report is due next week.\nTutor: You can continue working together if your schedules permit. Just submit one report and list both groups on the cover.\nStudent: Good. We've already divided the research.",
+      "ask": "What change concerns the student?",
+      "answer": "The partner has joined another group.",
+      "originalDistractors": [
+        "The two partners have been assigned different research topics.",
+        "Their report deadline has been changed.",
+        "The partner has not completed the assigned research."
+      ],
+      "distractors": [
+        "The report topic has changed.",
+        "Their deadline has changed.",
+        "The partner has not completed the assigned research."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The partner transferred to another seminar group while the joint report is still due. The tutor confirms that they can continue collaborating."
+    },
+    {
+      "form": 3,
+      "pos": 18,
+      "source": "Student: My project partner has moved to another seminar group, but our report is due next week.\nTutor: You can continue working together if your schedules permit. Just submit one report and list both groups on the cover.\nStudent: Good. We've already divided the research.",
+      "ask": "What should appear on the report cover?",
+      "answer": "Both seminar groups.",
+      "originalDistractors": [
+        "The name of the original seminar group only.",
+        "A separate report title for each partner.",
+        "The dates on which both partners conducted research."
+      ],
+      "distractors": [
+        "One seminar group.",
+        "Both report titles.",
+        "Their research dates."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor explicitly says to submit one report and list both seminar groups on its cover, even though the partners now attend different sessions."
+    },
+    {
+      "form": 3,
+      "pos": 19,
+      "source": "Customer: I booked a bicycle for Saturday morning, but the forecast is terrible.\nAssistant: You can move the booking without charge if you do so before Friday noon. Sunday afternoon is still available.\nCustomer: That works. I'll change it online tonight.",
+      "ask": "Why does the customer want to change the booking?",
+      "answer": "Bad weather is expected.",
+      "originalDistractors": [
+        "The customer cannot collect the bicycle on Saturday morning.",
+        "Sunday's booking is cheaper than Saturday's.",
+        "The customer needs a different bicycle for the same day."
+      ],
+      "distractors": [
+        "A different bicycle is needed.",
+        "The shop has cancelled the booking.",
+        "The customer cannot collect the bicycle on Saturday morning."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The customer mentions a terrible forecast for Saturday. The change to Sunday is motivated by expected bad weather rather than a different bicycle or price."
+    },
+    {
+      "form": 3,
+      "pos": 20,
+      "source": "Customer: I booked a bicycle for Saturday morning, but the forecast is terrible.\nAssistant: You can move the booking without charge if you do so before Friday noon. Sunday afternoon is still available.\nCustomer: That works. I'll change it online tonight.",
+      "ask": "What condition allows a free change?",
+      "answer": "Make it before Friday noon.",
+      "originalDistractors": [
+        "Make it through the online system regardless of the time.",
+        "Change to an afternoon rather than a morning slot.",
+        "Wait until the shop confirms the Saturday weather."
+      ],
+      "distractors": [
+        "Change it on Saturday.",
+        "Choose an afternoon slot.",
+        "Wait until the shop confirms the Saturday weather."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The assistant specifies that changes are free only before Friday noon. The customer intends to change the booking online that evening, ahead of the cutoff."
+    },
+    {
+      "form": 3,
+      "pos": 21,
+      "source": "A: The figures on slide six look different from those in our report.\nB: That's because I used the older spreadsheet by mistake. I'll replace the chart with the final version.\nA: Please check the source label too; we don't want anyone using outdated data.",
+      "ask": "What caused the discrepancy?",
+      "answer": "An outdated spreadsheet was used.",
+      "originalDistractors": [
+        "The final report uses the older spreadsheet.",
+        "The chart displays a different measurement unit.",
+        "The source label refers to a different presentation."
+      ],
+      "distractors": [
+        "The report is outdated.",
+        "The measurement unit changed.",
+        "The source label refers to a different presentation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B admits using the old spreadsheet on slide six. Replacing the chart with the final version addresses the discrepancy between slide and report."
+    },
+    {
+      "form": 3,
+      "pos": 22,
+      "source": "A: The figures on slide six look different from those in our report.\nB: That's because I used the older spreadsheet by mistake. I'll replace the chart with the final version.\nA: Please check the source label too; we don't want anyone using outdated data.",
+      "ask": "What else should B check?",
+      "answer": "The chart's source label.",
+      "originalDistractors": [
+        "The calculation used to produce every report figure.",
+        "The page number where the final chart will appear.",
+        "The spreadsheet's file name in the shared folder."
+      ],
+      "distractors": [
+        "The report title.",
+        "The chart's page number.",
+        "The spreadsheet's file name in the shared folder."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A specifically asks B to check the source label as well as replacing the chart, to avoid encouraging use of outdated data."
+    },
+    {
+      "form": 3,
+      "pos": 23,
+      "source": "Student: I need to print a booklet with pages in a particular order.\nAssistant: The printer has a booklet setting that arranges the pages automatically. But you need to select double-sided printing first.\nStudent: Could you show me where that option is?",
+      "ask": "What is the student trying to produce?",
+      "answer": "A correctly arranged booklet.",
+      "originalDistractors": [
+        "A set of individual copies for different readers.",
+        "A booklet with the pages printed in their original file order only.",
+        "A document enlarged to fit a larger paper size."
+      ],
+      "distractors": [
+        "Individual reader copies.",
+        "A single enlarged photograph.",
+        "A booklet with the pages printed in their original file order."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student needs pages in a particular order for a booklet. The printer's booklet setting automatically arranges them in the required layout."
+    },
+    {
+      "form": 3,
+      "pos": 24,
+      "source": "Student: I need to print a booklet with pages in a particular order.\nAssistant: The printer has a booklet setting that arranges the pages automatically. But you need to select double-sided printing first.\nStudent: Could you show me where that option is?",
+      "ask": "Which option must be selected first?",
+      "answer": "Double-sided printing.",
+      "originalDistractors": [
+        "The booklet arrangement setting before all other options.",
+        "A setting that prints pages in reverse order.",
+        "A manual page-order option in the document."
+      ],
+      "distractors": [
+        "Reverse page order.",
+        "Single-sided printing.",
+        "A manual page-order option in the document."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The assistant says double-sided printing must be selected first, before using the printer's automatic booklet arrangement."
+    },
+    {
+      "form": 3,
+      "pos": 25,
+      "source": "Resident: The kitchen tap keeps dripping even when I turn it firmly.\nCaretaker: It sounds like the washer may need replacing. I can come tomorrow morning, but someone must let me into the apartment.\nResident: I'll be at home until eleven.",
+      "ask": "What problem is reported?",
+      "answer": "A leaking tap.",
+      "originalDistractors": [
+        "A tap that cannot be turned at all.",
+        "A kitchen tap that has stopped supplying water.",
+        "A leak from the pipe underneath the sink."
+      ],
+      "distractors": [
+        "A blocked pipe.",
+        "A loose sink.",
+        "A tap that cannot be turned at all."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The resident describes water continuing to drip from the tap despite turning it firmly. The caretaker suggests that the washer may need replacement."
+    },
+    {
+      "form": 3,
+      "pos": 26,
+      "source": "Resident: The kitchen tap keeps dripping even when I turn it firmly.\nCaretaker: It sounds like the washer may need replacing. I can come tomorrow morning, but someone must let me into the apartment.\nResident: I'll be at home until eleven.",
+      "ask": "Why does the caretaker mention access?",
+      "answer": "Someone needs to admit them to the apartment.",
+      "originalDistractors": [
+        "The caretaker needs the resident to collect the spare part first.",
+        "The apartment must be left unlocked for the entire day.",
+        "The repair requires an appointment at the caretaker's office."
+      ],
+      "distractors": [
+        "The resident must collect a spare part.",
+        "The caretaker needs the apartment left unlocked.",
+        "The repair requires an appointment at the caretaker's office."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The caretaker can come tomorrow morning but needs someone to let them in. The resident confirms availability until eleven."
+    },
+    {
+      "form": 3,
+      "pos": 27,
+      "source": "The design studio will remain open until eight on Thursdays during the final project period. Students using the cutting tools after five must sign in with the evening supervisor. Other workspaces remain available without additional registration. The new opening hours begin next week.",
+      "ask": "What has changed?",
+      "answer": "Thursday closing time is later.",
+      "originalDistractors": [
+        "The studio will open later on Thursdays.",
+        "Thursday cutting-tool sessions will end at five.",
+        "All studio workspaces now require evening registration."
+      ],
+      "distractors": [
+        "Thursday opening is later.",
+        "Tool sessions finish earlier.",
+        "All studio workspaces now require evening registration."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: During the final project period, Thursday opening hours extend until eight. The additional sign-in rule applies to cutting tools rather than every workspace."
+    },
+    {
+      "form": 3,
+      "pos": 28,
+      "source": "The design studio will remain open until eight on Thursdays during the final project period. Students using the cutting tools after five must sign in with the evening supervisor. Other workspaces remain available without additional registration. The new opening hours begin next week.",
+      "ask": "Who must sign in after five?",
+      "answer": "Students using cutting tools.",
+      "originalDistractors": [
+        "Everyone entering the studio after five.",
+        "Students using ordinary workspaces after five.",
+        "Students using the cutting tools before five only."
+      ],
+      "distractors": [
+        "Everyone entering the studio.",
+        "Students in ordinary workspaces.",
+        "Students who use the tools before five only."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students using cutting tools after five must sign in with the evening supervisor; other workspaces require no extra registration."
+    },
+    {
+      "form": 3,
+      "pos": 29,
+      "source": "A reminder to participants in the campus book exchange: bring your books to the collection table on Wednesday, even if you cannot attend the exchange itself. Books should be in readable condition. Any unclaimed items will be donated to the community library on Friday.",
+      "ask": "What can people do if they cannot attend?",
+      "answer": "Drop off books in advance.",
+      "originalDistractors": [
+        "Ask the library to collect their books on Friday.",
+        "Bring the books directly to the exchange after it finishes.",
+        "Reserve books online instead of bringing their own."
+      ],
+      "distractors": [
+        "Reserve books online.",
+        "Bring books on Friday.",
+        "Ask the library to collect their books on Friday."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants may bring books to the Wednesday collection table in advance even if they cannot attend the exchange itself."
+    },
+    {
+      "form": 3,
+      "pos": 30,
+      "source": "A reminder to participants in the campus book exchange: bring your books to the collection table on Wednesday, even if you cannot attend the exchange itself. Books should be in readable condition. Any unclaimed items will be donated to the community library on Friday.",
+      "ask": "What will happen to unclaimed books?",
+      "answer": "They will be donated.",
+      "originalDistractors": [
+        "They will be returned to their original owners on Friday.",
+        "They will be sold to support the exchange.",
+        "They will be saved for the next campus book exchange."
+      ],
+      "distractors": [
+        "They will be sold.",
+        "They will be returned.",
+        "They will be saved for the next campus book exchange."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Unclaimed books will be donated to the community library on Friday, rather than being returned or retained for another exchange."
+    },
+    {
+      "form": 3,
+      "pos": 31,
+      "source": "The careers office is offering twenty-minute practice interviews on Monday and Tuesday. Students should choose a job advertisement and send it to the adviser at least one day before their appointment. This allows the adviser to prepare relevant questions rather than use the same interview for everyone.",
+      "ask": "Why submit an advertisement beforehand?",
+      "answer": "To help the adviser tailor questions.",
+      "originalDistractors": [
+        "To check whether the advertised job is still available.",
+        "To decide whether the student is eligible for the job.",
+        "To prepare a single standard interview for all participants."
+      ],
+      "distractors": [
+        "To confirm job availability.",
+        "To assess eligibility.",
+        "To prepare a single standard interview for all participants."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The adviser needs the chosen job advertisement at least a day early to prepare questions relevant to that particular role rather than using a generic interview."
+    },
+    {
+      "form": 3,
+      "pos": 32,
+      "source": "The careers office is offering twenty-minute practice interviews on Monday and Tuesday. Students should choose a job advertisement and send it to the adviser at least one day before their appointment. This allows the adviser to prepare relevant questions rather than use the same interview for everyone.",
+      "ask": "How long are the sessions?",
+      "answer": "Twenty minutes.",
+      "originalDistractors": [
+        "One hour.",
+        "Ten minutes.",
+        "Thirty minutes."
+      ],
+      "distractors": [
+        "One hour.",
+        "Ten minutes.",
+        "Thirty minutes."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The careers office explicitly offers twenty-minute practice interviews on Monday and Tuesday; the advance deadline for sending advertisements is separate."
+    },
+    {
+      "form": 3,
+      "pos": 33,
+      "source": "The pedestrian bridge near the music building will be closed from six this evening for an inspection. Use the path beside the administration building as an alternative. The bridge is expected to reopen tomorrow, but further updates will be posted if repairs are required.",
+      "ask": "What is the reason for the closure?",
+      "answer": "An inspection.",
+      "originalDistractors": [
+        "A repair has already been confirmed after an earlier inspection.",
+        "A new pedestrian route is being constructed across the bridge.",
+        "An event at the music building requires closing the bridge."
+      ],
+      "distractors": [
+        "A concert.",
+        "A repair.",
+        "Construction of a new pedestrian route."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The bridge closes at six for an inspection; repairs may be needed later, but their necessity has not yet been established."
+    },
+    {
+      "form": 3,
+      "pos": 34,
+      "source": "The pedestrian bridge near the music building will be closed from six this evening for an inspection. Use the path beside the administration building as an alternative. The bridge is expected to reopen tomorrow, but further updates will be posted if repairs are required.",
+      "ask": "Where should pedestrians go instead?",
+      "answer": "Along the administration building.",
+      "originalDistractors": [
+        "Beside the music building across the closed bridge.",
+        "Through the administration building's main reception.",
+        "Along the bridge until the inspection begins tomorrow."
+      ],
+      "distractors": [
+        "Across the music building bridge.",
+        "Through the main reception.",
+        "Along the bridge until the inspection begins tomorrow."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The notice directs pedestrians to the path beside the administration building as the alternative to the closed bridge."
+    },
+    {
+      "form": 3,
+      "pos": 35,
+      "source": "In many experiments, researchers measure a change rather than simply record a final value. Imagine two plants that end at the same height. If one was initially much shorter, it grew more during the experiment. Comparing only their final heights would hide this difference. For that reason, researchers record measurements before and after a treatment. They may also calculate the proportional change when initial values differ considerably. These comparisons help distinguish the effect being studied from differences that were present before the experiment began.",
+      "ask": "What is the talk mainly about?",
+      "answer": "Why initial measurements matter in experiments.",
+      "originalDistractors": [
+        "Why researchers should use identical treatments for every plant.",
+        "How to select the tallest plants for an experiment.",
+        "Why final measurements are more reliable than initial observations."
+      ],
+      "distractors": [
+        "Why plants need identical treatments.",
+        "How to select tall plants.",
+        "Why final measurements are more reliable than initial observations."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains why measuring a starting value is necessary to distinguish actual changes from differences that existed beforehand."
+    },
+    {
+      "form": 3,
+      "pos": 36,
+      "source": "In many experiments, researchers measure a change rather than simply record a final value. Imagine two plants that end at the same height. If one was initially much shorter, it grew more during the experiment. Comparing only their final heights would hide this difference. For that reason, researchers record measurements before and after a treatment. They may also calculate the proportional change when initial values differ considerably. These comparisons help distinguish the effect being studied from differences that were present before the experiment began.",
+      "ask": "Why mention two plants of equal final height?",
+      "answer": "To show that equal outcomes can hide different changes.",
+      "originalDistractors": [
+        "To show why taller plants always grow more slowly.",
+        "To show that identical treatments produce identical growth.",
+        "To illustrate that proportional change requires different final heights."
+      ],
+      "distractors": [
+        "To show that tall plants grow more slowly.",
+        "To show that identical treatments produce identical growth.",
+        "To illustrate that proportional change requires different final heights."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Two plants can end at the same height yet have grown different amounts if they started at different heights."
+    },
+    {
+      "form": 3,
+      "pos": 37,
+      "source": "In many experiments, researchers measure a change rather than simply record a final value. Imagine two plants that end at the same height. If one was initially much shorter, it grew more during the experiment. Comparing only their final heights would hide this difference. For that reason, researchers record measurements before and after a treatment. They may also calculate the proportional change when initial values differ considerably. These comparisons help distinguish the effect being studied from differences that were present before the experiment began.",
+      "ask": "When may proportional change be useful?",
+      "answer": "When initial values differ substantially.",
+      "originalDistractors": [
+        "When all plants have identical starting values.",
+        "When the treatment produces no measurable outcome.",
+        "When only final measurements have been recorded."
+      ],
+      "distractors": [
+        "When starting values match.",
+        "When no change occurs.",
+        "When only final measurements have been recorded."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Comparing proportional changes may be useful when initial measurements differ considerably, because absolute changes can have different meanings."
+    },
+    {
+      "form": 3,
+      "pos": 38,
+      "source": "In many experiments, researchers measure a change rather than simply record a final value. Imagine two plants that end at the same height. If one was initially much shorter, it grew more during the experiment. Comparing only their final heights would hide this difference. For that reason, researchers record measurements before and after a treatment. They may also calculate the proportional change when initial values differ considerably. These comparisons help distinguish the effect being studied from differences that were present before the experiment began.",
+      "ask": "What does recording before and after help distinguish?",
+      "answer": "Treatment-related change from pre-existing differences.",
+      "originalDistractors": [
+        "Differences in the instruments used to measure final heights.",
+        "The difference between absolute and proportional final values.",
+        "The effect of selecting plants with identical final heights."
+      ],
+      "distractors": [
+        "Differences in measuring instruments.",
+        "Differences in final heights.",
+        "The effect of selecting plants with identical final heights."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Comparing measurements before and after a treatment helps distinguish the observed change from pre-existing differences between the subjects."
+    },
+    {
+      "form": 3,
+      "pos": 39,
+      "source": "A written language often uses spaces to show where one word ends and another begins. Spoken language does not usually contain an equally clear pause between every word. Learners may hear a familiar sequence as one long unit, especially when speakers connect sounds. Experience helps listeners identify likely word boundaries through rhythm, familiar combinations and grammatical expectations. This is why listening to individual words is useful but insufficient. Practising phrases and short conversations can make connected speech easier to understand. Learners gradually recognise how words behave together rather than expecting each one to sound exactly as it does in isolation.",
+      "ask": "What is the main challenge discussed?",
+      "answer": "Identifying word boundaries in connected speech.",
+      "originalDistractors": [
+        "Identifying grammatical errors in written sentences.",
+        "Recognising the meaning of words that are never used in isolation.",
+        "Learning to pronounce every word with an equal pause."
+      ],
+      "distractors": [
+        "Correcting written grammar.",
+        "Recognising unfamiliar vocabulary.",
+        "Learning to pronounce every word with an equal pause."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Spoken words often run together without clear pauses, so the lecture focuses on recognising their boundaries in connected speech."
+    },
+    {
+      "form": 3,
+      "pos": 40,
+      "source": "A written language often uses spaces to show where one word ends and another begins. Spoken language does not usually contain an equally clear pause between every word. Learners may hear a familiar sequence as one long unit, especially when speakers connect sounds. Experience helps listeners identify likely word boundaries through rhythm, familiar combinations and grammatical expectations. This is why listening to individual words is useful but insufficient. Practising phrases and short conversations can make connected speech easier to understand. Learners gradually recognise how words behave together rather than expecting each one to sound exactly as it does in isolation.",
+      "ask": "What can help listeners find word boundaries?",
+      "answer": "Familiar combinations and rhythm.",
+      "originalDistractors": [
+        "A pause of equal duration after each spoken word.",
+        "A written translation of every individual sound.",
+        "The expectation that spoken words always match their isolated pronunciation."
+      ],
+      "distractors": [
+        "Equal pauses.",
+        "Written translations.",
+        "The expectation that spoken words always match their isolated pronunciation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Listeners use rhythm, familiar combinations of words and grammatical expectations to infer likely boundaries in continuous speech."
+    },
+    {
+      "form": 3,
+      "pos": 41,
+      "source": "A written language often uses spaces to show where one word ends and another begins. Spoken language does not usually contain an equally clear pause between every word. Learners may hear a familiar sequence as one long unit, especially when speakers connect sounds. Experience helps listeners identify likely word boundaries through rhythm, familiar combinations and grammatical expectations. This is why listening to individual words is useful but insufficient. Practising phrases and short conversations can make connected speech easier to understand. Learners gradually recognise how words behave together rather than expecting each one to sound exactly as it does in isolation.",
+      "ask": "Why does the lecturer recommend phrases?",
+      "answer": "They show how words sound together.",
+      "originalDistractors": [
+        "They help learners replace listening practice with reading practice.",
+        "They allow learners to avoid hearing unfamiliar combinations.",
+        "They teach speakers to insert longer pauses between words."
+      ],
+      "distractors": [
+        "They replace listening with reading.",
+        "They avoid unfamiliar combinations.",
+        "They teach speakers to insert longer pauses between words."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Phrases and conversations expose learners to the way sounds connect, which isolated word practice cannot fully demonstrate."
+    },
+    {
+      "form": 3,
+      "pos": 42,
+      "source": "A written language often uses spaces to show where one word ends and another begins. Spoken language does not usually contain an equally clear pause between every word. Learners may hear a familiar sequence as one long unit, especially when speakers connect sounds. Experience helps listeners identify likely word boundaries through rhythm, familiar combinations and grammatical expectations. This is why listening to individual words is useful but insufficient. Practising phrases and short conversations can make connected speech easier to understand. Learners gradually recognise how words behave together rather than expecting each one to sound exactly as it does in isolation.",
+      "ask": "What difference is described between written and spoken language?",
+      "answer": "Writing often marks boundaries more explicitly.",
+      "originalDistractors": [
+        "Speech always marks boundaries with pauses, while writing does not.",
+        "Writing and speech both use identical boundary signals.",
+        "Written words have fewer grammatical cues than spoken ones."
+      ],
+      "distractors": [
+        "Speech always marks boundaries with pauses.",
+        "Writing and speech use identical signals.",
+        "Written words have fewer grammatical cues than spoken ones."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Writing often separates words with spaces; spoken language does not normally provide an equivalent pause between each pair of words."
+    },
+    {
+      "form": 3,
+      "pos": 43,
+      "source": "In a market, information about product quality is not always equally available to sellers and buyers. A seller may know whether a used machine has been maintained, while a buyer sees only its appearance. This difference can discourage purchases even when the product is reliable. Sellers can reduce uncertainty by providing service records, independent inspection reports or guarantees. Such evidence does not make every purchase risk-free, but it gives buyers more reason to trust claims that would otherwise be difficult to verify. Economists study these situations because information influences both prices and the willingness of people to trade.",
+      "ask": "What is the topic?",
+      "answer": "Unequal access to information in markets.",
+      "originalDistractors": [
+        "How sellers determine the maintenance costs of machines.",
+        "How buyers compare prices when product quality is known.",
+        "Why guarantees make every transaction risk-free."
+      ],
+      "distractors": [
+        "Maintenance costs of machines.",
+        "Pricing when quality is known.",
+        "Why guarantees make every transaction risk-free."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk discusses how differences in access to information about quality affect trust, pricing and willingness to trade."
+    },
+    {
+      "form": 3,
+      "pos": 44,
+      "source": "In a market, information about product quality is not always equally available to sellers and buyers. A seller may know whether a used machine has been maintained, while a buyer sees only its appearance. This difference can discourage purchases even when the product is reliable. Sellers can reduce uncertainty by providing service records, independent inspection reports or guarantees. Such evidence does not make every purchase risk-free, but it gives buyers more reason to trust claims that would otherwise be difficult to verify. Economists study these situations because information influences both prices and the willingness of people to trade.",
+      "ask": "Why may buyers hesitate?",
+      "answer": "They lack reliable information about quality.",
+      "originalDistractors": [
+        "They have more information about maintenance than sellers do.",
+        "They cannot compare prices even when products are identical.",
+        "They must obtain a guarantee before they can inspect a product."
+      ],
+      "distractors": [
+        "They know more than sellers.",
+        "They cannot compare prices.",
+        "They must obtain a guarantee before they can inspect a product."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A buyer may see a machine's appearance but lack the seller's knowledge of maintenance, creating uncertainty even for reliable goods."
+    },
+    {
+      "form": 3,
+      "pos": 45,
+      "source": "In a market, information about product quality is not always equally available to sellers and buyers. A seller may know whether a used machine has been maintained, while a buyer sees only its appearance. This difference can discourage purchases even when the product is reliable. Sellers can reduce uncertainty by providing service records, independent inspection reports or guarantees. Such evidence does not make every purchase risk-free, but it gives buyers more reason to trust claims that would otherwise be difficult to verify. Economists study these situations because information influences both prices and the willingness of people to trade.",
+      "ask": "What purpose does a service record serve?",
+      "answer": "It provides evidence of past maintenance.",
+      "originalDistractors": [
+        "It sets a guaranteed selling price for the machine.",
+        "It replaces the need for a buyer to consider product quality.",
+        "It identifies the cost of all future repairs."
+      ],
+      "distractors": [
+        "It guarantees a selling price.",
+        "It predicts repair costs.",
+        "It replaces the need for a buyer to consider product quality."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A service record documents past maintenance and makes the seller's claims about the machine easier for a buyer to verify."
+    },
+    {
+      "form": 3,
+      "pos": 46,
+      "source": "In a market, information about product quality is not always equally available to sellers and buyers. A seller may know whether a used machine has been maintained, while a buyer sees only its appearance. This difference can discourage purchases even when the product is reliable. Sellers can reduce uncertainty by providing service records, independent inspection reports or guarantees. Such evidence does not make every purchase risk-free, but it gives buyers more reason to trust claims that would otherwise be difficult to verify. Economists study these situations because information influences both prices and the willingness of people to trade.",
+      "ask": "What is the lecturer's conclusion?",
+      "answer": "Information can affect whether trade occurs.",
+      "originalDistractors": [
+        "Only product appearance affects willingness to buy.",
+        "Equal access to information guarantees that all goods will sell.",
+        "Information influences prices but has no effect on purchasing decisions."
+      ],
+      "distractors": [
+        "Appearance alone influences purchases.",
+        "Information only affects prices.",
+        "Equal access to information guarantees that all goods will sell."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer concludes that information affects both prices and people's willingness to enter into a transaction."
+    }
+  ]
+}
