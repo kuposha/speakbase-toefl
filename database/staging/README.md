@@ -52,3 +52,8 @@ The local staging bridge connects the planner to the actual `buildLesson`, theor
 Foreground timing: staging lesson dialogs use accumulated monotonic visible time; pausing, navigating away or closing the dialog flushes elapsed time, and reload restores it. Plan minutes are a soft timer per selected continuation date. Existing result metrics use measured elapsed minutes instead of the gap between calendar dates. Visited continuation dates of pending lessons are also protected from revisions. Abrupt process termination can lose a small amount of unflushed time. Completion-day history timezone and full calendar revision persistence still need acceptance.
 
 The staged calendar now has an explicit two-step future workload edit: preview, then apply against the same snapshot with a fresh protected-date check. Revision settings and plan are persisted together in the synthetic account state. Visited dates are retained in completed reports, and per-date timers survive switching back to a previously visited date. Production cloud conflict reconciliation of personal plan revisions is still pending.
+
+
+## R49 editorial proposals (staging)
+
+Protected append-only editorial drafts store original and proposed text, content target, SHA-256 base revision, reason, server-assigned actor/time. Only an authenticated entitled admin can read or insert; no client can overwrite or delete drafts or publish bank changes. The SQL is for disposable PostgreSQL only. It does not validate pedagogy or match the current repository fingerprint itself; a future reviewed build must verify the draft against the actual source and reject stale/invalid patches. No private learner progress or audio access is granted. No automatic release.
