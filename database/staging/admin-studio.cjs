@@ -115,6 +115,16 @@
     for(const d of drafts){
      const result=await reviewDraft(d);if(!s.valid())return;
      const card=node('div','','sb-fr-user');card.append(node('strong',d.target_key+' · '+d.field),node('p',d.reason),node('p','Версия: '+d.base_revision.slice(0,12)),node('p',({source_matches:'Исходный текст совпадает; нужна методическая проверка',stale:'Конфликт версий: требуется новая правка',invalid_field:'Поле больше недоступно',invalid_proposal:'Некорректная правка',missing_source:'Исходный материал отсутствует'})[result]));
+     const comparison=node('details');comparison.append(node('summary','Сравнить исходный и предлагаемый текст'));
+     const display=(title,value)=>{const area=node('textarea');area.readOnly=true;area.setAttribute('aria-label',title);area.value=String(value??'');area.rows=4;comparison.append(node('p',title),area)};
+     display('Исходное значение '+d.target_key,d.original_text);display('Предлагаемое значение '+d.target_key,d.proposed_text);
+     if(result==='source_matches'){
+      const current=await catalog.read(d.kind,d.target_key);if(!s.valid())return;
+      // Only current bank context, never learner answers. Show the real task
+      // and scalar key (when available) for review of an explanation.
+      if(d.kind==='exam')for(const [field,title] of [['prompt','Задание'],['source','Исходный материал'],['answer','Ключ']])if(Object.hasOwn(current.fields,field)&&field!==d.field)display(title+' '+d.target_key,current.fields[field]);
+     }
+     card.append(comparison);
      if(result==='source_matches'&&root.SpeakBaseReviewedContent?.supported(d)){
       const label=node('label','Методически проверено: '+d.target_key),check=node('input');check.type='checkbox';label.prepend(check);
       const note=node('textarea');note.setAttribute('aria-label','Обоснование проверки '+d.target_key);note.placeholder='Почему пояснение корректно по исходному заданию и ключу';

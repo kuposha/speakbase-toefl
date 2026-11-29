@@ -20,6 +20,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    return original;
   });
   const button=page.getByRole('button',{name:'Собрать проверенный кандидат'});await button.waitFor();
+  await page.getByText('Сравнить исходный и предлагаемый текст',{exact:true}).click();
+  assert.equal(await page.getByLabel('Исходное значение form-1-reading-1').inputValue(),old);
+  assert.equal(await page.getByLabel('Предлагаемое значение form-1-reading-1').inputValue(),'Synthetic reviewed explanation only');
+  assert.ok(await page.getByLabel('Задание form-1-reading-1',{exact:true}).inputValue());
   await button.click();await page.getByText('Выбери от 1 до 100 проверенных пояснений.').waitFor();
   await page.getByLabel('Методически проверено: form-1-reading-1').check();
   await page.getByLabel('Обоснование проверки form-1-reading-1').fill('Synthetic check of source and answer');
