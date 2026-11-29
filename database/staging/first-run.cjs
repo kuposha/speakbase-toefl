@@ -170,7 +170,7 @@
   mark.append(svg);const text=document.createElement('span');text.textContent='Speak';const accent=document.createElement('em');accent.textContent='Base';text.append(accent);brand.append(mark,text);
   const theme=document.createElement('button');theme.type='button';theme.className='sb-fr-theme';
   const update=()=>{const dark=document.documentElement.dataset.theme==='dark';theme.textContent=dark?'☀ Светлая тема':'☾ Тёмная тема';theme.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему')};
-  theme.onclick=()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sb.theme',value)}catch{}if(typeof root.applyTheme==='function')root.applyTheme(value);else document.documentElement.dataset.theme=value;update()};update();
+  theme.onclick=()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sb.theme',value)}catch{}if(typeof globalThis.applyTheme==='function')globalThis.applyTheme(value);else document.documentElement.dataset.theme=value;update()};update();
   bar.append(brand,theme);return bar;
  }
  return {mount,chrome};

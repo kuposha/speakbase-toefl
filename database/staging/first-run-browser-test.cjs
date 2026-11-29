@@ -6,7 +6,7 @@ const html='<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="vie
  const server=http.createServer((req,res)=>{if(req.url==='/'){res.setHeader('content-type','text/html');return res.end(html)}const file=req.url.slice(1);if(!allow.has(file)){res.statusCode=404;return res.end()}res.setHeader('content-type',file.endsWith('.css')?'text/css':'text/javascript');res.end(fs.readFileSync(file==='grammar-curriculum-bulk-data.js'?path.join(root,'../../',file):path.join(root,file)))});
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({headless:true});try{
-  for(const [width,theme] of [[320,'light'],[390,'dark'],[1440,'light'],[1440,'dark']]){
+  for(const [width,theme] of [320,360,390,430,768,1024,1280,1440].flatMap(w=>[[w,'light'],[w,'dark']])){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
    try{
     await page.goto(origin);await page.evaluate(theme=>{
@@ -17,17 +17,27 @@ const html='<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="vie
      window.flow=SpeakBaseFirstRun.mount(document.querySelector('#root'),{access,curriculumIds:window.grammarBulkCurriculumIds,onReady:x=>s.ready=x,onLogin:()=>flow.start(),onSignOut:()=>{}});
      flow.registration();
     },theme);
+    const checkGeometry=async()=>{
+      const g=await page.evaluate(()=>{const root=document.querySelector('#root'),visible=[...root.querySelectorAll('button,input,textarea,select')].filter(e=>e.getClientRects().length&&e.type!=='hidden'&&e.type!=='checkbox');return {width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:visible.filter(e=>{const r=e.getBoundingClientRect();return r.left<-.5||r.right>innerWidth+.5||r.height<43}).map(e=>e.textContent||e.name||e.tagName)}});
+      assert.ok(g.scroll<=width+1,JSON.stringify(g));assert.deepEqual(g.overflow,[],JSON.stringify(g));
+    };
+    await checkGeometry();const themeToggle=page.locator('.sb-fr-theme');await themeToggle.click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),theme==='dark'?'light':'dark');
+    await themeToggle.click();assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
     await page.getByLabel('Имя',{exact:true}).fill('Test student');
     await page.getByLabel('Электронная почта').fill('student@example.test');await page.getByLabel('Пароль').fill('not-real-123');
     await page.getByRole('button',{name:'Создать аккаунт'}).click();await page.getByRole('heading',{name:'Проверь почту'}).waitFor();
     await page.getByRole('button',{name:'Вернуться ко входу'}).click();await page.getByLabel('Как тебя называть?').fill('Test student');
     await page.getByRole('button',{name:'Запросить доступ'}).click();await page.getByRole('heading',{name:'Заявка на рассмотрении'}).waitFor();
     await page.evaluate(()=>testState.access='lifetime');await page.getByRole('button',{name:'Проверить доступ'}).click();
+    await checkGeometry();assert.equal(await page.locator('[data-fr-screen=onboard] .sb-fr-step.filled').count(),1);
     await page.getByRole('button',{name:/Подготовка к TOEFL/}).click();await page.getByRole('button',{name:'Продолжить'}).click();
+    await checkGeometry();assert.equal(await page.locator('.sb-fr-step.filled').count(),2);
     await page.getByRole('button',{name:/Не знаю/}).click();await page.getByRole('button',{name:'Продолжить'}).click();
     const qs=await page.evaluate(()=>SpeakBaseOnboarding.questions);
     for(let i=0;i<qs.length;i++){await page.getByRole('button',{name:qs[i].options[(qs[i].answer+1)%3],exact:true}).click();await page.getByRole('button',{name:i===qs.length-1?'Получить результат':'Далее',exact:true}).click()}
     await page.getByRole('heading',{name:'Рекомендуемый старт: A1'}).waitFor();await page.getByRole('button',{name:'Настроить темп'}).click();
+    await checkGeometry();assert.equal(await page.locator('.sb-fr-step.filled').count(),3);
     await page.getByRole('button',{name:'B2',exact:true}).click();await page.getByRole('button',{name:'90 мин',exact:true}).click();await page.getByRole('button',{name:'6 дн.',exact:true}).click();
     await page.getByLabel('Часовой пояс').fill('UTC');await page.getByLabel('Планируемая дата TOEFL').fill('2028-01-01');await page.getByRole('button',{name:'Сохранить настройки'}).click();
     await page.getByRole('heading',{name:'Настройки сохранены'}).waitFor();

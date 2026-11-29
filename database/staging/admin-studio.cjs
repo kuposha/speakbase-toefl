@@ -44,7 +44,7 @@
   function back(s){s.p.append(s.status,button('В админ-панель',home))}
   async function home(){
    const s=render('Админ-панель','Управление общим контентом и доступом. Релиз только после отдельного разрешения.');
-   await run(s,async()=>{const grid=node('div','','sb-fr-admin-grid');for(const [id,title,desc] of sections){const card=node('section','','sb-fr-admin-card');const symbol=node('span',({grammar:'Aa',exam:'✓',users:'◎',access:'∞',stats:'▥',release:'↗'})[id]||'◇','sb-fr-admin-icon');symbol.setAttribute('aria-hidden','true');card.append(symbol,node('h2',title),node('p',desc,'sb-fr-muted'));const b=button(title,()=>open(id));b.className='sb-fr-choice sb-fr-admin-action';b.setAttribute('aria-label',title);card.append(b);grid.append(card)}s.p.append(grid,button('В учебный кабинет',onExit))});
+   await run(s,async()=>{const grid=node('div','','sb-fr-admin-grid');for(const [id,title,desc] of sections){const card=node('section','','sb-fr-admin-card');const symbol=node('span',({grammar:'Aa',exam:'✓',users:'◎',plus:'∞',stats:'▥',release:'↗'})[id]||'◇','sb-fr-admin-icon');symbol.setAttribute('aria-hidden','true');card.append(symbol,node('h2',title),node('p',desc,'sb-fr-muted'));const b=button(title,()=>open(id));b.className='sb-fr-choice sb-fr-admin-action';b.setAttribute('aria-label',title);card.append(b);grid.append(card)}s.p.append(grid,button('В учебный кабинет',onExit))});
   }
   function select(parent,label,values){
    const l=node('label',label),el=node('select');el.setAttribute('aria-label',label);

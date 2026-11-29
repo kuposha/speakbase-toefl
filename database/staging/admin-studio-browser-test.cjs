@@ -17,6 +17,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    return {grammar:catalog.grammar().length,sections:Array.from({length:24},(_,i)=>['reading','listening','writing','speaking'].every(k=>catalog.exam(i+1,k).length>0)).filter(Boolean).length};
   });
   assert.deepEqual(counts,{grammar:94,sections:24});
+  await page.locator('.sb-fr-admin-card').last().waitFor();
+  assert.equal(await page.locator('.sb-fr-admin-card').count(),6);
+  for(const width of [320,360,390,430,768,1024,1280,1440])for(const theme of ['light','dark']){
+   await page.setViewportSize({width,height:900});await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+   const layout=await page.locator('.sb-fr-admin-grid').evaluate(el=>({columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth>innerWidth+1,buttons:[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)}));
+   assert.equal(layout.columns,width<=560?1:width<=800?2:3);assert.equal(layout.overflow,false,'admin overflow '+width+' '+theme);assert.ok(layout.buttons.every(h=>h>=44));
+  }
+  await page.setViewportSize({width:390,height:900});
   await page.getByRole('button',{name:/Учебные материалы/}).click();
   await page.getByLabel('Материал',{exact:true}).selectOption('A1-01');
   await page.getByLabel('Предлагаемый текст').fill('Proposed title for editorial review');
