@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'candidate-bundle');
+const preflight=require('./release-preflight.cjs').preflight(root);
+assert.equal(preflight.staticPackagingReady,true,JSON.stringify(preflight.blockers));
+assert.equal(preflight.releaseApproved,false);
+assert.ok(fs.existsSync(path.join(root,'INTEGRATION-PACKAGE42.md')),'Only an unapproved integration candidate may use this command');
+const count=require('./package-pages.cjs').build(root);
+assert.ok(!fs.existsSync(out),'Use a fresh disposable checkout');
+fs.mkdirSync(out);fs.renameSync(path.join(root,'_site'),path.join(out,'site'));
+const files=[];
+function walk(dir,base=''){for(const name of fs.readdirSync(dir).sort()){const abs=path.join(dir,name),rel=base+name,stat=fs.lstatSync(abs);assert.ok(!stat.isSymbolicLink());if(stat.isDirectory())walk(abs,rel+'/');else{assert.ok(stat.isFile());const b=fs.readFileSync(abs);files.push({path:rel,bytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex')});}}}
+walk(path.join(out,'site'));assert.equal(files.length,count);
+assert.ok(files.some(x=>x.path==='cloud.js')&&files.filter(x=>x.path.startsWith('audio/exam-speaking-29/')).length===96);
+assert.ok(!files.some(x=>/(?:^|\/)(?:\.env|\.git|generation-log\.json|qa|materials)(?:\/|$)/.test(x.path)));
+fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify({commit:process.env.GITHUB_SHA||'local',releaseApproved:false,staticPackagingReady:true,files},null,2)+'\n');
+fs.copyFileSync(path.join(root,'scripts','serve-account-candidate.cjs'),path.join(out,'serve.cjs'));
+fs.copyFileSync(path.join(root,'RELEASE-ACCEPTANCE.md'),path.join(out,'README.md'));
+fs.writeFileSync(path.join(out,'START.cmd'),'@echo off\r\ncd /d "%~dp0"\r\nnode serve.cjs\r\npause\r\n');
+console.log(JSON.stringify({assets:files.length,audio:files.filter(x=>x.path.startsWith('audio/')).length,bytes:files.reduce((n,x)=>n+x.bytes,0),releaseApproved:false}));

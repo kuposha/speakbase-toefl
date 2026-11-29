@@ -1,0 +1,58 @@
+name: Build complete release candidate (no publication)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/build-package42-candidate.yml'
+      - 'scripts/build-account-candidate.cjs'
+      - 'scripts/serve-account-candidate.cjs'
+      - 'RELEASE-ACCEPTANCE.md'
+      - 'test-content-quality.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1423608f8de28254efbb8d3e3e4d5aaf262275e2
+          path: audio-candidate
+          persist-credentials: false
+          sparse-checkout: audio/exam-speaking-29
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble candidate with real client and all recordings
+        run: |
+          test ! -e audio/exam-speaking-29
+          cp -a audio-candidate/audio/exam-speaking-29 audio/
+          node scripts/verify-package42-entry.cjs
+          node scripts/build-account-candidate.cjs
+      - name: Smoke-test real account launcher without contacting cloud
+        run: |
+          node candidate-bundle/serve.cjs > "$RUNNER_TEMP/candidate-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/ -o "$RUNNER_TEMP/candidate-index.html" && break; sleep 1; done
+          cmp "$RUNNER_TEMP/candidate-index.html" index.html
+          curl -fsS http://127.0.0.1:4174/cloud.js -o "$RUNNER_TEMP/candidate-cloud.js"
+          cmp "$RUNNER_TEMP/candidate-cloud.js" cloud.js
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/.env)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: external.example' http://127.0.0.1:4174/)" = 403
+          curl -fsSI http://127.0.0.1:4174/audio/exam-speaking-29/1-8.wav
+      - name: Save complete candidate for acceptance (not Pages)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpeakBase-package42-full-candidate
+          path: candidate-bundle/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Content quality release gate (report separately from candidate packaging)
+        run: node test-content-quality.cjs

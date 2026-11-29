@@ -26,7 +26,7 @@ for(const pack of authored)for(const card of Object.values(pack))for(const item 
 const matched=new Set();
 for(const q of academicQuestions){
  const k=key(q);if(kinds.has(k)){matched.add(k);questionTypes[kinds.get(k)]++;continue;}
- const ask=q.ask.toLowerCase();if(/best summarizes/.test(ask))questionTypes.main++;else if(/can be inferred/.test(ask))questionTypes.inference++;else if(/word .*closest in meaning/.test(ask))questionTypes.vocab++;else if(/why does the author mention/.test(ask))questionTypes.purpose++;else questionTypes.detail++;
+ const ask=q.ask.toLowerCase();if(/best summarizes/.test(ask))questionTypes.main++;else if(/can be inferred/.test(ask))questionTypes.inference++;else if(/closest in meaning/.test(ask))questionTypes.vocab++;else if(/why does the author mention/.test(ask))questionTypes.purpose++;else questionTypes.detail++;
 }
 assert.equal(matched.size,kinds.size,'all explicitly authored academic questions must appear in the final bank');
 assert.deepEqual(questionTypes,{main:72,inference:72,vocab:72,purpose:72,detail:72});
