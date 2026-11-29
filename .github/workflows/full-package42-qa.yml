@@ -11,6 +11,7 @@ on:
       - 'materials/grammar-lessons/**'
       - 'test-*.cjs'
       - 'scripts/browser-cloud-fixture.cjs'
+      - 'scripts/audit-source-scope.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -54,6 +55,15 @@ jobs:
       - name: Audit source navigation without changing evidence
         if: always()
         run: node test-grammar-source-navigation.cjs
+      - name: Compare reference scope without claiming page review
+        if: always()
+        run: QA_SOURCE_REPORT="$RUNNER_TEMP/qa-source-scope.json" node scripts/audit-source-scope.cjs
+      - name: Preserve source scope audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package42-source-scope
+          path: ${{ runner.temp }}/qa-source-scope.json
   regressions:
     if: github.ref == 'refs/heads/integration/package42'
     runs-on: ubuntu-24.04
@@ -95,7 +105,7 @@ jobs:
         run: |
           node_path="$(command -v node)"
           edge_path="$(node -p "require('playwright-core').chromium.executablePath()")"
-          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" EDGE_PATH="$3" QA_REPORT="$4" "$5" scripts/run-all-regressions.cjs' _ "$HOME" "$PATH" "$edge_path" "$RUNNER_TEMP/qa-full-regression.json" "$node_path"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" EDGE_PATH="$3" QA_REPORT="$4" QA_VISUAL_DIR="$6" "$5" scripts/run-all-regressions.cjs' _ "$HOME" "$PATH" "$edge_path" "$RUNNER_TEMP/qa-full-regression.json" "$node_path" "$RUNNER_TEMP/qa-visual"
       - name: Preserve regression results
         if: always()
         uses: actions/upload-artifact@v4
@@ -104,4 +114,5 @@ jobs:
           path: |
             ${{ runner.temp }}/qa-full-regression.json
             ${{ runner.temp }}/candidate-preflight.json
+            ${{ runner.temp }}/qa-visual
           if-no-files-found: warn
