@@ -1,0 +1,131 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "items": [
+    {
+      "form": 3,
+      "pos": 33,
+      "source": "Applications for the summer volunteering programme close on the fifteenth. Please submit one reference from a teacher or employer together with your application. If the reference is delayed, submit the application on time and ask the referee to send the document separately within five days.",
+      "ask": "What should applicants include?",
+      "answer": "A reference.",
+      "previousDistractors": [
+        "A résumé.",
+        "Two references.",
+        "A list of every previous volunteer activity."
+      ],
+      "distractors": [
+        "A résumé.",
+        "A list of availability dates.",
+        "A project proposal."
+      ],
+      "reason": "The alternatives also specify a reference, but the question asks what to include, not how many or when."
+    },
+    {
+      "form": 6,
+      "pos": 21,
+      "source": "Student: The online map says my seminar is in building D, but my confirmation says building B.\nAdministrator: Building D is the old location. The department moved last week, so follow the confirmation. We'll update the map this afternoon.\nStudent: Thanks. I would have gone to the wrong place.",
+      "ask": "Which location is correct?",
+      "answer": "Building B.",
+      "previousDistractors": [
+        "Building D.",
+        "Both buildings.",
+        "The location on the old map."
+      ],
+      "distractors": [
+        "Building D.",
+        "Building A.",
+        "Building C."
+      ],
+      "reason": "Original alternatives mix locations with timing or repeat the old location; the question asks for one location."
+    },
+    {
+      "form": 8,
+      "pos": 46,
+      "source": "In a discussion, disagreement can be useful when participants explain the reasons behind their positions. Simply repeating an opinion, however, rarely helps the group identify the source of conflict. One technique is to restate another person's argument before responding to it. This makes misunderstandings easier to identify and gives the other speaker a chance to correct the interpretation. Participants may then discover that they agree on the goal but disagree about the method. The technique does not require them to abandon their own view; it helps them respond to the actual argument rather than to an assumption.",
+      "ask": "Does the technique require abandoning one's position?",
+      "answer": "No, it supports more accurate responses.",
+      "previousDistractors": [
+        "Yes, they must accept the argument.",
+        "Yes, agreement is required.",
+        "No, because participants need not listen to opposing reasoning."
+      ],
+      "distractors": [
+        "Yes, it requires accepting the other argument.",
+        "Yes, disagreement must end.",
+        "Only when the other speaker has more evidence."
+      ],
+      "reason": "The original third alternative begins with the correct No but appends a different rationale to a yes/no question."
+    },
+    {
+      "form": 17,
+      "pos": 31,
+      "source": "The department's visiting speaker will discuss a current research project on Thursday. Attendees are encouraged to read the short background document available on the course page, although reading it is not a condition of entry. Questions will be collected at the end of the talk.",
+      "ask": "Is reading the background document compulsory?",
+      "answer": "No, it is recommended but optional.",
+      "previousDistractors": [
+        "Yes, for everyone.",
+        "Yes, for questioners only.",
+        "No, the document will not be available until afterwards."
+      ],
+      "distractors": [
+        "Yes, before entry.",
+        "Yes, for questioners only.",
+        "Only for students attending for credit."
+      ],
+      "reason": "The original third alternative begins with the correct No but adds an unsupported reason."
+    },
+    {
+      "form": 18,
+      "pos": 30,
+      "source": "The accommodation office is collecting preferences for next year's housing. Submitting a preference form does not guarantee a particular room. Formal offers will be issued after eligibility and availability have been assessed, and students will have seven days to accept or decline.",
+      "ask": "How long will students have to respond to offers?",
+      "answer": "Seven days.",
+      "previousDistractors": [
+        "Until housing begins.",
+        "Seven days before offers.",
+        "Seven days from submitting the preference form."
+      ],
+      "distractors": [
+        "Ten days.",
+        "Until housing begins.",
+        "Three working days."
+      ],
+      "reason": "The original gives the same seven-day duration as the key with a different starting event; the question asks duration."
+    },
+    {
+      "form": 19,
+      "pos": 21,
+      "source": "Student: I received an invitation to a research seminar, but it refers to a paper I haven't read.\nLecturer: You can still attend. The speaker will introduce the central question, though reading the abstract beforehand will help you follow the discussion.\nStudent: I'll read the abstract on the way.",
+      "ask": "Is prior reading required for attendance?",
+      "answer": "No, it is helpful but not compulsory.",
+      "previousDistractors": [
+        "Yes, reading the abstract is mandatory.",
+        "Only previous attendees may skip it.",
+        "No, because everyone will receive the entire paper at the seminar."
+      ],
+      "distractors": [
+        "Yes, the abstract is compulsory.",
+        "Only previous attendees may skip it.",
+        "Only students with the full paper may attend."
+      ],
+      "reason": "The original third alternative begins with the correct No but attaches an unsupported reason to the yes/no question."
+    },
+    {
+      "form": 19,
+      "pos": 29,
+      "source": "The learning platform will undergo maintenance on Sunday evening. Students may download reading materials beforehand, but submissions and progress synchronisation will be unavailable during the maintenance period. Previously submitted work will remain stored, and the platform should return to service on Monday morning.",
+      "ask": "What will be unavailable during maintenance?",
+      "answer": "Submissions and synchronisation.",
+      "previousDistractors": [
+        "Previously submitted work.",
+        "Offline materials.",
+        "Offline reading of saved documents."
+      ],
+      "distractors": [
+        "Retention of submitted work.",
+        "Reading previously downloaded materials.",
+        "Storage of earlier progress records."
+      ],
+      "reason": "The original choices repeat the downloaded-reading distractor or conflate retention and availability. Replace with three distinct claims."
+    }
+  ]
+}

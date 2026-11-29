@@ -38,6 +38,21 @@ function inputRows(){
    rows.push(row);
   }
  }
+ // Preserve the first-pass proposal files and historical six-form selection.
+ // Corrections are explicit, provenance-checked overlays, not in-place edits.
+ const revised=JSON.parse(fs.readFileSync(path.join(qa,'listening-semantic-overrides.json'),'utf8'));
+ assert.equal(revised.baseBankVersion,'20261128-speaking29');
+ const edited=new Set();
+ for(const entry of revised.items){
+  const row=rows.find(r=>r.form+1===entry.form&&r.pos===entry.pos);
+  assert.ok(row,'Unknown semantic override');
+  const id=entry.form+':'+entry.pos;assert.ok(!edited.has(id),'Duplicate semantic override');edited.add(id);
+  for(const field of ['source','ask','answer'])assert.equal(entry[field],row[field],id+' '+field);
+  assert.deepEqual(entry.previousDistractors,row.distractors);
+  assert.ok(typeof entry.reason==='string'&&entry.reason.trim());
+  assert.ok(validOptions(row.answer,entry.distractors),id+' invalid replacement set');
+  row.distractors=entry.distractors.slice();
+ }
  const exclusions=JSON.parse(fs.readFileSync(path.join(qa,'listening-semantic-exclusions.json'),'utf8'));
  assert.equal(exclusions.baseBankVersion,'20261128-speaking29');
  const seen=new Set();
@@ -136,4 +151,4 @@ function main(){
  if(!report.lengthScreenPass)process.exitCode=1;
 }
 if(require.main===module)main();
-module.exports={balance,verify,validOptions,selfTest};
+module.exports={balance,verify,validOptions,selfTest,inputRows};

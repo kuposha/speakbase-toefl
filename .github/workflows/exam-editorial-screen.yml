@@ -11,6 +11,8 @@ on:
       - 'exam-*.js'
       - 'qa/listening-distractor-*.json'
       - 'qa/listening-semantic-exclusions.json'
+      - 'qa/listening-semantic-overrides.json'
+      - 'scripts/rehearse-listening-editorial.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,10 +34,13 @@ jobs:
         run: node scripts/check-listening-balanced.cjs
       - name: Rebuild and verify all current review-only selections
         run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/balance-listening-proposals.cjs
+      - name: Rehearse full proposed bank with exact original and adaptive histories
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-editorial.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: exam-editorial-screen
           path: |
             ${{ runner.temp }}/exam-editorial.json
             ${{ runner.temp }}/listening-balanced-all.json
+            ${{ runner.temp }}/listening-editorial-rehearsal/
           if-no-files-found: error
