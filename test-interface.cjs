@@ -17,7 +17,7 @@ assert.ok(html.includes('exam-studio.js?v=20261129-adaptive2'),'TOEFL 2026 exam 
 assert.ok(html.includes('exam-reading-data.js?v=20261128-package18'),'revised reading bank must not use stale cache');
 assert.ok(html.includes('exam-listening-init.js?v=20261128-package26'),'Listening evidence improvements must not use stale cache');
 assert.ok(html.includes('exam-writing-data.js?v=20261128-package23'),'revised writing bank must not use stale cache');
-assert.ok(html.includes('learning.js?v=20261129-adaptive1'),'adaptive review and vocabulary learning must not use stale cache');
+assert.ok(html.includes('learning.js?v=20261129-adaptive-practice'),'adaptive review and vocabulary learning must not use stale cache');
 assert.ok(html.includes('ai-review.js?v=20261128-package33'),'local AI assessment interface must load');
 assert.ok(html.includes('cloud.js?v=20261129-package41'),'password recovery must load the current redirect code');
 assert.ok(fs.readFileSync('cloud.js','utf8').includes("new URL('./',location.href).href"),'password recovery must redirect to the current app origin');

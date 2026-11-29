@@ -212,6 +212,65 @@ function learningInsights(){
   const openExamPending=records.filter(row=>row.source==='exam'&&row.result.correct==null&&validAiScore(row.result)===null);
   return {skills,weak,recentErrors,topics,commonIssues,records,topicEvidence:learningTopicEvidence(records),examMistakeCount:examMistakes.size,openExamPending,activeErrorRows:records.filter(row=>row.source==='practice'?activeMistakes.has(row.record):activeExamRows.has(row))};
 }
+// Fresh adaptive practice: separate from due reviews and immutable exam attempts.
+function adaptivePracticeEvidence(topicKey,records=learningRecords()){
+ const rows=records.filter(row=>learningTopicKey(row.item)===topicKey);
+ const sample=recentDistinctEvidence(rows,r=>typeof r.correct==='boolean'?Number(r.correct):null,10);
+ const count=sample.length,score=count?sample.reduce((n,x)=>n+x.score,0)/count:null;
+ return {count,score,band:count<3?'mixed':score<.5?'foundation':score>=.8?'challenge':'mixed'};
+}
+function adaptivePracticeCandidates(topicKey){
+ const grammar=/^grammar:([ABC][12]-\d{2})$/.exec(topicKey);
+ if(grammar){
+  const id=grammar[1],config=window.GrammarLessonEngine?.config?.(id)||window.grammarPilotLessons?.[id];
+  return (config?.items||[]).filter(x=>!x.open&&typeof x.answer==='string').map(x=>({skill:4,grammarId:id,grammarItemId:x.id,topic:config.title||id,ask:x.prompt,source:x.source||'',model:x.answer,opts:x.options,accepted:x.accepted,exact:true,tip:x.why||'',level:config.level||id.split('-')[0],levelSource:'marked',adaptiveLoad:({prerequisite:0,guided:1,independent:2,exit:3}[String(x.group||'').toLowerCase()]??1)*100+(String(x.prompt).split(/\s+/).length)}));
+ }
+ const exam=/^exam:([123]):([A-Za-z][A-Za-z ]{2,55})$/.exec(topicKey);
+ if(!exam||typeof examItems!=='function')return [];
+ const skill=Number(exam[1]),section={1:1,2:2,3:0}[skill],type=exam[2],items=[];
+ for(let form=0;form<24;form++)for(const raw of examItems(form,section)){
+  if(raw.type!==type||raw.answer==null)continue;
+  const item=reviewPracticeItem({...raw,skill});if(!item)continue;
+  // Lexical load is only an editorial selection proxy within a task type.
+  const text=String(raw.source||'')+' '+String(raw.ask||'');
+  const words=text.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[];
+  const load=words.length+4*words.filter(w=>w.length>=8).length+(raw.tokens?.length||0)*4+(/infer|imply|purpose|most likely|suggest/i.test(raw.ask)?10:0);
+  items.push({...item,adaptiveLoad:load});
+ }
+ return items;
+}
+function adaptivePracticePlan(topicKey,records=learningRecords()){
+ const evidence=adaptivePracticeEvidence(topicKey,records),seen=new Set(records.map(learningEvidenceKey).filter(Boolean));
+ const seenSources=new Set(records.filter(r=>learningTopicKey(r.item)===topicKey&&r.item.source).map(r=>r.item.source));
+ const unique=new Map();
+ for(const q of adaptivePracticeCandidates(topicKey)){
+  const key=learningQuestionKey(q);
+  if(seen.has(key)||(!q.grammarId&&q.source&&seenSources.has(q.source))||unique.has(key))continue;
+  unique.set(key,q);
+ }
+ const ranked=[...unique.values()].sort((a,b)=>a.adaptiveLoad-b.adaptiveLoad||learningQuestionKey(a).localeCompare(learningQuestionKey(b)));
+ const size=ranked.length,items=[],sources=new Set();
+ const middle=Math.floor(size/2);
+ const order=evidence.band==='foundation'?ranked:evidence.band==='challenge'?ranked.slice().reverse():ranked.slice(middle).concat(ranked.slice(0,middle).reverse());
+ for(const q of order){
+  const source=q.grammarId?'':q.source;
+  if(source&&sources.has(source))continue;
+  if(source)sources.add(source);
+  items.push(q);if(items.length===5)break;
+ }
+ return {topicKey,evidence,available:size,items};
+}
+function adaptivePracticeLabel(band){return band==='foundation'?'базовая нагрузка':band==='challenge'?'повышенная нагрузка':'смешанная нагрузка'}
+function startAdaptiveTopic(topicKey){
+ if(db.draft){if(typeof offerNewPractice==='function')return offerNewPractice(()=>startAdaptiveTopic(topicKey));return modal('<h2>Есть незавершённая тренировка</h2>'+btn('Продолжить','resume()','primary'))}
+ if(db.examStudio?.active||(typeof courseState==='function'&&courseState().session))return modal('<h2>Сначала заверши текущее занятие</h2><p>Новые задания не заменяют незавершённый урок или пробник.</p>');
+ const plan=adaptivePracticePlan(topicKey),e=plan.evidence;
+ if(!plan.items.length)return modal('<h2>Новых заданий по этой теме нет</h2><p>Уже встречавшиеся вопросы не подставляются под видом новых. Можно повторить ошибки или выбрать другую тему.</p>'+btn('Повторить ошибки','startLearningReview('+esc(JSON.stringify(topicKey))+')','primary'));
+ const items=plan.items.map((q,i)=>({...q,topic:(q.topic||'Целевая практика')+' · '+(i+1)+'/'+plan.items.length,min:4,adaptivePractice:true,adaptiveBand:e.band}));
+ db.draft={id:crypto.randomUUID(),multi:true,items,index:0,answers:[],q:items[0],answer:'',listened:false,end:Date.now()+25*60000,adaptivePractice:{topicKey,band:e.band,evidenceCount:e.count,evidenceScore:e.score}};
+ persist();
+ modal('<h2>Новые задания по теме</h2><p>'+esc(adaptivePracticeLabel(e.band))+' · '+items.length+' новых заданий'+(e.count>=3?' · '+Math.round(e.score*100)+'% верных среди '+e.count+' разных заданий':' · пока мало данных для изменения сложности')+'.</p><p class="note">Нагрузка определяется учебными признаками текста и структуры, не шкалой CEFR/ETS. Для Listening используется учебное озвучивание браузером. Старые ошибки доступны отдельно.</p>'+btn('Начать тренировку','resume()','primary'));
+}
 function startLearningReview(topicKey=null){
   if(db.draft){if(typeof offerNewPractice==='function')return offerNewPractice(()=>startLearningReview(topicKey));modal('<h2>Есть незавершённая тренировка</h2><p>Продолжи её, чтобы не потерять ответ.</p>'+btn('Продолжить','resume()','primary'));return;}
   if(db.examStudio?.active||(typeof courseState==='function'&&courseState().session)){modal('<h2>Сначала заверши текущее занятие</h2><p>Повторение станет доступно после завершения урока или пробника.</p>');return;}
@@ -248,12 +307,14 @@ function learningPlanMarkup(){
   }).join('');
   const recommendation=top?'<p><b>\u041f\u0440\u0438\u043e\u0440\u0438\u0442\u0435\u0442 \u0441\u0435\u0439\u0447\u0430\u0441: '+top.label+'.</b> '+(top.objectiveCount>=3?'\u0422\u043e\u0447\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u043a\u0440\u044b\u0442\u044b\u0445 \u0437\u0430\u0434\u0430\u043d\u0438\u0439: '+Math.round(top.accuracy*100)+'%. ':'')+(top.selfReviewCount>=2?'\u0421\u0440\u0435\u0434\u043d\u044f\u044f \u0441\u0430\u043c\u043e\u043e\u0446\u0435\u043d\u043a\u0430: '+top.selfScore.toFixed(1)+'/2. ':'')+(top.aiReviewCount>=3?'\u0421\u0440\u0435\u0434\u043d\u044f\u044f AI-\u043e\u0446\u0435\u043d\u043a\u0430 \u043e\u0442\u043a\u0440\u044b\u0442\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432: '+top.aiAverage.toFixed(1)+'/5. ':'')+'\u041d\u0430\u0447\u043d\u0438 \u0441 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0439 \u0446\u0435\u043b\u0435\u0432\u043e\u0439 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0438.</p>':insights.records.length<5?'<p>\u041f\u043e\u043a\u0430 \u043c\u0430\u043b\u043e \u0434\u0430\u043d\u043d\u044b\u0445 \u0434\u043b\u044f \u043d\u0430\u0434\u0451\u0436\u043d\u043e\u0433\u043e \u0432\u044b\u0432\u043e\u0434\u0430. \u0412\u044b\u043f\u043e\u043b\u043d\u0438 \u0435\u0449\u0451 \u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0437\u0430\u0434\u0430\u043d\u0438\u0439 \u0432 \u0440\u0430\u0437\u043d\u044b\u0445 \u043d\u0430\u0432\u044b\u043a\u0430\u0445; \u0440\u0435\u043a\u043e\u043c\u0435\u043d\u0434\u0430\u0446\u0438\u0438 \u0441\u0442\u0430\u043d\u0443\u0442 \u0442\u043e\u0447\u043d\u0435\u0435.</p>':'<p>\u041f\u043e \u0442\u0435\u043a\u0443\u0449\u0438\u043c \u0434\u0430\u043d\u043d\u044b\u043c \u043d\u0435\u0442 \u0432\u044b\u0440\u0430\u0436\u0435\u043d\u043d\u043e\u0433\u043e \u0441\u043b\u0430\u0431\u043e\u0433\u043e \u043d\u0430\u0432\u044b\u043a\u0430. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0439 \u0441\u043c\u0435\u0448\u0430\u043d\u043d\u0443\u044e \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0443 \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0439 \u0434\u0438\u043d\u0430\u043c\u0438\u043a\u0443.</p>';
   const topics=insights.topics.length?'<p class="note">Темы, к которым стоит вернуться: '+insights.topics.map(esc).join(' · ')+'.</p>':'';
-  const topicDetails=insights.topicEvidence.length?'<div class="study-topic-evidence"><h4>Темы с повторяющимися ошибками</h4><p class="note">Последние ответы на разные задания (до 30 на тему). Не оценка уровня CEFR.</p>'+insights.topicEvidence.slice(0,4).map(t=>'<div class="study-next-row"><div><b>'+esc(t.label)+'</b><p class="note">'+t.wrong+' ошибок из '+t.count+' разных проверенных заданий.</p></div>'+btn('Повторить тему','startLearningReview('+esc(JSON.stringify(t.key))+')')+'</div>').join('')+'</div>':'';
+  const topicDetails=insights.topicEvidence.length?'<div class="study-topic-evidence"><h4>Темы с повторяющимися ошибками</h4><p class="note">Последние ответы на разные задания (до 30 на тему). Не оценка уровня CEFR.</p>'+insights.topicEvidence.slice(0,4).map(t=>'<div class="study-next-row"><div><b>'+esc(t.label)+'</b><p class="note">'+t.wrong+' ошибок из '+t.count+' разных проверенных заданий.</p></div>'+'<div class="actions">'+btn('Повторить тему','startLearningReview('+esc(JSON.stringify(t.key))+')')+btn('Новые задания','startAdaptiveTopic('+esc(JSON.stringify(t.key))+')')+'</div></div>').join('')+'</div>':'';
+  const assessedTopics=[...new Set(insights.records.map(r=>learningTopicKey(r.item)).filter(Boolean))].map(key=>({key,...adaptivePracticeEvidence(key,insights.records)})).filter(t=>t.count>=3&&!insights.topicEvidence.some(x=>x.key===t.key)).sort((a,b)=>b.score-a.score).slice(0,3);
+  const challenge=assessedTopics.length?'<div class="study-topic-evidence"><h4>Закрепление и новый уровень нагрузки</h4>'+assessedTopics.map(t=>'<div class="study-next-row"><div><b>'+esc(t.key.startsWith('grammar:')?t.key.slice(8):t.key.split(':').slice(2).join(':'))+'</b><p class="note">'+Math.round(t.score*100)+'% · '+t.count+' разных заданий · '+esc(adaptivePracticeLabel(t.band))+'</p></div>'+btn('Новые задания','startAdaptiveTopic('+esc(JSON.stringify(t.key))+')')+'</div>').join('')+'</div>':'';
   const due=dueLearningReviews().length;
   const dueNote=due?'<p><b>Пора повторить:</b> '+due+' заданий по твоему расписанию интервального повторения.</p>':'';
   const issueNote=insights.commonIssues.length?'<p class="note">Повторяющиеся ошибки: '+insights.commonIssues.map(([issue,count])=>esc(issue)+' ('+count+')').join(' · ')+'.</p>':'';
   const trendNote=trends.length?'<p class="note">Лучше всего растёт: '+trends[0].label+' ('+(trends[0].trend>0?'+':'')+trends[0].trend+' п.п., '+trends[0].trendBasis+', последние пять оценённых ответов против предыдущих пяти).</p>':'';
-  return '<section class="learning-plan"><div class="head"><h3>Персональный план повторения</h3><span class="chip">по твоим ответам</span></div>'+recommendation+(top?'<p class="note">Основание приоритета: '+top.priorityEvidence.count+' разных заданий; '+Math.round(top.priorityEvidence.score*100)+'% ('+esc(top.priorityEvidence.basis)+'). Ниже — статистика всех сохранённых попыток.</p>':'')+'<div class="learning-skills">'+summary+'</div>'+dueNote+topics+topicDetails+issueNote+trendNote+'<button class="primary" type="button" onclick="startLearningReview()">Повторить слабые места</button><button class="secondary" type="button" onclick="configureAI()">Настроить бесплатную AI-проверку</button><p class="note">Динамика учитывает закрытые ответы, исторические самооценки и доступные локальные AI-разборы; это учебная аналитика, не прогноз результата ETS.</p></section>';
+  return '<section class="learning-plan"><div class="head"><h3>Персональный план повторения</h3><span class="chip">по твоим ответам</span></div>'+recommendation+(top?'<p class="note">Основание приоритета: '+top.priorityEvidence.count+' разных заданий; '+Math.round(top.priorityEvidence.score*100)+'% ('+esc(top.priorityEvidence.basis)+'). Ниже — статистика всех сохранённых попыток.</p>':'')+'<div class="learning-skills">'+summary+'</div>'+dueNote+topics+topicDetails+challenge+issueNote+trendNote+'<button class="primary" type="button" onclick="startLearningReview()">Повторить слабые места</button><button class="secondary" type="button" onclick="configureAI()">Настроить бесплатную AI-проверку</button><p class="note">Динамика учитывает закрытые ответы, исторические самооценки и доступные локальные AI-разборы; это учебная аналитика, не прогноз результата ETS.</p></section>';
 }
 const originalProgress=progress;
 progress=function(){return originalProgress()+learningPlanMarkup()};
