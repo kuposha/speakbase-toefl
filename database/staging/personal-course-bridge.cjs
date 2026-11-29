@@ -19,6 +19,7 @@
     const elapsed=Math.max(0,now-at);
     session.personalElapsedMs=(session.personalElapsedMs||0)+elapsed;
     session.personalSlotMs=(session.personalSlotMs||0)+elapsed;
+    if(session.personalSlotDate)(session.personalSlotTimes??={})[session.personalSlotDate]=session.personalSlotMs;
     running.at=now;persist();
    }else stop=true;
    if(stop){running=null;clearInterval(interval);interval=null}
@@ -43,7 +44,7 @@
    flush(true);
    const visited=s.personalVisitedDates??=[];
    if(!visited.includes(date))visited.push(date);
-   if(s.personalSlotDate!==date){s.personalSlotDate=date;s.personalSlotMs=0}
+   if(s.personalSlotDate!==date){if(s.personalSlotDate)(s.personalSlotTimes??={})[s.personalSlotDate]=s.personalSlotMs||0;s.personalSlotDate=date;s.personalSlotMs=s.personalSlotTimes?.[date]||0}
    persist();
   }
   modal=function(html){flush(true);return old.modal(html)};
@@ -55,14 +56,22 @@
    return result;
   };
   revisitDailyTheory=function(){const result=old.revisitDailyTheory();if(personal(courseState().session))begin();return result};
-  lessonEnd=function(){flush(true);return old.lessonEnd()};
+  lessonEnd=function(){
+   flush(true);const s=courseState().session,owner=db;
+   const result=old.lessonEnd();
+   if(personal(s)&&db===owner){
+    const report=(courseState().reports||[]).find(r=>r.sessionId===s.id);
+    if(report){report.personalVisitedDates=(s.personalVisitedDates||[]).slice();report.personalElapsedMs=s.personalElapsedMs||0;persist()}
+   }
+   return result;
+  };
   lessonResultMetrics=function(s){const result=old.lessonResultMetrics(s);if(personal(s))result.minutes=Math.round((s.personalElapsedMs||0)/60000);return result};
-  document.querySelector('#modal').addEventListener('close',()=>flush(true));
+  document.querySelector('#modal').addEventListener('close',()=>{if(!document.querySelector('#modal')?.open)flush(true)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush(true);else if(document.querySelector('#modal')?.classList.contains('v5-lesson-dialog'))begin()});
   window.addEventListener('pagehide',()=>flush(true));
   protectedPlanDates=function(state){
    const dates=old.protectedPlanDates(state);
-   for(const s of [state.course?.session,...Object.values(state.course?.calendarSessions||{})])for(const k of s?.personalVisitedDates||[])if(validExamDate(k))dates.add(k);
+   for(const s of [state.course?.session,...Object.values(state.course?.calendarSessions||{}),...(state.course?.reports||[])])for(const k of s?.personalVisitedDates||[])if(validExamDate(k))dates.add(k);
    return dates;
   };
   function route(){const p=db.personalPlan;return p?.version===VERSION&&Array.isArray(p.entries)&&p.entries.length?p:null}
@@ -154,12 +163,37 @@
    const p=route(),month=calendarMonth.slice(0,7),visible=p.entries.filter(e=>e.date.slice(0,7)===month),months=[...new Set(p.entries.map(e=>e.date.slice(0,7)))],index=months.indexOf(month);
    const nav='<div class="actions">'+btn('Предыдущий месяц','SpeakBasePersonalCourse.month(-1)')+btn('Следующий месяц','SpeakBasePersonalCourse.month(1)')+'</div>';
    const days='<div class="week calendar-grid">'+visible.map(e=>'<button type="button" class="day calendar-day '+(e.date===day?'active ':'')+(e.date===today?'is-today':'')+'" aria-pressed="'+(e.date===day)+'" aria-label="'+esc(e.date+' — '+rowStatus(e))+'" onclick="pick(\''+e.date+'\')">'+Number(e.date.slice(-2))+'</button>').join('')+'</div>';
-   return intro('План занятий','Личный маршрут от '+p.settings.startDate)+section('Календарь · '+esc(month),nav+days)+card(row(day))+section('Объём программы','<p>'+p.summary.scheduledTopics+' / '+p.summary.targetTopics+' тем запланировано. '+p.summary.remainingTopics+' не помещается до цели.</p><p class="note">Завершёнными считаются только реально пройденные темы.</p>');
+   return intro('План занятий','Личный маршрут от '+p.settings.startDate,btn('Изменить будущую нагрузку','SpeakBasePersonalCourse.edit()'))+section('Календарь · '+esc(month),nav+days)+card(row(day))+section('Объём программы','<p>'+p.summary.scheduledTopics+' / '+p.summary.targetTopics+' тем запланировано. '+p.summary.remainingTopics+' не помещается до цели.</p><p class="note">Завершёнными считаются только реально пройденные темы.</p>');
   };
   function month(delta){const p=route();if(!p)return;const months=[...new Set(p.entries.map(e=>e.date.slice(0,7)))],i=months.indexOf(calendarMonth.slice(0,7)),next=months[i+delta];if(next){calendarMonth=next+'-01';render()}}
+  function edit(){
+   const p=route();if(!p)return;
+   const owner=db,before=JSON.stringify(p);
+   const options=(values,current,suffix)=>values.map(n=>'<option value="'+n+'" '+(n===current?'selected':'')+'>'+n+suffix+'</option>').join('');
+   modal('<h2>Будущая нагрузка</h2><p>Прошедшие даты и дни начатых занятий не меняются.</p><form id="personalPlanForm" class="stack"><label>Минут на занятие<select name="minutes">'+options([15,30,45,60,90,120],p.settings.minutes,' мин')+'</select></label><label>Дней в неделю<select name="days">'+options([3,4,5,6,7],p.settings.days,' дн.')+'</select></label>'+(p.settings.goal==='exam'?'<label>Дата TOEFL<input type="date" name="examDate" required value="'+esc(p.settings.examDate)+'"></label>':'')+'<button class="primary">Предпросмотр</button><p role="status" id="personalPlanStatus"></p></form>');
+   const f=document.querySelector('#personalPlanForm'),status=document.querySelector('#personalPlanStatus');
+   f.onsubmit=event=>{
+    event.preventDefault();
+    if(db!==owner||JSON.stringify(route())!==before)return;
+    const next={...p.settings,minutes:Number(f.elements.minutes.value),days:Number(f.elements.days.value),examDate:f.elements.examDate?.value||p.settings.examDate};
+    try{
+     const preview=window.SpeakBasePersonalPlan.revise(p,next,ids,{today,protectedDates:[...protectedPlanDates(db)]});
+     modal('<h2>Предпросмотр программы</h2><p>Новая нагрузка: '+next.minutes+' мин. × '+next.days+' дн. в неделю.</p><p>Запланировано '+preview.summary.scheduledTopics+' из '+preview.summary.targetTopics+' тем. Не помещается: '+preview.summary.remainingTopics+'.</p><p>Даты завершённых и начатых занятий сохраняются.</p><button class="primary" id="personalPlanApply">Применить изменения</button>'+btn('Отмена','closeModal()')+'<p role="status" id="personalPlanApplyStatus"></p>');
+     const b=document.querySelector('#personalPlanApply');
+     b.onclick=()=>{
+      if(!b.isConnected||db!==owner||JSON.stringify(route())!==before)return;
+      try{
+       const latest=window.SpeakBasePersonalPlan.revise(p,next,ids,{today,protectedDates:[...protectedPlanDates(db)]});
+       if(JSON.stringify(latest)!==JSON.stringify(preview))throw Error('План или прогресс изменился. Открой настройки ещё раз.');
+       db.personalPlan=latest;db.examTargetDate=latest.settings.examDate;persist();closeModal();render();
+      }catch(error){document.querySelector('#personalPlanApplyStatus').textContent=error.message}
+     };
+    }catch(error){status.textContent=error.message}
+   };
+  }
   // Saved lessons keep their original anchor even when opened on a later
   // continuation date. Existing engine owns grading, draft and archival.
-  window.SpeakBasePersonalCourse={initialize:initialState,row,anchor,saved,report,month};
+  window.SpeakBasePersonalCourse={initialize:initialState,row,anchor,saved,report,month,edit};
   if(route()){const p=route();today=window.SpeakBaseOnboarding.dayInZone(p.settings.timezone,now());day=row(today)?today:p.entries[0].date;calendarMonth=day.slice(0,7)+'-01';render()}
  }
  window.installSpeakBasePersonalCourse=install;

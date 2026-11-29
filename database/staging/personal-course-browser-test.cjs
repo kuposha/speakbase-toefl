@@ -33,6 +33,16 @@ const files=['onboarding.cjs','personal-plan.cjs','personal-course-bridge.cjs'].
     assert.equal(await page.evaluate(()=>goalProgress().lessons),0);
     const timing=await page.evaluate(()=>{const s=courseState().session;return {minutes:lessonResultMetrics(s).minutes,slot:s.personalSlotDate,protected:[...protectedPlanDates(db)],visited:s.personalVisitedDates}});
     assert.ok(timing.minutes<=1);assert.equal(timing.slot,initial.next.date);assert.ok(timing.protected.includes(initial.next.date));assert.ok(timing.visited.includes(initial.first.date));
+    const frozen=await page.evaluate(()=>JSON.stringify(db.personalPlan.entries.slice(0,2)));
+    await page.evaluate(()=>{closeModal();go(1)});
+    await page.getByRole('button',{name:'Изменить будущую нагрузку',exact:true}).click();
+    await page.getByLabel('Минут на занятие').selectOption('30');
+    await page.getByLabel('Дней в неделю').selectOption('4');
+    await page.getByRole('button',{name:'Предпросмотр',exact:true}).click();
+    await page.getByRole('button',{name:'Применить изменения',exact:true}).click();
+    const revised=await page.evaluate(()=>({minutes:db.personalPlan.settings.minutes,days:db.personalPlan.settings.days,prefix:JSON.stringify(db.personalPlan.entries.slice(0,2)),id:courseState().session.id}));
+    assert.deepEqual(revised,{minutes:30,days:4,prefix:frozen,id:item.id});
+    await page.evaluate(()=>go(0));
     const rest=await page.evaluate(()=>db.personalPlan.entries.find(e=>e.kind==='rest').date);
     await page.evaluate(date=>{closeModal();pick(date)},rest);
     await page.getByRole('button',{name:'Свободная практика'}).click();await page.getByRole('heading',{name:'День отдыха'}).last().waitFor();
