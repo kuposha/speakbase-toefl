@@ -96,3 +96,6 @@ Listening editorial work: forms 2 and 3, 60 further comprehension items (convers
 
 
 Listening editorial work: forms 4–6, 90 additional comprehension items. Transcript-based review-only proposals preserve all current question wording, answers, recordings and explanations. Form 4: uniquely shortest 26→1, uniquely longest 0→0. Form 5: uniquely shortest 22→1, uniquely longest 1→1. Form 6: uniquely shortest 27→0, uniquely longest 0→0. Total 180/720 proposed items; not activated. CI pending. No claims of independent calibration.
+
+
+Editorial guard strengthened after six review-only proposals (180 items): direct tie-aware length rank audit found that uniquely-shortest reductions alone conceal a new cue. Original correct-answer probability by length rank 1–4: 85.0%, 10.6%, 2.0%, 2.5% (rounding); drafts 9.8%, 21.7%, 63.3%, 5.2%. A learner guessing the third-shortest could benefit. Drafts are NOT approved for activation. Added full length-rank measurements with uniform tie handling, category-level signals above 40% (editorial heuristic, not official ETS threshold), tests, and CI trigger for each proposal-only change. The old bank remains unchanged. Next revision must balance rank probabilities without damaging plausibility, not merely shorten distractors. No methodological completion claim.

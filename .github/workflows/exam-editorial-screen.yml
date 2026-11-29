@@ -6,6 +6,7 @@ on:
       - '.github/workflows/exam-editorial-screen.yml'
       - 'scripts/audit-exam-editorial.cjs'
       - 'exam-*.js'
+      - 'qa/listening-distractor-*.json'
   workflow_dispatch:
 permissions:
   contents: read
