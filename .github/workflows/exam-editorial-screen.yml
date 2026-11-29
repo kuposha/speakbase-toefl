@@ -6,6 +6,7 @@ on:
       - '.github/workflows/exam-editorial-screen.yml'
       - 'scripts/audit-exam-editorial.cjs'
       - 'scripts/check-listening-balanced.cjs'
+      - 'scripts/balance-listening-proposals.cjs'
       - 'qa/listening-balanced-selection.json'
       - 'exam-*.js'
       - 'qa/listening-distractor-*.json'
@@ -28,8 +29,12 @@ jobs:
         run: QA_EXAM_REPORT="$RUNNER_TEMP/exam-editorial.json" node scripts/audit-exam-editorial.cjs
       - name: Verify the balanced six-form selection (review only)
         run: node scripts/check-listening-balanced.cjs
+      - name: Rebuild and verify all current review-only selections
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/balance-listening-proposals.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: exam-editorial-screen
-          path: ${{ runner.temp }}/exam-editorial.json
+          path: |
+            ${{ runner.temp }}/exam-editorial.json
+            ${{ runner.temp }}/listening-balanced-all.json
           if-no-files-found: error

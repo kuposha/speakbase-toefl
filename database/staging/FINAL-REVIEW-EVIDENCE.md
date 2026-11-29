@@ -112,3 +112,6 @@ Initial integration 46316774248: 41/41 entry hashes and all 69 canonical history
 
 
 Listening editorial work: forms 7–9, 90 further transcript-based review-only comprehension proposals. Form 7: uniquely shortest 19→0, uniquely longest 0→2. Form 8: uniquely shortest 18→1, uniquely longest 0→0. Form 9: uniquely shortest 23→0, uniquely longest 1→1. Total 270/720 draft questions. Six-form balanced selection remains separate and unchanged until extended verification. No current bank change, no independent semantic acceptance claim.
+
+
+Added deterministic review-only selection generator for any set of 1–24 proposal files. It enumerates up to eight exact original/edited option combinations per item, rejects normalized duplicates/near-duplicates, optimizes all four length ranks across question types and forms, independently validates exact source/key/option provenance, and emits a separate CI report. No generated distractactor wording, no live-bank write, no publication. Six-form historical selection kept intact. CI also runs a tampering and determinism self-test. A passing length screen is not semantic acceptance, and the report always marks activation false. Current scope 270 items in nine forms.
