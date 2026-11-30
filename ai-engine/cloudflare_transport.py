@@ -114,6 +114,7 @@ def probe():
                            {"role":"user","content":"Synthetic availability check."}],
                "format":schema,"options":{"temperature":0,"num_predict":64}}
     try:
-        return json.loads(infer(payload, 15)["message"]["content"]) == {"ready": True}
+        value = json.loads(infer(payload, 15)["message"]["content"])
+        return isinstance(value, dict) and set(value) == {"ready"} and value["ready"] is True
     except (requests.RequestException, ValueError, KeyError, TypeError):
         return False
