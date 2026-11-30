@@ -7,6 +7,8 @@ import json
 import os
 import re
 import sqlite3
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
@@ -18,6 +20,15 @@ OUTPUT_RATE = 204805
 DAILY_LIMIT = 9000
 MAX_REQUEST_BYTES = 64000
 MAX_OUTPUT = 2000
+_QUALIFICATION = ContextVar('cloud_qualification', default=False)
+
+@contextmanager
+def qualification_session():
+    marker = _QUALIFICATION.set(True)
+    try:
+        yield
+    finally:
+        _QUALIFICATION.reset(marker)
 
 class CloudUnavailable(requests.RequestException):
     """Fixed, safe transport error; never carries upstream content."""
@@ -73,6 +84,8 @@ def reserve(ledger, amount, day=None):
         raise CloudUnavailable("Cloud quota ledger unavailable") from None
 
 def infer(payload, timeout):
+    if not _QUALIFICATION.get():
+        raise CloudUnavailable('Cloud inference is restricted to the synthetic qualification runner')
     account, token, ledger = config()
     body = make_request(payload)
     reserve(ledger, reservation(body))
