@@ -1,0 +1,35 @@
+name: SpeakBase staging cloud QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: speakbase-hosted-staging-qa
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.repository == 'kuposha/speakbase-toefl' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: SpeakBase-Staging
+    steps:
+      - name: Check out reviewed QA code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6d646c3a162e7c9537883b8b1941758fe07e47ce
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node database/staging/live-operator-qa.cjs --self-test
+      - name: Verify two temporary staging accounts and clean up
+        env:
+          SB_STAGING_URL: https://gzjxvcrfrglhuwggyvlu.supabase.co
+          SB_STAGING_PUBLISHABLE_KEY: sb_publishable_9nOk6eMdb8T9FpKb0-ozpQ_BiC0rZk7
+          SB_QA_SERVICE_KEY: ${{ secrets.SB_QA_SERVICE_KEY }}
+        run: |
+          if [[ "$SB_QA_SERVICE_KEY" != sb_secret_* ]]; then
+            echo "::error::Configure a new staging secret key in the SpeakBase-Staging environment."
+            exit 1
+          fi
+          node database/staging/live-operator-qa.cjs --empty-staging-qa
