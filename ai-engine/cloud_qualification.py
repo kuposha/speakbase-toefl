@@ -36,7 +36,8 @@ def fingerprint(row):
 def qualification_fingerprint():
     root=Path(__file__).parent
     files=("app.py","scoring.py","cloudflare_transport.py","cloud_qualification.py",
-           "run_acceptance.py","grammar_acceptance.py","writing_acceptance.py","speaking_acceptance.py")
+           "run_acceptance.py","grammar_acceptance.py","writing_acceptance.py","speaking_acceptance.py",
+           "grammar-catalog.json","writing-model-cases.json","speaking29-acceptance-cases.json")
     material={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in files}
     material["originalCases"]={case:fingerprint(row) for case,row in original_cases().items()}
     return hashlib.sha256(json.dumps(material,sort_keys=True,separators=(",",":")).encode()).hexdigest()
