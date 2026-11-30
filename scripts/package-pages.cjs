@@ -1,17 +1,22 @@
+'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, '_site');
-fs.mkdirSync(output, {recursive:true});
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const assets = Array.from(html.matchAll(/(?:src|href)="([^"]+)"/g), match => match[1].split(/[?#]/, 1)[0])
-  .filter(file => !file.startsWith('https://'));
-for (const file of ['index.html', ...assets, 'audio', 'vendor/LICENSE-supabase']) {
-  if (path.isAbsolute(file) || file.includes('..')) throw Error('Invalid asset: ' + file);
-  const target = path.join(output, file);
-  fs.mkdirSync(path.dirname(target), {recursive:true});
-  fs.cpSync(path.join(root, file), target, {recursive:true});
-}
 
-// Append the isolated review demo; do not replace the production entry point.
+// Only the checksum-verified, self-contained review snapshot may be published.
+if (fs.existsSync(output)) {
+  const entries = fs.readdirSync(output);
+  if (entries.some(name => !['index.html', 'preview'].includes(name))) {
+    throw Error('Build in a clean checkout to avoid publishing stale assets');
+  }
+  const preview = path.join(output, 'preview');
+  if (fs.existsSync(preview) && fs.readdirSync(preview).some(name => name !== 'index.html')) {
+    throw Error('Unexpected preview asset');
+  }
+}
 require('./package-review.cjs');
+const preview = path.join(output, 'preview', 'index.html');
+const css = fs.readFileSync(path.join(root, 'review', 'acceptance.css'), 'utf8');
+const html = fs.readFileSync(preview, 'utf8').replace('</head>', () => '<style>'+css+'</style></head>');
+for (const target of [preview, path.join(output, 'index.html')]) fs.writeFileSync(target, html);
