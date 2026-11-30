@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 import requests
+import cloudflare_transport
 from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -30,6 +31,10 @@ import math
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
+AI_BACKEND = os.getenv("SB_AI_BACKEND", "ollama")
+if AI_BACKEND not in {"ollama", "cloudflare-qualification"}:
+    raise RuntimeError("Unknown SB_AI_BACKEND")
+LANGUAGE_MODEL = cloudflare_transport.MODEL if AI_BACKEND == "cloudflare-qualification" else OLLAMA_MODEL
 # CI retains its warm model; the bounded desktop profile explicitly uses 30s.
 # Never allow a negative/indefinite keep_alive via an environment typo.
 def model_keep_alive_seconds():
@@ -260,9 +265,12 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 if not compact_retry or reason == "invalid_json":
                     request["options"]["num_predict"] = max(1500, request["options"].get("num_predict", 0))
             try:
-                reply = requests.post(f"{OLLAMA_URL}/api/chat", json=request, timeout=min(remaining, 220))
-                reply.raise_for_status()
-                reply_data = reply.json()
+                if AI_BACKEND == "cloudflare-qualification":
+                    reply_data = cloudflare_transport.infer(request, min(remaining, 60))
+                else:
+                    reply = requests.post(f"{OLLAMA_URL}/api/chat", json=request, timeout=min(remaining, 220))
+                    reply.raise_for_status()
+                    reply_data = reply.json()
                 metrics = inference_metrics(reply_data)
                 if metrics:
                     LANGUAGE_LOG.info("Model inference counters: %s", json.dumps(metrics, sort_keys=True, separators=(",", ":")))
@@ -275,6 +283,10 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 # score and evidence field; translation is never a bypass.
                 validator(parsed)
                 return parsed
+            except cloudflare_transport.CloudQuota as exc:
+                raise HTTPException(429, "Дневной лимит облачной проверки исчерпан. Ответ сохранён.") from exc
+            except cloudflare_transport.CloudUnavailable as exc:
+                raise HTTPException(503, "Облачная модель недоступна. Ответ сохранён.") from exc
             except requests.RequestException as exc:
                 # A disconnected service or timeout is not a reason to double its workload.
                 LANGUAGE_LOG.warning("Model transport failed: %s", type(exc).__name__)
@@ -523,7 +535,7 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
             + "\n\nReturn only the required structured assessment."
         )
     payload = {
-        "model": OLLAMA_MODEL,
+        "model": LANGUAGE_MODEL,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "format": schema,
         "stream": False,
@@ -575,7 +587,7 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
         "task_type": task_type,
         "rubric_version": rubric_version or ("writing-practice-2" if task_type in {"write_email", "academic_discussion"} else "open-response-20261128.1"),
         "assessment_basis": "transcript_language" if task_type.startswith("interview") else "written_language",
-        "model": OLLAMA_MODEL,
+        "model": LANGUAGE_MODEL,
         "score_scale": "practice task estimate 0-5",
         "disclaimer": "AI practice estimate only; not an official ETS score or TOEFL section-band prediction.",
     }
@@ -775,7 +787,7 @@ def assess_grammar_response(payload, lesson=None, item=None):
             if not re.search("[a-zA-Z]", parsed["improved_version"]):
                 raise ValueError("Expected an English example")
     parsed = structured_assessment({
-        "model": OLLAMA_MODEL,
+        "model": LANGUAGE_MODEL,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "format": schema, "stream": False, "think": False, "keep_alive": MODEL_KEEP_ALIVE,
         "options": {"temperature": 0, "num_predict": 1100},
@@ -784,7 +796,7 @@ def assess_grammar_response(payload, lesson=None, item=None):
         **parsed,
         "lesson_id": payload.lesson_id,
         "task_type": task_kind,
-        "model": OLLAMA_MODEL,
+        "model": LANGUAGE_MODEL,
         "score_scale": "formative classroom estimate 0-5",
         "rubric_version": "grammar-curriculum-1" if item else "grammar-pilot-20261128.2",
         **({"item_id": payload.item_id} if item else {}),
@@ -852,6 +864,20 @@ def compact_pronunciation(result: dict):
 @app.get("/health")
 def health(x_speakbase_token: str | None = Header(default=None, alias="X-Speakbase-Token")):
     require_token(x_speakbase_token)
+    if AI_BACKEND == "cloudflare-qualification":
+        ready = False
+        if LANGUAGE_SLOT.acquire(blocking=False):
+            try:
+                ready = cloudflare_transport.probe()
+            finally:
+                LANGUAGE_SLOT.release()
+        return {
+            "ok": True, "token_configured": bool(AI_TOKEN),
+            "ollama_available": False, "language_backend_available": ready,
+            "language_model_ready": ready, "language_model": LANGUAGE_MODEL,
+            "language_backend": AI_BACKEND,
+            "pronunciation_engine": "Local speech components; cloud pronunciation not qualified",
+        }
     try:
         reply = requests.get(f"{OLLAMA_URL}/api/tags", timeout=2)
         reply.raise_for_status()
