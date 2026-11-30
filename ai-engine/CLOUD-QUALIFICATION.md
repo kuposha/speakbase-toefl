@@ -13,9 +13,15 @@ No account, paid plan, paid credits or API token was created by this change.
 Enable only after confirming eligibility and access in the user's jurisdiction, provider terms, and Workers Free with no billing upgrade/credits.
 Use server-side secrets SB_CF_ACCOUNT_ID and SB_CF_API_TOKEN with least privilege. Never place tokens in browser, GitHub Pages, logs or chat.
 Set SB_CF_FREE_PLAN_CONFIRMED=yes, SB_AI_BACKEND=cloudflare-qualification, SB_CF_QUOTA_DB to an absolute path on persistent private storage, and a distinct random SPEAKBASE_AI_TOKEN.
-Start uvicorn on loopback only. No public endpoint is authorized by this branch.
-The existing 112-case run_acceptance.py uses real synthetic health and preserves original scoring checks.
-Start with a small subset, manually review exact quotes, alternatives, Russian feedback and substantive scoring, then complete all 112 distinct cases for the same model/provider/version where available.
+Do not start a public or local cloud HTTP endpoint. The adapter now requires an in-process qualification context that ordinary API requests cannot set.
+The dedicated cloud_qualification.py runner uses the original 112-case acceptance suite, existing application validators, real synthetic health and original scoring checks, without opening a listening port.
+Create a new private persistent quota ledger file once (for example via Path(...).touch(exist_ok=False)); reuse it across days. Keep it outside the repository. Do not truncate or reset it. Use a new private report filename for each batch.
+In the ai-engine directory, with the private environment variables configured:
+```sh
+python cloud_qualification.py --list
+python cloud_qualification.py --case-id G-A1-05-E5-alternative --case-id G-A2-05-W1-error --output /private/reports/cloud-batch-01.jsonl
+```
+Only 1–6 distinct existing case IDs per batch. Arbitrary learner responses are rejected. Each report records provider/model ID and original case fingerprints; no immutable hosted weights digest is claimed. Repeat only failed or missing cases on an unchanged candidate; review all feedback manually. A complete passing set is still not authorization to release.
 A local SQLite reservation ledger caps conservative estimated neurons at 9000/day UTC, counts retries and probes, reserves before network, and never refunds failures.
 The provider's actual Free-plan hard limit (10000 neurons/day) is the authoritative no-charge protection; the local estimate does not guarantee billing on a paid plan. Shared accounts and resets can affect quota.
 Do not reset or discard ledger to bypass the cap. A 70B model may require multiple days for full qualification under this budget; do not increase cap or upgrade.
