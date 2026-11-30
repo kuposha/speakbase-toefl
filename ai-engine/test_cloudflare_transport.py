@@ -17,9 +17,22 @@ class CloudTransportTests(unittest.TestCase):
             "SB_CF_API_TOKEN":"test-token", "SB_CF_FREE_PLAN_CONFIRMED":"yes",
             "SB_CF_QUOTA_DB":self.ledger})
         self.env.start()
+        session = cf.qualification_session()
+        session.__enter__()
+        self.addCleanup(session.__exit__, None, None, None)
         self.addCleanup(self.env.stop)
         self.payload = {"messages":[{"role":"user","content":"Synthetic"}],
             "format":{"type":"object"},"options":{"temperature":0,"num_predict":900}}
+
+    @patch.object(cf.requests,"Session")
+    def test_unapproved_context_never_calls_provider(self,mocked):
+        marker=cf._QUALIFICATION.set(False)
+        try:
+            with self.assertRaises(cf.CloudUnavailable):
+                cf.infer(self.payload,10)
+            mocked.assert_not_called()
+        finally:
+            cf._QUALIFICATION.reset(marker)
 
     def test_request_mapping(self):
         body = cf.make_request(self.payload)
@@ -106,7 +119,7 @@ class CloudTransportTests(unittest.TestCase):
 
     @patch.object(cf,"infer")
     def test_probe_never_claims_unverified_ready(self,infer):
-        for value,expected in [('{"ready":true}',True),('{"ready":false}',False),('invalid',False)]:
+        for value,expected in [('{"ready":true}',True),('{"ready":false}',False),('{"ready":1}',False),('invalid',False)]:
             infer.return_value={"message":{"content":value}}
             self.assertEqual(cf.probe(),expected)
 
