@@ -26,7 +26,7 @@ def request(path, token, payload=None):
         raise ValueError('Unexpected endpoint')
     req = Request(BASE+path, data=None if payload is None else json.dumps(payload).encode(),
                   headers={'X-Speakbase-Token':token, 'Content-Type':'application/json'})
-    with OPENER.open(req, timeout=5 if payload is None else 270) as reply:
+    with OPENER.open(req, timeout=25 if payload is None else 270) as reply:
         result=json.load(reply)
     if not isinstance(result,dict):
         raise ValueError('Expected JSON object')
@@ -67,7 +67,8 @@ def run(suite, output, token, transport=request, only_ids=None):
     emit({'event':'start','suite':suite,'planned':len(selected),'syntheticOnly':True,'humanReviewRequired':True})
     try:
         health=transport('/health',token)
-        ready=all(health.get(k) is True for k in ('ok','token_configured','ollama_available','language_model_ready'))
+        available=health.get('language_backend_available', health.get('ollama_available'))
+        ready=available is True and all(health.get(k) is True for k in ('ok','token_configured','language_model_ready'))
         emit({'event':'health','ready':ready,'language_model':health.get('language_model')})
         if not ready:
             return 2,counts
