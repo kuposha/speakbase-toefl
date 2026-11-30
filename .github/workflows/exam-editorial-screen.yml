@@ -13,6 +13,8 @@ on:
       - 'qa/listening-semantic-exclusions.json'
       - 'qa/listening-semantic-overrides.json'
       - 'scripts/rehearse-listening-editorial.cjs'
+      - 'scripts/review-reading-academic-pilot.cjs'
+      - 'qa/reading-academic-distractor-pilot.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +38,8 @@ jobs:
         run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/balance-listening-proposals.cjs
       - name: Rehearse full proposed bank with exact original and adaptive histories
         run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-editorial.cjs
+      - name: Validate source-grounded Reading pilot and rank cue
+        run: QA_READING_PILOT_REPORT="$RUNNER_TEMP/reading-academic-pilot.json" node scripts/review-reading-academic-pilot.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: exam-editorial-screen
@@ -43,4 +47,5 @@ jobs:
             ${{ runner.temp }}/exam-editorial.json
             ${{ runner.temp }}/listening-balanced-all.json
             ${{ runner.temp }}/listening-editorial-rehearsal/
+            ${{ runner.temp }}/reading-academic-pilot.json
           if-no-files-found: error
