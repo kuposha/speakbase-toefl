@@ -33,6 +33,14 @@ def fingerprint(row):
     raw=json.dumps([skill,path,case],ensure_ascii=False,sort_keys=True,separators=(",",":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
+def qualification_fingerprint():
+    root=Path(__file__).parent
+    files=("app.py","scoring.py","cloudflare_transport.py","cloud_qualification.py",
+           "run_acceptance.py","grammar_acceptance.py","writing_acceptance.py","speaking_acceptance.py")
+    material={name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in files}
+    material["originalCases"]={case:fingerprint(row) for case,row in original_cases().items()}
+    return hashlib.sha256(json.dumps(material,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+
 def transport_for(selected):
     # Reject anything except byte-for-byte equivalent payloads from the original suite.
     allowed=[(row[1],row[2]["payload"]) for row in selected.values()]
@@ -66,6 +74,7 @@ def execute(ids,output):
     with output.open("x",encoding="utf-8") as f, cf.qualification_session():
         meta={"event":"cloud_qualification","provider":"cloudflare-workers-ai",
               "model":cf.MODEL,"modelRevisionVerified":False,"syntheticOnly":True,
+              "qualificationFingerprint":qualification_fingerprint(),
               "fingerprints":{key:fingerprint(row) for key,row in selected.items()}}
         f.write(json.dumps(meta,sort_keys=True)+"\n")
         f.flush()
