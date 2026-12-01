@@ -31,7 +31,7 @@ const expected=JSON.parse(JSON.stringify(before));for(const p of positions)expec
 assert.deepEqual(after,expected);assert.equal(after.flat(2).length,2880);
 const run=(c,a,s)=>ev(c,'(()=>{const a='+JSON.stringify(a)+';return {route:examAdaptiveSelect(a,'+s+'),items:examAttemptItems(a,'+s+'),attempt:a}})()');
 let routes=0,historicRoutes=0,affectedRoutes=0,changedRoutes=0;
-const rankChanges=[];
+const rankChanges=[],coverage={prior:{0:{lower:new Set(),upper:new Set()},1:{lower:new Set(),upper:new Set()}},corrected:{0:{lower:new Set(),upper:new Set()},1:{lower:new Set(),upper:new Set()}}};
 // A source correction changes lexical load; new attempts must route using the corrected bank.
 // Historical versions must keep their exact previous routes and items.
 for(let f=0;f<24;f++)for(const s of [0,1])for(const upper of [false,true]){
@@ -40,6 +40,7 @@ for(let f=0;f<24;f++)for(const s of [0,1])for(const upper of [false,true]){
  const b=run(base,a,s);
  for(const v of [originalVersion,...Object.keys(versions)]){const old={...a,bankVersion:v};assert.deepEqual(run(next,old,s),run(base,old,s));historicRoutes++;}
  const n=run(next,{...a,bankVersion:version},s);
+ coverage.prior[s][b.route.band].add(b.route.form+1);coverage.corrected[s][n.route.band].add(n.route.form+1);
  const size=s===0?35:27,router=expected[f][s].slice(0,size);
  const pool=expected.map((sections,form)=>({form,items:sections[s].slice(size)})).filter(x=>x.form!==f&&x.items.length===expected[f][s].length-size&&!x.items.some(y=>router.some(z=>z.source===y.source||(z.audio&&z.audio===y.audio)))).map(x=>({form:x.form,load:ev(next,'examAdaptiveLoad('+JSON.stringify(x.items)+')')})).sort((x,y)=>x.load-y.load||x.form-y.form);
  const count=Math.min(4,Math.floor(pool.length/2)),chosen=(upper?pool.slice(-count).reverse():pool.slice(0,count))[f%count];
@@ -48,7 +49,19 @@ for(let f=0;f<24;f++)for(const s of [0,1])for(const upper of [false,true]){
  const exp=router.concat(expected[n.route.form][s].slice(size));if(s===0&&n.route.form===form)affectedRoutes++;
  assert.deepEqual(n.items,exp);assert.deepEqual(ev(next,'examAttemptItems('+JSON.stringify(n.attempt)+','+s+')'),n.items);routes++;
 }
-assert.ok(affectedRoutes>0);
+// The existing extreme-pool router does not select every fixed module. Never
+// disguise a missing route as coverage. Exercise the corrected form via the
+// supported fixed-mode runner and a structurally valid synthetic stored route.
+const fixedAttempt={form,bankVersion:version,runnerVersion:31,answers:{},sections:[0],section:0,pos:0};
+assert.deepEqual(ev(next,'examAttemptItems('+JSON.stringify(fixedAttempt)+',0)'),expected[form][0]);
+const load=ev(next,'examAdaptiveLoad('+JSON.stringify(expected[form][0].slice(35))+')');
+const routerForm=expected.findIndex((sections,f)=>f!==form&&!expected[form][0].slice(35).some(x=>sections[0].slice(0,35).some(y=>y.source===x.source||(y.audio&&y.audio===x.audio))));
+assert.ok(routerForm>=0);
+const syntheticRoute={version:'speakbase-adaptive-1',band:'lower',form,load,right:0,total:35};
+const stored={form:routerForm,bankVersion:version,runnerVersion:32,answers:{},sections:[0],section:0,pos:0,adaptiveRoutes:{0:syntheticRoute}};
+assert.deepEqual(ev(next,'examAttemptItems('+JSON.stringify(stored)+',0)'),expected[routerForm][0].slice(0,35).concat(expected[form][0].slice(35)));
+const reachability=Object.fromEntries(Object.entries(coverage).map(([v,sections])=>[v,Object.fromEntries(Object.entries(sections).map(([s,bands])=>[s,Object.fromEntries(Object.entries(bands).map(([b,set])=>[b,[...set].sort((a,b)=>a-b)]))]))]));
+assert.equal(routes,96);assert.equal(historicRoutes,960);
 const affected=priorReport.reviewRows.filter(row=>row.form===form+1&&positions.includes(row.pos));
 assert.equal(affected.length,5);
 const reviewRows=priorReport.reviewRows.map(row=>{
@@ -58,6 +71,6 @@ const reviewRows=priorReport.reviewRows.map(row=>{
  if(evidence)assert.ok(correctedSource.includes(evidence));
  return {...row,source:correctedSource,evidence,priorSourceHash:sha(originalSource),sourceCorrection:'grammar-only coordination; independent semantic acceptance pending',independentSemanticAcceptance:'pending'};
 });
-const proof={...priorReport.proof,version,sourceHash:sha(generated),priorSourceHash:sha(prior),sourceCorrections:1,sourceChangedItems:5,sourceForm:12,adaptiveRoutes:routes,precedingVersionRoutes:historicRoutes,affectedRoutes,changedRoutes,rankChanges,active:false,activationAllowed:false,semanticAcceptance:'pending'};
+const proof={...priorReport.proof,version,sourceHash:sha(generated),priorSourceHash:sha(prior),sourceCorrections:1,sourceChangedItems:5,sourceForm:12,adaptiveRoutes:routes,precedingVersionRoutes:historicRoutes,affectedRoutes,changedRoutes,rankChanges,reachability,fixedModeCorrectionVerified:true,syntheticStoredRouteVerified:true,active:false,activationAllowed:false,semanticAcceptance:'pending'};
 for(const [name,value] of [['qa-academic-360-source-fix.js',generated],['academic-360-source-fix-proof.json',JSON.stringify(proof,null,2)+'\n'],['academic-360-source-fix-review.json',JSON.stringify({proof,reviewRows},null,2)+'\n']])fs.writeFileSync(path.join(dir,name),value,{flag:'wx'});
 console.log(JSON.stringify(proof,null,2));
