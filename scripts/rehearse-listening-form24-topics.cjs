@@ -17,12 +17,15 @@ const all=(c,v)=>ev(c,'Array.from({length:24},(_,f)=>Array.from({length:4},(_,s)
 const base=context(prior,revision(p.overlayBase,versions)),historic=all(base,p.baseBankVersion),before=all(base,p.overlayBase);
 const oldSources=new Set(historic.flat(2).filter(x=>x.source).map(x=>normalize(x.source))),topics=new Set(),paths=new Set(),patch={};
 const manifest={candidateVersion:p.candidateVersion,active:false,activationAllowed:false,humanListeningReview:'pending',items:[]};
+const persistedDir=path.join(root,'audio/exam-listening-topic-20261201');
+const preserved=fs.existsSync(persistedDir)?json(path.join(persistedDir,'generation-log.json')):null;
+if(preserved){assert.equal(preserved.candidateVersion,p.candidateVersion);assert.equal(preserved.active,false);assert.equal(preserved.activationAllowed,false);assert.equal(preserved.humanListeningReview,'pending');assert.equal(preserved.items.length,17);assert.equal(preserved.modelSha256,'5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a');assert.equal(preserved.configSha256,'7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14');assert.deepEqual(fs.readdirSync(persistedDir).sort(),[...Array.from({length:17},(_,i)=>'24-'+(i+1)+'.wav'),'generation-log.json','LJSPEECH-MODEL-CARD'].sort());}
 for(const [i,row] of p.items.entries()){
  assert.equal(row.form,24);assert.equal(row.pos,i);assert.equal(row.status,'draft');
  const old=before[23][1][i];assert.equal(old.type,'Listen and Choose a Response');assert.equal(old.source,row.original.source);assert.equal(old.answer,row.original.answer);
  assert(!oldSources.has(normalize(row.source)));oldSources.add(normalize(row.source));
  assert(!topics.has(row.topic));topics.add(row.topic);
- assert.equal(row.audio,'audio/exam-listening-topic-20261201/24-'+(i+1)+'.wav');assert(!paths.has(row.audio));paths.add(row.audio);assert(!fs.existsSync(path.join(root,row.audio)));
+ assert.equal(row.audio,'audio/exam-listening-topic-20261201/24-'+(i+1)+'.wav');assert(!paths.has(row.audio));paths.add(row.audio);if(preserved){const record=preserved.items[i];assert.equal(record.form,24);assert.equal(record.pos,i);assert.equal(record.audio,row.audio);assert.equal(record.source,row.source);assert.equal(record.sourceSha256,sha(row.source));assert.equal(record.audioSha256,sha(fs.readFileSync(path.join(root,row.audio))));}else assert(!fs.existsSync(path.join(root,row.audio)));
  assert.equal(row.distractors.length,3);assert.equal(new Set([row.answer,...row.distractors].map(normalize)).size,4);
  assert(row.why.trim());const options=row.distractors.slice(),key=old.options.indexOf(old.answer);options.splice(key,0,row.answer);
  patch[i]={source:row.source,audio:row.audio,answer:row.answer,options,why:row.why};
