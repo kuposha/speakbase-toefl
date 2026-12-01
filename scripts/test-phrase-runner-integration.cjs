@@ -32,4 +32,8 @@ const result=vm.runInContext(`(()=>{
  ok(examBankVersion==='20261128-speaking29','active bank unchanged');
  return JSON.stringify({variants,partial,wrong,items:items.length,activeBank:examBankVersion,activationAllowed:false});
 })()`,c);
-console.log(result);assert.equal(JSON.parse(result).variants,16);
+// The runtime retains the full original acceptedAnswers list, whereas the
+// independent text register sometimes stores only the preferred model.
+// Verify the precise original+reviewed count without dropping any alternate.
+const expected=vm.runInContext("examPhrasePilotItems(0,2).slice(0,10).reduce((n,item)=>n+examPhraseKeys(item).length,0)",c);
+assert.equal(expected,18);console.log(result);assert.equal(JSON.parse(result).variants,expected);
