@@ -144,7 +144,9 @@
   function a101State(){
     const cs=courseState();
     cs.grammarLessons=cs.grammarLessons||{};
-    return cs.grammarLessons['A1-01']||(cs.grammarLessons['A1-01']={mode:'catalog',pos:0,answers:{},contentVersion:'1.0-draft'});
+    const state=cs.grammarLessons['A1-01']||(cs.grammarLessons['A1-01']={mode:'catalog',pos:0,answers:{},contentVersion:'1.0-draft'});
+    if(window.GrammarLessonEngine?.migrateAssessmentState?.('A1-01',state,a101Items))persist();
+    return state;
   }
   function a101Inline(value){
     return esc(value).replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
@@ -257,7 +259,7 @@
     if(cs.activeGrammarLessonId==='A1-01')return a101View();
     if(cs.activeGrammarLessonId)return previousGrammarLibraryView();
     if(cs.grammarA105?.mode&&cs.grammarA105.mode!=='catalog')return previousGrammarLibraryView();
-    const state=cs.grammarLessons?.['A1-01'];
+    const state=cs.grammarLessons?.['A1-01']?a101State():null;
     const answered=Object.keys(state?.answers||{}).length;
     return '<section class="panel a105-launch"><div><div class="eyebrow">Новая постоянная программа · A1-01</div><h3>Sentence building and basic word order</h3><p>Первый блок курса: подлежащее, глагол, базовый порядок слов и модели простого предложения. Сохранение прогресса по постоянному ID A1-01.</p></div><button class="primary" onclick="openGrammarA101()">'+(answered?'Продолжить A1-01 ('+answered+'/27)':'Начать A1-01')+'</button></section>'+previousGrammarLibraryView();
   };

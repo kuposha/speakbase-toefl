@@ -371,10 +371,23 @@ const originalSubmitAnswer=submitAnswer;
 submitAnswer=function(answer){const before=db.h.length;originalSubmitAnswer(answer);const saved=db.h[before];if(saved){updateReviewSchedule(saved.q,saved);mirrorGrammarAnswer(saved);if(saved.correct===null&&(saved.q.grammarItemId||saved.q.topicProduction))window.startSavedGrammarReview?.(before)}};
 const originalCheckLesson=checkLesson;
 checkLesson=function(){const before=db.h.length;originalCheckLesson();const saved=db.h[before];if(saved)updateReviewSchedule(saved.q,saved)};
+// Historical answers stay viewable, but do not launch obsolete questions as a fresh review.
+if(typeof retry==='function'){
+ const originalRetry=retry;
+ retry=function(index){
+  const item=db.h?.[index]?.q;
+  if(item&&!grammarQuestionCurrent(item))return modal('<h2>Задание обновлено</h2><p>Старый ответ остаётся в истории. Открой актуальный урок грамматики, чтобы выполнить новую версию задания.</p>');
+  return originalRetry(index);
+ };
+}
 const originalPracticeReview=review;
 review=function(index){
   originalPracticeReview(index);
   const row=db.h[index],item=row?.q;
+  if(item&&!grammarQuestionCurrent(item)){
+    if(typeof $==='function')$('#box')?.insertAdjacentHTML?.('beforeend','<p class="note">Историческая попытка: условие или ключ задания изменились. Эта оценка не используется для актуального повторения.</p>');
+    return;
+  }
   if(automaticReviewEligible(item,row)){
     $('#box')?.insertAdjacentHTML('beforeend',selfReviewMarkup('practice',index,'',item,row));
   }

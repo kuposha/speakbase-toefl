@@ -22,20 +22,45 @@
     lessons.set(config.id,Object.freeze({...config,items:config.items}));
     return config.id;
   }
+  // Only the 29 closed contracts identified by the baseline-to-reviewed audit.
+  // Keep the contentVersion and AI catalogue stable; use a separate migration marker.
+  const assessmentRevision='2026-12-01-contract-v1';
+  const revisedAssessmentItems={"A1-01":["G8","I6"],"A1-02":["I7","E5"],"A1-03":["E5"],"A1-04":["I3"],"A1-06":["I7"],"A1-18":["E2"],"A2-02":["G6"],"A2-03":["D4"],"B1-04":["D1"],"B1-07":["E5"],"B1-08":["I5"],"B1-22":["E4"],"B2-01":["I1"],"B2-03":["G5","I5"],"B2-04":["E3"],"B2-06":["G5"],"B2-07":["I6"],"B2-08":["I5"],"B2-09":["I1"],"B2-10":["I6"],"B2-19":["G3"],"C1-10":["I1"],"C1-11":["I4","E4"],"C1-12":["E4"],"C1-14":["D3"]};
+  function migrateAssessmentState(id,state,items){
+    const changed=revisedAssessmentItems[id];
+    if(!changed||!state||state.assessmentRevision===assessmentRevision)return false;
+    const answers={},drafts={};let earliest=items.length;
+    for(const key of changed){
+      const index=items.findIndex(item=>item.id===key&&!item.open);
+      if(index<0)throw new Error('Missing reviewed assessment item '+id+'/'+key);
+      if(Object.hasOwn(state.answers||{},key)){answers[key]=state.answers[key];delete state.answers[key];earliest=Math.min(earliest,index);}
+      if(Object.hasOwn(state.drafts||{},key)){drafts[key]=state.drafts[key];delete state.drafts[key];earliest=Math.min(earliest,index);}
+    }
+    state.assessmentRevision=assessmentRevision;
+    // A blank/current state needs no extra write. The next normal save includes the marker.
+    if(earliest===items.length)return false;
+    const archive=state.previousAssessmentRevisions||(state.previousAssessmentRevisions=[]);
+    archive.push({revision:assessmentRevision,contentVersion:state.contentVersion||'1.0-draft',mode:state.mode,pos:state.pos,answers,drafts,archivedAt:Date.now()});
+    state.pos=Math.min(Math.max(0,Number(state.pos)||0),earliest);
+    if(state.mode==='results')state.mode='theory';
+    return true;
+  }
   function getState(id){
     const cs=courseState();
     cs.grammarLessons=cs.grammarLessons||{};
     const state=cs.grammarLessons[id]||(cs.grammarLessons[id]={mode:'catalog',pos:0,answers:{},drafts:{},contentVersion:lessons.get(id).contentVersion||'1.0-draft'});
     // Keep previous answers and drafts under their original version when a reviewed bank replaces its questions.
-    const version=lessons.get(id).contentVersion||'1.0-draft';
+    const version=lessons.get(id).contentVersion||'1.0-draft';let needsSave=false;
     if(version==='1.1-draft' && (state.contentVersion||'1.0-draft')!==version){
       const archive=state.previousVersions||(state.previousVersions=[]);
       archive.push({contentVersion:state.contentVersion||'1.0-draft',mode:state.mode,pos:state.pos,answers:state.answers||{},drafts:state.drafts||{},archivedAt:Date.now()});
-      state.contentVersion=version;state.mode='theory';state.pos=0;state.answers={};state.drafts={};save();
+      state.contentVersion=version;state.mode='theory';state.pos=0;state.answers={};state.drafts={};needsSave=true;
     }
     state.answers=state.answers||{};
     state.drafts=state.drafts||{};
     state.pos=Math.max(0,Math.min(Number(state.pos)||0,lessons.get(id).items.length-1));
+    if(migrateAssessmentState(id,state,lessons.get(id).items))needsSave=true;
+    if(needsSave)save();
     return state;
   }
   function save(){persist()}
@@ -163,7 +188,8 @@
     const status=state.mode==='results'?'Повторить урок':answered?'Продолжить ('+answered+'/'+config.items.length+')':'Начать урок';
     return '<section class="panel a105-launch"><div><div class="eyebrow">Уровень '+escValue(id.split('-')[0])+'</div><h3>'+escValue(config.title)+'</h3><p>'+escValue(config.cardDescription||config.description)+'</p></div><button class="primary" onclick="grammarLessonEngineOpen('+quote(id)+')">'+status+'</button></section>';
   }
-  window.GrammarLessonEngine={register,view,card,has:id=>lessons.has(id),getState,record,
+  window.GrammarLessonEngine={register,view,card,has:id=>lessons.has(id),getState,record,migrateAssessmentState,
+    assessmentChangedItems:id=>(revisedAssessmentItems[id]||[]).slice(),
     config:id=>lessons.get(id),
     theory(id,daily){const config=lessons.get(id);return theoryHtml({...config,markdown:config.markdown||window[config.markdownGlobal]},!daily);}
   };

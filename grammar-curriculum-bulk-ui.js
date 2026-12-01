@@ -11,7 +11,7 @@
     return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   }
   function a101Card(){
-    const state=courseState().grammarLessons?.['A1-01'];
+    const state=courseState().grammarLessons?.['A1-01']?window.grammarPilotState('A1-01'):null;
     const answered=Object.keys(state?.answers||{}).length;
     const label=state?.mode==='results'?'Повторить урок':answered?'Продолжить ('+answered+'/27)':'Начать урок';
     return '<section class="panel a105-launch"><div><div class="eyebrow">A1</div><h3>Sentence building and basic word order</h3><p>Подлежащее, глагол, модели простого предложения и базовый порядок слов.</p></div><button class="primary" onclick="openGrammarA101()">'+label+'</button></section>';
