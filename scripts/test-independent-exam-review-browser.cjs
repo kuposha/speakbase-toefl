@@ -23,7 +23,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  await page.getByLabel('Подтверждаю, что прослушал(а) запись целиком').check();await page.getByLabel('Точность произнесённого текста').selectOption('pass');await page.getByLabel('Разборчивость и естественность').selectOption('issue');await page.locator('textarea').fill('Synthetic browser check only; not human listening');
  await page.getByRole('button',{name:'Сохранить проверку аудио'}).click();assert.match(await page.locator('#progress').innerText(),/аудио: 1\//);
  const event=page.waitForEvent('download');await page.locator('#export').click();const download=await event;const log=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(log.items.length,3);assert.equal(log.audio.length,1);assert.equal(log.activationAllowed,false);
- await page.locator('#import').setInputFiles(await download.path());await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('загружен'));
+ await page.locator('#import').setInputFiles(await download.path());await page.locator('#message').filter({hasText:'Журнал проверен и загружен.'}).waitFor({state:'visible'});
  assert.match(await page.locator('#progress').innerText(),/3\/2880/);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
  console.log('PASS local file UI, blinded choice, audio decode, separate decisions, export/import, 390px, no network');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
