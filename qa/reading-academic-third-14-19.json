@@ -1,0 +1,669 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "source-grounded review proposals",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 14,
+      "pos": 45,
+      "title": "Urban heat islands",
+      "kind": "detail",
+      "source": "Cities often experience higher temperatures than nearby rural areas, a pattern known as the urban heat island effect. Buildings and paved surfaces absorb energy from sunlight and can release some of that energy after sunset. Vegetated surfaces, in contrast, can transfer energy to the atmosphere through the evaporation of water. The replacement of vegetation with built surfaces changes the balance between these processes.\n\nThe intensity of an urban heat island varies across a city. A street bordered by tall buildings may receive little direct sunlight during part of the day, yet those buildings can also restrict the movement of air and the loss of heat at night. Industrial equipment, vehicles and air conditioning systems release additional heat. The effect therefore depends on more than the amount of pavement in a neighbourhood. Weather conditions also matter, since strong winds can reduce local temperature differences.\n\nCity planners can address heat through several complementary measures. Trees provide shade and, when water is available, support evaporative cooling. Light coloured roofs can reflect more solar energy than dark ones. However, the effectiveness of each measure depends on local conditions and its placement. Researchers use temperature measurements at different times and locations to identify where cooling is most needed. Such observations help planners avoid treating the city as a single uniformly warm surface.",
+      "ask": "How can light coloured roofs help reduce urban heating?",
+      "answer": "They can reflect more incoming solar energy.",
+      "originalDistractors": [
+        "They increase the release of heat by vehicles.",
+        "They restrict the movement of air between buildings.",
+        "They prevent trees from transferring water to the atmosphere."
+      ],
+      "distractors": [
+        "They reduce the amount of heat released by vehicles.",
+        "They increase the movement of air by storing heat.",
+        "They prevent evaporation from leaves."
+      ],
+      "why": "The final paragraph identifies increased reflection of solar energy as a benefit of light coloured roofs.",
+      "evidence": "Light coloured roofs can reflect more solar energy than dark ones.",
+      "rationale": "Solar reflection limits absorbed energy. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 14,
+      "pos": 46,
+      "title": "Urban heat islands",
+      "kind": "vocab",
+      "source": "Cities often experience higher temperatures than nearby rural areas, a pattern known as the urban heat island effect. Buildings and paved surfaces absorb energy from sunlight and can release some of that energy after sunset. Vegetated surfaces, in contrast, can transfer energy to the atmosphere through the evaporation of water. The replacement of vegetation with built surfaces changes the balance between these processes.\n\nThe intensity of an urban heat island varies across a city. A street bordered by tall buildings may receive little direct sunlight during part of the day, yet those buildings can also restrict the movement of air and the loss of heat at night. Industrial equipment, vehicles and air conditioning systems release additional heat. The effect therefore depends on more than the amount of pavement in a neighbourhood. Weather conditions also matter, since strong winds can reduce local temperature differences.\n\nCity planners can address heat through several complementary measures. Trees provide shade and, when water is available, support evaporative cooling. Light coloured roofs can reflect more solar energy than dark ones. However, the effectiveness of each measure depends on local conditions and its placement. Researchers use temperature measurements at different times and locations to identify where cooling is most needed. Such observations help planners avoid treating the city as a single uniformly warm surface.",
+      "ask": "The word \"restrict\" in the passage is closest in meaning to:",
+      "answer": "Limit.",
+      "originalDistractors": [
+        "Direct.",
+        "Measure.",
+        "Restore."
+      ],
+      "distractors": [
+        "Redirect.",
+        "Calculate.",
+        "Renew."
+      ],
+      "why": "Tall buildings may limit air movement and heat loss, reducing the ability of a street to cool.",
+      "evidence": "restrict the movement of air",
+      "rationale": "Limit. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 14,
+      "pos": 47,
+      "title": "Urban heat islands",
+      "kind": "inference",
+      "source": "Cities often experience higher temperatures than nearby rural areas, a pattern known as the urban heat island effect. Buildings and paved surfaces absorb energy from sunlight and can release some of that energy after sunset. Vegetated surfaces, in contrast, can transfer energy to the atmosphere through the evaporation of water. The replacement of vegetation with built surfaces changes the balance between these processes.\n\nThe intensity of an urban heat island varies across a city. A street bordered by tall buildings may receive little direct sunlight during part of the day, yet those buildings can also restrict the movement of air and the loss of heat at night. Industrial equipment, vehicles and air conditioning systems release additional heat. The effect therefore depends on more than the amount of pavement in a neighbourhood. Weather conditions also matter, since strong winds can reduce local temperature differences.\n\nCity planners can address heat through several complementary measures. Trees provide shade and, when water is available, support evaporative cooling. Light coloured roofs can reflect more solar energy than dark ones. However, the effectiveness of each measure depends on local conditions and its placement. Researchers use temperature measurements at different times and locations to identify where cooling is most needed. Such observations help planners avoid treating the city as a single uniformly warm surface.",
+      "ask": "Why could a street that is shaded during the day still remain warm at night?",
+      "answer": "Its buildings may hinder ventilation and the release of heat.",
+      "originalDistractors": [
+        "Shaded surfaces always absorb more solar energy than exposed ones.",
+        "Air conditioning systems stop releasing heat after sunset.",
+        "The absence of sunlight at night eliminates differences in heat loss."
+      ],
+      "distractors": [
+        "Shaded buildings generally absorb more sunlight than surfaces exposed to the sun.",
+        "Cooling equipment ceases to generate waste heat whenever the sun sets.",
+        "Surface temperatures converge immediately after sunlight disappears."
+      ],
+      "why": "The second paragraph explains that buildings can provide shade while also limiting nighttime cooling.",
+      "evidence": "restrict the movement of air and the loss of heat at night",
+      "rationale": "Restricted ventilation and heat loss. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 14,
+      "pos": 48,
+      "title": "Urban heat islands",
+      "kind": "purpose",
+      "source": "Cities often experience higher temperatures than nearby rural areas, a pattern known as the urban heat island effect. Buildings and paved surfaces absorb energy from sunlight and can release some of that energy after sunset. Vegetated surfaces, in contrast, can transfer energy to the atmosphere through the evaporation of water. The replacement of vegetation with built surfaces changes the balance between these processes.\n\nThe intensity of an urban heat island varies across a city. A street bordered by tall buildings may receive little direct sunlight during part of the day, yet those buildings can also restrict the movement of air and the loss of heat at night. Industrial equipment, vehicles and air conditioning systems release additional heat. The effect therefore depends on more than the amount of pavement in a neighbourhood. Weather conditions also matter, since strong winds can reduce local temperature differences.\n\nCity planners can address heat through several complementary measures. Trees provide shade and, when water is available, support evaporative cooling. Light coloured roofs can reflect more solar energy than dark ones. However, the effectiveness of each measure depends on local conditions and its placement. Researchers use temperature measurements at different times and locations to identify where cooling is most needed. Such observations help planners avoid treating the city as a single uniformly warm surface.",
+      "ask": "Why does the author mention strong winds?",
+      "answer": "To illustrate that weather can influence temperature differences within urban areas.",
+      "originalDistractors": [
+        "To explain why urban trees need more water than rural trees.",
+        "To identify the primary source of heat released by industrial equipment.",
+        "To demonstrate that winds are stronger in cities than in rural areas."
+      ],
+      "distractors": [
+        "To explain why water requirements vary between mature and young trees.",
+        "To illustrate how industrial equipment generates additional heat during operation.",
+        "To compare wind speeds in built-up areas with those in surrounding rural areas."
+      ],
+      "why": "The example shows that the heat island effect varies with weather as well as the built environment.",
+      "evidence": "strong winds can reduce local temperature differences",
+      "rationale": "Weather influences differences. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 14,
+      "pos": 49,
+      "title": "Urban heat islands",
+      "kind": "main",
+      "source": "Cities often experience higher temperatures than nearby rural areas, a pattern known as the urban heat island effect. Buildings and paved surfaces absorb energy from sunlight and can release some of that energy after sunset. Vegetated surfaces, in contrast, can transfer energy to the atmosphere through the evaporation of water. The replacement of vegetation with built surfaces changes the balance between these processes.\n\nThe intensity of an urban heat island varies across a city. A street bordered by tall buildings may receive little direct sunlight during part of the day, yet those buildings can also restrict the movement of air and the loss of heat at night. Industrial equipment, vehicles and air conditioning systems release additional heat. The effect therefore depends on more than the amount of pavement in a neighbourhood. Weather conditions also matter, since strong winds can reduce local temperature differences.\n\nCity planners can address heat through several complementary measures. Trees provide shade and, when water is available, support evaporative cooling. Light coloured roofs can reflect more solar energy than dark ones. However, the effectiveness of each measure depends on local conditions and its placement. Researchers use temperature measurements at different times and locations to identify where cooling is most needed. Such observations help planners avoid treating the city as a single uniformly warm surface.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Urban heating results from several interacting processes, and effective cooling requires attention to local conditions.",
+      "originalDistractors": [
+        "The most effective way to cool any city is to replace all dark roofs.",
+        "Urban heat islands occur only after sunset because paved surfaces release stored energy.",
+        "Temperature variation within cities can be predicted solely from the amount of vegetation."
+      ],
+      "distractors": [
+        "Replacing roof materials is sufficient to control temperatures in every part of a city.",
+        "Urban heat islands are primarily a nighttime effect that results from the heat stored by pavement.",
+        "The percentage of an urban area covered by vegetation determines its temperature independently of other local conditions."
+      ],
+      "why": "The passage explains the energy balance, neighbourhood variation and the need for locally appropriate cooling measures.",
+      "evidence": "the effectiveness of each measure depends on local conditions and its placement",
+      "rationale": "Several heat processes and site-specific cooling. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 15,
+      "pos": 45,
+      "title": "Information compression",
+      "kind": "detail",
+      "source": "Digital compression reduces the amount of data required to represent information. A simple example is a sequence containing many repeated symbols. Instead of storing each occurrence separately, a system can record the symbol and the number of times it appears consecutively. A reader using the same rules can reconstruct the original sequence. Such methods are called lossless because the information can be recovered exactly.\n\nNot every sequence is equally suitable for a particular compression method. Replacing a long run of identical symbols with a short description can save space, but applying the same technique to a sequence with few repetitions may produce little benefit. More elaborate methods use patterns in the frequency and arrangement of symbols. The compressed representation must include any information needed to decode it, which introduces some overhead.\n\nLossy compression takes a different approach by allowing some original information to be discarded. For a photograph, for example, small variations in colour may be represented less precisely to reduce file size. The reconstructed image is not identical to the original, even if the difference is difficult to notice. Whether this is acceptable depends on the purpose of the data. A casual photograph and a scientific image used for precise measurements may have different requirements. Compression therefore involves matching a representation method to both data characteristics and intended use.",
+      "ask": "Why may a compression technique based on repeated symbols save little space for some sequences?",
+      "answer": "Those sequences may contain few consecutive repetitions.",
+      "originalDistractors": [
+        "The technique removes all information needed for reconstruction.",
+        "Their symbols cannot be represented digitally.",
+        "The number of repetitions is always greater than the original sequence length."
+      ],
+      "distractors": [
+        "The representation lacks the rules required for the original sequence to be recovered.",
+        "The symbols in the sequence cannot be stored in a digital format.",
+        "The number of repeated symbols always exceeds the number of symbols in the original sequence."
+      ],
+      "why": "The second paragraph explains that the method's benefit depends on the presence of long repeated runs.",
+      "evidence": "a sequence with few repetitions may produce little benefit",
+      "rationale": "Repeated-symbol encoding depends on runs. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 15,
+      "pos": 46,
+      "title": "Information compression",
+      "kind": "vocab",
+      "source": "Digital compression reduces the amount of data required to represent information. A simple example is a sequence containing many repeated symbols. Instead of storing each occurrence separately, a system can record the symbol and the number of times it appears consecutively. A reader using the same rules can reconstruct the original sequence. Such methods are called lossless because the information can be recovered exactly.\n\nNot every sequence is equally suitable for a particular compression method. Replacing a long run of identical symbols with a short description can save space, but applying the same technique to a sequence with few repetitions may produce little benefit. More elaborate methods use patterns in the frequency and arrangement of symbols. The compressed representation must include any information needed to decode it, which introduces some overhead.\n\nLossy compression takes a different approach by allowing some original information to be discarded. For a photograph, for example, small variations in colour may be represented less precisely to reduce file size. The reconstructed image is not identical to the original, even if the difference is difficult to notice. Whether this is acceptable depends on the purpose of the data. A casual photograph and a scientific image used for precise measurements may have different requirements. Compression therefore involves matching a representation method to both data characteristics and intended use.",
+      "ask": "The word \"discarded\" in the passage is closest in meaning to:",
+      "answer": "Removed.",
+      "originalDistractors": [
+        "Duplicated.",
+        "Rearranged.",
+        "Restored."
+      ],
+      "distractors": [
+        "Copied.",
+        "Reordered.",
+        "Recovered."
+      ],
+      "why": "Lossy compression allows some of the original information to be removed instead of retained exactly.",
+      "evidence": "some original information to be discarded",
+      "rationale": "Removed. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 15,
+      "pos": 47,
+      "title": "Information compression",
+      "kind": "inference",
+      "source": "Digital compression reduces the amount of data required to represent information. A simple example is a sequence containing many repeated symbols. Instead of storing each occurrence separately, a system can record the symbol and the number of times it appears consecutively. A reader using the same rules can reconstruct the original sequence. Such methods are called lossless because the information can be recovered exactly.\n\nNot every sequence is equally suitable for a particular compression method. Replacing a long run of identical symbols with a short description can save space, but applying the same technique to a sequence with few repetitions may produce little benefit. More elaborate methods use patterns in the frequency and arrangement of symbols. The compressed representation must include any information needed to decode it, which introduces some overhead.\n\nLossy compression takes a different approach by allowing some original information to be discarded. For a photograph, for example, small variations in colour may be represented less precisely to reduce file size. The reconstructed image is not identical to the original, even if the difference is difficult to notice. Whether this is acceptable depends on the purpose of the data. A casual photograph and a scientific image used for precise measurements may have different requirements. Compression therefore involves matching a representation method to both data characteristics and intended use.",
+      "ask": "Why might lossless compression be preferred for a scientific image used in precise measurement?",
+      "answer": "Small changes introduced by lossy compression could affect measurements.",
+      "originalDistractors": [
+        "Lossless methods always create smaller files than lossy methods.",
+        "Scientific images contain only repeated sequences of identical symbols.",
+        "Photographs used casually never contain information worth preserving."
+      ],
+      "distractors": [
+        "The file size produced by a lossless technique is necessarily smaller than that produced by a lossy one.",
+        "The information in scientific photographs is entirely composed of repeated identical symbols.",
+        "Visual information in photographs taken for personal use does not need to be retained."
+      ],
+      "why": "The final paragraph contrasts visually acceptable differences with the precision requirements of scientific measurements.",
+      "evidence": "a scientific image used for precise measurements may have different requirements",
+      "rationale": "Information loss can harm precise measurements. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 15,
+      "pos": 48,
+      "title": "Information compression",
+      "kind": "purpose",
+      "source": "Digital compression reduces the amount of data required to represent information. A simple example is a sequence containing many repeated symbols. Instead of storing each occurrence separately, a system can record the symbol and the number of times it appears consecutively. A reader using the same rules can reconstruct the original sequence. Such methods are called lossless because the information can be recovered exactly.\n\nNot every sequence is equally suitable for a particular compression method. Replacing a long run of identical symbols with a short description can save space, but applying the same technique to a sequence with few repetitions may produce little benefit. More elaborate methods use patterns in the frequency and arrangement of symbols. The compressed representation must include any information needed to decode it, which introduces some overhead.\n\nLossy compression takes a different approach by allowing some original information to be discarded. For a photograph, for example, small variations in colour may be represented less precisely to reduce file size. The reconstructed image is not identical to the original, even if the difference is difficult to notice. Whether this is acceptable depends on the purpose of the data. A casual photograph and a scientific image used for precise measurements may have different requirements. Compression therefore involves matching a representation method to both data characteristics and intended use.",
+      "ask": "Why does the author begin with a sequence of repeated symbols?",
+      "answer": "To illustrate how a shorter representation can preserve enough information for exact reconstruction.",
+      "originalDistractors": [
+        "To establish that all digital data contain long runs of identical symbols.",
+        "To explain why small colour differences must be discarded during compression.",
+        "To demonstrate that compressed information cannot be read by another system."
+      ],
+      "distractors": [
+        "To demonstrate that the data in any digital file are arranged in long sequences of identical symbols.",
+        "To explain how deleting small variations in an image reduces its file size.",
+        "To illustrate why a compressed representation can be decoded only by the system that produced it."
+      ],
+      "why": "The example provides a simple model of reversible compression before more complex methods are discussed.",
+      "evidence": "A reader using the same rules can reconstruct the original sequence.",
+      "rationale": "Shows shorter exact representation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 15,
+      "pos": 49,
+      "title": "Information compression",
+      "kind": "main",
+      "source": "Digital compression reduces the amount of data required to represent information. A simple example is a sequence containing many repeated symbols. Instead of storing each occurrence separately, a system can record the symbol and the number of times it appears consecutively. A reader using the same rules can reconstruct the original sequence. Such methods are called lossless because the information can be recovered exactly.\n\nNot every sequence is equally suitable for a particular compression method. Replacing a long run of identical symbols with a short description can save space, but applying the same technique to a sequence with few repetitions may produce little benefit. More elaborate methods use patterns in the frequency and arrangement of symbols. The compressed representation must include any information needed to decode it, which introduces some overhead.\n\nLossy compression takes a different approach by allowing some original information to be discarded. For a photograph, for example, small variations in colour may be represented less precisely to reduce file size. The reconstructed image is not identical to the original, even if the difference is difficult to notice. Whether this is acceptable depends on the purpose of the data. A casual photograph and a scientific image used for precise measurements may have different requirements. Compression therefore involves matching a representation method to both data characteristics and intended use.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Appropriate compression depends on patterns in the data and whether exact reconstruction is required.",
+      "originalDistractors": [
+        "Lossless compression is useful only for storing sequences of repeated symbols.",
+        "Lossy compression is appropriate whenever the resulting image looks unchanged.",
+        "The main goal of compression is to remove information needed to decode a file."
+      ],
+      "distractors": [
+        "Exact reconstruction is practical only for data containing large numbers of consecutive repeated symbols.",
+        "The appearance of a reconstructed photograph provides sufficient evidence that information loss is acceptable for any use.",
+        "Compression aims primarily to eliminate details required to interpret the encoded representation."
+      ],
+      "why": "The passage contrasts reversible and lossy methods and explains how data and intended use guide their selection.",
+      "evidence": "matching a representation method to both data characteristics and intended use",
+      "rationale": "Data patterns and fidelity requirements. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 16,
+      "pos": 45,
+      "title": "Flowering timing",
+      "kind": "detail",
+      "source": "The timing of flowering can strongly influence a plant's reproductive success. A flower must develop when conditions allow it to survive and, for species that rely on animals for pollination, when suitable pollinators may be active. Plants use environmental signals to coordinate this stage of development. Temperature is one such signal, but many species also respond to the changing duration of daylight.\n\nDay length provides information about the season that is less affected by short periods of unusual weather than temperature. Some species tend to initiate flowering when days become sufficiently long, while others respond to shorter days. Researchers can investigate these responses by growing plants under different schedules of light and darkness while maintaining similar temperatures. If the timing of flowering differs consistently between treatments, the results support a role for the light schedule.\n\nThe importance of various signals can change among species and environments. A plant that depends mainly on temperature may flower earlier during an unusually warm spring, while another that responds strongly to day length may show a smaller shift. Such differences can affect interactions among plants and other organisms. For example, an insect pollinator and a flowering plant may not respond to changing temperatures at the same rate. Studying these responses helps researchers assess how ecological relationships may change as seasonal conditions shift.",
+      "ask": "What advantage does day length have as a seasonal signal compared with temperature?",
+      "answer": "It is less affected by brief periods of unusual weather.",
+      "originalDistractors": [
+        "It varies more rapidly during a warm afternoon.",
+        "It measures how many pollinators are present near a plant.",
+        "It is identical throughout the year at all locations."
+      ],
+      "distractors": [
+        "It responds more rapidly than temperature to short periods of warmth.",
+        "It indicates the number of insects available to pollinate a plant.",
+        "It follows the same annual pattern at every geographical location."
+      ],
+      "why": "The second paragraph explains that day length provides relatively stable information about the season despite short weather variations.",
+      "evidence": "Day length provides information about the season that is less affected by short periods of unusual weather than temperature.",
+      "rationale": "Day length is stable against weather. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 16,
+      "pos": 46,
+      "title": "Flowering timing",
+      "kind": "vocab",
+      "source": "The timing of flowering can strongly influence a plant's reproductive success. A flower must develop when conditions allow it to survive and, for species that rely on animals for pollination, when suitable pollinators may be active. Plants use environmental signals to coordinate this stage of development. Temperature is one such signal, but many species also respond to the changing duration of daylight.\n\nDay length provides information about the season that is less affected by short periods of unusual weather than temperature. Some species tend to initiate flowering when days become sufficiently long, while others respond to shorter days. Researchers can investigate these responses by growing plants under different schedules of light and darkness while maintaining similar temperatures. If the timing of flowering differs consistently between treatments, the results support a role for the light schedule.\n\nThe importance of various signals can change among species and environments. A plant that depends mainly on temperature may flower earlier during an unusually warm spring, while another that responds strongly to day length may show a smaller shift. Such differences can affect interactions among plants and other organisms. For example, an insect pollinator and a flowering plant may not respond to changing temperatures at the same rate. Studying these responses helps researchers assess how ecological relationships may change as seasonal conditions shift.",
+      "ask": "The word \"initiate\" in the passage is closest in meaning to:",
+      "answer": "Begin.",
+      "originalDistractors": [
+        "Prevent.",
+        "Measure.",
+        "Maintain."
+      ],
+      "distractors": [
+        "Avoid.",
+        "Assess.",
+        "Continue."
+      ],
+      "why": "The sentence describes conditions that cause plants to begin flowering, rather than keep existing flowers open.",
+      "evidence": "initiate flowering",
+      "rationale": "Begin. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 16,
+      "pos": 47,
+      "title": "Flowering timing",
+      "kind": "inference",
+      "source": "The timing of flowering can strongly influence a plant's reproductive success. A flower must develop when conditions allow it to survive and, for species that rely on animals for pollination, when suitable pollinators may be active. Plants use environmental signals to coordinate this stage of development. Temperature is one such signal, but many species also respond to the changing duration of daylight.\n\nDay length provides information about the season that is less affected by short periods of unusual weather than temperature. Some species tend to initiate flowering when days become sufficiently long, while others respond to shorter days. Researchers can investigate these responses by growing plants under different schedules of light and darkness while maintaining similar temperatures. If the timing of flowering differs consistently between treatments, the results support a role for the light schedule.\n\nThe importance of various signals can change among species and environments. A plant that depends mainly on temperature may flower earlier during an unusually warm spring, while another that responds strongly to day length may show a smaller shift. Such differences can affect interactions among plants and other organisms. For example, an insect pollinator and a flowering plant may not respond to changing temperatures at the same rate. Studying these responses helps researchers assess how ecological relationships may change as seasonal conditions shift.",
+      "ask": "Why might an unusually warm spring affect pollination even if the same plant and insect species remain present?",
+      "answer": "Their responses to seasonal signals may shift at different rates, changing the overlap of their activity.",
+      "originalDistractors": [
+        "The warmth necessarily causes both organisms to follow identical schedules.",
+        "Pollinators determine the astronomical length of the day.",
+        "Flowering plants become independent of all pollinators whenever temperature rises."
+      ],
+      "distractors": [
+        "An increase in spring temperatures causes the activity periods of plants and insects to become identical.",
+        "The timing of flowering changes the number of hours of daylight available to pollinators.",
+        "A warm spring enables flowering plants to reproduce without relying on the activity of insects."
+      ],
+      "why": "The final paragraph describes the possibility of mismatched responses by flowering plants and insects.",
+      "evidence": "an insect pollinator and a flowering plant may not respond to changing temperatures at the same rate",
+      "rationale": "Timing mismatch can reduce overlap. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 16,
+      "pos": 48,
+      "title": "Flowering timing",
+      "kind": "purpose",
+      "source": "The timing of flowering can strongly influence a plant's reproductive success. A flower must develop when conditions allow it to survive and, for species that rely on animals for pollination, when suitable pollinators may be active. Plants use environmental signals to coordinate this stage of development. Temperature is one such signal, but many species also respond to the changing duration of daylight.\n\nDay length provides information about the season that is less affected by short periods of unusual weather than temperature. Some species tend to initiate flowering when days become sufficiently long, while others respond to shorter days. Researchers can investigate these responses by growing plants under different schedules of light and darkness while maintaining similar temperatures. If the timing of flowering differs consistently between treatments, the results support a role for the light schedule.\n\nThe importance of various signals can change among species and environments. A plant that depends mainly on temperature may flower earlier during an unusually warm spring, while another that responds strongly to day length may show a smaller shift. Such differences can affect interactions among plants and other organisms. For example, an insect pollinator and a flowering plant may not respond to changing temperatures at the same rate. Studying these responses helps researchers assess how ecological relationships may change as seasonal conditions shift.",
+      "ask": "Why does the author describe growing plants at similar temperatures under different light schedules?",
+      "answer": "To illustrate how experiments can investigate light duration separately from temperature.",
+      "originalDistractors": [
+        "To show that temperature never influences flowering.",
+        "To explain how scientists identify the most active pollinators.",
+        "To recommend a fixed lighting schedule for growing every species."
+      ],
+      "distractors": [
+        "To establish that differences in temperature cannot affect the timing of flowering.",
+        "To explain the procedure used to measure changes in the activity of insect pollinators.",
+        "To determine a single light schedule that produces the same flowering response in every plant species."
+      ],
+      "why": "Keeping temperatures similar while changing the light schedule helps isolate the influence of light on flowering.",
+      "evidence": "under different schedules of light and darkness while maintaining similar temperatures",
+      "rationale": "Controls temperature while varying light. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 16,
+      "pos": 49,
+      "title": "Flowering timing",
+      "kind": "main",
+      "source": "The timing of flowering can strongly influence a plant's reproductive success. A flower must develop when conditions allow it to survive and, for species that rely on animals for pollination, when suitable pollinators may be active. Plants use environmental signals to coordinate this stage of development. Temperature is one such signal, but many species also respond to the changing duration of daylight.\n\nDay length provides information about the season that is less affected by short periods of unusual weather than temperature. Some species tend to initiate flowering when days become sufficiently long, while others respond to shorter days. Researchers can investigate these responses by growing plants under different schedules of light and darkness while maintaining similar temperatures. If the timing of flowering differs consistently between treatments, the results support a role for the light schedule.\n\nThe importance of various signals can change among species and environments. A plant that depends mainly on temperature may flower earlier during an unusually warm spring, while another that responds strongly to day length may show a smaller shift. Such differences can affect interactions among plants and other organisms. For example, an insect pollinator and a flowering plant may not respond to changing temperatures at the same rate. Studying these responses helps researchers assess how ecological relationships may change as seasonal conditions shift.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Flowering depends on environmental signals that vary in importance and can affect seasonal ecological interactions.",
+      "originalDistractors": [
+        "Day length is the dominant flowering signal for every plant species.",
+        "Unusually warm springs affect pollinators but not flowering plants.",
+        "Laboratory lighting is necessary for plants to reproduce successfully."
+      ],
+      "distractors": [
+        "The duration of daylight determines the time of flowering for all species regardless of local temperatures.",
+        "Warm spring conditions primarily influence the activity of insects without changing the timing of plant development.",
+        "Plants require a controlled schedule of artificial lighting in order to reproduce successfully."
+      ],
+      "why": "The passage explains flowering signals, methods for studying them and the consequences of different responses.",
+      "evidence": "The importance of various signals can change among species and environments.",
+      "rationale": "Multiple signals and ecological interactions. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 17,
+      "pos": 45,
+      "title": "Building foundations",
+      "kind": "detail",
+      "source": "A building foundation transfers the weight of a structure to the ground. The design must account for both the capacity of the ground to carry loads and the amount it may deform under them. Even if the soil does not fail, movement can damage the building. Unequal settlement is especially problematic because different parts of a structure may move by different amounts, producing stresses in walls or other elements.\n\nShallow foundations spread loads over an area close to the ground surface. They can be suitable when the upper soil layers have adequate strength and acceptable deformation characteristics. If these layers are weak or highly compressible, engineers may consider deep foundations. Piles, for example, extend into the ground and transfer loads through resistance along their sides, at their ends, or through a combination of both mechanisms. The appropriate design depends on the soil profile and the loads involved.\n\nEngineers investigate ground conditions before selecting a foundation. Information from boreholes and tests helps them identify differences in soil type and estimate mechanical properties. Groundwater conditions and the possible effects of nearby construction may also influence the design. Investigations cannot remove every uncertainty, so engineers use suitable design margins and may monitor movement during construction. Foundation design thus combines knowledge of a proposed structure with evidence about the ground that will support it.",
+      "ask": "Why is unequal settlement particularly concerning for a building?",
+      "answer": "Different parts of the structure may move by different amounts, creating stresses.",
+      "originalDistractors": [
+        "It makes the total weight of the building disappear.",
+        "It guarantees that all soil layers deform uniformly.",
+        "It affects only the depth of boreholes used for investigation."
+      ],
+      "distractors": [
+        "Unequal movement removes some of the weight the structure transfers to the ground.",
+        "It causes the soil at every depth to settle to the same extent.",
+        "It determines the depth of investigation without affecting the building above the ground."
+      ],
+      "why": "The first paragraph describes how differences in movement can generate stresses and damage structural elements.",
+      "evidence": "different parts of a structure may move by different amounts, producing stresses",
+      "rationale": "Different settlement induces stress. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 17,
+      "pos": 46,
+      "title": "Building foundations",
+      "kind": "vocab",
+      "source": "A building foundation transfers the weight of a structure to the ground. The design must account for both the capacity of the ground to carry loads and the amount it may deform under them. Even if the soil does not fail, movement can damage the building. Unequal settlement is especially problematic because different parts of a structure may move by different amounts, producing stresses in walls or other elements.\n\nShallow foundations spread loads over an area close to the ground surface. They can be suitable when the upper soil layers have adequate strength and acceptable deformation characteristics. If these layers are weak or highly compressible, engineers may consider deep foundations. Piles, for example, extend into the ground and transfer loads through resistance along their sides, at their ends, or through a combination of both mechanisms. The appropriate design depends on the soil profile and the loads involved.\n\nEngineers investigate ground conditions before selecting a foundation. Information from boreholes and tests helps them identify differences in soil type and estimate mechanical properties. Groundwater conditions and the possible effects of nearby construction may also influence the design. Investigations cannot remove every uncertainty, so engineers use suitable design margins and may monitor movement during construction. Foundation design thus combines knowledge of a proposed structure with evidence about the ground that will support it.",
+      "ask": "The word \"compressible\" in the passage is closest in meaning to:",
+      "answer": "Able to decrease in volume under pressure.",
+      "originalDistractors": [
+        "Able to carry water without resistance.",
+        "Resistant to every form of deformation.",
+        "Difficult to identify by testing."
+      ],
+      "distractors": [
+        "Permeable to flowing water.",
+        "Immune to changes in shape.",
+        "Hard to evaluate experimentally."
+      ],
+      "why": "Compressible soil deforms under load, making it potentially unsuitable for some shallow foundations.",
+      "evidence": "weak or highly compressible",
+      "rationale": "Decreases volume under pressure. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 17,
+      "pos": 47,
+      "title": "Building foundations",
+      "kind": "inference",
+      "source": "A building foundation transfers the weight of a structure to the ground. The design must account for both the capacity of the ground to carry loads and the amount it may deform under them. Even if the soil does not fail, movement can damage the building. Unequal settlement is especially problematic because different parts of a structure may move by different amounts, producing stresses in walls or other elements.\n\nShallow foundations spread loads over an area close to the ground surface. They can be suitable when the upper soil layers have adequate strength and acceptable deformation characteristics. If these layers are weak or highly compressible, engineers may consider deep foundations. Piles, for example, extend into the ground and transfer loads through resistance along their sides, at their ends, or through a combination of both mechanisms. The appropriate design depends on the soil profile and the loads involved.\n\nEngineers investigate ground conditions before selecting a foundation. Information from boreholes and tests helps them identify differences in soil type and estimate mechanical properties. Groundwater conditions and the possible effects of nearby construction may also influence the design. Investigations cannot remove every uncertainty, so engineers use suitable design margins and may monitor movement during construction. Foundation design thus combines knowledge of a proposed structure with evidence about the ground that will support it.",
+      "ask": "Why might two buildings with similar weights require different foundation designs?",
+      "answer": "The soil profiles and deformation characteristics at their sites may differ.",
+      "originalDistractors": [
+        "Buildings of similar weight necessarily require piles of equal length.",
+        "The load of a structure is unrelated to the properties of the ground.",
+        "Groundwater conditions are identical at all construction sites."
+      ],
+      "distractors": [
+        "Buildings carrying equal loads require piles that extend to exactly the same depth.",
+        "Foundation selection depends on the load alone rather than the properties of the ground.",
+        "The level and movement of groundwater are the same at sites with equally heavy buildings."
+      ],
+      "why": "The second and third paragraphs explain that soil conditions as well as structural loads determine the design.",
+      "evidence": "The appropriate design depends on the soil profile and the loads involved.",
+      "rationale": "Different ground conditions at equal load. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 17,
+      "pos": 48,
+      "title": "Building foundations",
+      "kind": "purpose",
+      "source": "A building foundation transfers the weight of a structure to the ground. The design must account for both the capacity of the ground to carry loads and the amount it may deform under them. Even if the soil does not fail, movement can damage the building. Unequal settlement is especially problematic because different parts of a structure may move by different amounts, producing stresses in walls or other elements.\n\nShallow foundations spread loads over an area close to the ground surface. They can be suitable when the upper soil layers have adequate strength and acceptable deformation characteristics. If these layers are weak or highly compressible, engineers may consider deep foundations. Piles, for example, extend into the ground and transfer loads through resistance along their sides, at their ends, or through a combination of both mechanisms. The appropriate design depends on the soil profile and the loads involved.\n\nEngineers investigate ground conditions before selecting a foundation. Information from boreholes and tests helps them identify differences in soil type and estimate mechanical properties. Groundwater conditions and the possible effects of nearby construction may also influence the design. Investigations cannot remove every uncertainty, so engineers use suitable design margins and may monitor movement during construction. Foundation design thus combines knowledge of a proposed structure with evidence about the ground that will support it.",
+      "ask": "Why does the author mention resistance along the sides and at the ends of piles?",
+      "answer": "To explain alternative mechanisms through which deep foundations transfer loads.",
+      "originalDistractors": [
+        "To describe how boreholes are filled after testing.",
+        "To show that shallow foundations are not affected by soil properties.",
+        "To identify the most common causes of unequal building weight."
+      ],
+      "distractors": [
+        "To explain how engineers restore the ground after drilling exploratory holes.",
+        "To establish that the strength of the upper soil layers is irrelevant when shallow foundations are selected.",
+        "To illustrate why the weight of a building may differ from one side to the other."
+      ],
+      "why": "The example explains how piles transfer forces to the surrounding or underlying ground.",
+      "evidence": "resistance along their sides, at their ends, or through a combination of both mechanisms",
+      "rationale": "Alternative pile load-transfer mechanisms. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 17,
+      "pos": 49,
+      "title": "Building foundations",
+      "kind": "main",
+      "source": "A building foundation transfers the weight of a structure to the ground. The design must account for both the capacity of the ground to carry loads and the amount it may deform under them. Even if the soil does not fail, movement can damage the building. Unequal settlement is especially problematic because different parts of a structure may move by different amounts, producing stresses in walls or other elements.\n\nShallow foundations spread loads over an area close to the ground surface. They can be suitable when the upper soil layers have adequate strength and acceptable deformation characteristics. If these layers are weak or highly compressible, engineers may consider deep foundations. Piles, for example, extend into the ground and transfer loads through resistance along their sides, at their ends, or through a combination of both mechanisms. The appropriate design depends on the soil profile and the loads involved.\n\nEngineers investigate ground conditions before selecting a foundation. Information from boreholes and tests helps them identify differences in soil type and estimate mechanical properties. Groundwater conditions and the possible effects of nearby construction may also influence the design. Investigations cannot remove every uncertainty, so engineers use suitable design margins and may monitor movement during construction. Foundation design thus combines knowledge of a proposed structure with evidence about the ground that will support it.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Foundation design requires understanding loads, soil strength and deformation, supported by site investigation and appropriate precautions.",
+      "originalDistractors": [
+        "Deep foundations are necessary whenever a building has more than one storey.",
+        "Ground investigations are useful only for locating groundwater.",
+        "A foundation is successful whenever the ground avoids complete failure, regardless of movement."
+      ],
+      "distractors": [
+        "The number of storeys of a building is sufficient to determine whether a deep foundation is required.",
+        "The primary purpose of investigations before construction is to identify groundwater conditions.",
+        "A foundation can be judged suitable as long as the soil carries the load without failing, even when substantial movement occurs."
+      ],
+      "why": "The passage links structural performance, foundation types and the role of ground investigation in selecting a design.",
+      "evidence": "Foundation design thus combines knowledge of a proposed structure with evidence about the ground that will support it.",
+      "rationale": "Structure, ground, deformation and investigation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 18,
+      "pos": 45,
+      "title": "Historical trade routes",
+      "kind": "detail",
+      "source": "Historical trade routes connected communities through the exchange of goods, knowledge and skills. These networks did not necessarily consist of a single continuous journey made by one merchant. Goods could pass through several settlements, changing owners many times before reaching their destination. A material found far from its place of origin therefore indicates movement through some form of network, but it does not by itself identify the route followed.\n\nResearchers reconstruct routes using different kinds of evidence. Written records may describe taxes collected at a port or the goods carried by traders. Archaeological discoveries can provide evidence of exchanges that were not recorded in surviving documents. Analysis of the chemical composition of a stone or metal object may help identify its probable source. However, establishing where a material originated is different from establishing the locations through which it travelled.\n\nNetworks also changed in response to political conditions, transport costs and environmental challenges. A settlement that once served as a major exchange centre might decline when traders began using alternative ports or passages. Comparing evidence from different periods can reveal such changes, although the absence of imported objects at a site may reflect limited preservation or excavation rather than a complete lack of trade. Historians therefore combine evidence cautiously and revise their maps of networks as new findings emerge.",
+      "ask": "What can chemical analysis of a historical object sometimes establish?",
+      "answer": "The probable geographic source of its material.",
+      "originalDistractors": [
+        "The names of all merchants who handled it.",
+        "Every settlement through which it was transported.",
+        "The amount of tax paid at each port."
+      ],
+      "distractors": [
+        "The identities of the traders who exchanged it.",
+        "The full sequence of settlements it passed through.",
+        "The charges paid by merchants at the ports."
+      ],
+      "why": "The second paragraph identifies chemical composition as evidence of material origin but distinguishes origin from route.",
+      "evidence": "help identify its probable source",
+      "rationale": "Material origin, not whole journey. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 18,
+      "pos": 46,
+      "title": "Historical trade routes",
+      "kind": "vocab",
+      "source": "Historical trade routes connected communities through the exchange of goods, knowledge and skills. These networks did not necessarily consist of a single continuous journey made by one merchant. Goods could pass through several settlements, changing owners many times before reaching their destination. A material found far from its place of origin therefore indicates movement through some form of network, but it does not by itself identify the route followed.\n\nResearchers reconstruct routes using different kinds of evidence. Written records may describe taxes collected at a port or the goods carried by traders. Archaeological discoveries can provide evidence of exchanges that were not recorded in surviving documents. Analysis of the chemical composition of a stone or metal object may help identify its probable source. However, establishing where a material originated is different from establishing the locations through which it travelled.\n\nNetworks also changed in response to political conditions, transport costs and environmental challenges. A settlement that once served as a major exchange centre might decline when traders began using alternative ports or passages. Comparing evidence from different periods can reveal such changes, although the absence of imported objects at a site may reflect limited preservation or excavation rather than a complete lack of trade. Historians therefore combine evidence cautiously and revise their maps of networks as new findings emerge.",
+      "ask": "The word \"decline\" in the passage is closest in meaning to:",
+      "answer": "Lose importance.",
+      "originalDistractors": [
+        "Change ownership.",
+        "Move to a new location.",
+        "Become more expensive."
+      ],
+      "distractors": [
+        "Pass to another owner.",
+        "Relocate elsewhere.",
+        "Rise in price."
+      ],
+      "why": "A former exchange centre may lose its importance when traders use alternative routes.",
+      "evidence": "might decline when traders began using alternative ports or passages",
+      "rationale": "Lose importance. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 18,
+      "pos": 47,
+      "title": "Historical trade routes",
+      "kind": "inference",
+      "source": "Historical trade routes connected communities through the exchange of goods, knowledge and skills. These networks did not necessarily consist of a single continuous journey made by one merchant. Goods could pass through several settlements, changing owners many times before reaching their destination. A material found far from its place of origin therefore indicates movement through some form of network, but it does not by itself identify the route followed.\n\nResearchers reconstruct routes using different kinds of evidence. Written records may describe taxes collected at a port or the goods carried by traders. Archaeological discoveries can provide evidence of exchanges that were not recorded in surviving documents. Analysis of the chemical composition of a stone or metal object may help identify its probable source. However, establishing where a material originated is different from establishing the locations through which it travelled.\n\nNetworks also changed in response to political conditions, transport costs and environmental challenges. A settlement that once served as a major exchange centre might decline when traders began using alternative ports or passages. Comparing evidence from different periods can reveal such changes, although the absence of imported objects at a site may reflect limited preservation or excavation rather than a complete lack of trade. Historians therefore combine evidence cautiously and revise their maps of networks as new findings emerge.",
+      "ask": "Why should researchers be cautious about concluding that a settlement had no trade contacts?",
+      "answer": "Imported objects may not have survived or may not yet have been discovered there.",
+      "originalDistractors": [
+        "Written records always identify every imported object at a site.",
+        "A settlement can engage in trade only if it is located at a port.",
+        "Chemical composition can never provide information about material sources."
+      ],
+      "distractors": [
+        "Surviving accounts identify every imported object that may have reached a particular settlement.",
+        "Only settlements located on the coast are able to participate in historical trading networks.",
+        "The composition of recovered material cannot help researchers identify where it originated."
+      ],
+      "why": "The final paragraph explicitly distinguishes an absence of recovered imports from proof that no trade occurred.",
+      "evidence": "may reflect limited preservation or excavation rather than a complete lack of trade",
+      "rationale": "Absence of finds not proof of no contact. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 18,
+      "pos": 48,
+      "title": "Historical trade routes",
+      "kind": "purpose",
+      "source": "Historical trade routes connected communities through the exchange of goods, knowledge and skills. These networks did not necessarily consist of a single continuous journey made by one merchant. Goods could pass through several settlements, changing owners many times before reaching their destination. A material found far from its place of origin therefore indicates movement through some form of network, but it does not by itself identify the route followed.\n\nResearchers reconstruct routes using different kinds of evidence. Written records may describe taxes collected at a port or the goods carried by traders. Archaeological discoveries can provide evidence of exchanges that were not recorded in surviving documents. Analysis of the chemical composition of a stone or metal object may help identify its probable source. However, establishing where a material originated is different from establishing the locations through which it travelled.\n\nNetworks also changed in response to political conditions, transport costs and environmental challenges. A settlement that once served as a major exchange centre might decline when traders began using alternative ports or passages. Comparing evidence from different periods can reveal such changes, although the absence of imported objects at a site may reflect limited preservation or excavation rather than a complete lack of trade. Historians therefore combine evidence cautiously and revise their maps of networks as new findings emerge.",
+      "ask": "Why does the author explain that goods could change owners several times?",
+      "answer": "To challenge the assumption that one merchant necessarily travelled the entire distance between origin and destination.",
+      "originalDistractors": [
+        "To show that goods could be exchanged only in large settlements.",
+        "To explain why merchants were required to pay taxes on every journey.",
+        "To demonstrate that goods changed their chemical composition during transport."
+      ],
+      "distractors": [
+        "To establish that exchanges between traders occurred exclusively in major population centres.",
+        "To explain why every transfer of goods was documented in a record of taxes.",
+        "To demonstrate how transporting goods between settlements altered the physical materials themselves."
+      ],
+      "why": "The opening paragraph uses successive exchanges to distinguish a trade network from a single uninterrupted journey.",
+      "evidence": "changing owners many times before reaching their destination",
+      "rationale": "Goods can move by multiple exchanges. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 18,
+      "pos": 49,
+      "title": "Historical trade routes",
+      "kind": "main",
+      "source": "Historical trade routes connected communities through the exchange of goods, knowledge and skills. These networks did not necessarily consist of a single continuous journey made by one merchant. Goods could pass through several settlements, changing owners many times before reaching their destination. A material found far from its place of origin therefore indicates movement through some form of network, but it does not by itself identify the route followed.\n\nResearchers reconstruct routes using different kinds of evidence. Written records may describe taxes collected at a port or the goods carried by traders. Archaeological discoveries can provide evidence of exchanges that were not recorded in surviving documents. Analysis of the chemical composition of a stone or metal object may help identify its probable source. However, establishing where a material originated is different from establishing the locations through which it travelled.\n\nNetworks also changed in response to political conditions, transport costs and environmental challenges. A settlement that once served as a major exchange centre might decline when traders began using alternative ports or passages. Comparing evidence from different periods can reveal such changes, although the absence of imported objects at a site may reflect limited preservation or excavation rather than a complete lack of trade. Historians therefore combine evidence cautiously and revise their maps of networks as new findings emerge.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Historical trade networks are reconstructed from complementary but incomplete evidence and can change over time.",
+      "originalDistractors": [
+        "The presence of an imported object establishes the exact journey it followed.",
+        "Written accounts are the only dependable evidence of historical exchange.",
+        "Historical trade routes remained fixed because the sources of goods did not change."
+      ],
+      "distractors": [
+        "Finding an object far from its place of origin provides sufficient evidence to reconstruct its entire route.",
+        "Written records are reliable for reconstructing trade routes whereas archaeological material is generally not.",
+        "Historical exchange networks persisted without major changes because the geographic sources of materials remained fixed."
+      ],
+      "why": "The passage describes exchange networks, evidence for reconstructing them and the uncertainties involved in tracing their changes.",
+      "evidence": "Historians therefore combine evidence cautiously and revise their maps of networks as new findings emerge.",
+      "rationale": "Incomplete complementary evidence and changing networks. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 19,
+      "pos": 45,
+      "title": "Noise and wildlife",
+      "kind": "detail",
+      "source": "Animals use sound for many activities, including locating prey, attracting mates and warning others of danger. Human activities can introduce additional sounds into the environment. The effects of this noise depend not only on its loudness but also on its frequency, duration and timing. A sound that overlaps with the frequencies used in animal communication may make an important signal harder to detect, a process called masking.\n\nSome animals respond to noisy conditions by modifying their behaviour. Certain birds, for example, can adjust the loudness or timing of their calls. Such adjustments may improve the chance that another bird detects the signal, but they are not necessarily without cost. Calling more loudly can require additional energy, and changing the timing of a call may affect opportunities to communicate. Other species may avoid noisy areas rather than alter their signals.\n\nResearchers studying these effects must distinguish noise from other environmental changes that often accompany it. A road introduces sound, but it can also change vegetation and create barriers to movement. Comparing sites near and far from roads therefore cannot always reveal which factor explains a difference in animal behaviour. Experiments using recorded noise, together with field observations, can help separate these influences. Understanding the mechanisms allows conservation efforts to address the kinds of disturbance most relevant to particular species.",
+      "ask": "What is masking as described in the passage?",
+      "answer": "Noise making an important animal signal harder to detect.",
+      "originalDistractors": [
+        "Animals replacing vocal signals with physical movements.",
+        "The gradual disappearance of all sounds from a habitat.",
+        "Researchers removing recordings from an experiment."
+      ],
+      "distractors": [
+        "Animals substituting body movements for vocal communication.",
+        "Sounds progressively disappearing from a habitat.",
+        "Excluding recordings from a research study."
+      ],
+      "why": "The opening paragraph defines masking as reduced signal detection when noise overlaps relevant frequencies.",
+      "evidence": "may make an important signal harder to detect, a process called masking.",
+      "rationale": "Noise obscures signals. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 19,
+      "pos": 46,
+      "title": "Noise and wildlife",
+      "kind": "vocab",
+      "source": "Animals use sound for many activities, including locating prey, attracting mates and warning others of danger. Human activities can introduce additional sounds into the environment. The effects of this noise depend not only on its loudness but also on its frequency, duration and timing. A sound that overlaps with the frequencies used in animal communication may make an important signal harder to detect, a process called masking.\n\nSome animals respond to noisy conditions by modifying their behaviour. Certain birds, for example, can adjust the loudness or timing of their calls. Such adjustments may improve the chance that another bird detects the signal, but they are not necessarily without cost. Calling more loudly can require additional energy, and changing the timing of a call may affect opportunities to communicate. Other species may avoid noisy areas rather than alter their signals.\n\nResearchers studying these effects must distinguish noise from other environmental changes that often accompany it. A road introduces sound, but it can also change vegetation and create barriers to movement. Comparing sites near and far from roads therefore cannot always reveal which factor explains a difference in animal behaviour. Experiments using recorded noise, together with field observations, can help separate these influences. Understanding the mechanisms allows conservation efforts to address the kinds of disturbance most relevant to particular species.",
+      "ask": "The word \"accompany\" in the passage is closest in meaning to:",
+      "answer": "Occur together with.",
+      "originalDistractors": [
+        "Prevent the occurrence of.",
+        "Be caused entirely by.",
+        "Be measured separately from."
+      ],
+      "distractors": [
+        "Stop from happening.",
+        "Result solely from.",
+        "Observe independently of."
+      ],
+      "why": "The road example describes other environmental changes that occur alongside noise.",
+      "evidence": "other environmental changes that often accompany it",
+      "rationale": "Occur together with. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 19,
+      "pos": 47,
+      "title": "Noise and wildlife",
+      "kind": "inference",
+      "source": "Animals use sound for many activities, including locating prey, attracting mates and warning others of danger. Human activities can introduce additional sounds into the environment. The effects of this noise depend not only on its loudness but also on its frequency, duration and timing. A sound that overlaps with the frequencies used in animal communication may make an important signal harder to detect, a process called masking.\n\nSome animals respond to noisy conditions by modifying their behaviour. Certain birds, for example, can adjust the loudness or timing of their calls. Such adjustments may improve the chance that another bird detects the signal, but they are not necessarily without cost. Calling more loudly can require additional energy, and changing the timing of a call may affect opportunities to communicate. Other species may avoid noisy areas rather than alter their signals.\n\nResearchers studying these effects must distinguish noise from other environmental changes that often accompany it. A road introduces sound, but it can also change vegetation and create barriers to movement. Comparing sites near and far from roads therefore cannot always reveal which factor explains a difference in animal behaviour. Experiments using recorded noise, together with field observations, can help separate these influences. Understanding the mechanisms allows conservation efforts to address the kinds of disturbance most relevant to particular species.",
+      "ask": "Why might researchers play recorded traffic noise at a site without a road?",
+      "answer": "To examine responses to sound without introducing some other effects of roads.",
+      "originalDistractors": [
+        "To recreate all physical changes caused by road construction.",
+        "To determine which roads carry the greatest number of vehicles.",
+        "To prevent animals from modifying their calls during observation."
+      ],
+      "distractors": [
+        "To reproduce the changes in vegetation and animal movement associated with a newly constructed road.",
+        "To establish the amount of traffic on different roads by measuring animal reactions.",
+        "To keep the animals' calls unchanged throughout the experiment."
+      ],
+      "why": "The final paragraph describes recorded noise as a way to help isolate the influence of sound from other road-related changes.",
+      "evidence": "Experiments using recorded noise, together with field observations, can help separate these influences.",
+      "rationale": "Isolate noise from physical road impacts. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 19,
+      "pos": 48,
+      "title": "Noise and wildlife",
+      "kind": "purpose",
+      "source": "Animals use sound for many activities, including locating prey, attracting mates and warning others of danger. Human activities can introduce additional sounds into the environment. The effects of this noise depend not only on its loudness but also on its frequency, duration and timing. A sound that overlaps with the frequencies used in animal communication may make an important signal harder to detect, a process called masking.\n\nSome animals respond to noisy conditions by modifying their behaviour. Certain birds, for example, can adjust the loudness or timing of their calls. Such adjustments may improve the chance that another bird detects the signal, but they are not necessarily without cost. Calling more loudly can require additional energy, and changing the timing of a call may affect opportunities to communicate. Other species may avoid noisy areas rather than alter their signals.\n\nResearchers studying these effects must distinguish noise from other environmental changes that often accompany it. A road introduces sound, but it can also change vegetation and create barriers to movement. Comparing sites near and far from roads therefore cannot always reveal which factor explains a difference in animal behaviour. Experiments using recorded noise, together with field observations, can help separate these influences. Understanding the mechanisms allows conservation efforts to address the kinds of disturbance most relevant to particular species.",
+      "ask": "Why does the author mention the energy needed for louder calls?",
+      "answer": "To illustrate a possible cost of behavioural adjustments to noise.",
+      "originalDistractors": [
+        "To establish that louder calls are always more difficult for other birds to detect.",
+        "To explain why masking depends only on the loudness of a signal.",
+        "To suggest that animals stop communicating whenever noise increases."
+      ],
+      "distractors": [
+        "To demonstrate that increasing call volume necessarily makes the signal less detectable.",
+        "To explain why communication interference depends on loudness rather than frequency or timing.",
+        "To show that animals stop making calls whenever the level of environmental noise rises."
+      ],
+      "why": "The example qualifies the potential benefits of louder calls by identifying an additional energy requirement.",
+      "evidence": "Calling more loudly can require additional energy",
+      "rationale": "Behavioural adaptation may cost energy. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 19,
+      "pos": 49,
+      "title": "Noise and wildlife",
+      "kind": "main",
+      "source": "Animals use sound for many activities, including locating prey, attracting mates and warning others of danger. Human activities can introduce additional sounds into the environment. The effects of this noise depend not only on its loudness but also on its frequency, duration and timing. A sound that overlaps with the frequencies used in animal communication may make an important signal harder to detect, a process called masking.\n\nSome animals respond to noisy conditions by modifying their behaviour. Certain birds, for example, can adjust the loudness or timing of their calls. Such adjustments may improve the chance that another bird detects the signal, but they are not necessarily without cost. Calling more loudly can require additional energy, and changing the timing of a call may affect opportunities to communicate. Other species may avoid noisy areas rather than alter their signals.\n\nResearchers studying these effects must distinguish noise from other environmental changes that often accompany it. A road introduces sound, but it can also change vegetation and create barriers to movement. Comparing sites near and far from roads therefore cannot always reveal which factor explains a difference in animal behaviour. Experiments using recorded noise, together with field observations, can help separate these influences. Understanding the mechanisms allows conservation efforts to address the kinds of disturbance most relevant to particular species.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Human noise can interfere with animal communication and behaviour, and research must separate its effects from related disturbances.",
+      "originalDistractors": [
+        "Animals can avoid all effects of human noise by adjusting their calls.",
+        "Roads affect wildlife only through the sound of passing vehicles.",
+        "The duration and frequency of noise are irrelevant if its loudness remains constant."
+      ],
+      "distractors": [
+        "By changing how they communicate, animals can eliminate the consequences of exposure to human-generated sounds.",
+        "Changes in animal behaviour near roads can be attributed solely to the noise produced by traffic.",
+        "Human-generated noise has the same effects on communication whenever its volume is unchanged."
+      ],
+      "why": "The passage discusses mechanisms, behavioural responses and methods for identifying noise-specific effects.",
+      "evidence": "distinguish noise from other environmental changes that often accompany it",
+      "rationale": "Noise effects, adaptive behaviours, isolate confounds. Proposed alternatives remain subject to independent review."
+    }
+  ]
+}
