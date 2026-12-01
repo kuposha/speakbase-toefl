@@ -8,7 +8,7 @@ const server=http.createServer(handler(root,entryAssets(root)));
  const errors=[],outside=[],page=await browser.newPage({viewport:{width:390,height:844}});
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/')){outside.push(url);return route.abort();}if(new URL(url).pathname==='/cloud.js')return route.fulfill({contentType:'application/javascript',body:require('./browser-cloud-fixture.cjs').cloudFixture});return route.continue()});
- const navigate=()=>page.getByRole('button',{name:'Пробный TOEFL',exact:true}).click();
+ const navigate=async()=>{const menu=page.locator('#mobileMenuToggle');if(await menu.isVisible()&&await menu.getAttribute('aria-expanded')!=='true')await menu.click();await page.locator('#nav button[onclick="go(3)"]').click();};
  await page.goto(origin+'/');await navigate();
  // Existing entry still creates old format. Preserve its partial draft.
  await page.locator('#examChoices button').filter({hasText:'Writing'}).click();await page.locator('[data-exam-token]').first().click();
