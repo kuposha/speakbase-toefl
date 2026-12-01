@@ -4,7 +4,7 @@ const {entryAssets,checkedFile,checkPracticeAudio,practiceAudio}=require('./scri
 const {stageSite}=require('./scripts/package-pages.cjs');const {preflight}=require('./scripts/release-preflight.cjs');const {start,handler}=require('./scripts/account-preview.cjs');
 const realRoot=__dirname,root=fs.mkdtempSync(path.join(os.tmpdir(),'sb-release32-'));
 (async()=>{try{
- const status=preflight(realRoot);assert.equal(status.publicAssets.total,entryAssets(realRoot).length);assert.equal(status.publicAssets.missing.length,0);assert.equal(status.releaseApproved,false);assert.equal(Object.values(status.examAudio).reduce((a,r)=>a+r.total,0),1056);assert.equal(status.practiceAudio.length,8);
+ const status=preflight(realRoot);assert.equal(status.publicAssets.total,entryAssets(realRoot).length);assert.equal(status.publicAssets.missing.length,0);assert.equal(status.releaseApproved,false);assert.equal(Object.values(status.examAudio).reduce((a,r)=>a+r.total,0),1073);assert.equal(status.examAudio['exam-listening-topic-20261201'].total,17);assert.equal(Object.entries(status.examAudio).filter(([k])=>k!=='exam-listening-topic-20261201').reduce((n,[,r])=>n+r.total,0),1056);assert.equal(status.practiceAudio.length,8);
  if(status.blockers.length)assert.equal(status.staticPackagingReady,false);
  const write=(name,body)=>{const file=path.join(root,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,body);};
  write('index.html','<script src="app.js?v=32"></script>');write('app.js','new');write('.env','SYNTHETIC_SECRET');write('audio/private.wav','private');write('audio/0-0.mp3',Buffer.concat([Buffer.from('ID3'),Buffer.alloc(1200)]));write('_site/old-private.txt','stale');

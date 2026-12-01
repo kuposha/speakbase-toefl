@@ -1,4 +1,16 @@
 'use strict';
+// Poll via Playwright's direct page.evaluate callback. Its waitForFunction
+// implementation can internally use eval, which production CSP forbids.
+// Preserve the real CSP and all original predicates.
+async function pollPage(page,predicate,arg,label){
+ const deadline=Date.now()+15000;
+ while(Date.now()<deadline){
+  if(await page.evaluate(predicate,arg))return;
+  await new Promise(resolve=>setTimeout(resolve,50));
+ }
+ throw Error('Timed out waiting for '+label);
+}
+
 const assert=require('node:assert/strict'),{chromium}=require('playwright-core'),{start}=require('../../scripts/staging-cloud-preview.cjs');
 const A='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',B='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const users={[A]:{id:A,email:'admin@example.test',email_confirmed_at:'2026-11-29T00:00:00Z'},[B]:{id:B,email:'student@example.test',email_confirmed_at:'2026-11-29T00:00:00Z'}};
@@ -140,7 +152,7 @@ const sdk=`window.supabase={createClient(){
    if(section===1){
     const src=await a.locator('#examPromptAudio').getAttribute('src');assert.match(src,/^audio\/exam-listening-topic-20261201\/24-1\.wav$/);
     await a.locator('#examPlayOnce').click();
-    await a.waitForFunction(()=>{const e=document.querySelector('#examPromptAudio');return e&&Number.isFinite(e.duration)&&e.duration>0&&document.querySelector('#examPlayOnce').disabled});
+    await pollPage(a,()=>{const e=document.querySelector('#examPromptAudio');return e&&Number.isFinite(e.duration)&&e.duration>0&&document.querySelector('#examPlayOnce').disabled},null,'decoded audio and disabled playback');
     await a.locator('#examPromptAudio').evaluate(e=>e.pause());
    }
    for(let j=0;j<target;j++){
@@ -149,7 +161,7 @@ const sdk=`window.supabase={createClient(){
     if(current.group){if(strong)for(let k=0;k<10;k++)await a.locator('[data-exam-gap="'+k+'"]').fill(current.group[k]);}
     else if(strong){const ix=current.options.indexOf(current.answer);assert.ok(ix>=0);await a.locator('[name=examAnswer]').nth(ix).check();}
     await a.getByRole('button',{name:strong?'Сохранить и продолжить':'Пропустить',exact:true}).click();
-    await a.waitForFunction(p=>{const x=examStudioState().active;return x&&x.pos>p},current.pos);
+    await pollPage(a,p=>{const x=examStudioState().active;return x&&x.pos>p},current.pos,'next question');
    }
    const first=await a.evaluate(s=>{const x=examStudioState().active;return {route:x.adaptiveRoutes[s],pos:x.pos,deadline:x.deadline,answerCount:Object.keys(x.answers).length,source:examAttemptItems(x,s)[x.pos].source}},section);
    assert.equal(first.pos,target);assert.equal(first.route.version,'speakbase-adaptive-2');assert.equal(first.route.band,strong?'upper':'lower');assert.equal(first.answerCount,strong?target:0);

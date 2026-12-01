@@ -12,9 +12,11 @@ for(let f=0;f<24;f++)for(let p=0;p<30;p+=10){c.f=f;c.p=p;count+=vm.runInContext(
  if(examClozeGroup({...a,runnerVersion:30},items)!==null||examClozeGroup({...a,pos:30},items)!==null)throw Error('Legacy or daily life grouped');return 10})()`,c)}
 assert.equal(count,720);
 const {inventory,assertExamAudio}=require('./scripts/exam-audio-inventory.cjs');const rows=inventory(__dirname);
-assert.equal(rows.length,1056);assert.equal(new Set(rows.map(r=>r.path)).size,1056);
+const historical=rows.filter(r=>!r.path.startsWith('audio/exam-listening-topic-20261201/'));const additions=rows.filter(r=>r.path.startsWith('audio/exam-listening-topic-20261201/'));
+assert.equal(historical.length,1056);assert.equal(new Set(rows.map(r=>r.path)).size,1073);assert.equal(rows.length,1073);
+assert.deepEqual(additions.map(r=>r.path).sort(),Array.from({length:17},(_,i)=>'audio/exam-listening-topic-20261201/24-'+(i+1)+'.wav').sort());
 assert.equal(rows.filter(r=>r.path.startsWith('audio/exam-listening/')).length,696);
 assert.equal(rows.filter(r=>r.path.startsWith('audio/exam-speaking/')).length,264);
 assert.equal(rows.filter(r=>r.path.startsWith('audio/exam-speaking-29/')).length,96);
-if(rows.some(r=>r.status!=='header-ok'))assert.throws(()=>assertExamAudio(__dirname),/required exam recordings/);else assert.equal(assertExamAudio(__dirname),1056);
-console.log('PASS 72 ten-gap passages, 720 keys, cleared/wrong/restored gaps, legacy runner; 1056 distinct audio paths and release gate.');
+if(rows.some(r=>r.status!=='header-ok'))assert.throws(()=>assertExamAudio(__dirname),/required exam recordings/);else assert.equal(assertExamAudio(__dirname),1073);
+console.log('PASS 72 ten-gap passages, 720 keys, cleared/wrong/restored gaps, legacy runner; 1056 historical +17 exact new audio paths and release gate.');

@@ -1,0 +1,41 @@
+name: Final regression corrections — historical audio and strict CSP
+on:
+  push:
+    branches: [review/final-regression-corrections-20261201]
+    paths:
+      - 'test-exam-runner-package31.cjs'
+      - 'test-release-package32.cjs'
+      - 'database/staging/combined-exam-static-test.cjs'
+      - '.github/workflows/final-regression-corrections.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node scripts/verify-package42-entry.cjs
+          node test-exam-runner-package31.cjs
+          node test-release-package32.cjs
+          node test-exam-history-fingerprints.cjs
+          node scripts/test-combined-exam.cjs
+          node scripts/verify-preserved-form24-audio.cjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - run: |
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" node database/staging/combined-exam-static-test.cjs --synthetic-release' _ "$HOME" "$PATH"

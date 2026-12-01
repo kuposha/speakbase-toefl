@@ -1,0 +1,3 @@
+# Final test corrections
+
+Run 46740432646: 103/105 regression scripts passed, two failed solely at outdated exact audio-count assertions (1056 vs 1073). Keep the original three groups and require exact 17 new paths and total; do not remove checks. Static functional failed within Playwright's waitForFunction due to CSP blocking eval, not application page errors. Replace both predicates with bounded direct page.evaluate polling; same predicates, no bypassCSP, no production security changes. Earlier static run 46738458498 passed. These changes are QA only. The AI contextual comparison run 46741376823 tests exact earlier source 79bf97c8; separate QA branch avoids redundant inference. No release approval.
