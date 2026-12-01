@@ -26,7 +26,7 @@ def assess(*args, **kwargs):
     from openpronounce import assess as backend
     return backend(*args, **kwargs)
 from scoring import repeat_practice_estimate, validate_assessment, tokens
-from grammar_compact_feedback import compact_schema, expand_assessment
+from grammar_compact_feedback import compact_schema, expand_assessment, response_evidence_index
 import math
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
@@ -45,6 +45,7 @@ def model_keep_alive_seconds():
 MODEL_KEEP_ALIVE = model_keep_alive_seconds()
 # Review-only experiment; the existing production/default protocol is unchanged.
 COMPACT_GRAMMAR_SUMMARY_EXPERIMENT = os.getenv('SB_GRAMMAR_COMPACT_SUMMARY_EXPERIMENT', '') == 'yes'
+GRAMMAR_EVIDENCE_INDEX_EXPERIMENT = os.getenv('SB_GRAMMAR_EVIDENCE_INDEX_EXPERIMENT', '') == 'yes'
 AI_TOKEN = os.getenv("SPEAKBASE_AI_TOKEN", "")
 CORS_ORIGINS = [value.strip() for value in os.getenv(
     "SPEAKBASE_CORS_ORIGINS",
@@ -305,6 +306,11 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                     reason = "task_content_issue"
                 elif str(exc) == "Perfect scores conflict with reported errors":
                     reason = "contradictory_scores"
+                elif str(exc).startswith("assessment"):
+                    for suffix, code in ((": missing required fields", "missing_fields"), (": unexpected fields", "extra_fields"), (": invalid list", "invalid_list"), (": invalid score", "invalid_score"), (": invalid text", "invalid_text"), (": unexpected category", "invalid_category"), (": expected object", "invalid_object")):
+                        if str(exc).endswith(suffix):
+                            reason = code
+                            break
                 if repair_feedback and attempt == 0 and reason == "feedback_language" and original_assessment is not None:
                     translation_plan = grammar_feedback_repair_plan(original_assessment)
                 LANGUAGE_LOG.warning("Structured assessment rejected, attempt %s/2, reason %s", attempt+1, reason)
@@ -779,6 +785,20 @@ def assess_grammar_response(payload, lesson=None, item=None):
                 raise ValueError("Expected an English example")
     compact = bool(item) and COMPACT_GRAMMAR_SUMMARY_EXPERIMENT
     model_schema = compact_schema(schema) if compact else schema
+    # Opt-in research only. Never infer task fulfilment or correctness from the index.
+    if item and task_kind == 'guided_production' and GRAMMAR_EVIDENCE_INDEX_EXPERIMENT:
+        evidence_index = response_evidence_index(payload.response)
+        if evidence_index is not None:
+            evidence_user = json.loads(user)
+            evidence_user['literal_response_index'] = evidence_index
+            user = json.dumps(evidence_user, ensure_ascii=False)
+            system += ('\nThe literal_response_index is an exact navigation aid, not additional learner content. '
+                       'Judge the original response against every actual requirement; inspect the numbered spans to locate evidence. '
+                       'Do not count spans as sentences automatically: abbreviations, line breaks and punctuation may split or join them. '
+                       'If a question and a short answer are requested, evaluate both; a short answer can be a valid separate sentence. '
+                       'Double underscores are formatting, not errors; check the underlying English and do not assume marked words are correct. '
+                       'Distinguish missing task content from a real language error. Do not penalize a valid alternative, and do not invent facts or errors. '
+                       'Use exact original quotes, not span IDs, in issues. Return only the specified schema.')
     if compact:
         system = system.replace(
             "Return JSON only. Russian overall_feedback, strengths, explanations and next_step; English improved_version. "

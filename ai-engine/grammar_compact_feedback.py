@@ -66,3 +66,22 @@ def expand_assessment(raw, schema, response):
         step = "Закрепи конструкцию новым самостоятельным примером."
     result["next_step"] = step
     return result
+
+
+def response_evidence_index(response):
+    """Literal navigation aid only. No grammatical classification or score.
+    Keep all original punctuation/markup and the original response in the request.
+    A span is a locator, not a counted grammatical sentence (abbreviations etc.).
+    """
+    import re
+    # Bound additional context without truncating the actual learner answer.
+    if len(response) > 1600:
+        return None
+    parts = [piece.strip() for piece in re.split(r"\r?\n+|(?<=[.!?])\s+", response) if piece.strip()]
+    if len(parts) > 24:
+        return None
+    marked = [m.group(0) for m in re.finditer(r"__[^_\r\n]{1,100}__", response)]
+    if len(marked) > 32:
+        return None
+    assert all(part in response for part in parts) and all(part in response for part in marked)
+    return {"spans": {f"S{i+1}": part for i, part in enumerate(parts)}, "literal_double_underscore_marks": marked}
