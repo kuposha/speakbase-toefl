@@ -250,6 +250,10 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 repair = {
                     "ambiguous_span": "Use the complete affected original clause or sentence, including surrounding words if a fragment repeats. Return its entire corrected counterpart. Combine overlapping errors into one quote. Keep scores honest; never invent an error.",
                     "invalid_example": "Follow the improved_version schema and the latest display-field instructions. An empty improved_version is allowed only when the latest task-specific instructions explicitly permit it; otherwise provide a short English example.",
+                    "invalid_issue_quote": "Copy a nonempty verbatim original clause for every genuine error; never use an empty quote.",
+                    "invalid_issue_correction": "Provide the nonempty changed English counterpart for every genuine quoted error; do not use a blank correction.",
+                    "invalid_issue_explanation": "Provide one short nonempty Russian Cyrillic explanation for each genuine error.",
+                    "invalid_issue_rule": "Name the grammar rule for each genuine error in a short nonempty label, for example Subject-verb agreement. Do not omit the rule.",
                     "invalid_text": "Every required explanation, quote, rule and correction must be nonempty text. Do not output blank strings except the improved_version display field when explicitly permitted. Use genuine exact quotes only.",
                     "semantic_negation": "Never and not yet have different meanings. Do not exchange these expressions as grammar corrections. Preserve intended meaning, evaluate other grammatical forms, and report only actual errors in the quoted text.",
                     "contradicted_clause": "Read the exact quoted clause, not other sentences. A claim of redundant not with never requires never and not in the same clause. Re-evaluate the entire original answer independently. Have not + past participle + yet can be correct. Do not invent errors.",
@@ -304,6 +308,9 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                     reason = "ambiguous_span"
                 elif str(exc) == "assessment.improved_version: invalid text":
                     reason = "invalid_example"
+                elif re.fullmatch(r"assessment\.issues\[\d+\]\.(quote|correction|explanation|rule): invalid text", str(exc)):
+                    field = re.fullmatch(r"assessment\.issues\[\d+\]\.(quote|correction|explanation|rule): invalid text", str(exc)).group(1)
+                    reason = "invalid_issue_" + field
                 elif str(exc) == "Correction changes temporal negation meaning":
                     reason = "semantic_negation"
                 elif str(exc) == "Issue rationale contradicts quoted clause":
@@ -870,7 +877,14 @@ def assess_grammar_response(payload, lesson=None, item=None):
                    "If there is no real language error, issues is an empty array. "
                    "Scores and issues are independent of the display rewrite. "
                    "A major error in the required target construction means target_control cannot be 5; a major grammar error means grammar_accuracy cannot be 5. "
-                   "A fully grammatical short response can meet a short task completely; length alone is not a deficiency.")
+                   "A fully grammatical short response can meet a short task completely; length alone is not a deficiency. "
+                   "For task_fulfilment only, use the actual requested content and count: 5=all explicit requirements satisfied; "
+                   "4=nearly all with a minor omission; 3=a substantial requested element is missing; 2=only some requirements met; "
+                   "1=minimal attempt; 0=no evidence. A task asking for one sentence needs only one sentence. "
+                   "Do not subtract for lack of elaboration, examples or explanation unless the task requests them. "
+                   "Judge language quality in its separate criteria. Every issue must include a nonblank exact quote, "
+                   "a nonblank changed English correction, a nonblank Russian explanation and a nonblank concise rule label. "
+                   "If you cannot identify a real error with all these fields, do not invent one.")
     def expand_model_result(parsed):
         if reconstruct:
             return expand_reconstructed_assessment(parsed, model_schema, payload.response)

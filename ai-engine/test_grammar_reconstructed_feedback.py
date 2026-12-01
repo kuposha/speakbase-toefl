@@ -67,6 +67,28 @@ class ReconstructedFeedback(unittest.TestCase):
             with self.assertRaises(app.HTTPException) as e:app.evaluate_curriculum(self.answer("Water freezes."),"test")
             self.assertEqual(e.exception.status_code,502)
     @patch.object(app.requests,"post")
+    def test_task_fulfilment_prompt_preserves_model_score(self,p):
+        card=app.GRAMMAR_CATALOG["A1-05"]["items"]["E5"]
+        answer=app.CurriculumAnswer(lesson_id="A1-05",item_id="E5",prompt=card["prompt"],response="My cousin cycles on Sundays.")
+        raw=self.raw(task_relevance="complete",task_fulfilment=3,grammar_accuracy=5,target_control=5,naturalness=5)
+        p.return_value=self.reply(raw)
+        out=app.evaluate_curriculum(answer,"test")
+        prompt=p.call_args.kwargs["json"]["messages"][0]["content"]
+        self.assertIn("5=all explicit requirements satisfied",prompt)
+        self.assertIn("one sentence needs only one sentence",prompt)
+        self.assertEqual(out["task_fulfilment"],3)
+        self.assertEqual(out["target_control"],5)
+    @patch.object(app.requests,"post")
+    def test_missing_rule_retries_without_weakening_validation(self,p):
+        good=self.raw(issues=[self.issue("has finished","have finished")])
+        bad=copy.deepcopy(good)
+        bad["issues"][0]["rule"]=""
+        p.side_effect=[self.reply(bad),self.reply(good)]
+        out=app.evaluate_curriculum(self.answer("I has finished."),"test")
+        self.assertEqual(out["issues"],good["issues"])
+        self.assertEqual(p.call_count,2)
+        self.assertIn("Name the grammar rule",p.call_args.kwargs["json"]["messages"][0]["content"])
+    @patch.object(app.requests,"post")
     def test_off_switch(self,p):
         p.return_value=self.reply(self.raw())
         with patch.object(app,"GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT",False):
