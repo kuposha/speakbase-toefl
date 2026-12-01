@@ -248,7 +248,7 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 request = feedback_translation_request(payload, translation_plan)
             elif attempt:
                 repair = {
-                    "ambiguous_span": "Use distinct exact quotes from the original response. Each quote must occur once, and issue spans must not overlap. Correct a larger unique phrase if necessary; never invent an error.",
+                    "ambiguous_span": "Use the complete affected original clause or sentence, including surrounding words if a fragment repeats. Return its entire corrected counterpart. Combine overlapping errors into one quote. Keep scores honest; never invent an error.",
                     "invalid_example": "Follow the improved_version schema and the latest display-field instructions. A relevant response may use an empty display rewrite only when the instructions explicitly permit it; an unrelated response needs a short nonempty English example.",
                     "invalid_text": "Every required explanation, quote, rule and correction must be nonempty text. Do not output blank strings except the improved_version display field when explicitly permitted. Use genuine exact quotes only.",
                     "semantic_negation": "Never and not yet have different meanings. Do not exchange these expressions as grammar corrections. Preserve intended meaning, evaluate other grammatical forms, and report only actual errors in the quoted text.",
@@ -850,11 +850,23 @@ def assess_grammar_response(payload, lesson=None, item=None):
         )
     reconstruct = compact and task_kind == "guided_production" and GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT
     if reconstruct:
-        system += ("\nFor a relevant response (partial or complete), return improved_version as the empty string; "
-                   "the application reconstructs that display field from the exact quoted corrections. "
+        # Keep the original assessment rubric, but remove contradictory
+        # presentation instructions. Repeated short quotes caused an
+        # unnecessary full-model retry even when the underlying error was real.
+        system = system.replace("exact shortest quote, changed English correction", "a verbatim unique error-containing clause, changed English correction")
+        system = system.replace("Return JSON only. Russian overall_feedback, strengths, explanations and next_step; English improved_version. ", "Return JSON only. Concise Russian issue explanations. ")
+        system = system.replace("Keep feedback to one short sentence per field; at most two strengths. ", "")
+        system = system.replace("For improved_version preserve the learner's ideas, correct real errors, and do not invent facts.", "")
+        system += ("\nFor a relevant response (partial or complete), return improved_version as the empty string. "
                    "For no relevance, provide a short nonempty English example instead. "
-                   "Each issue must identify a distinct exact quote occurring only once in the original response; "
-                   "avoid overlapping issue spans and never invent a correction. Scores and issues are independent of this display field.")
+                   "For each real language error, quote enough original context to identify its location uniquely. "
+                   "Prefer the complete affected clause or sentence; copy all punctuation and underscore marks exactly. "
+                   "If the same short fragment occurs elsewhere, extend the quote using the surrounding original words. "
+                   "Supply the corrected version of that entire quoted fragment, preserving its meaning. "
+                   "Combine related errors within one quote; different issue quotes must not overlap. "
+                   "Do not replace an otherwise correct phrase just to make a unique quote. "
+                   "If there is no real language error, issues is an empty array. "
+                   "Scores and issues are independent of the display rewrite.")
     def expand_model_result(parsed):
         if reconstruct:
             return expand_reconstructed_assessment(parsed, model_schema, payload.response)
