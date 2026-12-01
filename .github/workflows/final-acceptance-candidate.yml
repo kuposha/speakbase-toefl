@@ -54,6 +54,8 @@ jobs:
         run: |
           node scripts/verify-package42-entry.cjs
           node scripts/test-combined-exam.cjs
+          node scripts/test-grammar-optional-example-client.cjs
+          node scripts/verify-preserved-form24-audio.cjs
           node test-exam-history-fingerprints.cjs
           QA_RELEASE_PARITY_REPORT="$RUNNER_TEMP/parity.json" node scripts/test-release-export-parity.cjs
           node scripts/build-account-candidate.cjs
