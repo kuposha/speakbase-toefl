@@ -85,3 +85,45 @@ def response_evidence_index(response):
         return None
     assert all(part in response for part in parts) and all(part in response for part in marked)
     return {"spans": {f"S{i+1}": part for i, part in enumerate(parts)}, "literal_double_underscore_marks": marked}
+
+
+def explicit_task_only_issue(issue):
+    """Reject an explicitly topical rather than linguistic correction.
+    Not a semantic classifier. Do not treat every mention of a task as an error.
+    """
+    import re
+    explanation=issue["explanation"].lower()
+    rule=issue["rule"].lower()
+    return bool(re.match(r"^(?:ответ|текст|предложение)\s+не\s+соответству\w*\s+(?:теме|условию|заданию)",explanation)
+                or re.match(r"^(?:topic mismatch|off.topic|task relevance|task fulfilment|task fulfillment|несоответствие теме)(?:\b|:)",rule,re.I))
+
+def explicit_valid_grammar_replacement(issue):
+    """Reject model's own acknowledgement of grammatical validity when the
+    only stated objection is an assignment requirement, not a local error."""
+    import re
+    explanation=issue["explanation"].lower()
+    valid=re.search(r"грамматически\s+(?:верн\w*|правильн\w*|корректн\w*)",explanation)
+    task=re.search(r"(?:в\s+задании\s+требу\w*|требован\w*\s+задани\w*|по\s+условию\s+задани\w*|не\s+использует\s+(?:required|требуем\w*))",explanation)
+    actual=re.search(r"искажает\s+(?:смысл|значение)|неверн\w+\s+(?:значени\w*|согласован\w*|окончани\w*)",explanation)
+    return bool(valid and task and not actual)
+
+def optional_that_only_edit(issue):
+    """Conservative local rule for unambiguously licensed complementizers.
+
+    Accept only a narrow family of overt-subject finite clauses after common
+    reporting/mental-state verbs; all other edits remain model-assessed.
+    This does NOT verify general correctness of either sentence.
+    """
+    import re
+    def words(value):
+        return re.findall(r"[a-z]+(?:'[a-z]+)?|[^\w\s]",value.lower().replace("__","").replace("’","'"))
+    a,b=words(issue["quote"]),words(issue["correction"])
+    short,long=(a,b) if len(a)<len(b) else (b,a)
+    if len(long)!=len(short)+1:return False
+    for i,word in enumerate(long):
+        if word!="that" or long[:i]+long[i+1:]!=short or i==0 or i+2>=len(long):continue
+        if long[i-1] not in {"show","shows","showed","say","says","said","think","thinks","thought","believe","believes","believed","know","knows","knew","hope","hopes","hoped","explain","explains","explained","report","reports","reported"}:continue
+        if long[i+1] not in {"i","you","he","she","we","they","it"}:continue
+        if long[i+2] not in {"am","is","are","was","were","have","has","had","will","would","can","could","should","may","might","must","do","does","did"}:continue
+        return True
+    return False

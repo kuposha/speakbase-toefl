@@ -26,7 +26,8 @@ def assess(*args, **kwargs):
     from openpronounce import assess as backend
     return backend(*args, **kwargs)
 from scoring import repeat_practice_estimate, validate_assessment, tokens
-from grammar_compact_feedback import compact_schema, expand_assessment, response_evidence_index
+from grammar_compact_feedback import (compact_schema, expand_assessment, response_evidence_index,
+    explicit_task_only_issue, explicit_valid_grammar_replacement, optional_that_only_edit)
 import math
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
@@ -46,6 +47,7 @@ MODEL_KEEP_ALIVE = model_keep_alive_seconds()
 # Review-only experiment; the existing production/default protocol is unchanged.
 COMPACT_GRAMMAR_SUMMARY_EXPERIMENT = os.getenv('SB_GRAMMAR_COMPACT_SUMMARY_EXPERIMENT', '') == 'yes'
 GRAMMAR_EVIDENCE_INDEX_EXPERIMENT = os.getenv('SB_GRAMMAR_EVIDENCE_INDEX_EXPERIMENT', '') == 'yes'
+GRAMMAR_FALSE_CORRECTION_EXPERIMENT = os.getenv('SB_GRAMMAR_FALSE_CORRECTION_EXPERIMENT', '') == 'yes'
 AI_TOKEN = os.getenv("SPEAKBASE_AI_TOKEN", "")
 CORS_ORIGINS = [value.strip() for value in os.getenv(
     "SPEAKBASE_CORS_ORIGINS",
@@ -756,6 +758,19 @@ def assess_grammar_response(payload, lesson=None, item=None):
             "If there are no errors, return an empty issues array. improved_version should preserve the learner's ideas "
             "and only improve grammar, clarity and task fulfilment."
         )
+    if item and GRAMMAR_FALSE_CORRECTION_EXPERIMENT:
+        system += ("\nAssess the entire response against task requirements; requirements may be satisfied in different sentences. "
+                   "Do not require every sentence to contain every requested feature. "
+                   "Relevance concerns requested subject matter, not grammar quality: a relevant answer with wrong grammar can be partial. "
+                   "A grammatical off-topic statement can receive zero fulfilment without a language issue. "
+                   "Keep content advice separate from language corrections. "
+                   "In ordinary finite object clauses after verbs such as say, think, know or show, omission of optional that is valid. "
+                   "Never report insertion/removal of optional that as an error.")
+        if payload.lesson_id == "A2-05":
+            system += (" Present Perfect with never and Present Perfect negative with not ... yet are DIFFERENT valid constructions. "
+                       "Do not replace one with the other to satisfy a requirement already demonstrated elsewhere. "
+                       "The prohibition on redundant not applies with never in the same clause, not to other clauses. "
+                       "Have/has not + past participle + yet is grammatical; haven't is merely its contraction.")
     def validate(parsed):
         validate_assessment(parsed, schema, payload.response)
         if item:
@@ -770,6 +785,11 @@ def assess_grammar_response(payload, lesson=None, item=None):
             explanations = [parsed["overall_feedback"], parsed["next_step"], *parsed["strengths"]]
             for issue in parsed["issues"]:
                 explanations.append(issue["explanation"])
+                if GRAMMAR_FALSE_CORRECTION_EXPERIMENT:
+                    if explicit_task_only_issue(issue):
+                        raise ValueError("Task content advice is not a language issue")
+                    if explicit_valid_grammar_replacement(issue) or optional_that_only_edit(issue):
+                        raise ValueError("Optional alternative is not a language error")
                 if optional_language_edit(issue["explanation"]):
                     raise ValueError("Optional alternative is not a language error")
                 # Underline markers are presentation, not grammatical errors.
