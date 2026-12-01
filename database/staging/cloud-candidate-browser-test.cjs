@@ -147,6 +147,15 @@ const sdk=`window.supabase={createClient(){
     }
     if(route===0||route===1)assert.equal(await p.locator('#app .study-hero .hero-art').count(),1,'Original V5 hero illustration');
     if(route===1){
+     const cal=await p.evaluate(()=>{const grid=document.querySelector('.personal-calendar-layout'),a=grid.querySelector('.personal-calendar-month').getBoundingClientRect(),b=grid.querySelector('.personal-calendar-detail').getBoundingClientRect();return {month:{left:a.left,right:a.right,top:a.top,bottom:a.bottom,width:a.width},detail:{left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width},today:!!grid.querySelector('.calendar-today'),columns:getComputedStyle(grid).gridTemplateColumns}});
+     assert.ok(cal.today&&cal.month.width>0&&cal.detail.width>0);
+     if(width>=1051){assert.ok(Math.abs(cal.month.top-cal.detail.top)<=2&&cal.month.right<=cal.detail.left,JSON.stringify({width,theme,cal}));}
+     else assert.ok(cal.month.bottom<=cal.detail.top+1,JSON.stringify({width,theme,cal}));
+     const oldDay=await p.evaluate(()=>day);const oldState=await p.evaluate(()=>JSON.stringify(db));
+     const next=p.getByRole('button',{name:'Следующий месяц',exact:true});if(await next.isEnabled())await next.click();
+     await p.getByRole('button',{name:'Сегодня',exact:true}).click();
+     const current=await p.evaluate(()=>({day,today,month:calendarMonth,active:document.querySelector('.personal-calendar-month [aria-pressed="true"]')?.getAttribute('aria-label'),db:JSON.stringify(db)}));
+     assert.equal(current.day,current.today);assert.equal(current.month,current.today.slice(0,7)+'-01');assert.ok(current.active.startsWith(current.today));assert.equal(current.db,oldState,'Calendar navigation cannot change the learning state');
      assert.equal(await p.locator('#app .calendar-weekdays span').count(),7,'Full week labels');
      const dates=await p.locator('#app .calendar-grid .calendar-day').count();
      assert.ok([35,42].includes(dates),'Complete month grid');

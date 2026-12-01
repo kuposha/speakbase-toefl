@@ -67,3 +67,20 @@
  :root[data-theme] header .sync-status{flex:0 0 100%;width:100%;max-width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:right;font-size:11px;line-height:1.3}
  :root[data-theme] header .sync-status:empty{display:none}
 }
+
+/* Personal-route calendar: V5 keeps the month and selected lesson together.
+   At narrow widths the same two panels stack without horizontal scrolling. */
+:root[data-theme] #app .personal-calendar-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;margin-block:18px}
+:root[data-theme] #app .personal-calendar-layout>div{min-width:0}
+:root[data-theme] #app .personal-calendar-layout>div>.panel{margin:0;min-width:0}
+:root[data-theme] #app .personal-calendar-month .calendar{margin:0;gap:12px}
+:root[data-theme] #app .personal-calendar-month .calendar-today{display:block;width:100%;min-height:44px;text-align:center}
+:root[data-theme] #app .personal-calendar-detail{overflow-wrap:anywhere}
+:root[data-theme] #app .personal-calendar-detail .actions{flex-wrap:wrap}
+@media(min-width:1051px) and (max-width:1199px){
+ :root[data-theme] #app .personal-calendar-month .calendar-grid,:root[data-theme] #app .personal-calendar-month .calendar-weekdays{gap:4px}
+ :root[data-theme] #app .personal-calendar-month .calendar-day{font-size:13px;min-height:40px}
+}
+@media(max-width:1050px){
+ :root[data-theme] #app .personal-calendar-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+}

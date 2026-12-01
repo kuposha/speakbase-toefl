@@ -169,8 +169,9 @@
     const status=!disabled&&isTopic(e)?report(e)?'status-complete':saved(e)?'status-partial':k<today?'status-missed':'':'';
     return '<button type="button" class="day calendar-day '+(k===day?'active ':'')+(k===today?'is-today ':'')+(outside?'outside ':'')+(e?.kind==='exam'?'exam-target ':'')+status+'" '+(disabled?'disabled ':'')+'aria-pressed="'+(k===day)+'" aria-label="'+esc(k+' — '+rowStatus(e))+'" onclick="pick(\''+k+'\')">'+Number(k.slice(-2))+'</button>';
    }).join('')+'</div>';
-   return intro('План занятий','Личный маршрут от '+p.settings.startDate,btn('Изменить будущую нагрузку','SpeakBasePersonalCourse.edit()'))+section('Календарь занятий',nav+weekdays+days+'<p class="note">Выбрано: '+esc(fmt(day,{day:'numeric',month:'long',year:'numeric'}))+'</p>')+card(row(day))+section('Объём программы','<p>'+p.summary.scheduledTopics+' / '+p.summary.targetTopics+' тем запланировано. '+p.summary.remainingTopics+' не помещается до цели.</p><p class="note">Завершёнными считаются только реально пройденные темы.</p>');
+   return intro('План занятий','Личный маршрут от '+p.settings.startDate,btn('Изменить будущую нагрузку','SpeakBasePersonalCourse.edit()'))+'<div class="v5-calendar-layout personal-calendar-layout"><div class="personal-calendar-month">'+section('Календарь занятий','<div class="calendar">'+nav+weekdays+days+'<p class="note calendar-legend">✓ выполнено · ◐ черновик · ○ нет зачтённых занятий · рамка: экзамен</p><p class="note">Выбрано: '+esc(fmt(day,{day:'numeric',month:'long',year:'numeric'}))+'</p>'+btn('Сегодня','SpeakBasePersonalCourse.selectToday()','btn calendar-today')+(!row(today)?'<p class="note" role="status">Сегодня вне дат личного плана. Откроется ближайшая доступная дата.</p>':'')+'</div>')+'</div><div class="personal-calendar-detail">'+card(row(day))+'</div></div>'+section('Объём программы','<p>'+p.summary.scheduledTopics+' / '+p.summary.targetTopics+' тем запланировано. '+p.summary.remainingTopics+' не помещается до цели.</p><p class="note">Завершёнными считаются только реально пройденные темы.</p>');
   };
+  function selectToday(){const p=route();if(!p||!p.entries.length)return;const exact=row(today),nearest=exact||p.entries.find(e=>e.date>=today)||p.entries.at(-1);pick(nearest.date)}
   function month(delta){const p=route();if(!p)return;const months=[...new Set(p.entries.map(e=>e.date.slice(0,7)))],i=months.indexOf(calendarMonth.slice(0,7)),next=months[i+delta];if(next){calendarMonth=next+'-01';render()}}
   function edit(){
    const p=route();if(!p)return;
@@ -199,7 +200,7 @@
   }
   // Saved lessons keep their original anchor even when opened on a later
   // continuation date. Existing engine owns grading, draft and archival.
-  window.SpeakBasePersonalCourse={initialize:initialState,row,anchor,saved,report,month,edit};
+  window.SpeakBasePersonalCourse={initialize:initialState,row,anchor,saved,report,month,selectToday,edit};
   if(route()){const p=route();today=window.SpeakBaseOnboarding.dayInZone(p.settings.timezone,now());day=row(today)?today:p.entries[0].date;calendarMonth=day.slice(0,7)+'-01';render()}
  }
  window.installSpeakBasePersonalCourse=install;

@@ -1,0 +1,46 @@
+name: V5 final personal calendar and static visual acceptance
+on:
+  push:
+    branches: [review/v5-calendar-final-20261201]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Static production-shaped visual and calendar review
+        run: |
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" QA_CANDIDATE_VISUAL_DIR="$3" node database/staging/cloud-candidate-browser-test.cjs --synthetic-release' _ "$HOME" "$PATH" "$RUNNER_TEMP/visual"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v5-calendar-visual-review
+          path: ${{ runner.temp }}/visual
+          if-no-files-found: error
+          retention-days: 30
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node scripts/verify-package42-entry.cjs
+          node database/staging/personal-plan-test.cjs
+          node scripts/test-combined-exam.cjs
+          node test-exam-history-fingerprints.cjs
+          QA_RELEASE_PARITY_REPORT="$RUNNER_TEMP/parity.json" node scripts/test-release-export-parity.cjs
