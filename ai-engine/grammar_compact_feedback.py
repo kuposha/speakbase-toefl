@@ -127,3 +127,19 @@ def optional_that_only_edit(issue):
         if long[i+2] not in {"am","is","are","was","were","have","has","had","will","would","can","could","should","may","might","must","do","does","did"}:continue
         return True
     return False
+
+
+def contradicted_never_claim(issue):
+    """Reject the narrow factual contradiction that a quote contains never
+    together with redundant not when that quoted clause contains no never.
+    Scope: explicit never + redundant/additional not rationale, not general
+    grammar or a judgement that the whole response is correct.
+    """
+    import re
+    explanation=issue["explanation"].lower()
+    rule=issue["rule"].lower()
+    quote=issue["quote"].lower().replace("__","").replace("’","'")
+    if not re.search(r"\bnever\b",explanation+" "+rule) or re.search(r"\bnever\b",quote):return False
+    if not re.search(r"\b(?:have|has)\s+not\b|\b(?:haven't|hasn't)\b",quote):return False
+    if not re.search(r"\byet\b",quote):return False
+    return bool(re.search(r"\b(?:redundant|additional|extra)\s+not\b|(?:лишн\w*|избыточн\w*|дополнительн\w*)\s+(?:отрицани\w*|not\b)|(?:двойн\w*)\s+отрицани\w*",explanation))
