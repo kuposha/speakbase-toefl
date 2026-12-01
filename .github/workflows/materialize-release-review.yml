@@ -1,0 +1,106 @@
+name: Materialize verified release review source (never deploy)
+on:
+  push:
+    branches: [review/materialize-release-candidate-20261201]
+permissions:
+  contents: read
+concurrency:
+  group: speakbase-materialized-review-20261201
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'kuposha/speakbase-toefl' && github.ref == 'refs/heads/review/materialize-release-candidate-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 23112e269d20db586ac76a258457954053dbcf42
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reproduce reviewed runtime and verify original integrity mechanism
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "23112e269d20db586ac76a258457954053dbcf42"
+          node scripts/prepare-grammar-attempt-migration-review.cjs
+          node scripts/audit-grammar-contracts.cjs "$RUNNER_TEMP/grammar-audit.json"
+          node test-grammar-attempt-migration.cjs "$RUNNER_TEMP/grammar-audit.json"
+          node scripts/grammar-review-catalog.cjs --check
+          node scripts/verify-package42-entry.cjs
+          test "$(git hash-object grammar-curriculum-bulk-data.js)" = "67e0ba0023a5ebec93b1fd17a1d5f13f5169bdaa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-review-source
+          path: |
+            grammar-curriculum-bulk-data.js
+            scripts/package42-entry.sha1
+          if-no-files-found: error
+          retention-days: 7
+  commit-review:
+    needs: prepare
+    if: github.repository == 'kuposha/speakbase-toefl' && github.ref == 'refs/heads/review/materialize-release-candidate-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 23112e269d20db586ac76a258457954053dbcf42
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-review-source
+          path: ${{ runner.temp }}/exact-review-source
+      - name: Verify the two materialized files independently and create only a new review branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "23112e269d20db586ac76a258457954053dbcf42"
+          test -z "$(git status --porcelain)"
+          python3 - <<'PY'
+          import hashlib, os, pathlib, re
+          root=pathlib.Path('.')
+          artifact=pathlib.Path(os.environ['RUNNER_TEMP'])/'exact-review-source'
+          runtime='grammar-curriculum-bulk-data.js'
+          manifest='scripts/package42-entry.sha1'
+          expected={'app.js','cloud.js','grammar-a1-02.js','grammar-a1-02-ui.js','grammar-a1-05.js','grammar-a1-05-ui.js','learning.js','daily-grammar.js','grammar-lesson-engine.js','grammar-curriculum-bulk-ui.js','course.js',runtime}
+          def git_sha(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def entries(file):
+              lines=file.read_text(encoding='utf-8').strip().splitlines()
+              pairs=[line.split(' ') for line in lines]
+              assert len(pairs)==41 and all(len(p)==2 for p in pairs)
+              result=dict(pairs)
+              assert len(result)==41
+              for name,digest in result.items():
+                  assert re.fullmatch(r'[\w./-]+',name) and all(part not in ('','.','..') for part in name.split('/'))
+                  assert re.fullmatch(r'[0-9a-f]{40}',digest)
+              return result
+          original=entries(root/manifest)
+          candidate=entries(artifact/manifest)
+          assert original.keys()==candidate.keys()
+          assert {name for name in original if original[name]!=candidate[name]}==expected
+          data=(artifact/runtime).read_bytes()
+          assert git_sha(data)=='67e0ba0023a5ebec93b1fd17a1d5f13f5169bdaa'
+          for name,digest in candidate.items():
+              body=data if name==runtime else (root/name).read_bytes()
+              assert git_sha(body)==digest, name
+          (root/runtime).write_bytes(data)
+          (root/manifest).write_bytes((artifact/manifest).read_bytes())
+          print('PASS 41 exact assets; 12 reviewed changes; 29 unchanged; no release approval')
+          PY
+          test "$(git diff --name-only | sort)" = "$(printf '%s\n' grammar-curriculum-bulk-data.js scripts/package42-entry.sha1 | sort)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- grammar-curriculum-bulk-data.js scripts/package42-entry.sha1
+          git commit -m 'Materialize verified combined grammar runtime and entry manifest (review only)'
+          test -z "$(git status --porcelain)"
+          set +e
+          git ls-remote --exit-code --heads origin "refs/heads/review/release-candidate-materialized-20261201"
+          result=$?
+          set -e
+          test "$result" = 2
+          git push origin HEAD:refs/heads/review/release-candidate-materialized-20261201
+          echo "MATERIALIZED_REVIEW_COMMIT=$(git rev-parse HEAD)"
