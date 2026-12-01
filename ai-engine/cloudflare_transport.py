@@ -4,6 +4,7 @@ This adapter is a qualification candidate, not an approved production backend.
 Use only a Workers Free account without paid AI Gateway credits.
 """
 import json
+import logging
 import os
 import re
 import sqlite3
@@ -174,4 +175,7 @@ def probe_status():
         return "PROBE_INVALID_RESPONSE"
 
 def probe():
-    return probe_status() == "READY"
+    status=probe_status()
+    if status != "READY" and _QUALIFICATION.get():
+        logging.getLogger("speakbase.cloud").warning("Synthetic cloud health: %s",status)
+    return status == "READY"
