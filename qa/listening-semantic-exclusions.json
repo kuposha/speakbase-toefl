@@ -162,6 +162,12 @@
       "pos": 32,
       "original": "From eight, through the main doors.",
       "reason": "The old alternatives repeat eight and one includes the correct time ten with a wrong entrance. For a time-only question, exclude all three old combinations and use distinct incorrect times."
+    },
+    {
+      "form": 17,
+      "pos": 25,
+      "original": "A website with a written introduction but no PDF.",
+      "reason": "Exclude overlapping website formats."
     }
   ]
 }

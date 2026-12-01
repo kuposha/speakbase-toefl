@@ -1890,6 +1890,294 @@
         "Use only the original training materials."
       ],
       "reason": "Align availability and independent interpretation alternatives."
+    },
+    {
+      "form": 16,
+      "pos": 18,
+      "source": "Student: I need to submit two recommendations, but both teachers want to upload theirs directly.\nCoordinator: That's fine. Enter each teacher's email address in your application. The system will send them individual links, and you'll see when each recommendation arrives.\nStudent: I won't have to upload their letters myself, then.",
+      "ask": "What can the student monitor?",
+      "answer": "Whether each recommendation has arrived.",
+      "previousDistractors": [
+        "The letters' content.",
+        "The order of committee review.",
+        "Whether the teachers opened their links without submitting."
+      ],
+      "distractors": [
+        "The full text of submitted letters.",
+        "Whether teachers opened links without submitting.",
+        "The committee's reading order."
+      ],
+      "reason": "Align link-open and committee-order options."
+    },
+    {
+      "form": 16,
+      "pos": 25,
+      "source": "Student: The library has a copy of the article, but it is listed as reference only.\nLibrarian: You can read it here and make a permitted copy of the relevant pages. If you need extended access, we can check whether another library offers a loanable copy.\nStudent: I'll read it here first.",
+      "ask": "What restriction applies to the article?",
+      "answer": "It cannot normally be borrowed.",
+      "previousDistractors": [
+        "A shortened loan.",
+        "A programme restriction.",
+        "It can only be accessed through another library."
+      ],
+      "distractors": [
+        "Loans restricted to one academic programme.",
+        "A shorter loan period than other articles.",
+        "Access only through another library."
+      ],
+      "reason": "Align programme and shortened-loan claims."
+    },
+    {
+      "form": 16,
+      "pos": 26,
+      "source": "Student: The library has a copy of the article, but it is listed as reference only.\nLibrarian: You can read it here and make a permitted copy of the relevant pages. If you need extended access, we can check whether another library offers a loanable copy.\nStudent: I'll read it here first.",
+      "ask": "What further option is offered?",
+      "answer": "Check another library for a loanable copy.",
+      "previousDistractors": [
+        "Extend the reference-only loan.",
+        "Move the article to another shelf.",
+        "Request an unrestricted copy of every page from the current library."
+      ],
+      "distractors": [
+        "Extend the loan of the reference-only copy.",
+        "Request unrestricted copies of all pages.",
+        "Move the article to a different shelf."
+      ],
+      "reason": "Align copying and shelf alternatives."
+    },
+    {
+      "form": 16,
+      "pos": 28,
+      "source": "The academic writing competition accepts individual entries only. Students may discuss general ideas with classmates, but the submitted text must be their own work. Each entry must include a short statement describing any sources consulted. Entries will be reviewed anonymously, so do not put your name in the main document.",
+      "ask": "What must accompany each entry?",
+      "answer": "A statement about sources consulted.",
+      "previousDistractors": [
+        "A tutor's recommendation.",
+        "A list of classmates.",
+        "A copy of every source in its entirety."
+      ],
+      "distractors": [
+        "A list of classmates who wrote the entry.",
+        "A signed tutor recommendation.",
+        "Full copies of every source."
+      ],
+      "reason": "Align classmates and recommendation options."
+    },
+    {
+      "form": 16,
+      "pos": 34,
+      "source": "The student finance office is extending telephone support until seven on Wednesday evenings during the application period. In-person appointments will continue to end at five. Students should have their application reference available when calling so staff can locate the correct record quickly.",
+      "ask": "Why have the reference ready?",
+      "answer": "It helps staff locate the application.",
+      "previousDistractors": [
+        "It proves acceptance.",
+        "It sets the caller's eligibility.",
+        "It replaces the need to book an in-person appointment."
+      ],
+      "distractors": [
+        "It proves the applicant has been accepted.",
+        "It replaces the need for an in-person appointment.",
+        "It determines eligibility for evening support."
+      ],
+      "reason": "Align appointment and eligibility claims."
+    },
+    {
+      "form": 16,
+      "pos": 38,
+      "source": "When a city collects data about traffic, it may use sensors that count vehicles passing a particular point. Such measurements are useful for estimating traffic volume, but they do not necessarily reveal the origins and destinations of travellers. A street with many vehicles may carry people passing through rather than residents making local journeys. Planners can supplement counts with surveys or aggregated journey information to understand these different patterns. The distinction matters because improving a local bus route may not affect through traffic in the same way as changing a regional connection.",
+      "ask": "Why combine data sources?",
+      "answer": "To understand origins, destinations and travel patterns.",
+      "previousDistractors": [
+        "To equalise survey sizes.",
+        "To count vehicles only.",
+        "To replace the need to distinguish local traffic from through traffic."
+      ],
+      "distractors": [
+        "To equalise survey sample sizes.",
+        "To avoid distinguishing local and through traffic.",
+        "To count vehicles at each sensor only."
+      ],
+      "reason": "Align travel-pattern and vehicle-count claims."
+    },
+    {
+      "form": 16,
+      "pos": 43,
+      "source": "In language teaching, a mistake can sometimes provide more useful information than a correct answer. A learner who writes he go every day may understand the meaning and basic word order but has not consistently applied the third-person ending. Correcting the sentence alone gives the learner a model, but asking them to produce several new examples can reveal whether they understand the rule. Teachers distinguish between an occasional slip and a recurring pattern. Repeated errors across different tasks are more informative when deciding which part of grammar requires additional practice.",
+      "ask": "What is the main idea?",
+      "answer": "Errors can reveal specific learning needs.",
+      "previousDistractors": [
+        "Count every mistake equally.",
+        "Avoid all unfamiliar sentences.",
+        "Why model sentences eliminate the need for independent practice."
+      ],
+      "distractors": [
+        "Count every mistake as poor understanding.",
+        "Model sentences eliminate independent practice.",
+        "Avoid errors by using only familiar sentences."
+      ],
+      "reason": "Align independent practice and familiar sentences."
+    },
+    {
+      "form": 17,
+      "pos": 22,
+      "source": "Student: I booked a study appointment for help with academic vocabulary, but the confirmation says grammar consultation.\nTeacher: The same tutor covers both areas. Send a short list of the words you struggle with so she can prepare vocabulary activities.\nStudent: I'll send some examples from my reading.",
+      "ask": "What should be sent before the appointment?",
+      "answer": "Examples of difficult vocabulary.",
+      "previousDistractors": [
+        "Mastered topics.",
+        "A grammar worksheet.",
+        "A copy of the booking confirmation with a new appointment time."
+      ],
+      "distractors": [
+        "Sections the student has already mastered.",
+        "A confirmation with a new appointment time.",
+        "A completed grammar worksheet."
+      ],
+      "reason": "Align confirmation and worksheet alternatives."
+    },
+    {
+      "form": 17,
+      "pos": 23,
+      "source": "A: The model is accurate when we test it at room temperature, but not when the temperature rises.\nB: Perhaps one of our assumptions is no longer valid at higher temperatures. Let's examine which material properties change significantly.\nA: I'll start by reviewing the measurements.",
+      "ask": "What is the problem?",
+      "answer": "Model performance worsens at higher temperatures.",
+      "previousDistractors": [
+        "The model fails at room temperature.",
+        "Room-temperature results are missing.",
+        "The model's predictions are equally inaccurate at both temperatures."
+      ],
+      "distractors": [
+        "The model works only after heating.",
+        "Predictions are equally inaccurate at both temperatures.",
+        "Room-temperature results are missing."
+      ],
+      "reason": "Align distinct failure conditions."
+    },
+    {
+      "form": 17,
+      "pos": 24,
+      "source": "A: The model is accurate when we test it at room temperature, but not when the temperature rises.\nB: Perhaps one of our assumptions is no longer valid at higher temperatures. Let's examine which material properties change significantly.\nA: I'll start by reviewing the measurements.",
+      "ask": "What possibility does B suggest?",
+      "answer": "An assumption may fail under warmer conditions.",
+      "previousDistractors": [
+        "Incorrect room-temperature units.",
+        "Collect more room-temperature readings.",
+        "The higher-temperature test should use the same material properties without review."
+      ],
+      "distractors": [
+        "The room-temperature readings used the wrong unit.",
+        "Use the same material properties without review.",
+        "Collect only more room-temperature readings."
+      ],
+      "reason": "Align distinct claims."
+    },
+    {
+      "form": 17,
+      "pos": 25,
+      "source": "Student: I want to submit my portfolio as a website, but the assessment instructions require a PDF.\nTutor: Submit the required PDF with screenshots and brief explanations. You can include a website link as additional evidence, but the assessors must be able to evaluate the PDF on its own.\nStudent: I'll prepare both.",
+      "ask": "Which format is required?",
+      "answer": "PDF.",
+      "previousDistractors": [
+        "HTML.",
+        "JPEG.",
+        "A website with a written introduction but no PDF."
+      ],
+      "distractors": [
+        "An online portfolio with a downloadable link.",
+        "A collection of separate image files.",
+        "A recorded video presentation."
+      ],
+      "reason": "Exclude overlapping website formats."
+    },
+    {
+      "form": 17,
+      "pos": 26,
+      "source": "Student: I want to submit my portfolio as a website, but the assessment instructions require a PDF.\nTutor: Submit the required PDF with screenshots and brief explanations. You can include a website link as additional evidence, but the assessors must be able to evaluate the PDF on its own.\nStudent: I'll prepare both.",
+      "ask": "What role can the website play?",
+      "answer": "Additional evidence.",
+      "previousDistractors": [
+        "A mandatory step.",
+        "A replacement PDF.",
+        "A place to store explanations that the PDF omits."
+      ],
+      "distractors": [
+        "A mandatory step before PDF assessment.",
+        "Store explanations omitted from the PDF.",
+        "A substitute for an unreadable PDF."
+      ],
+      "reason": "Align omission and replacement alternatives."
+    },
+    {
+      "form": 17,
+      "pos": 37,
+      "source": "When a researcher selects examples to illustrate a broad claim, the examples should represent more than the most convenient cases. Consider an investigation of a new teaching method. If the only students observed are those who volunteered because they already enjoy the subject, the findings may not apply to students with different motivations. A broader sample can help identify where a method succeeds and where it requires adaptation. This does not mean every investigation must include every possible learner. It means that conclusions should reflect the actual population studied and that important sampling limitations should be made explicit.",
+      "ask": "What can a broader sample reveal?",
+      "answer": "Where a method works or needs adaptation.",
+      "previousDistractors": [
+        "How many enjoy every subject.",
+        "Who is easiest to recruit.",
+        "Whether the original volunteers have identical study habits."
+      ],
+      "distractors": [
+        "Count students who enjoy every subject.",
+        "Check whether original volunteers share study habits.",
+        "Identify the easiest people to recruit."
+      ],
+      "reason": "Align study habits and recruitment alternatives."
+    },
+    {
+      "form": 18,
+      "pos": 18,
+      "source": "Student: I calculated the average from all the values, but one reading is much higher than the rest.\nSupervisor: Don't remove it just because it is unusual. First check whether the instrument or recording process failed. If it is a valid measurement, report it and explain how it affects the average.\nStudent: I'll review the original log.",
+      "ask": "What should happen if the reading is valid?",
+      "answer": "Report it and explain its effect.",
+      "previousDistractors": [
+        "Report a typical reading.",
+        "Exclude it from the mean.",
+        "Keep the value in the data but omit discussion of its effect."
+      ],
+      "distractors": [
+        "Report only a mean excluding the unusual value.",
+        "Repeat the measurement and report only a typical result.",
+        "Keep the value without discussing its effect."
+      ],
+      "reason": "Align exclusion and replacement options."
+    },
+    {
+      "form": 18,
+      "pos": 20,
+      "source": "A: The club is considering a cheaper venue, but it is farther from public transport.\nB: We should ask members how they would travel there before booking. A lower hire cost might not be worthwhile if attendance drops.\nA: I'll send a short survey.",
+      "ask": "What will A do?",
+      "answer": "Survey members about travel.",
+      "previousDistractors": [
+        "Negotiate the hire fee.",
+        "Check venue equipment.",
+        "Survey members about the event's programme rather than travel."
+      ],
+      "distractors": [
+        "Negotiate a lower hire fee first.",
+        "Survey members about the programme instead.",
+        "Check the venue's equipment supply."
+      ],
+      "reason": "Align programme survey and equipment alternatives."
+    },
+    {
+      "form": 18,
+      "pos": 25,
+      "source": "Student: I tried to reserve an appointment for individual feedback, but the calendar has no free times.\nCoordinator: The lecturer has added a group feedback session tomorrow. You can attend that and request an individual follow-up if your question remains unresolved.\nStudent: I'll try the group session first.",
+      "ask": "Why is the student unable to book?",
+      "answer": "No individual times are available.",
+      "previousDistractors": [
+        "The deadline passed.",
+        "Another lecturer is listed.",
+        "The lecturer requires students to attend group feedback before making a booking."
+      ],
+      "distractors": [
+        "Group feedback is required before individual bookings.",
+        "The feedback request deadline has passed.",
+        "The calendar shows a different lecturer."
+      ],
+      "reason": "Align deadline, other lecturer and group prerequisite."
     }
   ]
 }
