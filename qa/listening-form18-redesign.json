@@ -1,0 +1,60 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "overlayBase": "qa-listening-appointment-redesign",
+  "candidateVersion": "qa-listening-form18-redesign",
+  "active": false,
+  "activationAllowed": false,
+  "semanticAcceptance": "pending",
+  "items": [
+    {
+      "form": 18,
+      "pos": 17,
+      "original": {
+        "source": "Student: I calculated the average from all the values, but one reading is much higher than the rest.\nSupervisor: Don't remove it just because it is unusual. First check whether the instrument or recording process failed. If it is a valid measurement, report it and explain how it affects the average.\nStudent: I'll review the original log.",
+        "ask": "What does the supervisor advise against?",
+        "answer": "Discarding an unusual result without investigation.",
+        "distractors": [
+          "Keeping the reading before checking whether it is valid.",
+          "Recalculating the mean after reviewing the data log.",
+          "Noting the unusual measurement separately in the report."
+        ]
+      },
+      "replacement": {
+        "ask": "What should the student do before deciding whether to remove the unusual reading?",
+        "answer": "Check for an instrument or recording failure.",
+        "distractors": [
+          "Replace it with a typical value immediately.",
+          "Repeat only the calculations without checking the measurement.",
+          "Assume that any result far from the average is invalid."
+        ],
+        "why": "Руководитель просит сначала выяснить, не произошла ли ошибка прибора или записи данных. Необычное значение нельзя удалять только потому, что оно отличается от остальных."
+      },
+      "rationale": "Directly test the preliminary investigation, not an ambiguous list of forbidden actions."
+    },
+    {
+      "form": 18,
+      "pos": 29,
+      "original": {
+        "source": "The accommodation office is collecting preferences for next year's housing. Submitting a preference form does not guarantee a particular room. Formal offers will be issued after eligibility and availability have been assessed, and students will have seven days to accept or decline.",
+        "ask": "What does the preference form not guarantee?",
+        "answer": "A particular room allocation.",
+        "distractors": [
+          "The opportunity to state their preferences.",
+          "A seven-day period for considering an offer.",
+          "Consideration of eligibility and availability."
+        ]
+      },
+      "replacement": {
+        "ask": "What does the announcement say about housing preference forms?",
+        "answer": "They do not guarantee a specific room.",
+        "distractors": [
+          "They determine the final room before eligibility is checked.",
+          "They replace the need to accept a formal offer.",
+          "They guarantee the student's first choice if submitted early."
+        ],
+        "why": "Форма отражает предпочтения, но не гарантирует конкретную комнату. Сначала проверяются право на размещение и наличие мест, затем выдаётся официальное предложение, на которое нужно ответить в течение семи дней."
+      },
+      "rationale": "Ask about the explicitly stated policy, not which separate future condition is not guaranteed by the form."
+    }
+  ]
+}
