@@ -1,0 +1,67 @@
+name: Release integrity repair review (no deployment)
+on:
+  push:
+    branches: [review/release-integrity-repair]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Confirm exact entry assets and targeted recovery/microphone fixes
+        run: |
+          set -e
+          node scripts/verify-package42-entry.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-auth-event-guards.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-media-lifecycle.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-cloud-recovery.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-cloud-stability.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-progress-backup.cjs
+          node database/staging/release-generation-test.cjs
+      - name: Check all source snapshots and reproducible runtime
+        run: |
+          set -e
+          node test-grammar-reviewed.cjs
+          node test-grammar-content-integrity.cjs
+          node build-grammar-curriculum.cjs
+          node scripts/verify-package42-entry.cjs
+          git diff --exit-code -- grammar-curriculum-bulk-data.js
+      - name: Check original audio and package full staging candidate
+        run: |
+          set -e
+          node scripts/check-original-audio.cjs
+          node scripts/check-speaking29-audio.cjs
+          node scripts/release-preflight.cjs > "$RUNNER_TEMP/preflight.json"
+          node scripts/build-account-candidate.cjs
+          node -e 'const p=require("./candidate-bundle/asset-manifest.json");if(p.releaseApproved!==false||p.staticPackagingReady!==true||p.mode!=="isolated-staging")process.exit(1);console.log(JSON.stringify({files:p.files.length,releaseApproved:p.releaseApproved,mode:p.mode}))'
+      - name: Check local staging server rejects production and private assets
+        run: |
+          set -e
+          if node candidate-bundle/serve.cjs; then exit 1; fi
+          if SB_STAGING_URL=https://arkxkmeqrmtgzkbomdmd.supabase.co SB_STAGING_PUBLISHABLE_KEY=sb_publishable_synthetic_only node candidate-bundle/serve.cjs --isolated-staging; then exit 1; fi
+          SB_STAGING_URL=https://example-staging.supabase.co SB_STAGING_PUBLISHABLE_KEY=sb_publishable_synthetic_only node candidate-bundle/serve.cjs --isolated-staging > "$RUNNER_TEMP/candidate-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/ -o "$RUNNER_TEMP/index.html" && break; sleep 1; done
+          grep -F 'database/staging/admin-studio.cjs' "$RUNNER_TEMP/index.html"
+          curl -fsS http://127.0.0.1:4174/cloud.js -o "$RUNNER_TEMP/cloud.js"
+          grep -F 'https://example-staging.supabase.co' "$RUNNER_TEMP/cloud.js" >/dev/null
+          if grep -F 'arkxkmeqrmtgzkbomdmd.supabase.co' "$RUNNER_TEMP/cloud.js"; then exit 1; fi
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/.env)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/database/staging/access-contract.sql)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: external.example' http://127.0.0.1:4174/)" = 403
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-integrity-review
+          path: |
+            candidate-bundle/asset-manifest.json
+            ${{ runner.temp }}/preflight.json
+          if-no-files-found: error
+          retention-days: 7
