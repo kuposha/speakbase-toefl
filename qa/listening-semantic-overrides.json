@@ -1116,6 +1116,492 @@
         "Visitors must attend an instrument lesson."
       ],
       "reason": "Align room use, rehearsal ending and lessons."
+    },
+    {
+      "form": 10,
+      "pos": 21,
+      "source": "Student: The book on the reading list is an older edition. I have the new one.\nTutor: Most chapters are unchanged, but the chapter on statistics was reorganised. Compare the section headings rather than relying on page numbers.\nStudent: That makes sense.",
+      "ask": "What difference is mentioned?",
+      "answer": "One chapter has been reorganised.",
+      "previousDistractors": [
+        "Several chapters are missing.",
+        "The reading list changed.",
+        "The new edition uses different statistics throughout."
+      ],
+      "distractors": [
+        "The new edition uses different statistics throughout.",
+        "The reading list changed to the newer edition.",
+        "Several chapters have been removed."
+      ],
+      "reason": "Align statistics and missing chapters with original slots."
+    },
+    {
+      "form": 10,
+      "pos": 22,
+      "source": "Student: The book on the reading list is an older edition. I have the new one.\nTutor: Most chapters are unchanged, but the chapter on statistics was reorganised. Compare the section headings rather than relying on page numbers.\nStudent: That makes sense.",
+      "ask": "How should the student find the assigned material?",
+      "answer": "Use section headings.",
+      "previousDistractors": [
+        "Use page numbers.",
+        "Follow chapter numbers.",
+        "Ask for a different book on statistics."
+      ],
+      "distractors": [
+        "Follow chapter numbers without checking headings.",
+        "Use page numbers from the older edition.",
+        "Ask for a different statistics book."
+      ],
+      "reason": "Align chapter-number and page-number distractors."
+    },
+    {
+      "form": 10,
+      "pos": 23,
+      "source": "A: Our club's room is available, but another event finishes there just five minutes before ours starts.\nB: We could prepare the materials in the corridor and carry them in once the room is cleared.\nA: I'll ask two volunteers to arrive early.",
+      "ask": "Why is preparation time limited?",
+      "answer": "A previous event ends shortly before theirs.",
+      "previousDistractors": [
+        "They booked too little time.",
+        "The materials will arrive late.",
+        "The room must be prepared before the previous event starts."
+      ],
+      "distractors": [
+        "The club booked too little time for its own event.",
+        "The room must be prepared before the previous event.",
+        "The materials will arrive after the event begins."
+      ],
+      "reason": "Align booking duration, previous event and late materials."
+    },
+    {
+      "form": 10,
+      "pos": 24,
+      "source": "A: Our club's room is available, but another event finishes there just five minutes before ours starts.\nB: We could prepare the materials in the corridor and carry them in once the room is cleared.\nA: I'll ask two volunteers to arrive early.",
+      "ask": "What do they plan to prepare outside?",
+      "answer": "The materials for their event.",
+      "previousDistractors": [
+        "The previous event's desk.",
+        "The volunteers' schedule.",
+        "The chairs and equipment already installed inside the room."
+      ],
+      "distractors": [
+        "The earlier event's registration desk.",
+        "Chairs and equipment already inside the room.",
+        "The volunteers' arrival schedule."
+      ],
+      "reason": "Align furniture and schedule alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 25,
+      "source": "Student: I'd like to attend the advanced drawing class, although I've never taken the introductory course.\nInstructor: You can show me a portfolio instead. If it demonstrates the necessary skills, I'll approve your registration.\nStudent: I'll bring examples on Monday.",
+      "ask": "What alternative is offered?",
+      "answer": "A portfolio review.",
+      "previousDistractors": [
+        "A trial lesson.",
+        "A teacher's reference.",
+        "An interview about the introductory course."
+      ],
+      "distractors": [
+        "An interview about the introductory course.",
+        "A trial introductory lesson.",
+        "A reference from an earlier drawing teacher."
+      ],
+      "reason": "Align the interview, trial and reference alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 26,
+      "source": "Student: I'd like to attend the advanced drawing class, although I've never taken the introductory course.\nInstructor: You can show me a portfolio instead. If it demonstrates the necessary skills, I'll approve your registration.\nStudent: I'll bring examples on Monday.",
+      "ask": "What will the student do on Monday?",
+      "answer": "Bring examples of previous work.",
+      "previousDistractors": [
+        "Attend the introductory class.",
+        "Bring the syllabus.",
+        "Submit the advanced class registration without review."
+      ],
+      "distractors": [
+        "Attend the introductory class.",
+        "Submit registration without review.",
+        "Bring the course syllabus."
+      ],
+      "reason": "Align registration and syllabus alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 28,
+      "source": "The student union is replacing its online membership system this weekend. Existing members will keep their accounts, but the first time they sign in next week they will be asked to create a new password. No new registration is necessary.",
+      "ask": "When will the replacement happen?",
+      "answer": "This weekend.",
+      "previousDistractors": [
+        "Next month.",
+        "Next week.",
+        "During the first new member registration."
+      ],
+      "distractors": [
+        "During the first sign-in next week.",
+        "At the end of next month.",
+        "During the first new member registration."
+      ],
+      "reason": "Separate the replacement timing from first sign-in; preserve the original distinct alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 31,
+      "source": "The sociology seminar will begin with a short discussion of the assigned article. Students who cannot access the article should contact the lecturer before Wednesday. A printed copy is also available at the library's reserve desk; it cannot be borrowed overnight.",
+      "ask": "What happens at the beginning of the seminar?",
+      "answer": "Discussion of the article.",
+      "previousDistractors": [
+        "A written assessment.",
+        "A library-copy check.",
+        "A lecture introducing the next assigned article."
+      ],
+      "distractors": [
+        "A lecture on the next assigned article.",
+        "A check of library-copy borrowing.",
+        "An individual written assessment of the reading."
+      ],
+      "reason": "Align lecture and assessment claims."
+    },
+    {
+      "form": 10,
+      "pos": 32,
+      "source": "The sociology seminar will begin with a short discussion of the assigned article. Students who cannot access the article should contact the lecturer before Wednesday. A printed copy is also available at the library's reserve desk; it cannot be borrowed overnight.",
+      "ask": "What restriction applies to the library copy?",
+      "answer": "It cannot be taken overnight.",
+      "previousDistractors": [
+        "It is online only.",
+        "Collect it from the lecturer.",
+        "It can only be read during the seminar."
+      ],
+      "distractors": [
+        "It can only be read during the seminar.",
+        "It must be collected from the lecturer by Wednesday.",
+        "It is available only through an online account."
+      ],
+      "reason": "Align reading restriction, collection and online-access alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 40,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "What problem can unclear roles cause?",
+      "answer": "Duplicated effort and neglected tasks.",
+      "previousDistractors": [
+        "Equal workloads.",
+        "Timely completion.",
+        "The team loses the ability to assign any new task."
+      ],
+      "distractors": [
+        "Every task is finished independently and on time.",
+        "All workloads turn out equally demanding.",
+        "The team cannot assign any new task."
+      ],
+      "reason": "Align workload and timely completion claims."
+    },
+    {
+      "form": 10,
+      "pos": 42,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "When is coordination particularly important?",
+      "answer": "When tasks depend on one another.",
+      "previousDistractors": [
+        "When tasks are independent.",
+        "When everyone does the same work.",
+        "When all decisions are assigned to a single member."
+      ],
+      "distractors": [
+        "When tasks can be completed in any order.",
+        "When one member makes every decision.",
+        "When everyone does the same activity."
+      ],
+      "reason": "Align identical activity and single decision-maker alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 17,
+      "source": "Student: I sent my reference request two weeks ago, but the teacher hasn't responded.\nAdviser: Check that you used the correct address. If the deadline is close, send a short reminder with the submission link.\nStudent: I'll include the exact date.",
+      "ask": "What has the student not received?",
+      "answer": "A response to a reference request.",
+      "previousDistractors": [
+        "A completed reference.",
+        "An application form.",
+        "A reminder of the application deadline."
+      ],
+      "distractors": [
+        "A confirmation of completed reference submission.",
+        "A copy of the application form.",
+        "A reminder of the application deadline."
+      ],
+      "reason": "The absent response is not proof of absent completed submission; replace the broad completed-reference wording with a distinct type of message."
+    },
+    {
+      "form": 11,
+      "pos": 19,
+      "source": "A: The results table has a missing value in row seven.\nB: That participant didn't answer the question. We shouldn't invent a value. Let's mark it as missing and exclude it from that particular calculation.\nA: Agreed.",
+      "ask": "Why is a value missing?",
+      "answer": "A participant did not answer.",
+      "previousDistractors": [
+        "The question was omitted.",
+        "An answer was deleted.",
+        "The participant withdrew before the entire survey."
+      ],
+      "distractors": [
+        "The participant withdrew before the whole survey.",
+        "The original survey omitted the question.",
+        "A recorded answer was deleted during entry."
+      ],
+      "reason": "Align withdrawal, omitted question and removed answer."
+    },
+    {
+      "form": 11,
+      "pos": 21,
+      "source": "Student: I want to reserve a recording booth, but the calendar says every slot is booked.\nTechnician: Some bookings are for equipment only. Click the room filter to see which booths are actually occupied.\nStudent: Oh, there's a space at three.",
+      "ask": "Why did the calendar appear full?",
+      "answer": "It included equipment bookings.",
+      "previousDistractors": [
+        "It included maintenance slots.",
+        "It showed yesterday's reservations.",
+        "The room filter included only the largest booths."
+      ],
+      "distractors": [
+        "The calendar included maintenance slots.",
+        "The filter showed only the largest booths.",
+        "The calendar displayed yesterday's reservations."
+      ],
+      "reason": "Align filter and outdated calendar alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 30,
+      "source": "Students participating in the debate tournament should arrive by nine to confirm their teams. The first round begins at ten. Team members who cannot arrive by nine must notify the organiser in advance so their team can still be included in the schedule.",
+      "ask": "What should late team members do?",
+      "answer": "Notify the organiser beforehand.",
+      "previousDistractors": [
+        "Arrive without notice.",
+        "Withdraw from the tournament.",
+        "Ask another team to register on their behalf after the first round."
+      ],
+      "distractors": [
+        "Arrive at ten without giving notice.",
+        "Ask another team to register after the first round.",
+        "Withdraw and join a later competition."
+      ],
+      "reason": "Align registration and withdrawal alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 31,
+      "source": "The repair workshop is moving from the basement to the ground-floor studio this week. The new studio has more natural light, but fewer storage lockers. Participants should take unfinished projects home after each session unless they have arranged storage with the instructor.",
+      "ask": "What advantage has the new room?",
+      "answer": "More natural light.",
+      "previousDistractors": [
+        "More lockers.",
+        "More equipment.",
+        "More space for storing personal belongings."
+      ],
+      "distractors": [
+        "More storage lockers.",
+        "A larger range of repair equipment.",
+        "A longer opening schedule."
+      ],
+      "reason": "Original first and third both suggest increased storage; exclude overlapping third and use a distinct unsupported benefit."
+    },
+    {
+      "form": 11,
+      "pos": 33,
+      "source": "The academic skills office has published a set of practice tasks for the forthcoming assessment. The tasks are intended to illustrate the question types, not predict the exact examination questions. Answers and explanations will be released after Friday's review session.",
+      "ask": "What is the purpose of the practice tasks?",
+      "answer": "Illustrate question types.",
+      "previousDistractors": [
+        "Predict exam questions.",
+        "Rank the students.",
+        "Provide answers to questions from the forthcoming examination."
+      ],
+      "distractors": [
+        "Predict exact assessment topics.",
+        "Provide answers to actual forthcoming exam questions.",
+        "Rank students by practice results."
+      ],
+      "reason": "Align answer provision and ranking."
+    },
+    {
+      "form": 11,
+      "pos": 37,
+      "source": "A material's stiffness and strength are related but different properties. Stiffness describes how much a material deforms under a given load, while strength concerns the stress it can withstand before failing. A component can be quite stiff yet fail suddenly when a limit is exceeded. Another component may bend noticeably without breaking. Designers must decide which behaviour is acceptable for a particular application. A measuring instrument may require very little deformation for accuracy, whereas a flexible protective component may need to absorb movement. Selecting materials requires understanding both properties rather than using the terms interchangeably.",
+      "ask": "Why mention a measuring instrument?",
+      "answer": "Low deformation can be important for accuracy.",
+      "previousDistractors": [
+        "Accuracy increases with deformation.",
+        "Low stiffness is always desirable.",
+        "Its strength must be measured only after it breaks."
+      ],
+      "distractors": [
+        "Accuracy improves with substantial deformation.",
+        "Strength must be measured only after failure.",
+        "Low stiffness is always desirable."
+      ],
+      "reason": "Align failure measurement and stiffness alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 44,
+      "source": "A scientific explanation is more useful when it can be tested against observations. Consider a claim that a particular condition causes a material to deteriorate faster. Researchers can examine samples under that condition and compare them with samples kept under different conditions. If the expected difference does not appear, they must consider whether their explanation is incomplete or whether the test was unsuitable. A result that challenges an expectation can therefore contribute to knowledge. Scientists do not simply collect observations that support their original idea; they also investigate evidence that might require it to be revised.",
+      "ask": "Why compare samples under different conditions?",
+      "answer": "To investigate whether the condition affects deterioration.",
+      "previousDistractors": [
+        "To keep conditions identical.",
+        "To make deterioration rates equal.",
+        "To determine the expected result without observing deterioration."
+      ],
+      "distractors": [
+        "To ensure equal deterioration rates.",
+        "To keep sample conditions identical.",
+        "To determine the outcome without observing deterioration."
+      ],
+      "reason": "Align equal conditions and equal outcomes, which are different experimental claims."
+    },
+    {
+      "form": 12,
+      "pos": 19,
+      "source": "A: The sensor worked indoors, but outside it stopped sending readings after ten minutes.\nB: The battery may not be the issue. The receiver was still inside the building, behind a thick wall.\nA: Let's test the connection at different distances.",
+      "ask": "What possible cause is suggested?",
+      "answer": "Poor signal transmission through the wall.",
+      "previousDistractors": [
+        "A flat battery.",
+        "Incorrect reading intervals.",
+        "The receiver was exposed to outdoor temperatures."
+      ],
+      "distractors": [
+        "The sensor's battery ran out.",
+        "The receiver was exposed to outdoor temperatures.",
+        "Indoor readings were recorded at the wrong interval."
+      ],
+      "reason": "Align receiver exposure and measurement intervals."
+    },
+    {
+      "form": 12,
+      "pos": 25,
+      "source": "Visitor: Is there a guided tour of the science exhibition this afternoon?\nGuide: The two o'clock tour is full, but you can use the free audio guide. There's another live tour at four if you prefer.\nVisitor: I'll use the audio guide because I leave at three.",
+      "ask": "Why does the visitor choose the audio guide?",
+      "answer": "The later tour is too late for them.",
+      "previousDistractors": [
+        "The audio guide is the only free option.",
+        "The visitor has already taken the tour.",
+        "The visitor prefers a live tour at two to a recorded guide."
+      ],
+      "distractors": [
+        "The visitor prefers the two o'clock live tour.",
+        "The audio guide covers another exhibition.",
+        "The visitor has already attended the four o'clock tour."
+      ],
+      "reason": "Keep three distinct claims; remove the unsupported broad free-option rationale and rotated live-tour choice."
+    },
+    {
+      "form": 12,
+      "pos": 31,
+      "source": "The engineering workshop is offering a basic soldering demonstration next Thursday. Places are limited to eight participants at a time. A second session will be arranged if registrations exceed eight. Please select your preferred time on the online form.",
+      "ask": "Why limit the group size?",
+      "answer": "The session has capacity for eight at a time.",
+      "previousDistractors": [
+        "The entire course accepts only eight registrations.",
+        "The instructor plans eight sessions.",
+        "The demonstration requires a minimum of eight people before it can begin."
+      ],
+      "distractors": [
+        "The instructor plans exactly eight sessions.",
+        "The entire course accepts only eight registrations.",
+        "At least eight people are needed to begin."
+      ],
+      "reason": "Align session count and total registrations."
+    },
+    {
+      "form": 12,
+      "pos": 33,
+      "source": "The university café is trialling an earlier opening time during the winter. From Monday it will open at seven thirty instead of eight. Closing time will remain unchanged. The trial will last four weeks, after which staff will review customer demand.",
+      "ask": "What is being tested?",
+      "answer": "An earlier opening time.",
+      "previousDistractors": [
+        "A later closing time.",
+        "An earlier closing time.",
+        "A permanent change to the café's entire weekly schedule."
+      ],
+      "distractors": [
+        "A later closing time.",
+        "Earlier opening and earlier closing together.",
+        "A permanent change to the whole weekly schedule."
+      ],
+      "reason": "Keep the paired change distinct from later closing; the temporary earlier opening is the only supported policy."
+    },
+    {
+      "form": 12,
+      "pos": 38,
+      "source": "A bridge can be evaluated by considering both its normal operation and how it behaves during unusual conditions. Under ordinary traffic, engineers may monitor movement and strain within expected limits. During very strong winds or heavy loads, the forces acting on the structure can be different. Sensors can provide early evidence of changes, but a single unusual reading does not always indicate damage. It may reflect temperature, a temporary load or a measurement problem. Engineers compare patterns across several sensors and periods before drawing conclusions. Monitoring supports maintenance decisions rather than replacing professional inspection.",
+      "ask": "What role does monitoring play?",
+      "answer": "It supports rather than replaces inspection.",
+      "previousDistractors": [
+        "It replaces expert judgement.",
+        "It replaces maintenance.",
+        "It makes professional inspection unnecessary when sensors are installed."
+      ],
+      "distractors": [
+        "It determines maintenance actions without expert judgement.",
+        "It makes professional inspection unnecessary.",
+        "It is used instead of maintenance during heavy traffic."
+      ],
+      "reason": "Avoid selecting two variants of replacing maintenance or inspection from different slots."
+    },
+    {
+      "form": 12,
+      "pos": 40,
+      "source": "The meaning of a word can vary according to the situation in which it is used. A phrase such as that's interesting can express genuine curiosity, polite acknowledgement or even uncertainty, depending on tone and context. Understanding the dictionary definition is therefore only part of communication. Listeners also consider intonation, the relationship between speakers and what has been said previously. These contextual clues are especially important when people communicate indirectly to avoid sounding too abrupt. Language learners benefit from observing whole conversations rather than studying isolated phrases alone.",
+      "ask": "Why mention that's interesting?",
+      "answer": "It can have different communicative meanings.",
+      "previousDistractors": [
+        "It always expresses uncertainty.",
+        "It always signals disinterest.",
+        "It has a dictionary meaning that never changes with situation."
+      ],
+      "distractors": [
+        "It always expresses uncertainty.",
+        "Its meaning never changes with the situation.",
+        "It is used only when people have no real interest."
+      ],
+      "reason": "Align fixed meaning and disinterest alternatives."
+    },
+    {
+      "form": 12,
+      "pos": 42,
+      "source": "The meaning of a word can vary according to the situation in which it is used. A phrase such as that's interesting can express genuine curiosity, polite acknowledgement or even uncertainty, depending on tone and context. Understanding the dictionary definition is therefore only part of communication. Listeners also consider intonation, the relationship between speakers and what has been said previously. These contextual clues are especially important when people communicate indirectly to avoid sounding too abrupt. Language learners benefit from observing whole conversations rather than studying isolated phrases alone.",
+      "ask": "Why observe entire conversations?",
+      "answer": "To understand how expressions function in context.",
+      "previousDistractors": [
+        "To memorise definitions.",
+        "To ignore indirect speech.",
+        "To learn that isolated expressions always carry the same intention."
+      ],
+      "distractors": [
+        "To memorise every word's dictionary meaning.",
+        "To learn that isolated expressions always have the same intention.",
+        "To avoid noticing indirect speech."
+      ],
+      "reason": "Align fixed-intention and indirect-speech alternatives."
+    },
+    {
+      "form": 12,
+      "pos": 43,
+      "source": "Many ecosystems contain organisms that perform similar functions. Several insect species may pollinate the same plants, or different microorganisms may contribute to decomposition. This overlap can sometimes make an ecosystem more resilient. If one species becomes less abundant, another may partly maintain the same process. However, species are rarely completely interchangeable. They may operate at different temperatures, visit different flowers or respond differently to disturbances. Researchers therefore examine both diversity and the specific functions of species when evaluating ecological resilience.",
+      "ask": "What is the main subject?",
+      "answer": "Functional overlap and resilience in ecosystems.",
+      "previousDistractors": [
+        "Species interchangeability.",
+        "Species size and decomposition.",
+        "How to identify every insect that pollinates a particular plant."
+      ],
+      "distractors": [
+        "Complete interchangeability of species.",
+        "Species size and decomposition speed.",
+        "Identifying every insect that pollinates a plant."
+      ],
+      "reason": "The short 'species interchangeability' could fairly describe the topic; restore the explicitly incorrect absolute claim."
     }
   ]
 }
