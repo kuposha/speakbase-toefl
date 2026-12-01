@@ -1,0 +1,45 @@
+name: Verify AI engine offline contracts (no model, no deployment)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - 'ai-engine/**'
+      - '.github/workflows/ai-offline-package42.yml'
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install only test dependencies (no model or audio inference)
+        run: python -m pip install --disable-pip-version-check fastapi==0.128.2 requests==2.32.5 pydantic==2.13.5 starlette==0.50.0 python-multipart==0.0.29 httpx==0.28.1
+      - name: Validate resolved local Compose resource limits without starting containers
+        working-directory: ai-engine
+        run: |
+          cp .env.example .env
+          docker compose -f docker-compose.yml config --format json > "$RUNNER_TEMP/ai-compose.json"
+          python - <<'PY'
+          import json,os,pathlib
+          data=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'ai-compose.json').read_text())
+          ollama=data['services']['ollama']; ai=data['services']['ai-engine']
+          for svc,cpus,mem,port in [(ollama,4,6,11434),(ai,2,3,8765)]:
+              assert float(svc['cpus'])==cpus
+              assert int(svc['mem_limit'])==mem*1024**3
+              assert svc['restart']=='no'
+              assert len(svc['ports'])==1 and svc['ports'][0]['host_ip']=='127.0.0.1' and int(svc['ports'][0]['target'])==port
+          assert all(str(ollama['environment'][k])==v for k,v in {'OLLAMA_NUM_PARALLEL':'1','OLLAMA_MAX_LOADED_MODELS':'1','OLLAMA_MAX_QUEUE':'2','OLLAMA_CONTEXT_LENGTH':'4096','OLLAMA_NO_CLOUD':'1','OLLAMA_KEEP_ALIVE':'30s'}.items())
+          assert str(ai['environment']['SB_AI_KEEP_ALIVE_SECONDS'])=='30'
+          assert ai['environment']['OLLAMA_MODEL']=='qwen3:4b-instruct'
+          print('PASS resolved container limits, loopback ports, local-only model, no restart')
+          PY
+          rm .env "$RUNNER_TEMP/ai-compose.json"
+      - name: Run mock AI contracts, never contact real accounts
+        working-directory: ai-engine
+        run: python -m unittest discover -v

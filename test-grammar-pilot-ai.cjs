@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const storage=new Map([['speakbase.ai.endpoint','http://127.0.0.1:8765'],['speakbase.ai.token','test']]);
+const row={attemptId:'one',q:{skill:4,grammarId:'A2-01',grammarItemId:'W1',ask:'Describe yesterday.',grammarFocus:'Past Simple'},a:'I go to school yesterday.'};
+const result={lesson_id:'A2-01',task_type:'guided_production',task_fulfilment:3,grammar_accuracy:2,target_control:2,item_id:'W1',naturalness:3,strengths:['Clear idea'],issues:[{severity:'major',quote:'go',explanation:'Use the past form',correction:'went',rule:'Past Simple'}],overall_feedback:'Check irregular verbs',next_step:'Repeat the past forms',improved_version:'I went to school yesterday.',model:'mock',rubric_version:'grammar-curriculum-1'};
+const output={innerHTML:''},form={dataset:{source:'practice',record:'0',key:''},querySelector:s=>s==='.ai-review-output'?output:null},button={disabled:false,closest:()=>form};
+let calls=[],writes=0,reply=result;
+const ctx=vm.createContext({localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{protocol:'http:'},document:{getElementById:()=>null},db:{h:[row]},selfReviewMarkup:()=>'<form class="self-review-form"></form>',persist:()=>writes++,fetch:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return {ok:true,json:async()=>reply}},alert:()=>{},console,Blob,FormData,URL,AbortController,setTimeout,clearTimeout});ctx.window=ctx;vm.runInContext(fs.readFileSync('ai-review.js','utf8'),ctx);
+(async()=>{await ctx.runAutomaticReview(button);assert.match(calls[0].url,/api\/grammar-review\/item$/);assert.equal(calls[0].body.lesson_id,'A2-01');assert.equal(row.aiReview.practice_estimate,2);assert.equal(row.aiReview.issues[0].quote,'go');assert.match(output.innerHTML,/went/);assert.equal(writes,1);const saved=row.aiReview;
+reply={...result,issues:[{...result.issues[0],quote:'not in the response'}]};await ctx.runAutomaticReview(button);assert.equal(row.aiReview,saved);assert.equal(writes,1);assert.match(output.innerHTML,/неподтверждённый/);
+row.a='ф';await ctx.runAutomaticReview(button);assert.equal(calls.length,2);assert.equal(writes,1);assert.match(output.innerHTML,/английском/);
+row.a='I went home.';storage.clear();await ctx.runAutomaticReview(button);assert.equal(calls.length,2);assert.equal(writes,1);assert.match(output.innerHTML,/Ответ сохранён/);
+console.log('PASS pilot endpoint, validated review, fabricated quote rejection, no-English rejection, unconfigured service preserves answer (mock model).');})().catch(e=>{console.error(e);process.exitCode=1});

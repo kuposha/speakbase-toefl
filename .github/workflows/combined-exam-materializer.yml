@@ -1,0 +1,105 @@
+name: Materialize and verify unified four-skill exam candidate
+on:
+  push:
+    branches: [review/combined-exam-materializer-20261201]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  materialize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-exam-review-kit
+          run-id: 46716215498
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/kit
+      - name: Materialize exact reviewed R/L, W/S and new router in disposable checkout
+        run: |
+          QA_INDEPENDENT_REVIEW_DIR="$RUNNER_TEMP/kit" node scripts/materialize-combined-exam.cjs
+          node scripts/verify-package42-entry.cjs
+          node scripts/test-combined-exam.cjs
+          node test-exam-history-fingerprints.cjs
+          node scripts/test-full-phrase-runner.cjs
+          node test-exam-adaptive32.cjs
+          node scripts/verify-preserved-form24-audio.cjs
+          node scripts/release-preflight.cjs > "$RUNNER_TEMP/preflight.json"
+          node -e 'const p=require(process.argv[1]);if(!p.staticPackagingReady||p.releaseApproved||p.examAudio["exam-listening-topic-20261201"]["header-ok"]!==17)process.exit(1);console.log(JSON.stringify(p.examAudio))' "$RUNNER_TEMP/preflight.json"
+          QA_RELEASE_PARITY_REPORT="$RUNNER_TEMP/parity.json" node scripts/test-release-export-parity.cjs
+          git diff --binary -- exam-studio.js scripts/package42-entry.sha1 > "$RUNNER_TEMP/materialized.patch"
+          cp qa/combined-exam-materialization.json "$RUNNER_TEMP/materialization.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-combined-exam-source-and-proof
+          path: |
+            ${{ runner.temp }}/materialized.patch
+            ${{ runner.temp }}/materialization.json
+            ${{ runner.temp }}/preflight.json
+            ${{ runner.temp }}/parity.json
+          if-no-files-found: error
+          retention-days: 30
+  browser:
+    needs: materialize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-combined-exam-source-and-proof
+          path: ${{ runner.temp }}/materialized
+      - name: Apply exact materialized patch
+        run: |
+          git apply "$RUNNER_TEMP/materialized/materialized.patch"
+          cp "$RUNNER_TEMP/materialized/materialization.json" qa/combined-exam-materialization.json
+          node scripts/verify-package42-entry.cjs
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Actual full exam UI across all 24 fixed forms
+        run: |
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" node scripts/test-combined-exam-browser.cjs' _ "$HOME" "$PATH"
+  preserve:
+    needs: materialize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    if: github.repository == 'kuposha/speakbase-toefl' && github.ref == 'refs/heads/review/combined-exam-materializer-20261201'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-combined-exam-source-and-proof
+          path: ${{ runner.temp }}/materialized
+      - name: Preserve exact contract-tested candidate to NEW review branch only
+        run: |
+          set -euo pipefail
+          target='review/combined-exam-materialized-20261201'
+          if git ls-remote --exit-code --heads origin "refs/heads/$target"; then
+            echo "Target exists; refusing overwrite"
+            exit 1
+          fi
+          git apply "$RUNNER_TEMP/materialized/materialized.patch"
+          cp "$RUNNER_TEMP/materialized/materialization.json" qa/combined-exam-materialization.json
+          git add -- exam-studio.js scripts/package42-entry.sha1 qa/combined-exam-materialization.json
+          git diff --cached --stat
+          git -c user.name='SpeakBase review CI' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Preserve contract-verified combined exam bank and exact entry hash'
+          git push origin "HEAD:refs/heads/$target"

@@ -1,0 +1,40 @@
+name: Real speech assessment acceptance (synthetic only)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/ai-real-speech.yml'
+      - 'ai-engine/screen_real_speech.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  speech:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build actual speech-enabled service
+        run: docker build -t speakbase-qa-speech ai-engine
+      - name: Run real acoustic and invalid-input screening
+        run: |
+          python -m pip install requests==2.32.5
+          export SPEAKBASE_AI_TOKEN="$(openssl rand -hex 32)"
+          echo "::add-mask::$SPEAKBASE_AI_TOKEN"
+          docker run -d --name speakbase-qa-speech -p 127.0.0.1:8765:8765 -e SPEAKBASE_AI_TOKEN -e OPENPRONOUNCE_DEVICE=cpu -e OPENPRONOUNCE_TTS=piper -e OPENPRONOUNCE_PHONEME_MODEL=OpenPronounce/wav2vec2-base-phones-en speakbase-qa-speech
+          trap 'docker rm -f speakbase-qa-speech >/dev/null 2>&1 || true' EXIT
+          for i in {1..30}; do curl -fsS -H "X-Speakbase-Token: $SPEAKBASE_AI_TOKEN" http://127.0.0.1:8765/health >/dev/null && break; sleep 2; done
+          python ai-engine/screen_real_speech.py "$RUNNER_TEMP/real-speech-screening.jsonl"
+      - name: Preserve synthetic results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-speech-screening
+          path: ${{ runner.temp }}/real-speech-screening.jsonl
+          if-no-files-found: warn

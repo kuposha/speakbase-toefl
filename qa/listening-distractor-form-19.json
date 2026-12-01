@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 19,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 18,
+      "pos": 17,
+      "source": "Student: My report compares the performance of two devices, but they were tested using different loads.\nTutor: Then the comparison may be misleading. Try to repeat both tests under the same load, or clearly explain why the conditions differ.\nStudent: I'll check whether the equipment is available.",
+      "ask": "What makes the comparison problematic?",
+      "answer": "The devices were tested under different loads.",
+      "originalDistractors": [
+        "The two devices were compared at different stages of their development.",
+        "The report compares the same device under identical conditions.",
+        "The student recorded performance using incompatible measurement units."
+      ],
+      "distractors": [
+        "Different development stages.",
+        "Incompatible units.",
+        "The report compares the same device under identical conditions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The loads differed between the device tests, so the resulting performance differences may reflect the test conditions rather than the devices themselves."
+    },
+    {
+      "form": 18,
+      "pos": 18,
+      "source": "Student: My report compares the performance of two devices, but they were tested using different loads.\nTutor: Then the comparison may be misleading. Try to repeat both tests under the same load, or clearly explain why the conditions differ.\nStudent: I'll check whether the equipment is available.",
+      "ask": "What does the tutor recommend?",
+      "answer": "Use comparable conditions or explain the difference.",
+      "originalDistractors": [
+        "Repeat both tests using the original different loads without explanation.",
+        "Report only the test with the lower load.",
+        "Compare the devices' specifications instead of discussing the tests."
+      ],
+      "distractors": [
+        "Repeat tests without explaining the different loads.",
+        "Report only the lower-load test.",
+        "Compare specifications instead of discussing the tests."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor recommends repeating the tests under a common load where possible, or explaining the difference in conditions explicitly if repetition is impractical."
+    },
+    {
+      "form": 18,
+      "pos": 19,
+      "source": "A: The meeting agenda includes three decisions, but one requires information we won't receive until next week.\nB: We can discuss the first two now and postpone the third rather than guess.\nA: I'll mark that item as pending in the minutes.",
+      "ask": "Why can't they make one decision?",
+      "answer": "Required information is not yet available.",
+      "originalDistractors": [
+        "The participants disagree about which of the three items is most important.",
+        "The minutes from the previous meeting have not been approved.",
+        "The information required for all three decisions has arrived too late."
+      ],
+      "distractors": [
+        "The agenda is disputed.",
+        "Previous minutes are unapproved.",
+        "The information required for all three decisions has arrived too late."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: One of the three decisions depends on information that will not arrive until next week, so that decision cannot responsibly be made now."
+    },
+    {
+      "form": 18,
+      "pos": 20,
+      "source": "A: The meeting agenda includes three decisions, but one requires information we won't receive until next week.\nB: We can discuss the first two now and postpone the third rather than guess.\nA: I'll mark that item as pending in the minutes.",
+      "ask": "How will they handle the item?",
+      "answer": "Postpone it and record its status.",
+      "originalDistractors": [
+        "Make a provisional decision and record it as final.",
+        "Discuss the third item now and postpone both of the others.",
+        "Leave the item out of the minutes until next week's meeting."
+      ],
+      "distractors": [
+        "Record a guess as final.",
+        "Postpone the other decisions.",
+        "Leave the item out of the minutes until next week's meeting."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B proposes postponing the third decision while discussing the other two, and A will record the undecided item as pending in the minutes."
+    },
+    {
+      "form": 18,
+      "pos": 21,
+      "source": "Student: I received an invitation to a research seminar, but it refers to a paper I haven't read.\nLecturer: You can still attend. The speaker will introduce the central question, though reading the abstract beforehand will help you follow the discussion.\nStudent: I'll read the abstract on the way.",
+      "ask": "Is prior reading required for attendance?",
+      "answer": "No, it is helpful but not compulsory.",
+      "originalDistractors": [
+        "Yes, but reading the abstract alone is sufficient to qualify.",
+        "Only if the student has previously attended a seminar on the topic.",
+        "No, because the speaker will distribute the entire paper during the session."
+      ],
+      "distractors": [
+        "Yes, reading the abstract is mandatory.",
+        "Only previous attendees may skip it.",
+        "No, because everyone will receive the entire paper at the seminar."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer says the student may attend without reading the paper. Reading its abstract beforehand is recommended to make the discussion easier to follow, not required."
+    },
+    {
+      "form": 18,
+      "pos": 22,
+      "source": "Student: I received an invitation to a research seminar, but it refers to a paper I haven't read.\nLecturer: You can still attend. The speaker will introduce the central question, though reading the abstract beforehand will help you follow the discussion.\nStudent: I'll read the abstract on the way.",
+      "ask": "What does the lecturer suggest reading?",
+      "answer": "The abstract.",
+      "originalDistractors": [
+        "The paper's methodology section.",
+        "The speaker's publication list.",
+        "The seminar's written transcript."
+      ],
+      "distractors": [
+        "The methods section.",
+        "The publication list.",
+        "The seminar's written transcript."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer recommends reading the abstract because it provides a brief overview of the paper before the speaker introduces the central question."
+    },
+    {
+      "form": 18,
+      "pos": 23,
+      "source": "A: We bought enough materials for ten prototypes, but the first design uses more material than expected.\nB: Let's estimate the amount for a revised design before cutting anything else. We may be able to reduce waste by rearranging the pieces.\nA: I'll draw a cutting plan.",
+      "ask": "Why is material availability a concern?",
+      "answer": "The design consumes more than expected.",
+      "originalDistractors": [
+        "The materials are suitable only for the revised design.",
+        "There is enough material but the cutting equipment is unavailable.",
+        "The first prototype was cut using the wrong measurements."
+      ],
+      "distractors": [
+        "Only the revised design is suitable.",
+        "Cutting equipment is unavailable.",
+        "The first prototype was cut using the wrong measurements."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The initial material estimate was for ten prototypes, but the first design requires more material than anticipated, putting the remaining supply under pressure."
+    },
+    {
+      "form": 18,
+      "pos": 24,
+      "source": "A: We bought enough materials for ten prototypes, but the first design uses more material than expected.\nB: Let's estimate the amount for a revised design before cutting anything else. We may be able to reduce waste by rearranging the pieces.\nA: I'll draw a cutting plan.",
+      "ask": "What will A prepare?",
+      "answer": "A plan for arranging the cuts.",
+      "originalDistractors": [
+        "An estimate of the cost of ordering more materials.",
+        "A revised schedule for assembling all ten prototypes.",
+        "A diagram showing the finished prototype without the individual pieces."
+      ],
+      "distractors": [
+        "A new material budget.",
+        "An assembly schedule.",
+        "A diagram showing the finished prototype without the individual pieces."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A agrees to draw a cutting plan, supporting B's suggestion that arranging the pieces more efficiently could reduce material waste."
+    },
+    {
+      "form": 18,
+      "pos": 25,
+      "source": "Student: I signed the attendance sheet, but the portal marks me absent.\nAdministrator: The sheet was entered manually, and a few names may have been missed. Send the date and the seminar leader's name so we can confirm the record.\nStudent: I'll do that.",
+      "ask": "What may explain the attendance error?",
+      "answer": "A name was missed during manual entry.",
+      "originalDistractors": [
+        "The attendance sheet was completed for a different seminar date.",
+        "The student's signature was added after the seminar.",
+        "The portal automatically marked all participants absent before the seminar."
+      ],
+      "distractors": [
+        "The sheet has the wrong date.",
+        "The signature was late.",
+        "The portal automatically marked all participants absent before the seminar."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The administrator explains that the sheet was entered manually and some names might have been overlooked, which could account for the missing attendance record."
+    },
+    {
+      "form": 18,
+      "pos": 26,
+      "source": "Student: I signed the attendance sheet, but the portal marks me absent.\nAdministrator: The sheet was entered manually, and a few names may have been missed. Send the date and the seminar leader's name so we can confirm the record.\nStudent: I'll do that.",
+      "ask": "What information should the student send?",
+      "answer": "The session date and seminar leader's name.",
+      "originalDistractors": [
+        "The seminar topic and the student's current attendance percentage.",
+        "A photograph of the portal and the seminar room number.",
+        "The submission date of the course assignment and the tutor's email."
+      ],
+      "distractors": [
+        "The topic and attendance percentage.",
+        "The portal screenshot and room number.",
+        "The submission date of the course assignment and the tutor's email."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The administrator requests the session date and the name of its leader to verify the attendance entry against the original record."
+    },
+    {
+      "form": 18,
+      "pos": 27,
+      "source": "The university's interdisciplinary project fair will take place next month. Teams from different departments may share a display space if their proposals concern a related problem. To request a shared space, both teams should submit their project descriptions and a joint layout before the registration deadline.",
+      "ask": "Who may request a shared space?",
+      "answer": "Teams addressing related problems.",
+      "originalDistractors": [
+        "Teams belonging to the same department only.",
+        "Teams that have identical project titles.",
+        "Teams that have already submitted separate display layouts."
+      ],
+      "distractors": [
+        "Teams from one department only.",
+        "Teams with identical titles.",
+        "Teams that have already submitted separate display layouts."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Teams from different departments can share a display space when their proposals address a related problem."
+    },
+    {
+      "form": 18,
+      "pos": 28,
+      "source": "The university's interdisciplinary project fair will take place next month. Teams from different departments may share a display space if their proposals concern a related problem. To request a shared space, both teams should submit their project descriptions and a joint layout before the registration deadline.",
+      "ask": "What must the teams submit together?",
+      "answer": "A joint layout and project descriptions.",
+      "originalDistractors": [
+        "One project description without a layout.",
+        "A list of team members and separate budgets.",
+        "Two independent layouts without project descriptions."
+      ],
+      "distractors": [
+        "One description alone.",
+        "Two unrelated project descriptions.",
+        "A list of team members and separate budgets."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The shared-space request requires descriptions of both projects plus a joint layout submitted before registration closes."
+    },
+    {
+      "form": 18,
+      "pos": 29,
+      "source": "The learning platform will undergo maintenance on Sunday evening. Students may download reading materials beforehand, but submissions and progress synchronisation will be unavailable during the maintenance period. Previously submitted work will remain stored, and the platform should return to service on Monday morning.",
+      "ask": "What will be unavailable during maintenance?",
+      "answer": "Submissions and synchronisation.",
+      "originalDistractors": [
+        "Access to materials downloaded before maintenance.",
+        "Work submitted before the maintenance begins.",
+        "The ability to read an already downloaded document."
+      ],
+      "distractors": [
+        "Previously submitted work.",
+        "Offline materials.",
+        "Offline reading of saved documents."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Submissions and progress synchronisation are unavailable during maintenance, while previously stored work remains intact."
+    },
+    {
+      "form": 18,
+      "pos": 30,
+      "source": "The learning platform will undergo maintenance on Sunday evening. Students may download reading materials beforehand, but submissions and progress synchronisation will be unavailable during the maintenance period. Previously submitted work will remain stored, and the platform should return to service on Monday morning.",
+      "ask": "What can students do beforehand?",
+      "answer": "Download materials for offline reading.",
+      "originalDistractors": [
+        "Submit new work during the maintenance window.",
+        "Synchronise their progress after the system goes offline.",
+        "Delete their old submissions before Sunday evening."
+      ],
+      "distractors": [
+        "Delete earlier submissions.",
+        "Download a backup of all stored submissions.",
+        "Synchronise their progress after the system goes offline."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students can download reading materials before Sunday evening and continue reading those files offline during maintenance."
+    },
+    {
+      "form": 18,
+      "pos": 31,
+      "source": "The department's feedback consultation schedule is now available. Students should book only one initial appointment so that everyone has a chance to receive feedback. Additional appointments may be requested afterwards if a tutor recommends a follow-up.",
+      "ask": "Why limit initial appointments?",
+      "answer": "To give everyone an opportunity.",
+      "originalDistractors": [
+        "To prevent tutors from recommending further feedback.",
+        "To reduce the number of students receiving feedback.",
+        "To ensure every student receives several appointments at once."
+      ],
+      "distractors": [
+        "To reduce feedback.",
+        "To prevent follow-up.",
+        "To ensure every student receives several appointments at once."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Limiting initial bookings to one per student gives everyone a chance to receive feedback before follow-ups are arranged."
+    },
+    {
+      "form": 18,
+      "pos": 32,
+      "source": "The department's feedback consultation schedule is now available. Students should book only one initial appointment so that everyone has a chance to receive feedback. Additional appointments may be requested afterwards if a tutor recommends a follow-up.",
+      "ask": "When may additional appointments be requested?",
+      "answer": "After an initial appointment when follow-up is recommended.",
+      "originalDistractors": [
+        "Before the initial appointment if a student wants more time.",
+        "As soon as the consultation schedule is published.",
+        "Only when the original appointment is cancelled."
+      ],
+      "distractors": [
+        "Before the first appointment.",
+        "When the schedule is published.",
+        "Only when the original appointment is cancelled."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Further appointments may be requested after the first consultation if a tutor recommends additional feedback."
+    },
+    {
+      "form": 18,
+      "pos": 33,
+      "source": "The campus museum will loan selected replica objects to teaching groups. Original historical objects will remain in the museum, but replicas may be handled and used in classroom demonstrations. Lecturers should request the items at least five working days before the planned session.",
+      "ask": "Which objects can be borrowed for handling?",
+      "answer": "Selected replicas.",
+      "originalDistractors": [
+        "Original objects approved for temporary handling.",
+        "Any original object not currently on display.",
+        "All items in the museum's historical collection."
+      ],
+      "distractors": [
+        "Historical originals.",
+        "Every museum object.",
+        "Any original object not currently on display."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Selected replicas can be borrowed and handled in teaching demonstrations, but original historical objects remain in the museum."
+    },
+    {
+      "form": 18,
+      "pos": 34,
+      "source": "The campus museum will loan selected replica objects to teaching groups. Original historical objects will remain in the museum, but replicas may be handled and used in classroom demonstrations. Lecturers should request the items at least five working days before the planned session.",
+      "ask": "When should lecturers submit requests?",
+      "answer": "At least five working days beforehand.",
+      "originalDistractors": [
+        "Five calendar days after the planned session.",
+        "On the day before the classroom demonstration.",
+        "Within five working days of the loan being returned."
+      ],
+      "distractors": [
+        "Five days afterwards.",
+        "The day before.",
+        "Within five working days of the loan being returned."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Lecturers must allow at least five working days between submitting the request and the planned teaching session."
+    },
+    {
+      "form": 18,
+      "pos": 35,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "What is the central idea?",
+      "answer": "Prototypes should address specific design uncertainties.",
+      "originalDistractors": [
+        "A prototype should reproduce the final product as closely as possible at every stage.",
+        "Designers should test visual details before examining any other feature.",
+        "A paper prototype provides the same technical evidence as finished software."
+      ],
+      "distractors": [
+        "Replicate the final product at every stage.",
+        "Test visual details first.",
+        "A paper prototype provides the same technical evidence as finished software."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture explains that prototypes should be chosen to investigate particular uncertainties rather than reproduce every aspect of a finished product."
+    },
+    {
+      "form": 18,
+      "pos": 36,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "What can a paper interface model help investigate?",
+      "answer": "Whether users understand navigation.",
+      "originalDistractors": [
+        "How quickly the finished application retrieves online data.",
+        "How accurately the final code stores user records.",
+        "How much memory the installed application consumes."
+      ],
+      "distractors": [
+        "Online loading speed.",
+        "Memory consumption.",
+        "How accurately the final code stores user records."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A paper interface can help researchers see whether users understand how to navigate before developing the underlying software."
+    },
+    {
+      "form": 18,
+      "pos": 37,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "What limitation is mentioned?",
+      "answer": "It cannot establish actual software performance.",
+      "originalDistractors": [
+        "It cannot be changed until the application is finished.",
+        "It cannot reveal whether users understand visual navigation.",
+        "It cannot represent different possible screen layouts."
+      ],
+      "distractors": [
+        "It cannot be revised.",
+        "It cannot represent different layouts.",
+        "It cannot reveal whether users understand visual navigation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The paper model can reveal navigation misunderstandings but cannot measure the loading speed or other actual software performance."
+    },
+    {
+      "form": 18,
+      "pos": 38,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "Why use different prototypes at different stages?",
+      "answer": "Different uncertainties require different kinds of evidence.",
+      "originalDistractors": [
+        "Every stage requires an identical level of visual refinement.",
+        "All prototypes must be built using the same materials.",
+        "Technical performance can be evaluated only before navigation is considered."
+      ],
+      "distractors": [
+        "Every stage needs identical refinement.",
+        "All models need identical materials.",
+        "Technical performance can be evaluated only before navigation is considered."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Different stages bring different questions, such as navigation, technical performance and visual refinement, so appropriate prototypes gather different evidence."
+    },
+    {
+      "form": 18,
+      "pos": 39,
+      "source": "A number displayed on a measuring device may appear very precise because it contains several decimal places. However, the number of digits does not automatically tell us how accurate the measurement is. A poorly calibrated instrument can display many digits while consistently giving an incorrect value. Researchers consider both the instrument's resolution, which describes the smallest change it can display, and its accuracy relative to an appropriate reference. Reporting more decimal places than the method can support may give readers a misleading impression. The way a measurement is presented should therefore reflect what is actually known about its reliability.",
+      "ask": "What distinction is explained?",
+      "answer": "Displayed resolution versus actual measurement accuracy.",
+      "originalDistractors": [
+        "The relationship between an instrument's size and its display area.",
+        "The difference between recording a measurement and converting its units.",
+        "The effect of decimal notation on the cost of an instrument."
+      ],
+      "distractors": [
+        "Instrument size and display area.",
+        "Recording versus converting units.",
+        "The effect of decimal notation on the cost of an instrument."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk distinguishes the smallest displayed increment from the accuracy of the instrument relative to a suitable reference."
+    },
+    {
+      "form": 18,
+      "pos": 40,
+      "source": "A number displayed on a measuring device may appear very precise because it contains several decimal places. However, the number of digits does not automatically tell us how accurate the measurement is. A poorly calibrated instrument can display many digits while consistently giving an incorrect value. Researchers consider both the instrument's resolution, which describes the smallest change it can display, and its accuracy relative to an appropriate reference. Reporting more decimal places than the method can support may give readers a misleading impression. The way a measurement is presented should therefore reflect what is actually known about its reliability.",
+      "ask": "Why can many decimal places be misleading?",
+      "answer": "They do not guarantee an accurate measurement.",
+      "originalDistractors": [
+        "Each additional decimal place necessarily improves calibration.",
+        "The display automatically corrects any systematic error.",
+        "More decimal places show that the measured object is smaller."
+      ],
+      "distractors": [
+        "More digits improve calibration.",
+        "The display corrects systematic error.",
+        "More decimal places show that the measured object is smaller."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A poorly calibrated instrument can show many digits while consistently giving the wrong value, so display detail alone does not establish accuracy."
+    },
+    {
+      "form": 18,
+      "pos": 41,
+      "source": "A number displayed on a measuring device may appear very precise because it contains several decimal places. However, the number of digits does not automatically tell us how accurate the measurement is. A poorly calibrated instrument can display many digits while consistently giving an incorrect value. Researchers consider both the instrument's resolution, which describes the smallest change it can display, and its accuracy relative to an appropriate reference. Reporting more decimal places than the method can support may give readers a misleading impression. The way a measurement is presented should therefore reflect what is actually known about its reliability.",
+      "ask": "What does resolution describe?",
+      "answer": "The smallest change the instrument can display.",
+      "originalDistractors": [
+        "The maximum value the instrument can measure.",
+        "The average difference between repeated measurements.",
+        "The size of the instrument's calibration reference."
+      ],
+      "distractors": [
+        "Maximum measurable value.",
+        "Mean difference between readings.",
+        "The size of the instrument's calibration reference."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Resolution describes the smallest change that the instrument can display, which is different from how close its reading is to a true value."
+    },
+    {
+      "form": 18,
+      "pos": 42,
+      "source": "A number displayed on a measuring device may appear very precise because it contains several decimal places. However, the number of digits does not automatically tell us how accurate the measurement is. A poorly calibrated instrument can display many digits while consistently giving an incorrect value. Researchers consider both the instrument's resolution, which describes the smallest change it can display, and its accuracy relative to an appropriate reference. Reporting more decimal places than the method can support may give readers a misleading impression. The way a measurement is presented should therefore reflect what is actually known about its reliability.",
+      "ask": "How should measurements be reported?",
+      "answer": "With precision supported by the method.",
+      "originalDistractors": [
+        "With as many decimal places as the display provides.",
+        "With fewer digits than the method supports in every case.",
+        "With identical precision regardless of the instrument used."
+      ],
+      "distractors": [
+        "Use all displayed digits.",
+        "Always round down.",
+        "With identical precision regardless of the instrument used."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Reported precision should be justified by the measurement method rather than imply more reliability than the evidence actually supports."
+    },
+    {
+      "form": 18,
+      "pos": 43,
+      "source": "The effectiveness of an online educational resource depends partly on whether learners can use it when their circumstances change. A lesson designed only for a large desktop screen may be difficult to navigate on a phone. Similarly, an exercise that relies entirely on sound may exclude learners who need captions or transcripts. Accessible design often benefits a wider group than the one initially considered. Clear labels, flexible layouts and multiple ways of presenting essential information can support learners in different environments. Testing with varied devices and users helps identify barriers that may not be apparent to the people who created the resource.",
+      "ask": "What is the topic?",
+      "answer": "Accessibility and flexible design in online learning.",
+      "originalDistractors": [
+        "How to design lessons exclusively for large displays.",
+        "How the length of an audio recording determines learning outcomes.",
+        "How to choose a single presentation format for every learner."
+      ],
+      "distractors": [
+        "Desktop-only lessons.",
+        "Audio duration and outcomes.",
+        "How to choose a single presentation format for every learner."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer discusses flexible layouts and alternative information formats that help learners access online resources in different circumstances."
+    },
+    {
+      "form": 18,
+      "pos": 44,
+      "source": "The effectiveness of an online educational resource depends partly on whether learners can use it when their circumstances change. A lesson designed only for a large desktop screen may be difficult to navigate on a phone. Similarly, an exercise that relies entirely on sound may exclude learners who need captions or transcripts. Accessible design often benefits a wider group than the one initially considered. Clear labels, flexible layouts and multiple ways of presenting essential information can support learners in different environments. Testing with varied devices and users helps identify barriers that may not be apparent to the people who created the resource.",
+      "ask": "What problem can a desktop-only design create?",
+      "answer": "It may be difficult to use on a phone.",
+      "originalDistractors": [
+        "It may provide a larger range of information formats.",
+        "It may automatically adapt to every small screen.",
+        "It may require fewer navigation steps on every device."
+      ],
+      "distractors": [
+        "It offers more information formats.",
+        "It adapts automatically.",
+        "It may require fewer navigation steps on every device."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A layout designed only for a desktop screen can become difficult to navigate on a phone because the available space and interaction differ."
+    },
+    {
+      "form": 18,
+      "pos": 45,
+      "source": "The effectiveness of an online educational resource depends partly on whether learners can use it when their circumstances change. A lesson designed only for a large desktop screen may be difficult to navigate on a phone. Similarly, an exercise that relies entirely on sound may exclude learners who need captions or transcripts. Accessible design often benefits a wider group than the one initially considered. Clear labels, flexible layouts and multiple ways of presenting essential information can support learners in different environments. Testing with varied devices and users helps identify barriers that may not be apparent to the people who created the resource.",
+      "ask": "How can transcripts improve an audio resource?",
+      "answer": "They provide another way to access information.",
+      "originalDistractors": [
+        "They make all listening activities identical to speaking tasks.",
+        "They prevent learners from using other presentation formats.",
+        "They determine how accurately a learner can pronounce each word."
+      ],
+      "distractors": [
+        "They turn listening into speaking.",
+        "They prevent other formats.",
+        "They determine how accurately a learner can pronounce each word."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A transcript offers another way to obtain essential information when a learner cannot access sound or needs written support."
+    },
+    {
+      "form": 18,
+      "pos": 46,
+      "source": "The effectiveness of an online educational resource depends partly on whether learners can use it when their circumstances change. A lesson designed only for a large desktop screen may be difficult to navigate on a phone. Similarly, an exercise that relies entirely on sound may exclude learners who need captions or transcripts. Accessible design often benefits a wider group than the one initially considered. Clear labels, flexible layouts and multiple ways of presenting essential information can support learners in different environments. Testing with varied devices and users helps identify barriers that may not be apparent to the people who created the resource.",
+      "ask": "Why test with varied users and devices?",
+      "answer": "To identify barriers the creators may overlook.",
+      "originalDistractors": [
+        "To establish that every learner uses resources in the same way.",
+        "To ensure designers need not consider accessibility during development.",
+        "To compare only the screen sizes used by the development team."
+      ],
+      "distractors": [
+        "To prove identical usage.",
+        "To compare developers' screens.",
+        "To ensure designers need not consider accessibility during development."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Testing different devices and users helps reveal access barriers that may not be apparent to the people who created the resource."
+    }
+  ]
+}

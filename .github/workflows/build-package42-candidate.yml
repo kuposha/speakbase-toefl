@@ -1,0 +1,74 @@
+name: Build complete release candidate (no publication)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/build-package42-candidate.yml'
+      - 'scripts/build-account-candidate.cjs'
+      - 'scripts/serve-account-candidate.cjs'
+      - 'scripts/staging-cloud-*.cjs'
+      - 'database/staging/**'
+      - 'RELEASE-ACCEPTANCE.md'
+      - 'test-content-quality.cjs'
+      - 'ai-engine/**'
+      - 'exam-studio.js'
+      - 'learning.js'
+      - 'index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1423608f8de28254efbb8d3e3e4d5aaf262275e2
+          path: audio-candidate
+          persist-credentials: false
+          sparse-checkout: audio/exam-speaking-29
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble candidate with real client and all recordings
+        run: |
+          diff -qr audio/exam-speaking-29 audio-candidate/audio/exam-speaking-29
+          node scripts/verify-package42-entry.cjs
+          node scripts/build-account-candidate.cjs
+      - name: Smoke-test isolated integrated candidate without cloud contact
+        run: |
+          # Missing/production settings must be refused before listening.
+          if node candidate-bundle/serve.cjs; then exit 1; fi
+          if SB_STAGING_URL=https://arkxkmeqrmtgzkbomdmd.supabase.co SB_STAGING_PUBLISHABLE_KEY=sb_publishable_synthetic_only node candidate-bundle/serve.cjs --isolated-staging; then exit 1; fi
+          SB_STAGING_URL=https://example-staging.supabase.co SB_STAGING_PUBLISHABLE_KEY=sb_publishable_synthetic_only node candidate-bundle/serve.cjs --isolated-staging > "$RUNNER_TEMP/candidate-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/ -o "$RUNNER_TEMP/candidate-index.html" && break; sleep 1; done
+          grep -F 'database/staging/v5-finish.css' "$RUNNER_TEMP/candidate-index.html"
+          grep -F 'database/staging/admin-studio.cjs' "$RUNNER_TEMP/candidate-index.html"
+          curl -fsS http://127.0.0.1:4174/cloud.js -o "$RUNNER_TEMP/candidate-cloud.js"
+          grep -F 'https://example-staging.supabase.co' "$RUNNER_TEMP/candidate-cloud.js" >/dev/null
+          if grep -F 'arkxkmeqrmtgzkbomdmd.supabase.co' "$RUNNER_TEMP/candidate-cloud.js"; then exit 1; fi
+          curl -fsS http://127.0.0.1:4174/database/staging/first-run.cjs -o /dev/null
+          curl -fsS http://127.0.0.1:4174/database/staging/v5-finish.css -o /dev/null
+          curl -fsS http://127.0.0.1:4174/editorial-candidate.js -o /dev/null
+          curl -fsSI http://127.0.0.1:4174/audio/exam-speaking-29/1-8.wav
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/.env)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/database/staging/cloud-host.cjs)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/database/staging/access-contract.sql)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: external.example' http://127.0.0.1:4174/)" = 403
+      - name: Save complete candidate for acceptance (not Pages)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpeakBase-integrated-staging-candidate
+          path: candidate-bundle/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+      - name: Content quality release gate (report separately from candidate packaging)
+        run: node test-content-quality.cjs

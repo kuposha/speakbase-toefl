@@ -1,0 +1,3 @@
+# B2 focused methodology pass — 2026-12-01
+
+B2-01–07: seven canonical snapshots and matching lecture Markdown updated with 14 revised answer rationales, seven theory clarifications, and five prompt clarifications. B2-04 E3 had invalid singular agreement with plural figures: corrected the choice and accepted key to are expected to and updated distractor rationales. Other keys and all open-task contracts preserved. Existing lesson versions retained as in preceding passes; old attempts require review before release, and planned clean account start remains separate. No new source-page or learner acceptance claimed. Runtime regeneration and existing regression suite required. No release or production mutation.

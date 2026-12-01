@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 22,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 21,
+      "pos": 17,
+      "source": "Student: The application form allows only one document upload, but the instructions mention both a transcript and a certificate.\nOfficer: Combine both documents into one PDF in the specified order. Make sure each page remains readable before submitting.\nStudent: I'll check the preview first.",
+      "ask": "Why is the student confused?",
+      "answer": "Two documents are required but only one upload is allowed.",
+      "originalDistractors": [
+        "The transcript and certificate must be submitted to different application systems.",
+        "The form requires two separate uploads but lists only one required document.",
+        "The application requires a certificate in a format different from the transcript."
+      ],
+      "distractors": [
+        "The two documents require different upload systems.",
+        "The form provides two uploads but requires only one document.",
+        "The certificate must use a different file format."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The instructions require both a transcript and a certificate, but the form offers just one upload field. The officer explains how to submit them together."
+    },
+    {
+      "form": 21,
+      "pos": 18,
+      "source": "Student: The application form allows only one document upload, but the instructions mention both a transcript and a certificate.\nOfficer: Combine both documents into one PDF in the specified order. Make sure each page remains readable before submitting.\nStudent: I'll check the preview first.",
+      "ask": "What should the student do?",
+      "answer": "Combine the documents into a readable PDF.",
+      "originalDistractors": [
+        "Submit the transcript and email the certificate separately without checking instructions.",
+        "Put both documents in a compressed archive instead of a PDF.",
+        "Merge the pages in any order even if some text becomes unreadable."
+      ],
+      "distractors": [
+        "Email the certificate separately.",
+        "Use a compressed archive.",
+        "Merge the pages without checking whether the text is readable."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The officer says to combine the documents into one PDF in the specified order and check that all pages are legible before submission."
+    },
+    {
+      "form": 21,
+      "pos": 19,
+      "source": "A: The mobile page looks fine on my phone, but the same buttons overlap on a smaller device.\nB: The layout uses fixed widths. We should allow the cards to wrap and test a range of screen sizes.\nA: I'll add those cases to our test list.",
+      "ask": "What causes the suspected problem?",
+      "answer": "The layout uses fixed widths.",
+      "originalDistractors": [
+        "The button labels become longer on the smaller device.",
+        "The page uses different content on the two phones.",
+        "The small screen changes the order of the application's cards."
+      ],
+      "distractors": [
+        "Longer button labels.",
+        "Different page content.",
+        "The small screen changes the order of the application's cards."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B identifies fixed layout widths as a likely cause because the same buttons fit on a larger phone but overlap when less horizontal space is available."
+    },
+    {
+      "form": 21,
+      "pos": 20,
+      "source": "A: The mobile page looks fine on my phone, but the same buttons overlap on a smaller device.\nB: The layout uses fixed widths. We should allow the cards to wrap and test a range of screen sizes.\nA: I'll add those cases to our test list.",
+      "ask": "What does B recommend?",
+      "answer": "Use flexible layout and test different widths.",
+      "originalDistractors": [
+        "Keep the cards at fixed widths and test only a desktop viewport.",
+        "Reduce the text size without changing how cards are arranged.",
+        "Use a separate fixed layout for the one phone where the issue occurs."
+      ],
+      "distractors": [
+        "Test only on desktop.",
+        "Reduce text size alone.",
+        "Use a separate fixed layout for the one phone where the issue occurs."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B recommends allowing cards to wrap and testing a range of screen widths instead of assuming the layout that works on one device will work everywhere."
+    },
+    {
+      "form": 21,
+      "pos": 21,
+      "source": "Student: I want to cite a report I found through a search engine, but I cannot identify its author.\nLibrarian: Follow the link to the organisation's original publication. Search results can provide incomplete descriptions, so check the source page and its publication date.\nStudent: I'll use the original report if I find it.",
+      "ask": "Where should the student look?",
+      "answer": "The organisation's original publication.",
+      "originalDistractors": [
+        "A cached copy of the search result's short description.",
+        "The bibliography of any later article mentioning the topic.",
+        "The search engine's list of related queries."
+      ],
+      "distractors": [
+        "A cached search summary.",
+        "A later article's bibliography.",
+        "The search engine's list of related queries."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The librarian advises following the result to the issuing organization's original publication, where authorship or institutional attribution can be checked directly."
+    },
+    {
+      "form": 21,
+      "pos": 22,
+      "source": "Student: I want to cite a report I found through a search engine, but I cannot identify its author.\nLibrarian: Follow the link to the organisation's original publication. Search results can provide incomplete descriptions, so check the source page and its publication date.\nStudent: I'll use the original report if I find it.",
+      "ask": "Why check the source page?",
+      "answer": "Search descriptions may be incomplete.",
+      "originalDistractors": [
+        "To verify that the report is the most frequently cited search result.",
+        "To determine whether the search engine has placed the newest result first.",
+        "To find a personal author even if the organization issued the report itself."
+      ],
+      "distractors": [
+        "To check citation frequency.",
+        "To compare search rankings.",
+        "To find a personal author even if the organization issued the report itself."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Search results may show incomplete descriptions. The original source page is a better place to verify publication information and the date."
+    },
+    {
+      "form": 21,
+      "pos": 23,
+      "source": "A: Our team has spent most of the budget on equipment, leaving little for testing materials.\nB: We can borrow some equipment for the second phase and redirect the remaining funds to consumables.\nA: I'll update the budget before making further purchases.",
+      "ask": "What is the budget concern?",
+      "answer": "Too little money remains for testing materials.",
+      "originalDistractors": [
+        "The equipment costs less than anticipated but supplies have already been ordered.",
+        "There is no money available to purchase the initial equipment.",
+        "The testing materials account for most of the money already spent."
+      ],
+      "distractors": [
+        "Most funds went to testing materials.",
+        "No money remains for initial equipment.",
+        "The equipment costs less than anticipated but supplies have already been ordered."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The team has allocated most of its funds to equipment, leaving too little for the materials needed to conduct the second phase of testing."
+    },
+    {
+      "form": 21,
+      "pos": 24,
+      "source": "A: Our team has spent most of the budget on equipment, leaving little for testing materials.\nB: We can borrow some equipment for the second phase and redirect the remaining funds to consumables.\nA: I'll update the budget before making further purchases.",
+      "ask": "What solution is proposed?",
+      "answer": "Borrow equipment and use funds for consumables.",
+      "originalDistractors": [
+        "Purchase the remaining equipment and borrow the consumables instead.",
+        "Divide the remaining funds equally without considering testing needs.",
+        "Postpone all testing until every equipment purchase has been completed."
+      ],
+      "distractors": [
+        "Purchase equipment and borrow consumables.",
+        "Split the funds equally.",
+        "Postpone all testing until every equipment purchase has been completed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B proposes borrowing some equipment for phase two so the remaining funds can be spent on consumable testing materials; A will revise the budget accordingly."
+    },
+    {
+      "form": 21,
+      "pos": 25,
+      "source": "Student: The recorded lecture pauses every few minutes when I watch it from home.\nTechnician: Try selecting a lower video quality. The audio and slides will still be available, and it should require less bandwidth.\nStudent: I'll see whether that stops the interruptions.",
+      "ask": "What problem occurs?",
+      "answer": "The recording repeatedly pauses.",
+      "originalDistractors": [
+        "The lecturer's audio is out of sync with the slides throughout the recording.",
+        "The recording stops at the same point and cannot be restarted.",
+        "The video plays continuously but with insufficient image detail."
+      ],
+      "distractors": [
+        "Audio and slides are out of sync.",
+        "The recording stops permanently.",
+        "The video plays continuously but with insufficient image detail."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student reports playback interruptions every few minutes while watching from home, which the technician addresses by suggesting a lower video quality."
+    },
+    {
+      "form": 21,
+      "pos": 26,
+      "source": "Student: The recorded lecture pauses every few minutes when I watch it from home.\nTechnician: Try selecting a lower video quality. The audio and slides will still be available, and it should require less bandwidth.\nStudent: I'll see whether that stops the interruptions.",
+      "ask": "Why select lower video quality?",
+      "answer": "It requires less bandwidth.",
+      "originalDistractors": [
+        "It allows the video to download higher-resolution slides separately.",
+        "It increases the amount of data that can be stored in the account.",
+        "It reduces the amount of course content that must be watched."
+      ],
+      "distractors": [
+        "It increases storage.",
+        "It reduces course content.",
+        "It allows the video to download higher-resolution slides separately."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A lower video quality needs less bandwidth, which may improve streaming continuity while retaining the lecture's audio and slides."
+    },
+    {
+      "form": 21,
+      "pos": 27,
+      "source": "The library's interlibrary loan service is experiencing longer delivery times this month. Requests for printed books may take up to two weeks. Electronic article requests are unaffected. Students with urgent deadlines should check whether an electronic alternative exists before requesting a printed book.",
+      "ask": "Which requests are delayed?",
+      "answer": "Printed book requests.",
+      "originalDistractors": [
+        "Electronic article requests.",
+        "All requests for both printed and digital materials.",
+        "Only urgent requests for electronic articles."
+      ],
+      "distractors": [
+        "Electronic article requests.",
+        "All loan requests.",
+        "Only urgent requests for electronic articles."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Printed interlibrary loan books may take up to two weeks, whereas electronic article requests are unaffected by the delay."
+    },
+    {
+      "form": 21,
+      "pos": 28,
+      "source": "The library's interlibrary loan service is experiencing longer delivery times this month. Requests for printed books may take up to two weeks. Electronic article requests are unaffected. Students with urgent deadlines should check whether an electronic alternative exists before requesting a printed book.",
+      "ask": "What should students with urgent deadlines do?",
+      "answer": "Look for an electronic alternative.",
+      "originalDistractors": [
+        "Submit a second printed-book request immediately.",
+        "Wait two weeks before checking the electronic catalogue.",
+        "Cancel all outstanding electronic article requests."
+      ],
+      "distractors": [
+        "Request a shorter printed book.",
+        "Cancel electronic requests.",
+        "Wait two weeks before checking the electronic catalogue."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students facing urgent deadlines should check whether a digital alternative exists before requesting a printed book."
+    },
+    {
+      "form": 21,
+      "pos": 29,
+      "source": "The academic skills office is offering a workshop on planning oral presentations. Participants will practise a short introduction in small groups. You do not need finished slides, but bring a topic you can explain in a few sentences.",
+      "ask": "What will participants practise?",
+      "answer": "A short spoken introduction.",
+      "originalDistractors": [
+        "Designing a complete slide presentation.",
+        "Delivering a full-length research lecture.",
+        "Writing a detailed conclusion for an essay."
+      ],
+      "distractors": [
+        "A complete slide deck.",
+        "A full research lecture.",
+        "Writing a detailed conclusion for an essay."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants practise a short oral introduction in small groups; the workshop does not require finished presentation slides."
+    },
+    {
+      "form": 21,
+      "pos": 30,
+      "source": "The academic skills office is offering a workshop on planning oral presentations. Participants will practise a short introduction in small groups. You do not need finished slides, but bring a topic you can explain in a few sentences.",
+      "ask": "What should they bring?",
+      "answer": "A topic they can briefly explain.",
+      "originalDistractors": [
+        "A complete set of finished slides.",
+        "A written transcript of an entire lecture.",
+        "A list of feedback from previous presentations."
+      ],
+      "distractors": [
+        "Finished slides.",
+        "An entire lecture transcript.",
+        "A list of feedback from previous presentations."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Each participant needs a topic that can be described in a few sentences, rather than a finished slide deck."
+    },
+    {
+      "form": 21,
+      "pos": 31,
+      "source": "The student residences will carry out scheduled internet maintenance on Thursday evening. Access may be interrupted between seven and nine. Students taking an online assessment during that period should contact the accommodation office to arrange use of an alternative study space.",
+      "ask": "When is internet access likely to be interrupted?",
+      "answer": "Thursday from seven to nine in the evening.",
+      "originalDistractors": [
+        "Thursday from seven to nine in the morning.",
+        "Wednesday from seven to nine in the evening.",
+        "Throughout the entire day on Thursday."
+      ],
+      "distractors": [
+        "Thursday morning, from seven to nine.",
+        "Wednesday evening, from seven to nine.",
+        "Throughout the entire day on Thursday."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The scheduled maintenance may interrupt residence internet access between seven and nine on Thursday evening."
+    },
+    {
+      "form": 21,
+      "pos": 32,
+      "source": "The student residences will carry out scheduled internet maintenance on Thursday evening. Access may be interrupted between seven and nine. Students taking an online assessment during that period should contact the accommodation office to arrange use of an alternative study space.",
+      "ask": "Who should contact the accommodation office?",
+      "answer": "Students with online assessments during maintenance.",
+      "originalDistractors": [
+        "All residents who use the internet after nine.",
+        "Students with assessments on a different day.",
+        "Students who want faster internet for downloading files."
+      ],
+      "distractors": [
+        "All residents online after nine.",
+        "Students with assessments on another day.",
+        "Students who want faster internet for downloading files."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students taking an online assessment during the interruption should arrange an alternative study space through the accommodation office."
+    },
+    {
+      "form": 21,
+      "pos": 33,
+      "source": "The university bookshop is accepting used textbooks for its resale programme. Staff will assess their condition and current edition before making an offer. Books with missing pages cannot be accepted. The amount offered may vary according to demand.",
+      "ask": "What affects whether a book is accepted?",
+      "answer": "Condition and edition.",
+      "originalDistractors": [
+        "The original purchase price alone.",
+        "The number of books the seller brings.",
+        "The date the seller last used the book."
+      ],
+      "distractors": [
+        "Original price.",
+        "Number of books.",
+        "The date the seller last used the book."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Staff assess both condition and current edition; books missing pages cannot be accepted for resale."
+    },
+    {
+      "form": 21,
+      "pos": 34,
+      "source": "The university bookshop is accepting used textbooks for its resale programme. Staff will assess their condition and current edition before making an offer. Books with missing pages cannot be accepted. The amount offered may vary according to demand.",
+      "ask": "Why may offers vary?",
+      "answer": "Demand for particular books differs.",
+      "originalDistractors": [
+        "Every book receives a fixed percentage of its price.",
+        "The amount depends only on the seller's year of study.",
+        "All books in the same edition receive identical offers."
+      ],
+      "distractors": [
+        "Offers are fixed percentages.",
+        "The seller's study year determines the price.",
+        "All books in the same edition receive identical offers."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The amount offered may vary with demand for particular books, even when their condition and edition meet the requirements."
+    },
+    {
+      "form": 21,
+      "pos": 35,
+      "source": "When a learning resource includes examples, the selection of examples can influence whether students learn a general rule or merely remember a particular pattern. Consider a grammar exercise containing only sentences about routines. Students may learn the form in that familiar setting but struggle when the same rule appears in a different situation. Including examples across several contexts helps learners identify what remains constant. Contrasting correct and incorrect examples can also make important differences visible. The aim is not simply to increase the number of exercises but to create variation that supports transfer of learning to unfamiliar tasks.",
+      "ask": "What is the main idea?",
+      "answer": "Varied examples can help learners transfer knowledge.",
+      "originalDistractors": [
+        "Increasing the number of routine exercises is sufficient for every learner.",
+        "Grammar should be practised in only one familiar context at a time.",
+        "Students learn general rules by memorising complete model sentences alone."
+      ],
+      "distractors": [
+        "More routine exercises are sufficient.",
+        "Practise grammar in a single context.",
+        "Students learn general rules by memorising complete model sentences alone."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer recommends varying contexts and contrasting examples so learners can identify the underlying rule and transfer it to new tasks."
+    },
+    {
+      "form": 21,
+      "pos": 36,
+      "source": "When a learning resource includes examples, the selection of examples can influence whether students learn a general rule or merely remember a particular pattern. Consider a grammar exercise containing only sentences about routines. Students may learn the form in that familiar setting but struggle when the same rule appears in a different situation. Including examples across several contexts helps learners identify what remains constant. Contrasting correct and incorrect examples can also make important differences visible. The aim is not simply to increase the number of exercises but to create variation that supports transfer of learning to unfamiliar tasks.",
+      "ask": "What limitation of routine-only examples is described?",
+      "answer": "Learners may struggle to apply the rule elsewhere.",
+      "originalDistractors": [
+        "Learners cannot recognise any pattern in familiar situations.",
+        "Learners will automatically apply every rule in unfamiliar settings.",
+        "Learners can understand only the vocabulary associated with a rule."
+      ],
+      "distractors": [
+        "They cannot recognise familiar patterns.",
+        "They automatically transfer every rule.",
+        "Learners can understand only the vocabulary associated with a rule."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A learner may master a grammatical form in routine-related sentences but fail to recognise that the same rule applies in a different context."
+    },
+    {
+      "form": 21,
+      "pos": 37,
+      "source": "When a learning resource includes examples, the selection of examples can influence whether students learn a general rule or merely remember a particular pattern. Consider a grammar exercise containing only sentences about routines. Students may learn the form in that familiar setting but struggle when the same rule appears in a different situation. Including examples across several contexts helps learners identify what remains constant. Contrasting correct and incorrect examples can also make important differences visible. The aim is not simply to increase the number of exercises but to create variation that supports transfer of learning to unfamiliar tasks.",
+      "ask": "Why contrast correct and incorrect examples?",
+      "answer": "To make relevant differences more visible.",
+      "originalDistractors": [
+        "To show that the same rule has no stable features.",
+        "To increase the number of mistakes students are expected to reproduce.",
+        "To encourage learners to memorise both examples as equally valid."
+      ],
+      "distractors": [
+        "To show rules have no stable features.",
+        "To increase the number of errors reproduced.",
+        "To encourage learners to memorise both examples as equally valid."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Contrasting correct and incorrect forms makes the grammatical difference more visible and can help learners identify which feature is important."
+    },
+    {
+      "form": 21,
+      "pos": 38,
+      "source": "When a learning resource includes examples, the selection of examples can influence whether students learn a general rule or merely remember a particular pattern. Consider a grammar exercise containing only sentences about routines. Students may learn the form in that familiar setting but struggle when the same rule appears in a different situation. Including examples across several contexts helps learners identify what remains constant. Contrasting correct and incorrect examples can also make important differences visible. The aim is not simply to increase the number of exercises but to create variation that supports transfer of learning to unfamiliar tasks.",
+      "ask": "What is the educational goal?",
+      "answer": "Apply knowledge to unfamiliar tasks.",
+      "originalDistractors": [
+        "Recall the wording of examples used during the lesson.",
+        "Complete more routine exercises without varying the situation.",
+        "Identify the most frequently repeated example in a bank."
+      ],
+      "distractors": [
+        "Recall model wording.",
+        "Complete more routine exercises.",
+        "Identify the most frequently repeated example in a bank."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The stated goal is transfer: applying learned knowledge to unfamiliar tasks rather than simply recognising patterns from previous exercises."
+    },
+    {
+      "form": 21,
+      "pos": 39,
+      "source": "A building's energy use can be affected by the way its occupants operate it. A well-insulated room may still consume considerable energy if windows remain open while heating is running. Conversely, careful operation can reduce energy use even when major structural improvements are not immediately possible. Researchers studying building performance sometimes compare measured consumption with predicted consumption from a design model. Differences can reveal assumptions about occupancy or operation that were inaccurate. Energy efficiency therefore depends on both the physical building and the way people use its systems.",
+      "ask": "What is the central topic?",
+      "answer": "The relationship between building design and occupant behaviour.",
+      "originalDistractors": [
+        "The relationship between insulation thickness and the age of a building.",
+        "The use of design models without measuring actual consumption.",
+        "The effect of heating systems independently of how occupants operate them."
+      ],
+      "distractors": [
+        "Insulation thickness and building age.",
+        "Design predictions without measurement.",
+        "The effect of heating systems independently of how occupants operate them."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer explains that real building performance reflects both physical design and occupant behaviour, so predicted and measured use may differ."
+    },
+    {
+      "form": 21,
+      "pos": 40,
+      "source": "A building's energy use can be affected by the way its occupants operate it. A well-insulated room may still consume considerable energy if windows remain open while heating is running. Conversely, careful operation can reduce energy use even when major structural improvements are not immediately possible. Researchers studying building performance sometimes compare measured consumption with predicted consumption from a design model. Differences can reveal assumptions about occupancy or operation that were inaccurate. Energy efficiency therefore depends on both the physical building and the way people use its systems.",
+      "ask": "Why mention open windows during heating?",
+      "answer": "To illustrate how operation can reduce efficiency.",
+      "originalDistractors": [
+        "To show that heating a well-insulated room requires no energy.",
+        "To demonstrate that open windows improve insulation.",
+        "To explain why occupants cannot influence heating consumption."
+      ],
+      "distractors": [
+        "To show heating requires no energy.",
+        "To demonstrate better insulation from open windows.",
+        "To explain why occupants cannot influence heating consumption."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Leaving windows open while heating is operating can increase consumption despite good insulation, illustrating the importance of actual operation."
+    },
+    {
+      "form": 21,
+      "pos": 41,
+      "source": "A building's energy use can be affected by the way its occupants operate it. A well-insulated room may still consume considerable energy if windows remain open while heating is running. Conversely, careful operation can reduce energy use even when major structural improvements are not immediately possible. Researchers studying building performance sometimes compare measured consumption with predicted consumption from a design model. Differences can reveal assumptions about occupancy or operation that were inaccurate. Energy efficiency therefore depends on both the physical building and the way people use its systems.",
+      "ask": "What can a difference between predicted and measured use reveal?",
+      "answer": "Incorrect assumptions about occupancy or operation.",
+      "originalDistractors": [
+        "The design model necessarily predicts all occupant behaviour correctly.",
+        "The building's physical characteristics cannot influence energy use.",
+        "The energy meter must be inaccurate whenever predictions differ."
+      ],
+      "distractors": [
+        "The model is necessarily correct.",
+        "Physical design cannot affect energy use.",
+        "The energy meter must be inaccurate whenever predictions differ."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Differences between measured and predicted consumption may expose inaccurate assumptions about occupancy or how building systems are operated."
+    },
+    {
+      "form": 21,
+      "pos": 42,
+      "source": "A building's energy use can be affected by the way its occupants operate it. A well-insulated room may still consume considerable energy if windows remain open while heating is running. Conversely, careful operation can reduce energy use even when major structural improvements are not immediately possible. Researchers studying building performance sometimes compare measured consumption with predicted consumption from a design model. Differences can reveal assumptions about occupancy or operation that were inaccurate. Energy efficiency therefore depends on both the physical building and the way people use its systems.",
+      "ask": "What influences real energy efficiency?",
+      "answer": "Both physical design and actual use.",
+      "originalDistractors": [
+        "Only the level of insulation in the original design.",
+        "Only occupants' behaviour regardless of the building's structure.",
+        "Only the amount of energy predicted by the design model."
+      ],
+      "distractors": [
+        "Insulation alone.",
+        "Occupants alone.",
+        "Only the amount of energy predicted by the design model."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The physical properties of the building and the way its users operate heating and other systems both influence actual energy efficiency."
+    },
+    {
+      "form": 21,
+      "pos": 43,
+      "source": "A city considering a new public service may begin with a limited trial in a few neighbourhoods. A trial allows planners to observe practical difficulties and estimate demand before committing resources to a wider rollout. However, results from one neighbourhood may not apply directly to another with different transport connections, population density or existing services. Planners should therefore choose trial locations carefully and record the conditions under which results were obtained. If the service is expanded, further monitoring can reveal whether adjustments are needed. A pilot is a way to learn, not a guarantee that the same design will succeed everywhere.",
+      "ask": "What is the main purpose of a limited trial?",
+      "answer": "Learn about practical difficulties and demand before expansion.",
+      "originalDistractors": [
+        "Commit resources to a citywide service before collecting evidence.",
+        "Choose the neighbourhood with the highest population as a permanent site.",
+        "Establish a final service design that requires no later adjustment."
+      ],
+      "distractors": [
+        "Commit resources before collecting evidence.",
+        "Choose the most populous location.",
+        "Establish a final service design that requires no later adjustment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A limited trial helps planners learn about demand and practical problems before deciding how to expand the service."
+    },
+    {
+      "form": 21,
+      "pos": 44,
+      "source": "A city considering a new public service may begin with a limited trial in a few neighbourhoods. A trial allows planners to observe practical difficulties and estimate demand before committing resources to a wider rollout. However, results from one neighbourhood may not apply directly to another with different transport connections, population density or existing services. Planners should therefore choose trial locations carefully and record the conditions under which results were obtained. If the service is expanded, further monitoring can reveal whether adjustments are needed. A pilot is a way to learn, not a guarantee that the same design will succeed everywhere.",
+      "ask": "Why may results not transfer directly?",
+      "answer": "Neighbourhood conditions can differ.",
+      "originalDistractors": [
+        "The initial trial necessarily uses more resources than any future service.",
+        "All neighbourhoods have identical transport connections but different names.",
+        "Results depend only on the date when the trial begins."
+      ],
+      "distractors": [
+        "Trial costs are always higher.",
+        "Transport conditions are identical.",
+        "Results depend only on the date when the trial begins."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Population density, transport connections and existing services can vary across neighbourhoods, limiting how directly results transfer."
+    },
+    {
+      "form": 21,
+      "pos": 45,
+      "source": "A city considering a new public service may begin with a limited trial in a few neighbourhoods. A trial allows planners to observe practical difficulties and estimate demand before committing resources to a wider rollout. However, results from one neighbourhood may not apply directly to another with different transport connections, population density or existing services. Planners should therefore choose trial locations carefully and record the conditions under which results were obtained. If the service is expanded, further monitoring can reveal whether adjustments are needed. A pilot is a way to learn, not a guarantee that the same design will succeed everywhere.",
+      "ask": "What should planners record?",
+      "answer": "Conditions under which the results were obtained.",
+      "originalDistractors": [
+        "Only the name of the trial location.",
+        "The planned expansion date without recording local circumstances.",
+        "Only the total budget spent during the trial."
+      ],
+      "distractors": [
+        "The trial location's name.",
+        "Only the expansion date.",
+        "Only the total budget spent during the trial."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Planners should document the conditions of the trial locations to understand which contextual factors may have influenced the observed results."
+    },
+    {
+      "form": 21,
+      "pos": 46,
+      "source": "A city considering a new public service may begin with a limited trial in a few neighbourhoods. A trial allows planners to observe practical difficulties and estimate demand before committing resources to a wider rollout. However, results from one neighbourhood may not apply directly to another with different transport connections, population density or existing services. Planners should therefore choose trial locations carefully and record the conditions under which results were obtained. If the service is expanded, further monitoring can reveal whether adjustments are needed. A pilot is a way to learn, not a guarantee that the same design will succeed everywhere.",
+      "ask": "Why continue monitoring after expansion?",
+      "answer": "To identify whether further adjustments are needed.",
+      "originalDistractors": [
+        "To establish that the original trial results were necessarily incorrect.",
+        "To avoid providing any services outside the original locations.",
+        "To ensure that every neighbourhood uses exactly the original design."
+      ],
+      "distractors": [
+        "To prove the initial trial was wrong.",
+        "To prevent wider service provision.",
+        "To ensure that every neighbourhood uses exactly the original design."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Monitoring after expansion helps planners detect new difficulties and determine whether adjustments are needed under different local conditions."
+    }
+  ]
+}

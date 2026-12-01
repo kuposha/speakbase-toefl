@@ -1,0 +1,141 @@
+name: Staging account access policy QA (no production)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - 'database/staging/**'
+      - '.github/workflows/staging-access-policy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-local-test
+          POSTGRES_DB: speakbase_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d speakbase_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply proposed schema and execute direct role tests
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/auth-fixture.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/access-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/access-policy-test.sql
+
+      - name: Verify registration client contract with mock SDK
+        run: node database/staging/account-access-test.cjs
+      - name: Apply initial setup schema and test owner-only access
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/initial-setup.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/initial-setup-test.sql
+          node database/staging/onboarding-test.cjs
+          node database/staging/personal-plan-test.cjs
+      - name: Test protected editorial proposals on disposable PostgreSQL
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/editorial-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/editorial-policy-test.sql
+      - name: Verify entitlement gates with owner-only progress and Storage fixture
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/storage-fixture.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/learning-entitlement-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/learning-entitlement-test.sql
+      - name: Test fixed administrative aggregates on disposable PostgreSQL
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/product-metrics-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/product-metrics-test.sql
+      - name: Test release-v2 server fence and aggregate source on disposable database
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-contract.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-test.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-metrics.sql
+          psql -h 127.0.0.1 -U postgres -d speakbase_test -v ON_ERROR_STOP=1 -f database/staging/release-v2-metrics-test.sql
+      - name: Rehearse entire atomic release cutover from legacy schema with rollback
+        env:
+          PGPASSWORD: disposable-local-test
+        run: |
+          node database/staging/release-cutover-builder-test.cjs
+          createdb -h 127.0.0.1 -U postgres speakbase_cutover_test
+          # PostgreSQL roles are cluster-wide; reuse the already-created disposable roles.
+          sed '/^create role /d' database/staging/auth-fixture.sql | psql -h 127.0.0.1 -U postgres -d speakbase_cutover_test -v ON_ERROR_STOP=1
+          psql -h 127.0.0.1 -U postgres -d speakbase_cutover_test -v ON_ERROR_STOP=1 -f database/staging/storage-fixture.sql
+          node scripts/prepare-release-cutover.cjs --fixture-rehearsal > "$RUNNER_TEMP/cutover-rehearsal.sql"
+          psql -h 127.0.0.1 -U postgres -d speakbase_cutover_test -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/cutover-rehearsal.sql"
+          test "$(psql -h 127.0.0.1 -U postgres -d speakbase_cutover_test -Atc "select (select count(*) from auth.users)=4 and (select count(*) from public.learning_progress)=2 and (select count(*) from storage.objects)=3 and to_regclass('public.learning_progress_v2') is null")" = t
+          dropdb -h 127.0.0.1 -U postgres speakbase_cutover_test
+          rm "$RUNNER_TEMP/cutover-rehearsal.sql"
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Exercise first-run UI with synthetic adapter
+        run: node database/staging/first-run-browser-test.cjs
+      - name: Connect personal plan to the actual lesson engine (local synthetic only)
+        run: node database/staging/personal-course-browser-test.cjs
+      - name: Exercise six-section admin studio against real content bank
+        run: node database/staging/admin-studio-browser-test.cjs
+      - name: Verify cloud enrollment and stale-session guards
+        run: node database/staging/cloud-entry-test.cjs
+      - name: Verify reviewed editorial candidate and frozen attempt explanations
+        run: node database/staging/reviewed-content-test.cjs
+      - name: Exercise reviewed explanation export and actual exam attempt
+        run: node database/staging/reviewed-content-browser-test.cjs
+      - name: Exercise actual grammar theory revision and historical snapshots
+        run: node database/staging/reviewed-grammar-browser-test.cjs
+      - name: Check live API runner without network or credentials
+        run: |
+          node database/staging/live-rest-smoke.cjs --self-test
+          node database/staging/live-operator-qa.cjs --self-test
+      - name: Verify isolated cloud candidate entry build
+        run: |
+          node database/staging/cloud-candidate-build-test.cjs
+          node database/staging/release-generation-test.cjs
+      - name: Check static and browser rehearsal syntax
+        run: |
+          node --check scripts/build-static-staging.cjs
+          node --check database/staging/cloud-candidate-browser-test.cjs
+      - name: Exercise generated cloud candidate with synthetic SDK and real sync client
+        env:
+          QA_CANDIDATE_VISUAL_DIR: ${{ runner.temp }}/candidate-visual
+        run: node database/staging/cloud-candidate-browser-test.cjs
+      - name: Rehearse ordinary static delivery under GitHub Pages project subpath
+        run: node database/staging/cloud-candidate-browser-test.cjs --static-rehearsal
+      - name: Save synthetic candidate screenshots and geometry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-visual
+          path: ${{ runner.temp }}/candidate-visual
+          if-no-files-found: warn
+      - name: Verify independent UUID account binding
+        run: node database/staging/account-identity-test.cjs
+      - name: Exercise integrated first-run, learning and admin host (synthetic only)
+        run: node database/staging/staging-host-browser-test.cjs

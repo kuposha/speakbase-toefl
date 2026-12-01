@@ -11,13 +11,13 @@
     return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   }
   function a101Card(){
-    const state=courseState().grammarLessons?.['A1-01'];
+    const state=courseState().grammarLessons?.['A1-01']?window.grammarPilotState('A1-01'):null;
     const answered=Object.keys(state?.answers||{}).length;
-    const label=state?.mode==='results'?'Повторить A1-01':answered?'Продолжить A1-01 ('+answered+'/27)':'Начать A1-01';
-    return '<section class="panel a105-launch"><div><div class="eyebrow">A1 · Блок 01</div><h3>Sentence building and basic word order</h3><p>Подлежащее, глагол, модели простого предложения и базовый порядок слов.</p></div><button class="primary" onclick="openGrammarA101()">'+label+'</button></section>';
+    const label=state?.mode==='results'?'Повторить урок':answered?'Продолжить ('+answered+'/27)':'Начать урок';
+    return '<section class="panel a105-launch"><div><div class="eyebrow">A1</div><h3>Sentence building and basic word order</h3><p>Подлежащее, глагол, модели простого предложения и базовый порядок слов.</p></div><button class="primary" onclick="openGrammarA101()">'+label+'</button></section>';
   }
   function a105Card(){
-    return '<section class="panel a105-launch"><div><div class="eyebrow">A1 · Эталонный пилот</div><h3>A1-05 · Present Simple — affirmative</h3><p>Эталонный урок с полной теорией, практикой и самостоятельной проверкой.</p></div><button class="primary" onclick="openGrammarA105()">Открыть пилотный урок</button></section>';
+    return '<section class="panel a105-launch"><div><div class="eyebrow">A1</div><h3>Present Simple — affirmative</h3><p>Утвердительные предложения, формы глагола и согласование подлежащего со сказуемым.</p></div><button class="primary" onclick="openGrammarA105()">Открыть урок</button></section>';
   }
   function cardFor(id){
     if(id==='A1-01')return a101Card();
@@ -29,18 +29,17 @@
     const levels=['A1','A2','B1','B2','C1'];
     const blocks=levels.map((level,index)=>{
       const ids=curriculumIds.filter(id=>id.startsWith(level+'-'));
-      const title=level+' · '+ids.length+' блоков';
+      const title=level+' · '+ids.length+' тем';
       return '<details class="grammar-curriculum-level" '+(index===0?'open':'')+'><summary>'+title+'</summary><div class="grammar-curriculum-grid">'+ids.map(cardFor).join('')+'</div></details>';
     }).join('');
-    const legacy=window.legacyGrammarLibraryView?window.legacyGrammarLibraryView():'<p>Старый каталог доступен после отдельной проверки маршрута.</p>';
-    return '<section class="panel a105-hero"><div class="eyebrow">Полная программа A1–C1</div><h2>94 постоянных учебных блока</h2><p>Последовательный курс от базовой структуры предложения до академической грамматики. Каждый новый блок имеет собственный ID и отдельный прогресс. Новые материалы пока находятся в статусе draft и будут дополнительно сверяться по страницам источников.</p><div class="a105-meta"><span>5 уровней</span><span>94 блока</span><span>Прогресс по постоянным ID</span></div></section>'+blocks+'<details class="grammar-legacy-archive"><summary>Архивный каталог · 46 прежних тем</summary><p class="note">Старые отметки и результаты сохранены отдельно. Они не считаются автоматическим освоением новых блоков.</p>'+legacy+'</details>';
+    return '<section class="panel a105-hero"><div class="eyebrow">Полная программа A1–C1</div><h2>Мой курс</h2><p>Последовательно изучай темы от базовых конструкций до академической грамматики. Можно вернуться к любому уроку и закрепить материал.</p><div class="a105-meta"><span>5 уровней</span><span>94 темы</span><span>Теория и практика</span></div></section>'+blocks;
   }
   window.grammarBulkCurriculumView = catalog;
   window.grammarLibraryView = function(){
     const cs=courseState();
     const active=cs.activeGrammarLessonId;
     if(active && window.GrammarLessonEngine.has(active))return window.GrammarLessonEngine.view(active);
-    if(active || (cs.grammarA105?.mode && cs.grammarA105.mode!=='catalog'))return previousGrammarLibraryView();
+    if(active==='A1-01' || (!active && cs.grammarA105?.mode && cs.grammarA105.mode!=='catalog'))return previousGrammarLibraryView();
     return catalog();
   };
 })();

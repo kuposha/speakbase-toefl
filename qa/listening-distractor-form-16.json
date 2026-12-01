@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 16,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 15,
+      "pos": 17,
+      "source": "Student: I need to submit two recommendations, but both teachers want to upload theirs directly.\nCoordinator: That's fine. Enter each teacher's email address in your application. The system will send them individual links, and you'll see when each recommendation arrives.\nStudent: I won't have to upload their letters myself, then.",
+      "ask": "How will the teachers submit the recommendations?",
+      "answer": "Through individual links sent by the system.",
+      "originalDistractors": [
+        "Through the student's own application upload field.",
+        "Through a shared link sent to both teachers.",
+        "By emailing the letters to the coordinator without using the application."
+      ],
+      "distractors": [
+        "Through the student's upload field.",
+        "Through a shared link.",
+        "By emailing the letters directly to the coordinator."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The application system sends a separate submission link to each teacher after the student enters their email addresses."
+    },
+    {
+      "form": 15,
+      "pos": 18,
+      "source": "Student: I need to submit two recommendations, but both teachers want to upload theirs directly.\nCoordinator: That's fine. Enter each teacher's email address in your application. The system will send them individual links, and you'll see when each recommendation arrives.\nStudent: I won't have to upload their letters myself, then.",
+      "ask": "What can the student monitor?",
+      "answer": "Whether each recommendation has arrived.",
+      "originalDistractors": [
+        "The full text of each submitted recommendation.",
+        "Whether each teacher has opened the link but not submitted anything.",
+        "The order in which the admission committee reads the letters."
+      ],
+      "distractors": [
+        "The letters' content.",
+        "The order of committee review.",
+        "Whether the teachers opened their links without submitting."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The coordinator explains that the application shows when each recommendation arrives; the student does not need to upload or read the letters."
+    },
+    {
+      "form": 15,
+      "pos": 19,
+      "source": "A: Our software worked on my laptop, but it failed on the presentation computer.\nB: The presentation computer has an older version of the runtime. We can package the compatible version and test it there before tomorrow.\nA: Let's also keep a recording of the demonstration as a backup.",
+      "ask": "What caused the problem?",
+      "answer": "A difference in runtime versions.",
+      "originalDistractors": [
+        "The presentation computer has a newer runtime than the laptop.",
+        "The presentation computer cannot access the demonstration recording.",
+        "The software was packaged for a different presentation topic."
+      ],
+      "distractors": [
+        "A newer presentation runtime.",
+        "A missing recording.",
+        "The software was packaged for a different presentation topic."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B identifies the older runtime on the presentation computer as the difference that caused failure, and suggests packaging a compatible version."
+    },
+    {
+      "form": 15,
+      "pos": 20,
+      "source": "A: Our software worked on my laptop, but it failed on the presentation computer.\nB: The presentation computer has an older version of the runtime. We can package the compatible version and test it there before tomorrow.\nA: Let's also keep a recording of the demonstration as a backup.",
+      "ask": "What backup does A propose?",
+      "answer": "A recorded demonstration.",
+      "originalDistractors": [
+        "A written walkthrough of the demonstration's code.",
+        "A copy of the older runtime for the laptop.",
+        "A duplicate live demonstration on a second presentation computer."
+      ],
+      "distractors": [
+        "A written walkthrough.",
+        "An older runtime.",
+        "A second live demonstration on a separate computer."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A proposes retaining a recording of the demonstration as a backup if the live software cannot be made to run on the presentation computer."
+    },
+    {
+      "form": 15,
+      "pos": 21,
+      "source": "Student: I want to use the laboratory during the break, but I won't have a partner.\nSupervisor: Some activities can be done alone, but the procedure you proposed requires another trained person present. We can arrange a technician for Tuesday morning.\nStudent: I'll move my booking to Tuesday.",
+      "ask": "Why can't the student perform the proposed activity alone?",
+      "answer": "It requires a second trained person.",
+      "originalDistractors": [
+        "All laboratory activities require pairs during the break.",
+        "The student's booking permits only supervised observation.",
+        "The student lacks permission to use the laboratory at any time."
+      ],
+      "distractors": [
+        "All lab work requires pairs.",
+        "The booking permits observation only.",
+        "The student lacks permission to use the laboratory at any time."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The supervisor says some activities can be done alone, but this particular procedure requires the presence of another trained person."
+    },
+    {
+      "form": 15,
+      "pos": 22,
+      "source": "Student: I want to use the laboratory during the break, but I won't have a partner.\nSupervisor: Some activities can be done alone, but the procedure you proposed requires another trained person present. We can arrange a technician for Tuesday morning.\nStudent: I'll move my booking to Tuesday.",
+      "ask": "What solution is offered?",
+      "answer": "A technician can be present on Tuesday.",
+      "originalDistractors": [
+        "Reschedule to Tuesday when the student can work alone.",
+        "Replace the procedure with a different one that requires no partner.",
+        "Have the supervisor approve the original booking without a second person."
+      ],
+      "distractors": [
+        "Work alone on Tuesday.",
+        "Choose a different procedure.",
+        "Have the supervisor approve the original booking without a second person."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The supervisor offers to arrange a technician on Tuesday morning, allowing the student to fulfill the second-person requirement by moving the booking."
+    },
+    {
+      "form": 15,
+      "pos": 23,
+      "source": "A: Our survey link was shared with two classes, but the response rates are very different.\nB: One teacher gave students time to complete it during class, while the other only emailed the link.\nA: We should mention that recruitment difference in our report.",
+      "ask": "What may explain the response-rate difference?",
+      "answer": "Students had different opportunities to complete the survey.",
+      "originalDistractors": [
+        "One teacher gave students a different survey topic.",
+        "The survey link reached one class after its deadline.",
+        "One class was asked to complete the survey several times."
+      ],
+      "distractors": [
+        "The classes received different topics.",
+        "One link arrived late.",
+        "One class was asked to complete the survey several times."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: One class was given class time to respond, whereas the other received only an emailed link. That difference in opportunity may affect participation."
+    },
+    {
+      "form": 15,
+      "pos": 24,
+      "source": "A: Our survey link was shared with two classes, but the response rates are very different.\nB: One teacher gave students time to complete it during class, while the other only emailed the link.\nA: We should mention that recruitment difference in our report.",
+      "ask": "How will they address the issue?",
+      "answer": "Describe the difference in recruitment conditions.",
+      "originalDistractors": [
+        "Combine the response rates without distinguishing the two classes.",
+        "Send both classes a new survey and discard the first results.",
+        "Compare only the classes with identical response rates."
+      ],
+      "distractors": [
+        "Combine both rates.",
+        "Discard the results.",
+        "Compare only classes with identical response rates."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A proposes documenting the difference in recruitment conditions in the report so readers can interpret the unequal response rates appropriately."
+    },
+    {
+      "form": 15,
+      "pos": 25,
+      "source": "Student: The library has a copy of the article, but it is listed as reference only.\nLibrarian: You can read it here and make a permitted copy of the relevant pages. If you need extended access, we can check whether another library offers a loanable copy.\nStudent: I'll read it here first.",
+      "ask": "What restriction applies to the article?",
+      "answer": "It cannot normally be borrowed.",
+      "originalDistractors": [
+        "It can be borrowed only by students in a specific programme.",
+        "It can be borrowed for a shorter period than other articles.",
+        "It can only be accessed through another library."
+      ],
+      "distractors": [
+        "A shortened loan.",
+        "A programme restriction.",
+        "It can only be accessed through another library."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The copy is classified as reference only, so the student may read it in the library but cannot normally take it out on loan."
+    },
+    {
+      "form": 15,
+      "pos": 26,
+      "source": "Student: The library has a copy of the article, but it is listed as reference only.\nLibrarian: You can read it here and make a permitted copy of the relevant pages. If you need extended access, we can check whether another library offers a loanable copy.\nStudent: I'll read it here first.",
+      "ask": "What further option is offered?",
+      "answer": "Check another library for a loanable copy.",
+      "originalDistractors": [
+        "Arrange a longer loan of the reference-only copy directly.",
+        "Request an unrestricted copy of every page from the current library.",
+        "Ask the library to move the article to a different shelf."
+      ],
+      "distractors": [
+        "Extend the reference-only loan.",
+        "Move the article to another shelf.",
+        "Request an unrestricted copy of every page from the current library."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The librarian offers to investigate whether another library has a copy that can be borrowed if the student needs access beyond reading it on site."
+    },
+    {
+      "form": 15,
+      "pos": 27,
+      "source": "The academic writing competition accepts individual entries only. Students may discuss general ideas with classmates, but the submitted text must be their own work. Each entry must include a short statement describing any sources consulted. Entries will be reviewed anonymously, so do not put your name in the main document.",
+      "ask": "Why should the main document omit the name?",
+      "answer": "Entries will be reviewed anonymously.",
+      "originalDistractors": [
+        "The competition accepts only group names.",
+        "The name must appear in the source statement instead.",
+        "The judges will select entries by topic alone."
+      ],
+      "distractors": [
+        "Group names are required.",
+        "The name belongs in the source statement.",
+        "The judges will select entries by topic alone."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The judges will review entries anonymously, so identifying the writer in the main document would undermine that procedure."
+    },
+    {
+      "form": 15,
+      "pos": 28,
+      "source": "The academic writing competition accepts individual entries only. Students may discuss general ideas with classmates, but the submitted text must be their own work. Each entry must include a short statement describing any sources consulted. Entries will be reviewed anonymously, so do not put your name in the main document.",
+      "ask": "What must accompany each entry?",
+      "answer": "A statement about sources consulted.",
+      "originalDistractors": [
+        "A list of classmates who helped write the entry.",
+        "A signed recommendation from a tutor.",
+        "A copy of every source in its entirety."
+      ],
+      "distractors": [
+        "A tutor's recommendation.",
+        "A list of classmates.",
+        "A copy of every source in its entirety."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Each entry requires a short statement describing sources consulted, even though students must write the submission themselves."
+    },
+    {
+      "form": 15,
+      "pos": 29,
+      "source": "The campus language laboratory is introducing a new headset booking procedure. Headsets can now be collected directly from the storage cabinet after scanning a student card. Students should report missing or damaged equipment through the online form before using another headset.",
+      "ask": "How can students collect a headset?",
+      "answer": "Scan a student card at the cabinet.",
+      "originalDistractors": [
+        "Request permission from the instructor in advance.",
+        "Scan their card at the reception desk and wait.",
+        "Book a headset through the damage report form."
+      ],
+      "distractors": [
+        "Ask the instructor.",
+        "Scan at reception.",
+        "Book a headset through the damage report form."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The new procedure allows direct collection from the storage cabinet after scanning a student card."
+    },
+    {
+      "form": 15,
+      "pos": 30,
+      "source": "The campus language laboratory is introducing a new headset booking procedure. Headsets can now be collected directly from the storage cabinet after scanning a student card. Students should report missing or damaged equipment through the online form before using another headset.",
+      "ask": "What should they do if equipment is damaged?",
+      "answer": "Report it through the online form.",
+      "originalDistractors": [
+        "Return it to the cabinet without making a report.",
+        "Borrow another headset and report it after the lesson.",
+        "Bring it to the instructor for a replacement card."
+      ],
+      "distractors": [
+        "Return it silently.",
+        "Report after class.",
+        "Bring it to the instructor for a replacement card."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Missing or damaged equipment must be reported via the online form before the student uses another headset."
+    },
+    {
+      "form": 15,
+      "pos": 31,
+      "source": "The regional science fair will use two halls this year. Projects involving live demonstrations will be located in hall A, while poster-only displays will be in hall B. Participants who intend to change their display format should contact the organisers before Friday so that space can be reassigned.",
+      "ask": "Where will live demonstrations take place?",
+      "answer": "Hall A.",
+      "originalDistractors": [
+        "Hall B beside the poster displays.",
+        "Either hall if the project includes a poster.",
+        "A separate demonstration room outside both halls."
+      ],
+      "distractors": [
+        "Hall B.",
+        "Both halls.",
+        "A separate demonstration room outside both halls."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Live demonstrations belong in hall A, whereas hall B is allocated to projects consisting only of posters."
+    },
+    {
+      "form": 15,
+      "pos": 32,
+      "source": "The regional science fair will use two halls this year. Projects involving live demonstrations will be located in hall A, while poster-only displays will be in hall B. Participants who intend to change their display format should contact the organisers before Friday so that space can be reassigned.",
+      "ask": "Why report format changes in advance?",
+      "answer": "The organisers may need to reassign space.",
+      "originalDistractors": [
+        "The project descriptions must be graded again.",
+        "All demonstrations must be converted into posters.",
+        "The fair's opening time depends on the display format."
+      ],
+      "distractors": [
+        "To grade descriptions again.",
+        "To convert projects into posters.",
+        "The fair's opening time depends on the display format."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Organisers need advance notice of format changes so they can reassign space between the two halls when necessary."
+    },
+    {
+      "form": 15,
+      "pos": 33,
+      "source": "The student finance office is extending telephone support until seven on Wednesday evenings during the application period. In-person appointments will continue to end at five. Students should have their application reference available when calling so staff can locate the correct record quickly.",
+      "ask": "Which service will be available later?",
+      "answer": "Telephone support on Wednesdays.",
+      "originalDistractors": [
+        "In-person appointments every Wednesday.",
+        "Telephone support every weekday evening.",
+        "Both telephone and in-person appointments on Wednesdays."
+      ],
+      "distractors": [
+        "In-person appointments.",
+        "Daily telephone support.",
+        "Both telephone and in-person appointments on Wednesdays."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Only Wednesday telephone support is extended to seven; the face-to-face service still finishes at five."
+    },
+    {
+      "form": 15,
+      "pos": 34,
+      "source": "The student finance office is extending telephone support until seven on Wednesday evenings during the application period. In-person appointments will continue to end at five. Students should have their application reference available when calling so staff can locate the correct record quickly.",
+      "ask": "Why have the reference ready?",
+      "answer": "It helps staff locate the application.",
+      "originalDistractors": [
+        "It proves that the applicant has already been accepted.",
+        "It replaces the need to book an in-person appointment.",
+        "It determines whether the caller can use evening support."
+      ],
+      "distractors": [
+        "It proves acceptance.",
+        "It sets the caller's eligibility.",
+        "It replaces the need to book an in-person appointment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The reference allows staff to locate the caller's particular application record quickly during the telephone conversation."
+    },
+    {
+      "form": 15,
+      "pos": 35,
+      "source": "When a city collects data about traffic, it may use sensors that count vehicles passing a particular point. Such measurements are useful for estimating traffic volume, but they do not necessarily reveal the origins and destinations of travellers. A street with many vehicles may carry people passing through rather than residents making local journeys. Planners can supplement counts with surveys or aggregated journey information to understand these different patterns. The distinction matters because improving a local bus route may not affect through traffic in the same way as changing a regional connection.",
+      "ask": "What is the main point?",
+      "answer": "Traffic counts have limitations when explaining travel patterns.",
+      "originalDistractors": [
+        "Vehicle counts provide complete information about every traveller's journey.",
+        "Traffic planning should focus only on the busiest streets.",
+        "Local bus routes and regional connections always have identical effects."
+      ],
+      "distractors": [
+        "Counts explain entire journeys.",
+        "Only busy streets matter.",
+        "Local bus routes and regional connections always have identical effects."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer explains that roadside counts indicate traffic volume but cannot alone reveal where travellers are coming from or going to."
+    },
+    {
+      "form": 15,
+      "pos": 36,
+      "source": "When a city collects data about traffic, it may use sensors that count vehicles passing a particular point. Such measurements are useful for estimating traffic volume, but they do not necessarily reveal the origins and destinations of travellers. A street with many vehicles may carry people passing through rather than residents making local journeys. Planners can supplement counts with surveys or aggregated journey information to understand these different patterns. The distinction matters because improving a local bus route may not affect through traffic in the same way as changing a regional connection.",
+      "ask": "What does a roadside sensor commonly measure?",
+      "answer": "The number of vehicles passing a location.",
+      "originalDistractors": [
+        "The final destination of each individual traveller.",
+        "The purpose of every journey through the area.",
+        "The distance each vehicle has travelled since departure."
+      ],
+      "distractors": [
+        "Travellers' destinations.",
+        "Journey purposes.",
+        "The distance each vehicle has travelled since departure."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A roadside counting sensor records how many vehicles pass a particular point, not necessarily their origins, destinations or journey purpose."
+    },
+    {
+      "form": 15,
+      "pos": 37,
+      "source": "When a city collects data about traffic, it may use sensors that count vehicles passing a particular point. Such measurements are useful for estimating traffic volume, but they do not necessarily reveal the origins and destinations of travellers. A street with many vehicles may carry people passing through rather than residents making local journeys. Planners can supplement counts with surveys or aggregated journey information to understand these different patterns. The distinction matters because improving a local bus route may not affect through traffic in the same way as changing a regional connection.",
+      "ask": "Why might high traffic volume be misleading?",
+      "answer": "Many vehicles may be passing through the area.",
+      "originalDistractors": [
+        "Every vehicle counted must belong to a resident of the street.",
+        "High volume proves that public transport is unavailable.",
+        "High volume always means a larger number of local journeys."
+      ],
+      "distractors": [
+        "All drivers live locally.",
+        "Public transport is unavailable.",
+        "High volume always means a larger number of local journeys."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Many counted vehicles may be travelling through the neighbourhood rather than making local trips, so volume alone can misrepresent local demand."
+    },
+    {
+      "form": 15,
+      "pos": 38,
+      "source": "When a city collects data about traffic, it may use sensors that count vehicles passing a particular point. Such measurements are useful for estimating traffic volume, but they do not necessarily reveal the origins and destinations of travellers. A street with many vehicles may carry people passing through rather than residents making local journeys. Planners can supplement counts with surveys or aggregated journey information to understand these different patterns. The distinction matters because improving a local bus route may not affect through traffic in the same way as changing a regional connection.",
+      "ask": "Why combine data sources?",
+      "answer": "To understand origins, destinations and travel patterns.",
+      "originalDistractors": [
+        "To ensure that every survey contains the same number of observations.",
+        "To replace the need to distinguish local traffic from through traffic.",
+        "To determine only the number of vehicles at each sensor."
+      ],
+      "distractors": [
+        "To equalise survey sizes.",
+        "To count vehicles only.",
+        "To replace the need to distinguish local traffic from through traffic."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Surveys and aggregated journey information supplement volume counts with information about routes, origins and destinations relevant to planning."
+    },
+    {
+      "form": 15,
+      "pos": 39,
+      "source": "A plant's ability to survive cold weather depends partly on changes that occur before winter. As days become shorter and temperatures fall, some species adjust their tissues in ways that reduce damage from freezing. A sudden cold spell after an unusually warm autumn can be particularly harmful because these adjustments may not yet be complete. The same minimum temperature may therefore cause different levels of damage at different times of year. Researchers studying cold tolerance consider not only the temperature reached but also the sequence of conditions preceding it.",
+      "ask": "What is the talk mainly about?",
+      "answer": "How prior conditions affect plant cold tolerance.",
+      "originalDistractors": [
+        "The way plants respond to freezing regardless of earlier weather.",
+        "How plant size determines the minimum winter temperature.",
+        "The relationship between leaf colour and winter rainfall."
+      ],
+      "distractors": [
+        "Freezing regardless of previous weather.",
+        "Plant size and winter temperature.",
+        "The relationship between leaf colour and winter rainfall."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture explains that a plant's cold tolerance is influenced by protective adjustments triggered by conditions before the cold period."
+    },
+    {
+      "form": 15,
+      "pos": 40,
+      "source": "A plant's ability to survive cold weather depends partly on changes that occur before winter. As days become shorter and temperatures fall, some species adjust their tissues in ways that reduce damage from freezing. A sudden cold spell after an unusually warm autumn can be particularly harmful because these adjustments may not yet be complete. The same minimum temperature may therefore cause different levels of damage at different times of year. Researchers studying cold tolerance consider not only the temperature reached but also the sequence of conditions preceding it.",
+      "ask": "When do some plants begin protective adjustments?",
+      "answer": "As days shorten and temperatures fall.",
+      "originalDistractors": [
+        "Only after the plant has already suffered freezing damage.",
+        "As days lengthen and autumn temperatures rise.",
+        "Whenever the minimum temperature is identical to the previous year's."
+      ],
+      "distractors": [
+        "After freezing damage.",
+        "As days lengthen.",
+        "Whenever the minimum temperature is identical to the previous year's."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Some species begin adjusting tissues as daylight shortens and temperatures fall, preparing for potentially damaging winter conditions."
+    },
+    {
+      "form": 15,
+      "pos": 41,
+      "source": "A plant's ability to survive cold weather depends partly on changes that occur before winter. As days become shorter and temperatures fall, some species adjust their tissues in ways that reduce damage from freezing. A sudden cold spell after an unusually warm autumn can be particularly harmful because these adjustments may not yet be complete. The same minimum temperature may therefore cause different levels of damage at different times of year. Researchers studying cold tolerance consider not only the temperature reached but also the sequence of conditions preceding it.",
+      "ask": "Why can sudden cold after warm weather be damaging?",
+      "answer": "Protective adjustments may be incomplete.",
+      "originalDistractors": [
+        "Warm autumns necessarily cause plants to lose all protective tissues.",
+        "The same minimum temperature always damages every species equally.",
+        "Plants have completed their winter adjustments too early."
+      ],
+      "distractors": [
+        "All protective tissues disappear.",
+        "Every species is affected equally.",
+        "Plants have completed their winter adjustments too early."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: After an unusually warm autumn, a sudden cold spell can occur before protective changes are complete, increasing the likelihood of damage."
+    },
+    {
+      "form": 15,
+      "pos": 42,
+      "source": "A plant's ability to survive cold weather depends partly on changes that occur before winter. As days become shorter and temperatures fall, some species adjust their tissues in ways that reduce damage from freezing. A sudden cold spell after an unusually warm autumn can be particularly harmful because these adjustments may not yet be complete. The same minimum temperature may therefore cause different levels of damage at different times of year. Researchers studying cold tolerance consider not only the temperature reached but also the sequence of conditions preceding it.",
+      "ask": "What should researchers consider besides minimum temperature?",
+      "answer": "The preceding sequence of conditions.",
+      "originalDistractors": [
+        "Only the total number of plants in the experiment.",
+        "Only the time at which the lowest temperature was recorded.",
+        "The average summer temperature regardless of recent changes."
+      ],
+      "distractors": [
+        "Plant numbers.",
+        "The time of the lowest reading.",
+        "The average summer temperature regardless of recent changes."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The sequence of earlier conditions influences acclimation, so researchers must consider it alongside the minimum temperature reached."
+    },
+    {
+      "form": 15,
+      "pos": 43,
+      "source": "In language teaching, a mistake can sometimes provide more useful information than a correct answer. A learner who writes he go every day may understand the meaning and basic word order but has not consistently applied the third-person ending. Correcting the sentence alone gives the learner a model, but asking them to produce several new examples can reveal whether they understand the rule. Teachers distinguish between an occasional slip and a recurring pattern. Repeated errors across different tasks are more informative when deciding which part of grammar requires additional practice.",
+      "ask": "What is the main idea?",
+      "answer": "Errors can reveal specific learning needs.",
+      "originalDistractors": [
+        "Why teachers should count every mistake as evidence of poor understanding.",
+        "Why model sentences eliminate the need for independent practice.",
+        "How learners can avoid errors by using only familiar sentences."
+      ],
+      "distractors": [
+        "Count every mistake equally.",
+        "Avoid all unfamiliar sentences.",
+        "Why model sentences eliminate the need for independent practice."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer describes how specific recurring errors can reveal which grammatical rule needs more practice, even when other parts of a sentence are correct."
+    },
+    {
+      "form": 15,
+      "pos": 44,
+      "source": "In language teaching, a mistake can sometimes provide more useful information than a correct answer. A learner who writes he go every day may understand the meaning and basic word order but has not consistently applied the third-person ending. Correcting the sentence alone gives the learner a model, but asking them to produce several new examples can reveal whether they understand the rule. Teachers distinguish between an occasional slip and a recurring pattern. Repeated errors across different tasks are more informative when deciding which part of grammar requires additional practice.",
+      "ask": "What does the example he go show?",
+      "answer": "The learner may need practice with the third-person ending.",
+      "originalDistractors": [
+        "The learner does not understand the meaning of the verb go.",
+        "The learner cannot identify the subject of the sentence.",
+        "The learner uses the third-person ending in every relevant context."
+      ],
+      "distractors": [
+        "The learner misunderstands the verb.",
+        "The learner cannot identify subjects.",
+        "The learner uses the third-person ending in every relevant context."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The example shows understandable meaning and basic word order but omits the third-person singular ending required by the present simple."
+    },
+    {
+      "form": 15,
+      "pos": 45,
+      "source": "In language teaching, a mistake can sometimes provide more useful information than a correct answer. A learner who writes he go every day may understand the meaning and basic word order but has not consistently applied the third-person ending. Correcting the sentence alone gives the learner a model, but asking them to produce several new examples can reveal whether they understand the rule. Teachers distinguish between an occasional slip and a recurring pattern. Repeated errors across different tasks are more informative when deciding which part of grammar requires additional practice.",
+      "ask": "Why ask for new examples after correction?",
+      "answer": "To see whether the rule can be applied independently.",
+      "originalDistractors": [
+        "To make the learner repeat the exact corrected sentence indefinitely.",
+        "To check whether the learner can copy a model accurately.",
+        "To prevent the learner from using the construction in another context."
+      ],
+      "distractors": [
+        "To repeat the corrected sentence.",
+        "To check copying accuracy.",
+        "To prevent the learner from using the construction in another context."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Producing new examples tests whether the learner can apply the rule independently rather than simply imitate the corrected sentence."
+    },
+    {
+      "form": 15,
+      "pos": 46,
+      "source": "In language teaching, a mistake can sometimes provide more useful information than a correct answer. A learner who writes he go every day may understand the meaning and basic word order but has not consistently applied the third-person ending. Correcting the sentence alone gives the learner a model, but asking them to produce several new examples can reveal whether they understand the rule. Teachers distinguish between an occasional slip and a recurring pattern. Repeated errors across different tasks are more informative when deciding which part of grammar requires additional practice.",
+      "ask": "What suggests a persistent learning need?",
+      "answer": "A recurring error across different tasks.",
+      "originalDistractors": [
+        "An isolated error never repeated in any other exercise.",
+        "A single correct example following a teacher's model.",
+        "A change in the learner's preferred topic of conversation."
+      ],
+      "distractors": [
+        "An isolated slip.",
+        "A copied correct example.",
+        "A change in the learner's preferred topic of conversation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A recurring error across multiple tasks provides stronger evidence of a learning need than an occasional slip in one answer."
+    }
+  ]
+}

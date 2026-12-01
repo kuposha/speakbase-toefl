@@ -1,0 +1,46 @@
+name: Full phrase bank and Writing runner review
+on:
+  push:
+    branches: [review/full-phrase-bank-integration-20261201]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact bank, all accepted placements and historical regressions
+        run: |
+          node scripts/verify-package42-entry.cjs
+          node qa/sentence-phrase-final/check.cjs
+          node scripts/test-phrase-runner-integration.cjs
+          node scripts/test-full-phrase-runner.cjs
+          node test-exam-history-fingerprints.cjs
+          node test-exam-history.cjs
+          node test-exam-runner-package30.cjs
+          node test-exam-runner-package31.cjs
+          node test-exam-adaptive32.cjs
+          node test-progress-backup.cjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Exercise all 24 Writing sections and original pilot without network
+        run: |
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" node scripts/test-full-phrase-browser.cjs' _ "$HOME" "$PATH"

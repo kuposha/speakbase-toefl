@@ -1,0 +1,559 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "source-grounded review proposals",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 20,
+      "pos": 45,
+      "title": "Optical lenses",
+      "kind": "detail",
+      "source": "An optical lens changes the direction of light passing through it because light travels at different speeds in different materials. At a curved boundary between air and glass, rays entering at different positions are redirected by different amounts. A converging lens can bring parallel incoming rays together near a focal point. This property allows lenses to form images in devices such as cameras, telescopes and microscopes.\n\nA single lens does not always bring every ray to exactly the same point. For example, the extent to which a material redirects light generally depends on its wavelength. Blue and red light may therefore be focused at different distances from the lens. In an image formed using white light, this effect can produce coloured edges around objects. Optical designers can reduce it by combining lenses made of materials with different optical properties.\n\nDesign choices also involve the amount of light reaching an image and the range of object distances that appear sharp. A camera with a smaller aperture generally produces a greater depth of field, but less light passes through its opening. Under dim conditions, this may require a longer exposure. The best arrangement depends on the purpose of the instrument. A camera intended to record a moving object may have different requirements from one used to photograph a stationary landscape.",
+      "ask": "What causes coloured edges in some images formed by a single lens?",
+      "answer": "Light of different wavelengths may be focused at different distances.",
+      "originalDistractors": [
+        "All incoming rays travel at the same speed in every material.",
+        "The aperture prevents red and blue light from entering the lens.",
+        "Parallel incoming rays are always reflected rather than redirected."
+      ],
+      "distractors": [
+        "Light travels through air and glass at exactly the same speed.",
+        "The opening of the camera excludes blue and red wavelengths.",
+        "Incoming parallel rays are reflected away from the focal point."
+      ],
+      "why": "The second paragraph links wavelength-dependent refraction to differences in focus and coloured edges.",
+      "evidence": "Blue and red light may therefore be focused at different distances from the lens.",
+      "rationale": "Wavelength-dependent focus. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 20,
+      "pos": 46,
+      "title": "Optical lenses",
+      "kind": "vocab",
+      "source": "An optical lens changes the direction of light passing through it because light travels at different speeds in different materials. At a curved boundary between air and glass, rays entering at different positions are redirected by different amounts. A converging lens can bring parallel incoming rays together near a focal point. This property allows lenses to form images in devices such as cameras, telescopes and microscopes.\n\nA single lens does not always bring every ray to exactly the same point. For example, the extent to which a material redirects light generally depends on its wavelength. Blue and red light may therefore be focused at different distances from the lens. In an image formed using white light, this effect can produce coloured edges around objects. Optical designers can reduce it by combining lenses made of materials with different optical properties.\n\nDesign choices also involve the amount of light reaching an image and the range of object distances that appear sharp. A camera with a smaller aperture generally produces a greater depth of field, but less light passes through its opening. Under dim conditions, this may require a longer exposure. The best arrangement depends on the purpose of the instrument. A camera intended to record a moving object may have different requirements from one used to photograph a stationary landscape.",
+      "ask": "The word \"aperture\" in the passage is closest in meaning to:",
+      "answer": "Opening through which light passes.",
+      "originalDistractors": [
+        "Surface on which an image is recorded.",
+        "Distance between two objects.",
+        "Material used to construct a lens."
+      ],
+      "distractors": [
+        "Image-recording surface.",
+        "Separation between objects.",
+        "Lens construction material."
+      ],
+      "why": "The third paragraph explicitly describes light passing through the camera's opening when discussing aperture size.",
+      "evidence": "A camera with a smaller aperture generally produces a greater depth of field",
+      "rationale": "Opening controls light. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 20,
+      "pos": 47,
+      "title": "Optical lenses",
+      "kind": "inference",
+      "source": "An optical lens changes the direction of light passing through it because light travels at different speeds in different materials. At a curved boundary between air and glass, rays entering at different positions are redirected by different amounts. A converging lens can bring parallel incoming rays together near a focal point. This property allows lenses to form images in devices such as cameras, telescopes and microscopes.\n\nA single lens does not always bring every ray to exactly the same point. For example, the extent to which a material redirects light generally depends on its wavelength. Blue and red light may therefore be focused at different distances from the lens. In an image formed using white light, this effect can produce coloured edges around objects. Optical designers can reduce it by combining lenses made of materials with different optical properties.\n\nDesign choices also involve the amount of light reaching an image and the range of object distances that appear sharp. A camera with a smaller aperture generally produces a greater depth of field, but less light passes through its opening. Under dim conditions, this may require a longer exposure. The best arrangement depends on the purpose of the instrument. A camera intended to record a moving object may have different requirements from one used to photograph a stationary landscape.",
+      "ask": "Why might reducing the aperture be undesirable when photographing a rapidly moving object in dim light?",
+      "answer": "The longer exposure that may be needed can make motion harder to record sharply.",
+      "originalDistractors": [
+        "A smaller aperture always produces coloured edges around moving objects.",
+        "Reducing the opening makes the lens unable to redirect any light.",
+        "A longer exposure necessarily causes the focal length to increase."
+      ],
+      "distractors": [
+        "Reducing the opening inevitably increases the coloured edges in an image of a moving subject.",
+        "A small opening prevents the lens from redirecting the rays that reach it.",
+        "Increasing the exposure time changes the focal length of the lens."
+      ],
+      "why": "The final paragraph connects smaller openings with less light and potentially longer exposures, which can record more movement.",
+      "evidence": "Under dim conditions, this may require a longer exposure.",
+      "rationale": "A longer exposure can blur movement. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 20,
+      "pos": 48,
+      "title": "Optical lenses",
+      "kind": "purpose",
+      "source": "An optical lens changes the direction of light passing through it because light travels at different speeds in different materials. At a curved boundary between air and glass, rays entering at different positions are redirected by different amounts. A converging lens can bring parallel incoming rays together near a focal point. This property allows lenses to form images in devices such as cameras, telescopes and microscopes.\n\nA single lens does not always bring every ray to exactly the same point. For example, the extent to which a material redirects light generally depends on its wavelength. Blue and red light may therefore be focused at different distances from the lens. In an image formed using white light, this effect can produce coloured edges around objects. Optical designers can reduce it by combining lenses made of materials with different optical properties.\n\nDesign choices also involve the amount of light reaching an image and the range of object distances that appear sharp. A camera with a smaller aperture generally produces a greater depth of field, but less light passes through its opening. Under dim conditions, this may require a longer exposure. The best arrangement depends on the purpose of the instrument. A camera intended to record a moving object may have different requirements from one used to photograph a stationary landscape.",
+      "ask": "Why does the author mention lenses made of different materials?",
+      "answer": "To illustrate how optical designers can compensate for wavelength-dependent differences in focus.",
+      "originalDistractors": [
+        "To show that all materials redirect light in exactly the same way.",
+        "To explain why cameras cannot form images using a single lens.",
+        "To describe a technique for increasing the amount of daylight outside a camera."
+      ],
+      "distractors": [
+        "To demonstrate that the composition of a lens does not affect the amount by which it redirects light.",
+        "To explain why photographic images cannot be produced by instruments with a single lens.",
+        "To illustrate how optical instruments can increase the illumination of an object outside the camera."
+      ],
+      "why": "The example shows that combining different optical properties can reduce an unwanted effect of a single lens.",
+      "evidence": "combining lenses made of materials with different optical properties",
+      "rationale": "Different materials can compensate for dispersion. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 20,
+      "pos": 49,
+      "title": "Optical lenses",
+      "kind": "main",
+      "source": "An optical lens changes the direction of light passing through it because light travels at different speeds in different materials. At a curved boundary between air and glass, rays entering at different positions are redirected by different amounts. A converging lens can bring parallel incoming rays together near a focal point. This property allows lenses to form images in devices such as cameras, telescopes and microscopes.\n\nA single lens does not always bring every ray to exactly the same point. For example, the extent to which a material redirects light generally depends on its wavelength. Blue and red light may therefore be focused at different distances from the lens. In an image formed using white light, this effect can produce coloured edges around objects. Optical designers can reduce it by combining lenses made of materials with different optical properties.\n\nDesign choices also involve the amount of light reaching an image and the range of object distances that appear sharp. A camera with a smaller aperture generally produces a greater depth of field, but less light passes through its opening. Under dim conditions, this may require a longer exposure. The best arrangement depends on the purpose of the instrument. A camera intended to record a moving object may have different requirements from one used to photograph a stationary landscape.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Lenses form images by redirecting light, and their design must address optical imperfections and competing requirements.",
+      "originalDistractors": [
+        "The only important property of a lens is the distance of its focal point.",
+        "Optical instruments should always use the smallest possible aperture.",
+        "The use of multiple lenses eliminates every limitation of optical instruments."
+      ],
+      "distractors": [
+        "A lens can be evaluated adequately by measuring the distance from its surface to the focal point.",
+        "Reducing aperture size as far as possible provides the most useful arrangement for every optical instrument.",
+        "Using lenses made from several materials removes the need to consider other limitations of optical design."
+      ],
+      "why": "The passage explains the basis of lens imaging, a specific optical imperfection and design trade-offs related to light and sharpness.",
+      "evidence": "The best arrangement depends on the purpose of the instrument.",
+      "rationale": "Optical principles and competing requirements. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 21,
+      "pos": 45,
+      "title": "River restoration",
+      "kind": "detail",
+      "source": "River restoration aims to recover some of the physical and ecological functions of rivers altered by human activity. Straightening a river can improve the movement of water through a particular area, but it may also reduce the diversity of habitats. Removing barriers or reconnecting a river with its floodplain can restore processes that were interrupted when the river was modified.\n\nA floodplain is an area beside a river that may become covered with water during high flows. When a river is separated from its floodplain by artificial banks, floodwater may be confined to a narrower space. Reconnection can allow water to spread into adjacent areas and deposit sediment there. This can create opportunities for wetland plants and other organisms. However, the suitability of reconnection depends on how nearby land is used and which areas can safely experience flooding.\n\nRestoration does not necessarily mean returning a river to a documented earlier shape. The amount of sediment and water arriving from upstream may have changed, and buildings may occupy former river channels. In some projects, engineers remove constraints and allow natural processes to reshape the channel gradually. Researchers monitor the results because changes in habitat or water movement may take years to become apparent. A successful project is judged by agreed ecological and practical objectives rather than by appearance alone.",
+      "ask": "What can happen when a river is reconnected with its floodplain?",
+      "answer": "High flows can spread water and deposit sediment in adjacent areas.",
+      "originalDistractors": [
+        "Artificial banks necessarily become higher along the entire river.",
+        "Water can no longer reach wetland vegetation beside the channel.",
+        "The amount of water arriving from upstream must increase."
+      ],
+      "distractors": [
+        "The banks rise along the full length of the river during reconnection.",
+        "Water flowing through the river is prevented from reaching the adjacent wetland plants.",
+        "Reconnecting a floodplain causes an increase in the volume of water that enters the river upstream."
+      ],
+      "why": "The second paragraph explains that reconnection permits spreading water and sediment deposition beyond the channel.",
+      "evidence": "Reconnection can allow water to spread into adjacent areas and deposit sediment there.",
+      "rationale": "Reconnection enables inundation and deposition. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 21,
+      "pos": 46,
+      "title": "River restoration",
+      "kind": "vocab",
+      "source": "River restoration aims to recover some of the physical and ecological functions of rivers altered by human activity. Straightening a river can improve the movement of water through a particular area, but it may also reduce the diversity of habitats. Removing barriers or reconnecting a river with its floodplain can restore processes that were interrupted when the river was modified.\n\nA floodplain is an area beside a river that may become covered with water during high flows. When a river is separated from its floodplain by artificial banks, floodwater may be confined to a narrower space. Reconnection can allow water to spread into adjacent areas and deposit sediment there. This can create opportunities for wetland plants and other organisms. However, the suitability of reconnection depends on how nearby land is used and which areas can safely experience flooding.\n\nRestoration does not necessarily mean returning a river to a documented earlier shape. The amount of sediment and water arriving from upstream may have changed, and buildings may occupy former river channels. In some projects, engineers remove constraints and allow natural processes to reshape the channel gradually. Researchers monitor the results because changes in habitat or water movement may take years to become apparent. A successful project is judged by agreed ecological and practical objectives rather than by appearance alone.",
+      "ask": "The word \"confined\" in the passage is closest in meaning to:",
+      "answer": "Restricted.",
+      "originalDistractors": [
+        "Purified.",
+        "Collected for reuse.",
+        "Increased in quantity."
+      ],
+      "distractors": [
+        "Filtered.",
+        "Stored for later use.",
+        "Made more abundant."
+      ],
+      "why": "Artificial banks can restrict floodwater to a narrower space instead of allowing it to spread across the floodplain.",
+      "evidence": "floodwater may be confined to a narrower space",
+      "rationale": "Restricted. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 21,
+      "pos": 47,
+      "title": "River restoration",
+      "kind": "inference",
+      "source": "River restoration aims to recover some of the physical and ecological functions of rivers altered by human activity. Straightening a river can improve the movement of water through a particular area, but it may also reduce the diversity of habitats. Removing barriers or reconnecting a river with its floodplain can restore processes that were interrupted when the river was modified.\n\nA floodplain is an area beside a river that may become covered with water during high flows. When a river is separated from its floodplain by artificial banks, floodwater may be confined to a narrower space. Reconnection can allow water to spread into adjacent areas and deposit sediment there. This can create opportunities for wetland plants and other organisms. However, the suitability of reconnection depends on how nearby land is used and which areas can safely experience flooding.\n\nRestoration does not necessarily mean returning a river to a documented earlier shape. The amount of sediment and water arriving from upstream may have changed, and buildings may occupy former river channels. In some projects, engineers remove constraints and allow natural processes to reshape the channel gradually. Researchers monitor the results because changes in habitat or water movement may take years to become apparent. A successful project is judged by agreed ecological and practical objectives rather than by appearance alone.",
+      "ask": "Why might restoring an exact historical channel shape fail to achieve current ecological goals?",
+      "answer": "The present supply of water and sediment may differ from earlier conditions.",
+      "originalDistractors": [
+        "An older channel shape always prevents wetland plants from growing.",
+        "Historical records cannot describe the position of former channels.",
+        "Buildings near rivers necessarily improve the diversity of river habitats."
+      ],
+      "distractors": [
+        "A previously documented river shape is invariably unsuitable for the establishment of wetland vegetation.",
+        "Surviving accounts cannot provide evidence about the locations of earlier river channels.",
+        "Development on former river channels necessarily improves the available ecological habitats."
+      ],
+      "why": "The final paragraph explains that physical conditions may have changed, so reproducing a shape alone does not ensure the earlier functions.",
+      "evidence": "The amount of sediment and water arriving from upstream may have changed",
+      "rationale": "Present processes differ from earlier ones. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 21,
+      "pos": 48,
+      "title": "River restoration",
+      "kind": "purpose",
+      "source": "River restoration aims to recover some of the physical and ecological functions of rivers altered by human activity. Straightening a river can improve the movement of water through a particular area, but it may also reduce the diversity of habitats. Removing barriers or reconnecting a river with its floodplain can restore processes that were interrupted when the river was modified.\n\nA floodplain is an area beside a river that may become covered with water during high flows. When a river is separated from its floodplain by artificial banks, floodwater may be confined to a narrower space. Reconnection can allow water to spread into adjacent areas and deposit sediment there. This can create opportunities for wetland plants and other organisms. However, the suitability of reconnection depends on how nearby land is used and which areas can safely experience flooding.\n\nRestoration does not necessarily mean returning a river to a documented earlier shape. The amount of sediment and water arriving from upstream may have changed, and buildings may occupy former river channels. In some projects, engineers remove constraints and allow natural processes to reshape the channel gradually. Researchers monitor the results because changes in habitat or water movement may take years to become apparent. A successful project is judged by agreed ecological and practical objectives rather than by appearance alone.",
+      "ask": "Why does the author describe allowing natural processes to reshape a channel?",
+      "answer": "To illustrate an approach that restores processes rather than prescribing an exact final form.",
+      "originalDistractors": [
+        "To argue that engineers should never participate in river restoration.",
+        "To explain how artificial banks increase the supply of upstream sediment.",
+        "To show that the appearance of a river is the only reliable indicator of restoration success."
+      ],
+      "distractors": [
+        "To demonstrate that restoration can be undertaken successfully only without engineering involvement.",
+        "To explain why retaining artificial banks provides more sediment from areas upstream.",
+        "To show that visual similarity to an earlier river is sufficient to assess restoration outcomes."
+      ],
+      "why": "The example demonstrates that removing constraints may permit gradual adjustment instead of reconstructing a fixed historic shape.",
+      "evidence": "allow natural processes to reshape the channel gradually",
+      "rationale": "Focus on processes, not rigid historic shape. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 21,
+      "pos": 49,
+      "title": "River restoration",
+      "kind": "main",
+      "source": "River restoration aims to recover some of the physical and ecological functions of rivers altered by human activity. Straightening a river can improve the movement of water through a particular area, but it may also reduce the diversity of habitats. Removing barriers or reconnecting a river with its floodplain can restore processes that were interrupted when the river was modified.\n\nA floodplain is an area beside a river that may become covered with water during high flows. When a river is separated from its floodplain by artificial banks, floodwater may be confined to a narrower space. Reconnection can allow water to spread into adjacent areas and deposit sediment there. This can create opportunities for wetland plants and other organisms. However, the suitability of reconnection depends on how nearby land is used and which areas can safely experience flooding.\n\nRestoration does not necessarily mean returning a river to a documented earlier shape. The amount of sediment and water arriving from upstream may have changed, and buildings may occupy former river channels. In some projects, engineers remove constraints and allow natural processes to reshape the channel gradually. Researchers monitor the results because changes in habitat or water movement may take years to become apparent. A successful project is judged by agreed ecological and practical objectives rather than by appearance alone.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "River restoration seeks to recover useful processes and habitats while accounting for present conditions and evaluating outcomes over time.",
+      "originalDistractors": [
+        "A restored river must always follow its original historical course.",
+        "Reconnecting a floodplain is appropriate regardless of surrounding land use.",
+        "The primary purpose of river restoration is to move water more rapidly through a channel."
+      ],
+      "distractors": [
+        "Restoration is successful when the path of a river matches its documented position in the past.",
+        "The benefits of flooding adjacent land mean that reconnection is appropriate for every floodplain.",
+        "Moving water downstream more rapidly is the central ecological purpose of river restoration."
+      ],
+      "why": "The passage describes restoration goals, floodplain reconnection and the importance of current constraints and monitoring.",
+      "evidence": "judged by agreed ecological and practical objectives rather than by appearance alone",
+      "rationale": "Recover functions with context and monitor. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 22,
+      "pos": 45,
+      "title": "Instrument calibration",
+      "kind": "detail",
+      "source": "Scientific instruments produce readings that must be related to the quantities they are intended to measure. Calibration establishes this relationship by comparing instrument indications with reference values under specified conditions. For instance, a temperature sensor may be placed in environments whose temperatures have been established using a suitable reference instrument. Comparing the readings reveals how the sensor responds over the range.\n\nThe difference between an instrument's reading and a reference value may not be constant. A sensor might indicate a temperature slightly above the reference at one point but below it at another. Testing at several points helps researchers describe the response across a range rather than assuming that a single correction is sufficient. Calibration results include uncertainty because neither the reference values nor the comparison process can be known perfectly.\n\nAn instrument's response can change over time due to wear, environmental exposure or other factors. Laboratories therefore decide when to repeat calibration based on the stability of the equipment and the accuracy required. A device used to detect small changes may need closer monitoring than one used only to distinguish broad categories. Records of earlier calibration results can reveal trends that help inform this decision. Calibration is thus part of an ongoing process of establishing confidence in measurements, rather than a guarantee that every future reading will be exact.",
+      "ask": "Why may a temperature sensor be tested against references at several points?",
+      "answer": "Its deviation from the reference may vary across the measurement range.",
+      "originalDistractors": [
+        "Reference instruments cannot provide readings at more than one temperature.",
+        "Repeating the comparison always removes every source of uncertainty.",
+        "The sensor's temperature range becomes wider whenever a reference is used."
+      ],
+      "distractors": [
+        "The reference instrument can establish an accurate temperature at only one point in its range.",
+        "Repeating a calibration at several temperatures eliminates all uncertainty in the measurements.",
+        "Testing the sensor against a reference extends the range of temperatures it can detect."
+      ],
+      "why": "The second paragraph explains that differences can change in size or direction, making one fixed correction insufficient.",
+      "evidence": "The difference between an instrument's reading and a reference value may not be constant.",
+      "rationale": "Deviation varies across range. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 22,
+      "pos": 46,
+      "title": "Instrument calibration",
+      "kind": "vocab",
+      "source": "Scientific instruments produce readings that must be related to the quantities they are intended to measure. Calibration establishes this relationship by comparing instrument indications with reference values under specified conditions. For instance, a temperature sensor may be placed in environments whose temperatures have been established using a suitable reference instrument. Comparing the readings reveals how the sensor responds over the range.\n\nThe difference between an instrument's reading and a reference value may not be constant. A sensor might indicate a temperature slightly above the reference at one point but below it at another. Testing at several points helps researchers describe the response across a range rather than assuming that a single correction is sufficient. Calibration results include uncertainty because neither the reference values nor the comparison process can be known perfectly.\n\nAn instrument's response can change over time due to wear, environmental exposure or other factors. Laboratories therefore decide when to repeat calibration based on the stability of the equipment and the accuracy required. A device used to detect small changes may need closer monitoring than one used only to distinguish broad categories. Records of earlier calibration results can reveal trends that help inform this decision. Calibration is thus part of an ongoing process of establishing confidence in measurements, rather than a guarantee that every future reading will be exact.",
+      "ask": "The word \"specified\" in the passage is closest in meaning to:",
+      "answer": "Clearly stated.",
+      "originalDistractors": [
+        "Recently altered.",
+        "Frequently repeated.",
+        "Impossible to reproduce."
+      ],
+      "distractors": [
+        "Recently changed.",
+        "Regularly repeated.",
+        "Not reproducible."
+      ],
+      "why": "Calibration comparisons are made under defined conditions that can be described to others.",
+      "evidence": "under specified conditions",
+      "rationale": "Clearly stated. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 22,
+      "pos": 47,
+      "title": "Instrument calibration",
+      "kind": "inference",
+      "source": "Scientific instruments produce readings that must be related to the quantities they are intended to measure. Calibration establishes this relationship by comparing instrument indications with reference values under specified conditions. For instance, a temperature sensor may be placed in environments whose temperatures have been established using a suitable reference instrument. Comparing the readings reveals how the sensor responds over the range.\n\nThe difference between an instrument's reading and a reference value may not be constant. A sensor might indicate a temperature slightly above the reference at one point but below it at another. Testing at several points helps researchers describe the response across a range rather than assuming that a single correction is sufficient. Calibration results include uncertainty because neither the reference values nor the comparison process can be known perfectly.\n\nAn instrument's response can change over time due to wear, environmental exposure or other factors. Laboratories therefore decide when to repeat calibration based on the stability of the equipment and the accuracy required. A device used to detect small changes may need closer monitoring than one used only to distinguish broad categories. Records of earlier calibration results can reveal trends that help inform this decision. Calibration is thus part of an ongoing process of establishing confidence in measurements, rather than a guarantee that every future reading will be exact.",
+      "ask": "Why might a laboratory retain records from earlier calibrations?",
+      "answer": "They can help identify changes in an instrument's response and guide future calibration decisions.",
+      "originalDistractors": [
+        "They establish that the instrument will never change again.",
+        "They remove the uncertainty of every future reference value.",
+        "They allow any instrument to be used without knowing its measurement range."
+      ],
+      "distractors": [
+        "Earlier readings provide a guarantee that the instrument's response will remain constant.",
+        "Records from earlier comparisons remove all uncertainty associated with later reference measurements.",
+        "Earlier calibration data allow any device to be used without establishing the limits of its measurement range."
+      ],
+      "why": "The final paragraph explains that historical results reveal trends and can support decisions about when calibration should be repeated.",
+      "evidence": "Records of earlier calibration results can reveal trends that help inform this decision.",
+      "rationale": "Past records reveal drift. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 22,
+      "pos": 48,
+      "title": "Instrument calibration",
+      "kind": "purpose",
+      "source": "Scientific instruments produce readings that must be related to the quantities they are intended to measure. Calibration establishes this relationship by comparing instrument indications with reference values under specified conditions. For instance, a temperature sensor may be placed in environments whose temperatures have been established using a suitable reference instrument. Comparing the readings reveals how the sensor responds over the range.\n\nThe difference between an instrument's reading and a reference value may not be constant. A sensor might indicate a temperature slightly above the reference at one point but below it at another. Testing at several points helps researchers describe the response across a range rather than assuming that a single correction is sufficient. Calibration results include uncertainty because neither the reference values nor the comparison process can be known perfectly.\n\nAn instrument's response can change over time due to wear, environmental exposure or other factors. Laboratories therefore decide when to repeat calibration based on the stability of the equipment and the accuracy required. A device used to detect small changes may need closer monitoring than one used only to distinguish broad categories. Records of earlier calibration results can reveal trends that help inform this decision. Calibration is thus part of an ongoing process of establishing confidence in measurements, rather than a guarantee that every future reading will be exact.",
+      "ask": "Why does the author contrast detecting small changes with distinguishing broad categories?",
+      "answer": "To demonstrate how the intended use influences the level of monitoring required.",
+      "originalDistractors": [
+        "To show that measurements of broad categories cannot have uncertainty.",
+        "To explain why a reference instrument must produce only whole numbers.",
+        "To identify which type of instrument always experiences the most wear."
+      ],
+      "distractors": [
+        "To establish that uncertainty affects small changes but not measurements used to classify objects.",
+        "To explain why the values used as calibration references must be expressed as whole numbers.",
+        "To identify a category of scientific instruments whose components invariably wear out fastest."
+      ],
+      "why": "The example links the required accuracy of a task with the need to monitor instrument stability.",
+      "evidence": "A device used to detect small changes may need closer monitoring",
+      "rationale": "Use determines necessary monitoring. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 22,
+      "pos": 49,
+      "title": "Instrument calibration",
+      "kind": "main",
+      "source": "Scientific instruments produce readings that must be related to the quantities they are intended to measure. Calibration establishes this relationship by comparing instrument indications with reference values under specified conditions. For instance, a temperature sensor may be placed in environments whose temperatures have been established using a suitable reference instrument. Comparing the readings reveals how the sensor responds over the range.\n\nThe difference between an instrument's reading and a reference value may not be constant. A sensor might indicate a temperature slightly above the reference at one point but below it at another. Testing at several points helps researchers describe the response across a range rather than assuming that a single correction is sufficient. Calibration results include uncertainty because neither the reference values nor the comparison process can be known perfectly.\n\nAn instrument's response can change over time due to wear, environmental exposure or other factors. Laboratories therefore decide when to repeat calibration based on the stability of the equipment and the accuracy required. A device used to detect small changes may need closer monitoring than one used only to distinguish broad categories. Records of earlier calibration results can reveal trends that help inform this decision. Calibration is thus part of an ongoing process of establishing confidence in measurements, rather than a guarantee that every future reading will be exact.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Calibration compares readings with references, characterises instrument response and requires continuing attention to uncertainty and change.",
+      "originalDistractors": [
+        "Calibration establishes a correction that remains constant throughout an instrument's lifetime.",
+        "All scientific instruments need recalibration at identical intervals.",
+        "Reference values eliminate the need to estimate uncertainty in measurements."
+      ],
+      "distractors": [
+        "Once calibration establishes the difference between readings and references, the same correction applies throughout the life of the equipment.",
+        "A uniform schedule for recalibrating instruments is sufficient regardless of the conditions in which they are used.",
+        "The use of a suitable reference instrument makes it unnecessary to account for uncertainty in subsequent measurements."
+      ],
+      "why": "The passage describes the comparison process, variations across a range and reasons for ongoing calibration.",
+      "evidence": "rather than a guarantee that every future reading will be exact",
+      "rationale": "Calibration is continuing evaluation with uncertainty. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 23,
+      "pos": 45,
+      "title": "Bookbinding",
+      "kind": "detail",
+      "source": "A book's binding holds its pages together while allowing readers to turn them. In many traditional bindings, printed sheets are folded into groups called gatherings. These groups can be sewn together through their folds and then attached to covers. The structure distributes the forces produced when the book is opened, while the covers protect the pages from handling and storage damage.\n\nDifferent binding methods provide different combinations of flexibility, strength and production cost. Some modern books use adhesive along the edges of individual leaves instead of sewing folded gatherings. This method can be economical for large print runs, but the performance depends on the paper, adhesive and construction. A book intended for frequent consultation may require a structure that tolerates repeated opening more readily than one intended for occasional use. A rigid spine is not necessarily the strongest choice for every application.\n\nThe binding itself can be historically significant. Earlier repairs, inscriptions and traces of sewing may reveal how a volume was made and used. When conserving a damaged book, specialists therefore assess both the physical condition and the information preserved in its structure. Replacing an old binding might make a volume easier to handle but could destroy evidence of its earlier history. In some cases, a supportive storage enclosure offers protection without requiring extensive changes to the original object.",
+      "ask": "What is a gathering in a traditional bookbinding?",
+      "answer": "A group of folded sheets.",
+      "originalDistractors": [
+        "A layer of adhesive applied to a cover.",
+        "A mark identifying a previous owner.",
+        "A storage enclosure around a finished book."
+      ],
+      "distractors": [
+        "Adhesive layer on a cover.",
+        "Mark of previous ownership.",
+        "Protective storage enclosure."
+      ],
+      "why": "The first paragraph defines gatherings as groups formed by folding printed sheets.",
+      "evidence": "printed sheets are folded into groups called gatherings",
+      "rationale": "Group of folded sheets. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 23,
+      "pos": 46,
+      "title": "Bookbinding",
+      "kind": "vocab",
+      "source": "A book's binding holds its pages together while allowing readers to turn them. In many traditional bindings, printed sheets are folded into groups called gatherings. These groups can be sewn together through their folds and then attached to covers. The structure distributes the forces produced when the book is opened, while the covers protect the pages from handling and storage damage.\n\nDifferent binding methods provide different combinations of flexibility, strength and production cost. Some modern books use adhesive along the edges of individual leaves instead of sewing folded gatherings. This method can be economical for large print runs, but the performance depends on the paper, adhesive and construction. A book intended for frequent consultation may require a structure that tolerates repeated opening more readily than one intended for occasional use. A rigid spine is not necessarily the strongest choice for every application.\n\nThe binding itself can be historically significant. Earlier repairs, inscriptions and traces of sewing may reveal how a volume was made and used. When conserving a damaged book, specialists therefore assess both the physical condition and the information preserved in its structure. Replacing an old binding might make a volume easier to handle but could destroy evidence of its earlier history. In some cases, a supportive storage enclosure offers protection without requiring extensive changes to the original object.",
+      "ask": "The word \"consultation\" in the passage is closest in meaning to:",
+      "answer": "Looking at a book for information.",
+      "originalDistractors": [
+        "Repairing a book's damaged cover.",
+        "Printing a new copy of a book.",
+        "Discussing the price of a book."
+      ],
+      "distractors": [
+        "Restoring a damaged binding.",
+        "Producing another edition.",
+        "Negotiating a purchase price."
+      ],
+      "why": "Frequent consultation is contrasted with occasional use, indicating how often someone opens the book to look up information.",
+      "evidence": "intended for frequent consultation",
+      "rationale": "Looking up information. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 23,
+      "pos": 47,
+      "title": "Bookbinding",
+      "kind": "inference",
+      "source": "A book's binding holds its pages together while allowing readers to turn them. In many traditional bindings, printed sheets are folded into groups called gatherings. These groups can be sewn together through their folds and then attached to covers. The structure distributes the forces produced when the book is opened, while the covers protect the pages from handling and storage damage.\n\nDifferent binding methods provide different combinations of flexibility, strength and production cost. Some modern books use adhesive along the edges of individual leaves instead of sewing folded gatherings. This method can be economical for large print runs, but the performance depends on the paper, adhesive and construction. A book intended for frequent consultation may require a structure that tolerates repeated opening more readily than one intended for occasional use. A rigid spine is not necessarily the strongest choice for every application.\n\nThe binding itself can be historically significant. Earlier repairs, inscriptions and traces of sewing may reveal how a volume was made and used. When conserving a damaged book, specialists therefore assess both the physical condition and the information preserved in its structure. Replacing an old binding might make a volume easier to handle but could destroy evidence of its earlier history. In some cases, a supportive storage enclosure offers protection without requiring extensive changes to the original object.",
+      "ask": "Why might a conservator choose a supportive enclosure instead of replacing an old binding?",
+      "answer": "The enclosure can protect the book while preserving historical evidence in the binding.",
+      "originalDistractors": [
+        "An enclosure necessarily restores every damaged page to its original condition.",
+        "Replacing a binding is impossible whenever a book has been sewn.",
+        "All storage enclosures make an old book easier to open repeatedly."
+      ],
+      "distractors": [
+        "The enclosure enables all damaged pages to be returned to their original physical condition.",
+        "A binding in which groups of pages were sewn together cannot be replaced by any other structure.",
+        "A supportive enclosure invariably makes a book more convenient to open during frequent consultation."
+      ],
+      "why": "The final paragraph describes the risk of destroying historical traces through replacement and presents an enclosure as a less invasive option.",
+      "evidence": "a supportive storage enclosure offers protection without requiring extensive changes to the original object",
+      "rationale": "Protect without destroying historical evidence. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 23,
+      "pos": 48,
+      "title": "Bookbinding",
+      "kind": "purpose",
+      "source": "A book's binding holds its pages together while allowing readers to turn them. In many traditional bindings, printed sheets are folded into groups called gatherings. These groups can be sewn together through their folds and then attached to covers. The structure distributes the forces produced when the book is opened, while the covers protect the pages from handling and storage damage.\n\nDifferent binding methods provide different combinations of flexibility, strength and production cost. Some modern books use adhesive along the edges of individual leaves instead of sewing folded gatherings. This method can be economical for large print runs, but the performance depends on the paper, adhesive and construction. A book intended for frequent consultation may require a structure that tolerates repeated opening more readily than one intended for occasional use. A rigid spine is not necessarily the strongest choice for every application.\n\nThe binding itself can be historically significant. Earlier repairs, inscriptions and traces of sewing may reveal how a volume was made and used. When conserving a damaged book, specialists therefore assess both the physical condition and the information preserved in its structure. Replacing an old binding might make a volume easier to handle but could destroy evidence of its earlier history. In some cases, a supportive storage enclosure offers protection without requiring extensive changes to the original object.",
+      "ask": "Why does the author compare books intended for frequent and occasional use?",
+      "answer": "To illustrate how intended use influences suitable binding construction.",
+      "originalDistractors": [
+        "To argue that occasional readers should avoid books with sewn gatherings.",
+        "To show why every book must have a rigid spine.",
+        "To explain why adhesive can be used only for small print runs."
+      ],
+      "distractors": [
+        "To explain why books that are opened infrequently should not be made with sewn gatherings.",
+        "To demonstrate why a spine that cannot flex is appropriate for every kind of book.",
+        "To show that adhesive methods are economically viable only for limited print runs."
+      ],
+      "why": "The comparison connects the demands of repeated opening with differences in appropriate binding design.",
+      "evidence": "may require a structure that tolerates repeated opening more readily",
+      "rationale": "Use influences structural requirements. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 23,
+      "pos": 49,
+      "title": "Bookbinding",
+      "kind": "main",
+      "source": "A book's binding holds its pages together while allowing readers to turn them. In many traditional bindings, printed sheets are folded into groups called gatherings. These groups can be sewn together through their folds and then attached to covers. The structure distributes the forces produced when the book is opened, while the covers protect the pages from handling and storage damage.\n\nDifferent binding methods provide different combinations of flexibility, strength and production cost. Some modern books use adhesive along the edges of individual leaves instead of sewing folded gatherings. This method can be economical for large print runs, but the performance depends on the paper, adhesive and construction. A book intended for frequent consultation may require a structure that tolerates repeated opening more readily than one intended for occasional use. A rigid spine is not necessarily the strongest choice for every application.\n\nThe binding itself can be historically significant. Earlier repairs, inscriptions and traces of sewing may reveal how a volume was made and used. When conserving a damaged book, specialists therefore assess both the physical condition and the information preserved in its structure. Replacing an old binding might make a volume easier to handle but could destroy evidence of its earlier history. In some cases, a supportive storage enclosure offers protection without requiring extensive changes to the original object.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Bookbinding involves functional design choices and may preserve historical evidence that matters during conservation.",
+      "originalDistractors": [
+        "The primary function of binding is to make the outside of a book attractive.",
+        "Adhesive bindings are always less durable than bindings made by sewing.",
+        "Conservators should replace old bindings whenever a more flexible modern structure exists."
+      ],
+      "distractors": [
+        "The design of a binding is primarily a means of improving the visual appearance of a finished book.",
+        "Bindings produced with adhesive are less durable than sewn structures irrespective of their construction.",
+        "Replacing an old binding with a more flexible modern structure is the preferred approach to conserving damaged books."
+      ],
+      "why": "The passage describes binding structure, trade-offs in construction and the need to preserve information during conservation.",
+      "evidence": "assess both the physical condition and the information preserved in its structure",
+      "rationale": "Structure, intended use and historical information. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 24,
+      "pos": 45,
+      "title": "Peer review",
+      "kind": "detail",
+      "source": "Peer review is a process in which researchers assess work submitted by other specialists before a journal decides whether to accept it. Reviewers may examine whether the methods address the research question, whether the conclusions are supported by the evidence and whether the description is sufficiently clear. Their comments help editors make decisions and can guide authors in improving their work.\n\nReviewers do not necessarily reach the same judgement. One specialist may consider a study's sample adequate, while another may identify a limitation that affects the scope of its conclusions. An editor evaluates these reports in relation to the manuscript and the publication's standards. Authors may be asked to clarify procedures, conduct additional analyses or narrow their claims. A disagreement between reviewers does not by itself establish that one of them has misunderstood the research.\n\nPeer review has limitations. Reviewers normally assess the material provided to them rather than independently repeating every experiment. They may overlook an error or disagree about the significance of a result. Publication after review therefore does not guarantee that a conclusion will remain accepted indefinitely. Later studies, access to research data and discussion within the scientific community can reveal problems or strengthen confidence in earlier findings. Peer review contributes to scientific quality as one stage in a broader process of evaluation and revision.",
+      "ask": "What might an editor ask authors to do in response to reviewers' reports?",
+      "answer": "Clarify procedures, conduct additional analyses or limit their claims.",
+      "originalDistractors": [
+        "Repeat every study that has ever been published on the topic.",
+        "Accept all reviewers' recommendations without any consideration.",
+        "Publish the manuscript before its methods have been examined."
+      ],
+      "distractors": [
+        "Repeat the experiments in every previous publication concerning the same research question.",
+        "Incorporate every recommendation in the reports without assessing its relevance to the manuscript.",
+        "Release the original manuscript without waiting for an assessment of the methods it describes."
+      ],
+      "why": "The second paragraph explicitly lists possible revision requests after an editor considers the reports.",
+      "evidence": "Authors may be asked to clarify procedures, conduct additional analyses or narrow their claims.",
+      "rationale": "Editor may request revision and more analysis. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 24,
+      "pos": 46,
+      "title": "Peer review",
+      "kind": "vocab",
+      "source": "Peer review is a process in which researchers assess work submitted by other specialists before a journal decides whether to accept it. Reviewers may examine whether the methods address the research question, whether the conclusions are supported by the evidence and whether the description is sufficiently clear. Their comments help editors make decisions and can guide authors in improving their work.\n\nReviewers do not necessarily reach the same judgement. One specialist may consider a study's sample adequate, while another may identify a limitation that affects the scope of its conclusions. An editor evaluates these reports in relation to the manuscript and the publication's standards. Authors may be asked to clarify procedures, conduct additional analyses or narrow their claims. A disagreement between reviewers does not by itself establish that one of them has misunderstood the research.\n\nPeer review has limitations. Reviewers normally assess the material provided to them rather than independently repeating every experiment. They may overlook an error or disagree about the significance of a result. Publication after review therefore does not guarantee that a conclusion will remain accepted indefinitely. Later studies, access to research data and discussion within the scientific community can reveal problems or strengthen confidence in earlier findings. Peer review contributes to scientific quality as one stage in a broader process of evaluation and revision.",
+      "ask": "The word \"scope\" in the passage is closest in meaning to:",
+      "answer": "Range.",
+      "originalDistractors": [
+        "Origin.",
+        "Cost.",
+        "Duration."
+      ],
+      "distractors": [
+        "Source.",
+        "Expense.",
+        "Length of time."
+      ],
+      "why": "A limitation can affect the range of situations or claims to which a conclusion reasonably applies.",
+      "evidence": "a limitation that affects the scope of its conclusions",
+      "rationale": "Range. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 24,
+      "pos": 47,
+      "title": "Peer review",
+      "kind": "inference",
+      "source": "Peer review is a process in which researchers assess work submitted by other specialists before a journal decides whether to accept it. Reviewers may examine whether the methods address the research question, whether the conclusions are supported by the evidence and whether the description is sufficiently clear. Their comments help editors make decisions and can guide authors in improving their work.\n\nReviewers do not necessarily reach the same judgement. One specialist may consider a study's sample adequate, while another may identify a limitation that affects the scope of its conclusions. An editor evaluates these reports in relation to the manuscript and the publication's standards. Authors may be asked to clarify procedures, conduct additional analyses or narrow their claims. A disagreement between reviewers does not by itself establish that one of them has misunderstood the research.\n\nPeer review has limitations. Reviewers normally assess the material provided to them rather than independently repeating every experiment. They may overlook an error or disagree about the significance of a result. Publication after review therefore does not guarantee that a conclusion will remain accepted indefinitely. Later studies, access to research data and discussion within the scientific community can reveal problems or strengthen confidence in earlier findings. Peer review contributes to scientific quality as one stage in a broader process of evaluation and revision.",
+      "ask": "Why can a published study still be challenged by later research?",
+      "answer": "Reviewers may not detect every problem, and later evidence can change confidence in the findings.",
+      "originalDistractors": [
+        "Publication prevents other scientists from examining the original research data.",
+        "Reviewers must independently repeat all experiments before a paper is accepted.",
+        "The findings of a reviewed study become irrelevant as soon as another study appears."
+      ],
+      "distractors": [
+        "Publication makes it impossible for other researchers to examine the data on which a study was based.",
+        "Acceptance of a manuscript requires the reviewers to reproduce every experiment that its authors conducted.",
+        "A published study ceases to have scientific value whenever another investigation of the same subject appears."
+      ],
+      "why": "The last paragraph explains that review is limited and subsequent studies or discussion can reveal previously unnoticed problems.",
+      "evidence": "They may overlook an error or disagree about the significance of a result.",
+      "rationale": "Later evidence can challenge conclusions. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 24,
+      "pos": 48,
+      "title": "Peer review",
+      "kind": "purpose",
+      "source": "Peer review is a process in which researchers assess work submitted by other specialists before a journal decides whether to accept it. Reviewers may examine whether the methods address the research question, whether the conclusions are supported by the evidence and whether the description is sufficiently clear. Their comments help editors make decisions and can guide authors in improving their work.\n\nReviewers do not necessarily reach the same judgement. One specialist may consider a study's sample adequate, while another may identify a limitation that affects the scope of its conclusions. An editor evaluates these reports in relation to the manuscript and the publication's standards. Authors may be asked to clarify procedures, conduct additional analyses or narrow their claims. A disagreement between reviewers does not by itself establish that one of them has misunderstood the research.\n\nPeer review has limitations. Reviewers normally assess the material provided to them rather than independently repeating every experiment. They may overlook an error or disagree about the significance of a result. Publication after review therefore does not guarantee that a conclusion will remain accepted indefinitely. Later studies, access to research data and discussion within the scientific community can reveal problems or strengthen confidence in earlier findings. Peer review contributes to scientific quality as one stage in a broader process of evaluation and revision.",
+      "ask": "Why does the author mention different judgements about the adequacy of a sample?",
+      "answer": "To illustrate how specialists can evaluate the same work differently.",
+      "originalDistractors": [
+        "To show that sample size is the only criterion editors consider.",
+        "To establish that reviewers must agree before authors can revise a manuscript.",
+        "To explain why a publication's standards should never influence editorial decisions."
+      ],
+      "distractors": [
+        "To establish that the size of the sample is the sole criterion editors use to evaluate scientific work.",
+        "To explain why authors can begin making revisions only after the reviewers reach a common judgement.",
+        "To illustrate why the requirements of a publication should be excluded from decisions about acceptance."
+      ],
+      "why": "The example demonstrates reasonable differences in professional assessment and introduces the editor's role in evaluating them.",
+      "evidence": "Reviewers do not necessarily reach the same judgement.",
+      "rationale": "Illustrates different specialist assessments. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 24,
+      "pos": 49,
+      "title": "Peer review",
+      "kind": "main",
+      "source": "Peer review is a process in which researchers assess work submitted by other specialists before a journal decides whether to accept it. Reviewers may examine whether the methods address the research question, whether the conclusions are supported by the evidence and whether the description is sufficiently clear. Their comments help editors make decisions and can guide authors in improving their work.\n\nReviewers do not necessarily reach the same judgement. One specialist may consider a study's sample adequate, while another may identify a limitation that affects the scope of its conclusions. An editor evaluates these reports in relation to the manuscript and the publication's standards. Authors may be asked to clarify procedures, conduct additional analyses or narrow their claims. A disagreement between reviewers does not by itself establish that one of them has misunderstood the research.\n\nPeer review has limitations. Reviewers normally assess the material provided to them rather than independently repeating every experiment. They may overlook an error or disagree about the significance of a result. Publication after review therefore does not guarantee that a conclusion will remain accepted indefinitely. Later studies, access to research data and discussion within the scientific community can reveal problems or strengthen confidence in earlier findings. Peer review contributes to scientific quality as one stage in a broader process of evaluation and revision.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Peer review supports research quality through expert assessment but remains one part of continuing scientific evaluation.",
+      "originalDistractors": [
+        "Peer review guarantees that published findings are accurate and permanent.",
+        "Editors should accept only studies whose reviewers produce identical reports.",
+        "Later scientific research is unnecessary when an article has undergone peer review."
+      ],
+      "distractors": [
+        "Expert review establishes that the conclusions of accepted research are permanently valid.",
+        "Editors can ensure the quality of research by accepting only manuscripts for which all reviewers reach the same conclusion.",
+        "Once a paper has been assessed by specialists, further scientific investigations of its findings are unnecessary."
+      ],
+      "why": "The passage describes the purpose of review, handling differences in assessment and the continuing need for evaluation after publication.",
+      "evidence": "one stage in a broader process of evaluation and revision",
+      "rationale": "One stage of ongoing evaluation. Proposed alternatives remain subject to independent review."
+    }
+  ]
+}

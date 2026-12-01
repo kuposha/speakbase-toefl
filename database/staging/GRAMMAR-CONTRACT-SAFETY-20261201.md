@@ -1,0 +1,5 @@
+# Grammar contract safety review — isolated candidate
+
+Baseline for assessment contract comparison: eae3152fbd10674e7b65be68845050fd6d993df7. Reviewed combined source: 4d07436f4741f3dcef0422c6f0bd72b4a5e932a7; its generated runtime hash is pinned to the successful prior run 46562450711.
+
+Active review, evidence, mistakes, mirrored practice and daily warm-up now reject grammar rows whose current prompt, primary key, options or accepted answers do not match. Raw attempt history is not deleted. A new valid answer does not inherit repetition statistics from a stale schedule entry. The existing per-item library state migration is separate: the 94-lesson contract audit emits a list of exactly changed items for that next step. This branch does not claim all old library answers or active saved sessions have been migrated. No data reset, no live database mutation and no cloud AI credentials. The review packages a disposable isolated candidate with an exact 41-asset manifest, unchanged original verifier, and unchanged AI catalogue.

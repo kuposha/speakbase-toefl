@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),{generate,config,modules}=require('../../scripts/staging-cloud-entry.cjs');
+const url='https://example-staging.supabase.co',key='sb_publishable_synthetic_only';
+assert.throws(()=>config('https://arkxkmeqrmtgzkbomdmd.supabase.co',key),/Separate/);
+assert.throws(()=>config('https://example.com',key),/Separate/);
+assert.throws(()=>config(url,'sb_secret_private'),/publishable/);
+const result=generate({url,key});
+new vm.Script(result.cloud);new vm.Script(result.grammarEngine);assert.ok(result.grammarEngine.includes('renderReviewedTheory'));
+assert.ok(result.cloud.includes(url)&&!result.cloud.includes('arkxkmeqrmtgzkbomdmd.supabase.co'));
+assert.ok(result.cloud.includes('stageEntry.enter(user,()=>generation===authGeneration&&!recovery)'));
+assert.ok(result.cloud.includes('stageEntry.authEvent(event,session)'));
+assert.ok(result.cloud.includes('const originalForm=form,originalPersist=persist,originalSwitcher=switcher'));
+assert.ok(result.cloud.includes('profile!==id'));
+assert.ok(result.cloud.includes("select('user_id,state,updated_at')"));
+assert.ok(result.cloud.includes('speakbase.release-v2.example-staging.'));
+assert.ok(result.cloud.includes('localReleaseBlobGet(releaseNamespace+path)'));
+assert.ok(!result.cloud.includes("const accountKey=id=>'speakbase.account.'"));
+assert.ok(generate({url:'https://another-staging.supabase.co',key}).cloud.includes('speakbase.release-v2.another-staging.'));
+for(const name of modules)assert.ok(result.html.indexOf('database/staging/'+name)<result.html.indexOf('src="cloud.js"'));
+assert.ok(result.html.indexOf('ai-review.js')<result.html.indexOf('src="cloud.js"'));
+const original=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8');
+assert.ok(!original.includes('database/staging/'));assert.ok(result.html.indexOf('design-v5.css')<result.html.indexOf('database/staging/v5-finish.css'));assert.ok(result.html.indexOf('database/staging/v5-finish.css')<result.html.indexOf('<body>'));
+console.log('PASS isolated cloud candidate builds from original cloud.js; production URL and secret keys refused; original entry unchanged');
+
+assert.ok(result.cloud.includes("cloud.from('learning_progress_v2')")&&result.cloud.includes("cloud.storage.from('user-files-v2')"));
+assert.ok(!result.cloud.includes("cloud.from('learning_progress')")&&!result.cloud.includes("cloud.storage.from('user-files')"));

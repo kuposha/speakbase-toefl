@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 21,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 20,
+      "pos": 17,
+      "source": "Student: My university application includes a scanned document, but the upload system rejects files larger than five megabytes.\nAdviser: Reduce the file size while keeping all text legible. Avoid cropping out any stamps or margins that form part of the document.\nStudent: I'll check the compressed version before uploading.",
+      "ask": "Why is the file rejected?",
+      "answer": "It exceeds the size limit.",
+      "originalDistractors": [
+        "The system accepts only documents with fewer than five pages.",
+        "The scanned text is too small to meet the application requirements.",
+        "The system requires the document to be uploaded in several separate files."
+      ],
+      "distractors": [
+        "Too many pages.",
+        "Illegible scanned text.",
+        "The system requires the document to be uploaded in several separate files."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The system rejects files above five megabytes, and the adviser recommends compressing the scan to bring it within that file-size limit."
+    },
+    {
+      "form": 20,
+      "pos": 18,
+      "source": "Student: My university application includes a scanned document, but the upload system rejects files larger than five megabytes.\nAdviser: Reduce the file size while keeping all text legible. Avoid cropping out any stamps or margins that form part of the document.\nStudent: I'll check the compressed version before uploading.",
+      "ask": "What should be preserved when reducing size?",
+      "answer": "Legibility and all relevant document details.",
+      "originalDistractors": [
+        "The original resolution even if the file remains too large.",
+        "The page count but not the stamps on the margins.",
+        "Only the central text and the document title."
+      ],
+      "distractors": [
+        "Original resolution alone.",
+        "Page count without stamps.",
+        "Only the central text and the document title."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The adviser says all text must remain readable and stamps or relevant margins must not be cropped, so compression must preserve the document's substantive details."
+    },
+    {
+      "form": 20,
+      "pos": 19,
+      "source": "A: The practice examination reports every unanswered question as incorrect, but the review does not distinguish skipped questions from wrong answers.\nB: Let's add a separate status for skipped questions so learners can identify time-management problems as well as knowledge gaps.\nA: I'll update the results screen.",
+      "ask": "What distinction is missing?",
+      "answer": "Skipped questions versus incorrect answers.",
+      "originalDistractors": [
+        "Questions attempted before the deadline versus after it.",
+        "Questions answered correctly versus questions answered incorrectly.",
+        "Questions marked for later review versus questions already graded."
+      ],
+      "distractors": [
+        "Before versus after the deadline.",
+        "Correct versus incorrect answers.",
+        "Questions marked for later review versus questions already graded."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The review currently reports unanswered and incorrectly answered questions alike. B proposes identifying skipped questions separately in the results."
+    },
+    {
+      "form": 20,
+      "pos": 20,
+      "source": "A: The practice examination reports every unanswered question as incorrect, but the review does not distinguish skipped questions from wrong answers.\nB: Let's add a separate status for skipped questions so learners can identify time-management problems as well as knowledge gaps.\nA: I'll update the results screen.",
+      "ask": "Why add a skipped status?",
+      "answer": "It can help identify time-management issues.",
+      "originalDistractors": [
+        "It allows skipped questions to receive partial credit.",
+        "It indicates which questions were hardest based solely on answer accuracy.",
+        "It prevents learners from returning to earlier questions during practice."
+      ],
+      "distractors": [
+        "It awards partial credit.",
+        "It measures only answer accuracy.",
+        "It prevents learners from returning to earlier questions during practice."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B explains that a separate skipped status may reveal time-management problems in addition to knowledge gaps, without implying a change to the scoring rule."
+    },
+    {
+      "form": 20,
+      "pos": 21,
+      "source": "Student: I completed today's lesson yesterday because I have an appointment today, but the history shows yesterday's date only.\nTutor: Keep the actual completion date, but also save the scheduled lesson date. That way the calendar can mark the correct planned lesson as complete.\nStudent: I'll report both dates in the issue.",
+      "ask": "What information is missing from history?",
+      "answer": "The scheduled date of the completed lesson.",
+      "originalDistractors": [
+        "The date on which the student actually completed the lesson.",
+        "The scheduled date of the student's appointment.",
+        "The duration of the study session."
+      ],
+      "distractors": [
+        "Actual completion date.",
+        "Appointment date.",
+        "The duration of the study session."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: History shows the actual completion date but not the date originally assigned to the lesson, so the calendar may not mark the intended planned lesson complete."
+    },
+    {
+      "form": 20,
+      "pos": 22,
+      "source": "Student: I completed today's lesson yesterday because I have an appointment today, but the history shows yesterday's date only.\nTutor: Keep the actual completion date, but also save the scheduled lesson date. That way the calendar can mark the correct planned lesson as complete.\nStudent: I'll report both dates in the issue.",
+      "ask": "Why keep both dates?",
+      "answer": "They describe completion time and the planned lesson separately.",
+      "originalDistractors": [
+        "To replace the actual completion date with the schedule date.",
+        "To count both the original and the rescheduled date as separate completed lessons.",
+        "To automatically move every future lesson to an earlier date."
+      ],
+      "distractors": [
+        "Replace the actual date.",
+        "Count the lesson twice.",
+        "To automatically move every future lesson to an earlier date."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor recommends retaining actual completion time while also recording the planned lesson date; each serves a different purpose in history and the calendar."
+    },
+    {
+      "form": 20,
+      "pos": 23,
+      "source": "A: We changed the question order, but the answer key still refers to the original order.\nB: Match each answer to a stable question identifier rather than its position in the list. Then the key will remain correct even when questions move.\nA: I'll update the data structure.",
+      "ask": "Why is the current key incorrect?",
+      "answer": "Question positions changed.",
+      "originalDistractors": [
+        "The order of answers was changed but the question order was retained.",
+        "The question identifiers were changed while the key was updated.",
+        "The correct answers were removed during the revision."
+      ],
+      "distractors": [
+        "Answer order changed.",
+        "Identifiers changed.",
+        "The correct answers were removed during the revision."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The questions were reordered while the answer key still points to their old positions, so position-based matching can associate a key with the wrong question."
+    },
+    {
+      "form": 20,
+      "pos": 24,
+      "source": "A: We changed the question order, but the answer key still refers to the original order.\nB: Match each answer to a stable question identifier rather than its position in the list. Then the key will remain correct even when questions move.\nA: I'll update the data structure.",
+      "ask": "What solution does B propose?",
+      "answer": "Associate answers with stable identifiers.",
+      "originalDistractors": [
+        "Regenerate the key from the display order after every page load.",
+        "Use the question wording as an unchangeable position label.",
+        "Save a second copy of the key for every possible ordering."
+      ],
+      "distractors": [
+        "Regenerate keys from positions.",
+        "Use wording as position labels.",
+        "Save a second copy of the key for every possible ordering."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B suggests linking each answer to a stable identifier that stays with its question even when the displayed order changes."
+    },
+    {
+      "form": 20,
+      "pos": 25,
+      "source": "Student: The feedback form asks whether the course was useful, but I want to explain why the listening tasks were difficult.\nTeacher: There is an optional comment field at the end. Mention a specific example, such as speech speed or unfamiliar vocabulary, so the feedback is actionable.\nStudent: I'll describe one recording.",
+      "ask": "Where can the student explain the issue?",
+      "answer": "In the optional comment field.",
+      "originalDistractors": [
+        "In a separate rating for speech speed at the start of the form.",
+        "In a required written explanation attached to every listening answer.",
+        "In a request to change the overall course usefulness rating."
+      ],
+      "distractors": [
+        "In a speed rating.",
+        "In an additional compulsory field about the teacher.",
+        "In a request to change the overall course usefulness rating."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher directs the student to the optional comment field at the end of the feedback form, where a particular listening difficulty can be explained."
+    },
+    {
+      "form": 20,
+      "pos": 26,
+      "source": "Student: The feedback form asks whether the course was useful, but I want to explain why the listening tasks were difficult.\nTeacher: There is an optional comment field at the end. Mention a specific example, such as speech speed or unfamiliar vocabulary, so the feedback is actionable.\nStudent: I'll describe one recording.",
+      "ask": "Why provide a specific example?",
+      "answer": "It helps staff identify what can be improved.",
+      "originalDistractors": [
+        "It helps the teacher decide the student's individual grade from the survey.",
+        "It allows the student to replace the course rating with a single recording score.",
+        "It establishes that every learner experienced the same difficulty."
+      ],
+      "distractors": [
+        "To assign an individual grade.",
+        "To replace the course rating.",
+        "It establishes that every learner experienced the same difficulty."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A concrete example such as unfamiliar vocabulary or speech speed makes feedback actionable because it helps staff identify the specific aspect needing attention."
+    },
+    {
+      "form": 20,
+      "pos": 27,
+      "source": "The campus technology team will provide support for students submitting digital portfolios next week. Staff can help with file formats, accessibility checks and publishing errors, but they will not redesign or complete assessed projects. Bring a copy of the assignment requirements so advice can be relevant to the assessment.",
+      "ask": "What help will staff provide?",
+      "answer": "Technical support for submission and publishing.",
+      "originalDistractors": [
+        "Completing assessed projects on students' behalf.",
+        "Redesigning portfolios to improve their marks.",
+        "Choosing the content students must include for assessment."
+      ],
+      "distractors": [
+        "Complete assessed projects.",
+        "Redesign portfolios.",
+        "Choosing the content students must include for assessment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The team helps with technical issues such as file formats, accessibility and publishing errors, not with completing or redesigning assessed work."
+    },
+    {
+      "form": 20,
+      "pos": 28,
+      "source": "The campus technology team will provide support for students submitting digital portfolios next week. Staff can help with file formats, accessibility checks and publishing errors, but they will not redesign or complete assessed projects. Bring a copy of the assignment requirements so advice can be relevant to the assessment.",
+      "ask": "Why bring assignment requirements?",
+      "answer": "To receive advice suited to the assessment.",
+      "originalDistractors": [
+        "To allow staff to mark the project during the session.",
+        "To replace the portfolio files that cannot be published.",
+        "To obtain permission for staff to complete the assignment."
+      ],
+      "distractors": [
+        "To have the project marked.",
+        "To replace portfolio files.",
+        "To obtain permission for staff to complete the assignment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Staff need the assignment requirements to make their technical advice relevant to the specific assessment."
+    },
+    {
+      "form": 20,
+      "pos": 29,
+      "source": "The university is inviting students to test a revised course calendar. Testers should use the designated practice accounts rather than their personal accounts, because practice data may be cleared after the trial. Please report steps needed to reproduce any problem, including the date selected and the action attempted.",
+      "ask": "Why use practice accounts?",
+      "answer": "Their data may be cleared after testing.",
+      "originalDistractors": [
+        "They provide permanent storage for personal coursework.",
+        "They are linked automatically to the student's real grades.",
+        "They prevent the need to report calendar problems."
+      ],
+      "distractors": [
+        "They permanently store coursework.",
+        "They link to real grades.",
+        "They prevent the need to report calendar problems."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Practice data may be cleared after the trial, so testers are instructed to use the designated practice accounts rather than personal ones."
+    },
+    {
+      "form": 20,
+      "pos": 30,
+      "source": "The university is inviting students to test a revised course calendar. Testers should use the designated practice accounts rather than their personal accounts, because practice data may be cleared after the trial. Please report steps needed to reproduce any problem, including the date selected and the action attempted.",
+      "ask": "What should a bug report include?",
+      "answer": "The selected date and steps that reproduce the problem.",
+      "originalDistractors": [
+        "The tester's personal login details and final course grade.",
+        "Only the date on which the trial ends.",
+        "A list of features the tester has not used."
+      ],
+      "distractors": [
+        "Login details and grades.",
+        "Trial end date only.",
+        "A list of features the tester has not used."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The report should identify the selected date and attempted action as part of the steps needed to reproduce the problem."
+    },
+    {
+      "form": 20,
+      "pos": 31,
+      "source": "The language studio has added a self-review feature for recorded answers. Students may replay their recordings and compare them with the suggested criteria. The feature does not provide an official proficiency score, and students seeking individual assessment should arrange feedback with a qualified teacher.",
+      "ask": "What does the feature allow?",
+      "answer": "Replay and review recorded answers.",
+      "originalDistractors": [
+        "Receive an official proficiency score automatically.",
+        "Send all recordings directly to a qualified teacher.",
+        "Replace recordings with model answers."
+      ],
+      "distractors": [
+        "Issue official scores.",
+        "Send recordings to teachers.",
+        "Replace recordings with model answers."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The feature lets learners replay their own recordings and compare them with suggested self-review criteria; it is not an official scoring service."
+    },
+    {
+      "form": 20,
+      "pos": 32,
+      "source": "The language studio has added a self-review feature for recorded answers. Students may replay their recordings and compare them with the suggested criteria. The feature does not provide an official proficiency score, and students seeking individual assessment should arrange feedback with a qualified teacher.",
+      "ask": "How can students obtain individual assessment?",
+      "answer": "Arrange feedback with a qualified teacher.",
+      "originalDistractors": [
+        "Repeat the recordings until the feature issues a score.",
+        "Request the official score from the studio software.",
+        "Compare recordings with other students' results."
+      ],
+      "distractors": [
+        "Repeat until a score appears.",
+        "Request a software-generated score.",
+        "Compare recordings with other students' results."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: For individual assessment, the announcement directs students to arrange feedback with a qualified teacher rather than rely on self-review alone."
+    },
+    {
+      "form": 20,
+      "pos": 33,
+      "source": "The student support office is trialling longer opening hours during application season. The additional evening appointments will be offered online only, while face-to-face appointments remain available during the day. Students who need to submit original paper documents should arrange a daytime visit.",
+      "ask": "What format will evening appointments use?",
+      "answer": "Online meetings.",
+      "originalDistractors": [
+        "Face-to-face appointments in the office.",
+        "Either format, depending on the student's documents.",
+        "Telephone appointments for submitting paper records."
+      ],
+      "distractors": [
+        "Office appointments.",
+        "Either format.",
+        "Telephone appointments for submitting paper records."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The extended evening service is online only; face-to-face appointments continue during the day."
+    },
+    {
+      "form": 20,
+      "pos": 34,
+      "source": "The student support office is trialling longer opening hours during application season. The additional evening appointments will be offered online only, while face-to-face appointments remain available during the day. Students who need to submit original paper documents should arrange a daytime visit.",
+      "ask": "Who should arrange a daytime visit?",
+      "answer": "Students needing to submit original paper documents.",
+      "originalDistractors": [
+        "Students who only need general application advice.",
+        "Students who prefer an online evening appointment.",
+        "All students attending during the application season."
+      ],
+      "distractors": [
+        "Students needing general advice.",
+        "Students preferring evening meetings.",
+        "All students attending during the application season."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Anyone needing to hand over original paper documents should book a daytime visit, when face-to-face appointments are available."
+    },
+    {
+      "form": 20,
+      "pos": 35,
+      "source": "The concept of reliability in assessment concerns the consistency of results under comparable conditions. If two versions of a language test contain very different levels of difficulty, a learner's score may depend partly on which version they receive. Test developers use systematic reviews, trial administrations and statistical analysis to investigate such differences. Writing equal numbers of questions is not enough to establish equivalent difficulty. Practice tests can still be useful for familiarising learners with task types and timing, but their results should be interpreted cautiously unless evidence supports their comparability. A practice result and a formally validated examination score are not automatically interchangeable.",
+      "ask": "What is the central distinction?",
+      "answer": "Practice-test results versus validated comparable assessment scores.",
+      "originalDistractors": [
+        "The difference between the number of questions and the length of an official examination.",
+        "The distinction between written language tests and spoken interviews.",
+        "The use of a single test result to select every future learning activity."
+      ],
+      "distractors": [
+        "Question count versus exam duration.",
+        "Written tests versus interviews.",
+        "The use of a single test result to select every future learning activity."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer distinguishes useful practice-test results from scores supported by evidence of comparability and formal validation."
+    },
+    {
+      "form": 20,
+      "pos": 36,
+      "source": "The concept of reliability in assessment concerns the consistency of results under comparable conditions. If two versions of a language test contain very different levels of difficulty, a learner's score may depend partly on which version they receive. Test developers use systematic reviews, trial administrations and statistical analysis to investigate such differences. Writing equal numbers of questions is not enough to establish equivalent difficulty. Practice tests can still be useful for familiarising learners with task types and timing, but their results should be interpreted cautiously unless evidence supports their comparability. A practice result and a formally validated examination score are not automatically interchangeable.",
+      "ask": "Why might scores differ between versions?",
+      "answer": "The versions may differ in difficulty.",
+      "originalDistractors": [
+        "Every learner is assigned a different number of questions.",
+        "The versions are equally difficult whenever they have equal question counts.",
+        "Only differences in how often a learner practises can affect the result."
+      ],
+      "distractors": [
+        "Question counts vary.",
+        "Equal counts guarantee equal difficulty.",
+        "Only differences in how often a learner practises can affect the result."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If forms contain different difficulty levels, the form a learner receives can influence the score even under comparable conditions."
+    },
+    {
+      "form": 20,
+      "pos": 37,
+      "source": "The concept of reliability in assessment concerns the consistency of results under comparable conditions. If two versions of a language test contain very different levels of difficulty, a learner's score may depend partly on which version they receive. Test developers use systematic reviews, trial administrations and statistical analysis to investigate such differences. Writing equal numbers of questions is not enough to establish equivalent difficulty. Practice tests can still be useful for familiarising learners with task types and timing, but their results should be interpreted cautiously unless evidence supports their comparability. A practice result and a formally validated examination score are not automatically interchangeable.",
+      "ask": "What methods can help investigate comparability?",
+      "answer": "Reviews, trial administrations and statistical analysis.",
+      "originalDistractors": [
+        "Count questions and make their total numbers identical.",
+        "Compare only the highest score from each version.",
+        "Ask learners to choose their preferred version after seeing the answers."
+      ],
+      "distractors": [
+        "Count questions only.",
+        "Compare highest scores.",
+        "Ask learners to choose their preferred version after seeing the answers."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Systematic reviews, trial administrations and statistical analysis can reveal differences in form difficulty that equal item counts cannot establish."
+    },
+    {
+      "form": 20,
+      "pos": 38,
+      "source": "The concept of reliability in assessment concerns the consistency of results under comparable conditions. If two versions of a language test contain very different levels of difficulty, a learner's score may depend partly on which version they receive. Test developers use systematic reviews, trial administrations and statistical analysis to investigate such differences. Writing equal numbers of questions is not enough to establish equivalent difficulty. Practice tests can still be useful for familiarising learners with task types and timing, but their results should be interpreted cautiously unless evidence supports their comparability. A practice result and a formally validated examination score are not automatically interchangeable.",
+      "ask": "How should unvalidated practice scores be interpreted?",
+      "answer": "As useful practice information, not official equivalent scores.",
+      "originalDistractors": [
+        "As official scores whenever all questions have been answered.",
+        "As direct evidence that every form has equivalent difficulty.",
+        "As results that have no value for learning or familiarisation."
+      ],
+      "distractors": [
+        "Official scores if all questions are answered.",
+        "Proof of equivalent difficulty.",
+        "As results that have no value for learning or familiarisation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Unvalidated practice results can support familiarisation and study decisions, but they should not be treated as automatically equivalent to a validated examination score."
+    },
+    {
+      "form": 20,
+      "pos": 39,
+      "source": "When a software application stores information on a device and in an online database, the two copies may temporarily differ. A user might edit a record while offline, then reconnect after the online version has also changed. Simply replacing one copy with the other could lose information. Synchronisation systems need a strategy for detecting conflicts and deciding how changes should be combined or presented to the user. The appropriate strategy depends on the type of data. Independent notes may be merged, while two different edits to the same value may need a choice. Reliable synchronisation requires testing such cases rather than only checking that a normal upload succeeds.",
+      "ask": "What is the main issue?",
+      "answer": "Handling conflicting changes during data synchronisation.",
+      "originalDistractors": [
+        "How to prevent users from editing records while offline.",
+        "How to increase the speed of every normal upload.",
+        "How to store two copies without ever reconnecting them."
+      ],
+      "distractors": [
+        "Prevent offline edits.",
+        "Speed up uploads.",
+        "How to store two copies without ever reconnecting them."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture addresses conflicting local and online edits during synchronisation and the need for strategies suited to the data involved."
+    },
+    {
+      "form": 20,
+      "pos": 40,
+      "source": "When a software application stores information on a device and in an online database, the two copies may temporarily differ. A user might edit a record while offline, then reconnect after the online version has also changed. Simply replacing one copy with the other could lose information. Synchronisation systems need a strategy for detecting conflicts and deciding how changes should be combined or presented to the user. The appropriate strategy depends on the type of data. Independent notes may be merged, while two different edits to the same value may need a choice. Reliable synchronisation requires testing such cases rather than only checking that a normal upload succeeds.",
+      "ask": "What can happen when both copies change?",
+      "answer": "Automatically replacing one may lose information.",
+      "originalDistractors": [
+        "Both copies will necessarily become identical without intervention.",
+        "The online copy will automatically contain every offline edit.",
+        "Every edit can be retained simply by choosing the newest complete copy."
+      ],
+      "distractors": [
+        "Both become identical automatically.",
+        "Online copies retain every offline edit.",
+        "Every edit can be retained simply by choosing the newest complete copy."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If both copies have changed, replacing one whole copy with the other can discard edits that exist only in the overwritten version."
+    },
+    {
+      "form": 20,
+      "pos": 41,
+      "source": "When a software application stores information on a device and in an online database, the two copies may temporarily differ. A user might edit a record while offline, then reconnect after the online version has also changed. Simply replacing one copy with the other could lose information. Synchronisation systems need a strategy for detecting conflicts and deciding how changes should be combined or presented to the user. The appropriate strategy depends on the type of data. Independent notes may be merged, while two different edits to the same value may need a choice. Reliable synchronisation requires testing such cases rather than only checking that a normal upload succeeds.",
+      "ask": "Why may different data require different strategies?",
+      "answer": "Some changes can be merged while others conflict directly.",
+      "originalDistractors": [
+        "All records can be combined using an identical rule.",
+        "Independent notes always create a conflict over one value.",
+        "Edits to the same value can be stored as a single value without choosing."
+      ],
+      "distractors": [
+        "All data share one merge rule.",
+        "Independent notes always conflict.",
+        "Edits to the same value can be stored as a single value without choosing."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Independent changes may be mergeable, whereas two conflicting edits to the same value may require a decision about which to keep."
+    },
+    {
+      "form": 20,
+      "pos": 42,
+      "source": "When a software application stores information on a device and in an online database, the two copies may temporarily differ. A user might edit a record while offline, then reconnect after the online version has also changed. Simply replacing one copy with the other could lose information. Synchronisation systems need a strategy for detecting conflicts and deciding how changes should be combined or presented to the user. The appropriate strategy depends on the type of data. Independent notes may be merged, while two different edits to the same value may need a choice. Reliable synchronisation requires testing such cases rather than only checking that a normal upload succeeds.",
+      "ask": "What should developers test?",
+      "answer": "Conflict scenarios as well as normal uploads.",
+      "originalDistractors": [
+        "Only whether an ordinary upload completes successfully.",
+        "Only the speed of downloading the initial online copy.",
+        "Only whether the user can create a record while connected."
+      ],
+      "distractors": [
+        "Normal uploads only.",
+        "Initial download speed.",
+        "Only whether the user can create a record while connected."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Developers should test situations where local and online versions diverge as well as the ordinary case in which uploads succeed."
+    },
+    {
+      "form": 20,
+      "pos": 43,
+      "source": "Learning to speak a second language often involves developing the ability to formulate ideas while managing grammar and vocabulary in real time. A learner may be able to recognise a correct sentence on paper but hesitate when producing a similar idea spontaneously. Structured practice can reduce this gap by beginning with a simple sentence and gradually adding a reason, detail or example. Repeating an answer with a different example encourages flexible use rather than memorisation of one fixed response. Feedback can focus on whether the message is clear and developed, alongside recurring language errors. The aim is to make accurate language increasingly available during meaningful communication.",
+      "ask": "What is the topic?",
+      "answer": "Developing spontaneous, meaningful second-language speech.",
+      "originalDistractors": [
+        "Memorising fixed spoken answers for every possible conversation.",
+        "Learning to recognise grammar without using it in communication.",
+        "Replacing vocabulary practice with the study of written rules."
+      ],
+      "distractors": [
+        "Memorising fixed replies.",
+        "Recognising grammar without speaking.",
+        "Replacing vocabulary practice with the study of written rules."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture describes developing the ability to formulate and expand ideas spontaneously while using grammar and vocabulary in real time."
+    },
+    {
+      "form": 20,
+      "pos": 44,
+      "source": "Learning to speak a second language often involves developing the ability to formulate ideas while managing grammar and vocabulary in real time. A learner may be able to recognise a correct sentence on paper but hesitate when producing a similar idea spontaneously. Structured practice can reduce this gap by beginning with a simple sentence and gradually adding a reason, detail or example. Repeating an answer with a different example encourages flexible use rather than memorisation of one fixed response. Feedback can focus on whether the message is clear and developed, alongside recurring language errors. The aim is to make accurate language increasingly available during meaningful communication.",
+      "ask": "Why may a learner hesitate despite recognising grammar?",
+      "answer": "Producing language in real time requires additional skills.",
+      "originalDistractors": [
+        "Recognising written grammar guarantees equally fluent spontaneous speech.",
+        "The learner must forget a grammatical rule before using it orally.",
+        "Written sentences require more real-time formulation than spoken responses."
+      ],
+      "distractors": [
+        "Written recognition guarantees fluency.",
+        "Grammar rules must be forgotten.",
+        "Written sentences require more real-time formulation than spoken responses."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Recognising a correct written form does not automatically provide the ability to select and organise language while speaking spontaneously."
+    },
+    {
+      "form": 20,
+      "pos": 45,
+      "source": "Learning to speak a second language often involves developing the ability to formulate ideas while managing grammar and vocabulary in real time. A learner may be able to recognise a correct sentence on paper but hesitate when producing a similar idea spontaneously. Structured practice can reduce this gap by beginning with a simple sentence and gradually adding a reason, detail or example. Repeating an answer with a different example encourages flexible use rather than memorisation of one fixed response. Feedback can focus on whether the message is clear and developed, alongside recurring language errors. The aim is to make accurate language increasingly available during meaningful communication.",
+      "ask": "What structured technique is recommended?",
+      "answer": "Expand a simple sentence with reasons and examples.",
+      "originalDistractors": [
+        "Memorise a complete answer before attempting a new question.",
+        "Begin with a long response and remove every supporting detail.",
+        "Repeat isolated vocabulary without connecting it to an idea."
+      ],
+      "distractors": [
+        "Memorise a complete answer.",
+        "Remove supporting details.",
+        "Repeat isolated vocabulary without connecting it to an idea."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The suggested practice begins with a simple sentence and gradually adds a reason, detail or example to develop the message."
+    },
+    {
+      "form": 20,
+      "pos": 46,
+      "source": "Learning to speak a second language often involves developing the ability to formulate ideas while managing grammar and vocabulary in real time. A learner may be able to recognise a correct sentence on paper but hesitate when producing a similar idea spontaneously. Structured practice can reduce this gap by beginning with a simple sentence and gradually adding a reason, detail or example. Repeating an answer with a different example encourages flexible use rather than memorisation of one fixed response. Feedback can focus on whether the message is clear and developed, alongside recurring language errors. The aim is to make accurate language increasingly available during meaningful communication.",
+      "ask": "Why repeat with a different example?",
+      "answer": "To practise flexible language use.",
+      "originalDistractors": [
+        "To make the learner reproduce the first answer word for word.",
+        "To evaluate only the pronunciation of an identical passage.",
+        "To replace the original grammatical construction with an unrelated rule."
+      ],
+      "distractors": [
+        "To repeat an answer verbatim.",
+        "To test pronunciation alone.",
+        "To replace the original grammatical construction with an unrelated rule."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Changing the supporting example encourages flexible use of familiar language instead of memorisation of a fixed response."
+    }
+  ]
+}

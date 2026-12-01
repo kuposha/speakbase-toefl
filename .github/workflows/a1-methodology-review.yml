@@ -1,0 +1,57 @@
+name: A1 methodology review (offline, no deployment)
+on:
+  push:
+    branches: [methodology-review]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate actual browser bank from canonical reviewed snapshots
+        run: node build-grammar-curriculum.cjs
+      - name: Test generated runtime and ensure open AI catalogue unchanged
+        run: |
+          set -e
+          node test-a1-methodology-20261201.cjs
+          node test-a2-methodology-20261201.cjs
+          node test-a2-methodology-continuation-20261201.cjs
+          node test-b1-methodology-20261201.cjs
+          node test-b1-methodology-continuation-20261201.cjs
+          node test-b2-methodology-20261201.cjs
+          node test-b2-methodology-part2-20261201.cjs
+          node test-b2-methodology-part3-20261201.cjs
+          node test-c1-methodology-20261201.cjs
+          node test-c1-methodology-part2-20261201.cjs
+          node test-grammar-reviewed.cjs
+          node test-grammar-content-integrity.cjs
+          node test-grammar-toefl.cjs
+          node test-grammar-fill-integrity.cjs
+          node scripts/grammar-review-catalog.cjs --check
+          git diff --ignore-cr-at-eol --exit-code -- materials/grammar-lessons ai-engine/grammar-catalog.json
+      - name: Export regenerated browser data and integration patch
+        run: git diff --binary -- grammar-curriculum-bulk-data.js > "${RUNNER_TEMP}/a1-generated-runtime.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-a1-generated-runtime
+          path: |
+            grammar-curriculum-bulk-data.js
+            ${{ runner.temp }}/a1-generated-runtime.patch
+          if-no-files-found: error
+          retention-days: 7
+      - name: Install pinned Chromium for existing browser QA
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Existing grammar curriculum browser regression
+        run: |
+          export EDGE_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-curriculum-bulk.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-a101-lesson.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-a102-engine.cjs

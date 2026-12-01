@@ -1,0 +1,2579 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "items": [
+    {
+      "form": 3,
+      "pos": 33,
+      "source": "Applications for the summer volunteering programme close on the fifteenth. Please submit one reference from a teacher or employer together with your application. If the reference is delayed, submit the application on time and ask the referee to send the document separately within five days.",
+      "ask": "What should applicants include?",
+      "answer": "A reference.",
+      "previousDistractors": [
+        "A résumé.",
+        "Two references.",
+        "A list of every previous volunteer activity."
+      ],
+      "distractors": [
+        "A résumé.",
+        "A list of availability dates.",
+        "A project proposal."
+      ],
+      "reason": "The alternatives also specify a reference, but the question asks what to include, not how many or when."
+    },
+    {
+      "form": 6,
+      "pos": 21,
+      "source": "Student: The online map says my seminar is in building D, but my confirmation says building B.\nAdministrator: Building D is the old location. The department moved last week, so follow the confirmation. We'll update the map this afternoon.\nStudent: Thanks. I would have gone to the wrong place.",
+      "ask": "Which location is correct?",
+      "answer": "Building B.",
+      "previousDistractors": [
+        "Building D.",
+        "Both buildings.",
+        "The location on the old map."
+      ],
+      "distractors": [
+        "Building D.",
+        "Building A.",
+        "Building C."
+      ],
+      "reason": "Original alternatives mix locations with timing or repeat the old location; the question asks for one location."
+    },
+    {
+      "form": 8,
+      "pos": 46,
+      "source": "In a discussion, disagreement can be useful when participants explain the reasons behind their positions. Simply repeating an opinion, however, rarely helps the group identify the source of conflict. One technique is to restate another person's argument before responding to it. This makes misunderstandings easier to identify and gives the other speaker a chance to correct the interpretation. Participants may then discover that they agree on the goal but disagree about the method. The technique does not require them to abandon their own view; it helps them respond to the actual argument rather than to an assumption.",
+      "ask": "Does the technique require abandoning one's position?",
+      "answer": "No, it supports more accurate responses.",
+      "previousDistractors": [
+        "Yes, they must accept the argument.",
+        "Yes, agreement is required.",
+        "No, because participants need not listen to opposing reasoning."
+      ],
+      "distractors": [
+        "Yes, it requires accepting the other argument.",
+        "Yes, disagreement must end.",
+        "Only when the other speaker has more evidence."
+      ],
+      "reason": "The original third alternative begins with the correct No but appends a different rationale to a yes/no question."
+    },
+    {
+      "form": 17,
+      "pos": 31,
+      "source": "The department's visiting speaker will discuss a current research project on Thursday. Attendees are encouraged to read the short background document available on the course page, although reading it is not a condition of entry. Questions will be collected at the end of the talk.",
+      "ask": "Is reading the background document compulsory?",
+      "answer": "No, it is recommended but optional.",
+      "previousDistractors": [
+        "Yes, for everyone.",
+        "Yes, for questioners only.",
+        "No, the document will not be available until afterwards."
+      ],
+      "distractors": [
+        "Yes, before entry.",
+        "Yes, for questioners only.",
+        "Only for students attending for credit."
+      ],
+      "reason": "The original third alternative begins with the correct No but adds an unsupported reason."
+    },
+    {
+      "form": 18,
+      "pos": 30,
+      "source": "The accommodation office is collecting preferences for next year's housing. Submitting a preference form does not guarantee a particular room. Formal offers will be issued after eligibility and availability have been assessed, and students will have seven days to accept or decline.",
+      "ask": "How long will students have to respond to offers?",
+      "answer": "Seven days.",
+      "previousDistractors": [
+        "Until housing begins.",
+        "Seven days before offers.",
+        "Seven days from submitting the preference form."
+      ],
+      "distractors": [
+        "Ten days.",
+        "Until housing begins.",
+        "Three working days."
+      ],
+      "reason": "The original gives the same seven-day duration as the key with a different starting event; the question asks duration."
+    },
+    {
+      "form": 19,
+      "pos": 21,
+      "source": "Student: I received an invitation to a research seminar, but it refers to a paper I haven't read.\nLecturer: You can still attend. The speaker will introduce the central question, though reading the abstract beforehand will help you follow the discussion.\nStudent: I'll read the abstract on the way.",
+      "ask": "Is prior reading required for attendance?",
+      "answer": "No, it is helpful but not compulsory.",
+      "previousDistractors": [
+        "Yes, reading the abstract is mandatory.",
+        "Only previous attendees may skip it.",
+        "No, because everyone will receive the entire paper at the seminar."
+      ],
+      "distractors": [
+        "Yes, the abstract is compulsory.",
+        "Only previous attendees may skip it.",
+        "Only students with the full paper may attend."
+      ],
+      "reason": "The original third alternative begins with the correct No but attaches an unsupported reason to the yes/no question."
+    },
+    {
+      "form": 19,
+      "pos": 29,
+      "source": "The learning platform will undergo maintenance on Sunday evening. Students may download reading materials beforehand, but submissions and progress synchronisation will be unavailable during the maintenance period. Previously submitted work will remain stored, and the platform should return to service on Monday morning.",
+      "ask": "What will be unavailable during maintenance?",
+      "answer": "Submissions and synchronisation.",
+      "previousDistractors": [
+        "Previously submitted work.",
+        "Offline materials.",
+        "Offline reading of saved documents."
+      ],
+      "distractors": [
+        "Retention of submitted work.",
+        "Reading previously downloaded materials.",
+        "Storage of earlier progress records."
+      ],
+      "reason": "The original choices repeat the downloaded-reading distractor or conflate retention and availability. Replace with three distinct claims."
+    },
+    {
+      "form": 1,
+      "pos": 22,
+      "source": "Jon: I came to pick up a camera for the documentary workshop. I booked one for the weekend.\nAssistant: I see your reservation. Have you completed the equipment induction?\nJon: I did the online safety module yesterday.\nAssistant: That covers general rules, but you also need a brief in-person demonstration. We have one at eleven today. It lasts fifteen minutes.\nJon: I have class until eleven twenty. Is there another option?\nAssistant: There's a demonstration at two. I'll hold your camera until then.\nJon: Great. I'll come back after lunch.",
+      "ask": "Why does Jon reject the eleven o'clock session?",
+      "answer": "He has a class at that time.",
+      "previousDistractors": [
+        "His module is unfinished.",
+        "He needs more time to complete the online module.",
+        "He wants to attend a longer demonstration."
+      ],
+      "distractors": [
+        "His online safety module is unfinished.",
+        "He has another equipment reservation.",
+        "He wants a longer demonstration."
+      ],
+      "reason": "The old/proposed pools could select two equivalent online-module distractors. Align the meaning per option slot so every combination remains distinct."
+    },
+    {
+      "form": 1,
+      "pos": 24,
+      "source": "Leah: Are you still coming to the language exchange on Wednesday?\nMateo: I want to, but I'm worried my English isn't good enough for the discussion group.\nLeah: The first thirty minutes are organised in pairs. The host gives you question cards, so you don't have to invent a topic.\nMateo: That sounds manageable. What happens afterwards?\nLeah: There's an informal group conversation, but you can stay with a partner if you prefer.\nMateo: In that case, I'll join the paired session and decide later whether to stay.",
+      "ask": "How do question cards help participants?",
+      "answer": "They provide topics for the paired conversation.",
+      "previousDistractors": [
+        "They assign conversation partners.",
+        "They indicate when participants should change partners.",
+        "They let the host select participants by proficiency."
+      ],
+      "distractors": [
+        "They indicate when to change partners.",
+        "They explain the rules of the later group conversation.",
+        "They let the host select participants by proficiency."
+      ],
+      "reason": "Align the partner-change and later-session distractors with the original slots; prevent selecting the same partner-change claim twice."
+    },
+    {
+      "form": 2,
+      "pos": 19,
+      "source": "A: Have you finished the introduction to our podcast?\nB: Almost. I recorded it twice, but there is a constant hum in the background.\nA: The microphone was next to the computer fan. Try the smaller studio upstairs; it has quieter equipment.\nB: I'll reserve it for tomorrow.",
+      "ask": "What is wrong with the recording?",
+      "answer": "Background noise is audible.",
+      "previousDistractors": [
+        "The speech is incomplete.",
+        "The introduction is out of order.",
+        "The microphone cuts out during pauses."
+      ],
+      "distractors": [
+        "The introduction is out of order.",
+        "The microphone cuts out during pauses.",
+        "The second recording is incomplete."
+      ],
+      "reason": "The new alternatives had been rotated across old slots, allowing repeated claims about missing speech, order or microphone interruptions. Align all three by meaning."
+    },
+    {
+      "form": 2,
+      "pos": 20,
+      "source": "A: Have you finished the introduction to our podcast?\nB: Almost. I recorded it twice, but there is a constant hum in the background.\nA: The microphone was next to the computer fan. Try the smaller studio upstairs; it has quieter equipment.\nB: I'll reserve it for tomorrow.",
+      "ask": "What does A suggest?",
+      "answer": "Use another recording room.",
+      "previousDistractors": [
+        "Edit the existing recordings.",
+        "Move the microphone away.",
+        "Switch off the computer and record in the same room."
+      ],
+      "distractors": [
+        "Switch off the computer and record in the same room.",
+        "Move the microphone away from the speaker.",
+        "Edit the hum out of the recording."
+      ],
+      "reason": "Keep three distinct alternative solutions; align the switching-off and editing alternatives with their corresponding original slots."
+    },
+    {
+      "form": 2,
+      "pos": 29,
+      "source": "Students travelling to the regional exhibition should collect their train tickets from the department office on Thursday. If you have already purchased your own ticket, bring the receipt instead. The department will reimburse the standard fare, but cannot cover first-class upgrades.",
+      "ask": "What should students with their own tickets bring?",
+      "answer": "Proof of payment.",
+      "previousDistractors": [
+        "Their ticket only.",
+        "The department's receipt.",
+        "A new ticket from the department."
+      ],
+      "distractors": [
+        "Their ticket without payment evidence.",
+        "A new ticket from the department.",
+        "The department's receipt."
+      ],
+      "reason": "Align ticket-only, replacement ticket and department-receipt options to prevent semantically identical choices after balancing."
+    },
+    {
+      "form": 2,
+      "pos": 31,
+      "source": "Please note that the bicycle parking area near the west gate will be closed this weekend. A temporary rack has been installed behind the gym. Security staff will remove any bicycles left in the closed area before maintenance begins on Saturday morning.",
+      "ask": "Where can bicycles be parked during the closure?",
+      "answer": "Behind the gym.",
+      "previousDistractors": [
+        "By the west gate.",
+        "Beside reception.",
+        "In the regular parking area before maintenance starts."
+      ],
+      "distractors": [
+        "Beside the library.",
+        "Beside reception.",
+        "In the closed bicycle area."
+      ],
+      "reason": "The source identifies the temporary rack behind the gym; a claim about a different place near the west gate could imply permissible overflow outside the closed rack. Replace it with a distinct unsupported location."
+    },
+    {
+      "form": 2,
+      "pos": 39,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "What is the main topic?",
+      "answer": "The role of context in understanding speech.",
+      "previousDistractors": [
+        "How people speak in crowds.",
+        "The effects of noise on speaking volume.",
+        "Why listeners remember familiar words longer than unfamiliar words."
+      ],
+      "distractors": [
+        "How noise changes the sounds speakers produce.",
+        "How long people remember familiar words.",
+        "How speakers adjust their volume in crowds."
+      ],
+      "reason": "The first two new choices overlapped with the original volume-related alternative, and the general crowd-speech option was too broad. Preserve distinct production, memory and volume themes."
+    },
+    {
+      "form": 2,
+      "pos": 41,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "What possible disadvantage of expectations is described?",
+      "answer": "They can lead listeners to misidentify unexpected words.",
+      "previousDistractors": [
+        "They may distract listeners.",
+        "Listeners may become more sensitive to unexpected sounds.",
+        "Listeners may ignore context whenever sentences are familiar."
+      ],
+      "distractors": [
+        "Listeners may stop using context in familiar sentences.",
+        "Listeners may become more sensitive to unexpected sounds.",
+        "Listeners may identify the context without hearing a word."
+      ],
+      "reason": "Avoid the vague 'They may distract listeners' and prevent two variants about abandoning context in familiar sentences from appearing together."
+    },
+    {
+      "form": 3,
+      "pos": 24,
+      "source": "Visitor: Is the museum café open during the renovation?\nEmployee: The main café is closed, but there's a temporary kiosk in the courtyard. It serves drinks and sandwiches, not hot meals.\nVisitor: That's fine. We just need something light before the tour.",
+      "ask": "What can the visitor purchase?",
+      "answer": "A sandwich at the courtyard kiosk.",
+      "previousDistractors": [
+        "A cooked meal at the kiosk.",
+        "A drink in the main café.",
+        "A hot lunch inside the renovated main café."
+      ],
+      "distractors": [
+        "A hot lunch in the main café.",
+        "A cooked meal at the kiosk.",
+        "A sandwich inside the closed main café."
+      ],
+      "reason": "Keep the closed-café hot-meal, kiosk hot-meal and closed-café sandwich claims in the same slots as the originals; do not allow duplicate hot-lunch choices."
+    },
+    {
+      "form": 3,
+      "pos": 28,
+      "source": "The library is introducing a quiet study floor during examination week. On the fourth floor, phone calls and group discussions will not be permitted. Collaborative workspaces on the ground floor will remain available without reservation. Students who need to attend online meetings should use the small booths near reception.",
+      "ask": "Who should use the small booths?",
+      "answer": "Students attending online meetings.",
+      "previousDistractors": [
+        "Individual readers.",
+        "Students working in groups.",
+        "Students who need a collaborative workspace for several people."
+      ],
+      "distractors": [
+        "Students doing group work in person.",
+        "Students reading independently.",
+        "Students returning borrowed books."
+      ],
+      "reason": "The original first and third choices both identify in-person collaborative groups. Exclude the third original and keep three distinct incorrect groups."
+    },
+    {
+      "form": 3,
+      "pos": 34,
+      "source": "Applications for the summer volunteering programme close on the fifteenth. Please submit one reference from a teacher or employer together with your application. If the reference is delayed, submit the application on time and ask the referee to send the document separately within five days.",
+      "ask": "What should someone do if a reference is delayed?",
+      "answer": "Apply on time and arrange later delivery.",
+      "previousDistractors": [
+        "Wait for the reference.",
+        "Submit only the reference first.",
+        "Submit the application on time and provide the reference whenever convenient."
+      ],
+      "distractors": [
+        "Wait for the reference.",
+        "Submit only the reference first.",
+        "Submit the application without ever sending a reference."
+      ],
+      "reason": "The question asks what to do if a reference is delayed. An alternative that repeats the correct on-time application but weakens the deadline can be misleading, especially as the key does not state five days; replace it with a distinct incorrect action."
+    },
+    {
+      "form": 4,
+      "pos": 19,
+      "source": "Customer: I booked a bicycle for Saturday morning, but the forecast is terrible.\nAssistant: You can move the booking without charge if you do so before Friday noon. Sunday afternoon is still available.\nCustomer: That works. I'll change it online tonight.",
+      "ask": "Why does the customer want to change the booking?",
+      "answer": "Bad weather is expected.",
+      "previousDistractors": [
+        "A different bicycle is needed.",
+        "The shop has cancelled the booking.",
+        "The customer cannot collect the bicycle on Saturday morning."
+      ],
+      "distractors": [
+        "Saturday morning is inconvenient for work.",
+        "Sunday costs less.",
+        "A different bicycle is needed."
+      ],
+      "reason": "Align the proposed alternatives with the original scheduling, price and equipment claims; no two bike-change reasons."
+    },
+    {
+      "form": 4,
+      "pos": 23,
+      "source": "Student: I need to print a booklet with pages in a particular order.\nAssistant: The printer has a booklet setting that arranges the pages automatically. But you need to select double-sided printing first.\nStudent: Could you show me where that option is?",
+      "ask": "What is the student trying to produce?",
+      "answer": "A correctly arranged booklet.",
+      "previousDistractors": [
+        "Individual reader copies.",
+        "A single enlarged photograph.",
+        "A booklet with the pages printed in their original file order."
+      ],
+      "distractors": [
+        "Individual copies for readers.",
+        "A stack of loose, unbound pages.",
+        "A document enlarged to fit larger paper."
+      ],
+      "reason": "An alternative specifying a booklet in original file order partly answers a question about the intended product; remove it rather than rely on that added qualification."
+    },
+    {
+      "form": 4,
+      "pos": 24,
+      "source": "Student: I need to print a booklet with pages in a particular order.\nAssistant: The printer has a booklet setting that arranges the pages automatically. But you need to select double-sided printing first.\nStudent: Could you show me where that option is?",
+      "ask": "Which option must be selected first?",
+      "answer": "Double-sided printing.",
+      "previousDistractors": [
+        "Reverse page order.",
+        "Single-sided printing.",
+        "A manual page-order option in the document."
+      ],
+      "distractors": [
+        "The booklet setting itself.",
+        "Reverse page order.",
+        "A manual page-order setting."
+      ],
+      "reason": "Keep the booklet-setting and reverse-order alternatives in their original slots so mixed selections cannot repeat page ordering claims."
+    },
+    {
+      "form": 4,
+      "pos": 25,
+      "source": "Resident: The kitchen tap keeps dripping even when I turn it firmly.\nCaretaker: It sounds like the washer may need replacing. I can come tomorrow morning, but someone must let me into the apartment.\nResident: I'll be at home until eleven.",
+      "ask": "What problem is reported?",
+      "answer": "A leaking tap.",
+      "previousDistractors": [
+        "A blocked pipe.",
+        "A loose sink.",
+        "A tap that cannot be turned at all."
+      ],
+      "distractors": [
+        "A tap that will not turn.",
+        "A tap that supplies no water.",
+        "A leak from a pipe below the sink."
+      ],
+      "reason": "Keep the original three distinct problems in corresponding slots; avoid repeating an immovable tap."
+    },
+    {
+      "form": 4,
+      "pos": 29,
+      "source": "A reminder to participants in the campus book exchange: bring your books to the collection table on Wednesday, even if you cannot attend the exchange itself. Books should be in readable condition. Any unclaimed items will be donated to the community library on Friday.",
+      "ask": "What can people do if they cannot attend?",
+      "answer": "Drop off books in advance.",
+      "previousDistractors": [
+        "Reserve books online.",
+        "Bring books on Friday.",
+        "Ask the library to collect their books on Friday."
+      ],
+      "distractors": [
+        "Ask the library to collect the books.",
+        "Bring books after the exchange ends.",
+        "Reserve books online instead."
+      ],
+      "reason": "Keep collection, late delivery and online reservation alternatives distinct across slots."
+    },
+    {
+      "form": 4,
+      "pos": 30,
+      "source": "A reminder to participants in the campus book exchange: bring your books to the collection table on Wednesday, even if you cannot attend the exchange itself. Books should be in readable condition. Any unclaimed items will be donated to the community library on Friday.",
+      "ask": "What will happen to unclaimed books?",
+      "answer": "They will be donated.",
+      "previousDistractors": [
+        "They will be sold.",
+        "They will be returned.",
+        "They will be saved for the next campus book exchange."
+      ],
+      "distractors": [
+        "Return them to their owners.",
+        "Sell them to fund the exchange.",
+        "Save them for the next exchange."
+      ],
+      "reason": "Align return and sale alternatives with original slots."
+    },
+    {
+      "form": 4,
+      "pos": 33,
+      "source": "The pedestrian bridge near the music building will be closed from six this evening for an inspection. Use the path beside the administration building as an alternative. The bridge is expected to reopen tomorrow, but further updates will be posted if repairs are required.",
+      "ask": "What is the reason for the closure?",
+      "answer": "An inspection.",
+      "previousDistractors": [
+        "A concert.",
+        "A repair.",
+        "Construction of a new pedestrian route."
+      ],
+      "distractors": [
+        "A confirmed repair.",
+        "Construction of a new route.",
+        "A concert at the music building."
+      ],
+      "reason": "Align repair, construction and event alternatives with corresponding originals; inspection does not mean repairs have been confirmed."
+    },
+    {
+      "form": 4,
+      "pos": 45,
+      "source": "In a market, information about product quality is not always equally available to sellers and buyers. A seller may know whether a used machine has been maintained, while a buyer sees only its appearance. This difference can discourage purchases even when the product is reliable. Sellers can reduce uncertainty by providing service records, independent inspection reports or guarantees. Such evidence does not make every purchase risk-free, but it gives buyers more reason to trust claims that would otherwise be difficult to verify. Economists study these situations because information influences both prices and the willingness of people to trade.",
+      "ask": "What purpose does a service record serve?",
+      "answer": "It provides evidence of past maintenance.",
+      "previousDistractors": [
+        "It guarantees a selling price.",
+        "It predicts repair costs.",
+        "It replaces the need for a buyer to consider product quality."
+      ],
+      "distractors": [
+        "It guarantees the selling price.",
+        "It eliminates the need to assess quality.",
+        "It predicts all future repair costs."
+      ],
+      "reason": "Align the three original distinct claims; avoid two future-cost or quality alternatives in mixed selections."
+    },
+    {
+      "form": 5,
+      "pos": 25,
+      "source": "A: Our hiking group was supposed to meet at the northern car park, but the access road has flooded.\nB: The eastern entrance is open. It adds about fifteen minutes to the walk, but everyone can reach it by bus.\nA: I'll send a new meeting point to the group.",
+      "ask": "Why must the group change its meeting point?",
+      "answer": "The road to the original location is flooded.",
+      "previousDistractors": [
+        "There is no bus service at the car park.",
+        "The bus stops at a different car park.",
+        "The group has been asked to avoid the northern car park during an event."
+      ],
+      "distractors": [
+        "There is no bus service to the car park.",
+        "The original walking route is longer.",
+        "The car park is closed for an event."
+      ],
+      "reason": "Avoid two bus-related options that can imply the same obstacle; preserve the original three distinct explanations."
+    },
+    {
+      "form": 5,
+      "pos": 27,
+      "source": "The mathematics support centre has added a drop-in session on Friday afternoon. Students do not need to book, but should bring a question or an attempted solution. Staff can explain a method and help identify errors; they will not complete graded assignments on a student's behalf.",
+      "ask": "What should students bring?",
+      "answer": "A question or attempted solution.",
+      "previousDistractors": [
+        "A booking confirmation.",
+        "A graded assignment.",
+        "A textbook chapter without a specific problem to discuss."
+      ],
+      "distractors": [
+        "A graded assignment for staff to mark.",
+        "A booking confirmation and topic list.",
+        "A textbook chapter without a question."
+      ],
+      "reason": "Align booking and graded-assignment alternatives with original slots."
+    },
+    {
+      "form": 5,
+      "pos": 29,
+      "source": "All participants in the campus photography competition must submit their images by Sunday evening. Each person may enter up to three photographs. Please include a short caption explaining where each image was taken. Images showing identifiable people require permission from those people before submission.",
+      "ask": "How many photographs can each participant enter?",
+      "answer": "Up to three.",
+      "previousDistractors": [
+        "Exactly three.",
+        "Only one.",
+        "Two photographs and one caption."
+      ],
+      "distractors": [
+        "Unlimited photographs.",
+        "Exactly four photographs.",
+        "A maximum of two photographs."
+      ],
+      "reason": "The question asks the maximum; exactly three and a two-photo entry can be compatible with the limit. Use three distinct incorrect limits, excluding the two misleading originals."
+    },
+    {
+      "form": 5,
+      "pos": 31,
+      "source": "The campus café will introduce a reusable cup scheme on Monday. Customers pay a small deposit when borrowing a cup and receive the deposit back when returning it to any participating café. Cups can be returned without buying another drink. Personal reusable cups are also welcome.",
+      "ask": "How can customers recover their deposit?",
+      "answer": "Return the borrowed cup.",
+      "previousDistractors": [
+        "Buy another drink.",
+        "Show the receipt.",
+        "Exchange the borrowed cup for a personal reusable cup."
+      ],
+      "distractors": [
+        "Buy another drink.",
+        "Exchange it for a personal cup.",
+        "Show the receipt without returning the cup."
+      ],
+      "reason": "Align exchange and receipt alternatives with the original slots; return is the stated condition."
+    },
+    {
+      "form": 5,
+      "pos": 37,
+      "source": "A common misconception about evaporation is that water must reach its boiling point before it can become vapour. In fact, molecules at a liquid's surface have a range of energies. Some have sufficient energy to escape even when the liquid is far below boiling temperature. This is why wet clothes can dry on a cool day. Evaporation tends to become faster when air movement carries moist air away from the surface. High humidity can slow it because the surrounding air already contains considerable water vapour. These factors explain why drying depends on more than temperature alone.",
+      "ask": "How can air movement speed drying?",
+      "answer": "It carries moist air away.",
+      "previousDistractors": [
+        "It raises water temperature.",
+        "It prevents molecules escaping.",
+        "It increases the humidity of the air at the wet surface."
+      ],
+      "distractors": [
+        "It increases humidity at the surface.",
+        "It stops energetic molecules escaping.",
+        "It raises water's boiling point."
+      ],
+      "reason": "Keep three distinct mechanisms aligned; remove a rotated humidity alternative."
+    },
+    {
+      "form": 5,
+      "pos": 45,
+      "source": "When an electrical device operates, some energy may be converted into forms that are not useful for its intended purpose. An electric motor, for instance, produces motion, but it may also become warm because of electrical resistance and friction. The useful output is only part of the total energy supplied. Engineers calculate efficiency by comparing useful output with input. Improving efficiency can reduce the energy required to perform the same task. However, the definition of useful output depends on the device: heat is unwanted in many motors but is the intended output of an electric heater.",
+      "ask": "How is efficiency evaluated?",
+      "answer": "Compare useful output with energy input.",
+      "previousDistractors": [
+        "Compare operating temperatures.",
+        "Measure input alone.",
+        "Compare the energy input of two devices regardless of their output."
+      ],
+      "distractors": [
+        "Compare operating temperatures.",
+        "Compare inputs regardless of output.",
+        "Measure energy consumption alone."
+      ],
+      "reason": "Keep original input comparison and input-only distractors in separate slots; distinguish comparing devices from a single input measurement."
+    },
+    {
+      "form": 6,
+      "pos": 18,
+      "source": "Student: I've been assigned a research topic that overlaps with a project I completed last semester.\nSupervisor: You can build on your earlier work, but this report must investigate a new question. Send me a revised proposal showing what you intend to add.\nStudent: I'll focus on a different group of participants.",
+      "ask": "What does the supervisor request?",
+      "answer": "A proposal explaining the new contribution.",
+      "previousDistractors": [
+        "A report of earlier results.",
+        "A list of alternative topics.",
+        "A proposal that removes every reference to earlier research."
+      ],
+      "distractors": [
+        "A report of earlier results only.",
+        "A proposal excluding all earlier research.",
+        "A list of topics without a new question."
+      ],
+      "reason": "Align the original three different deliverables with corresponding proposed alternatives."
+    },
+    {
+      "form": 6,
+      "pos": 19,
+      "source": "A: The volunteer rota shows me working at the information desk and the equipment table at the same time.\nB: That's a copying error. You are assigned to the information desk until noon, and then you can help with equipment.\nA: I'll make sure the other volunteer knows.",
+      "ask": "What is wrong with the rota?",
+      "answer": "It assigns two duties at once.",
+      "previousDistractors": [
+        "A duty is missing.",
+        "Start times are incorrect.",
+        "The equipment duty has been assigned to no one."
+      ],
+      "distractors": [
+        "A duty refers to a removed desk.",
+        "The same duty has conflicting start times.",
+        "No one is assigned to equipment."
+      ],
+      "reason": "Avoid two alternatives claiming a missing assignment; the stated problem is concurrent duties."
+    },
+    {
+      "form": 6,
+      "pos": 28,
+      "source": "The student health centre will run an information session on managing examination stress next Tuesday. It is an educational workshop rather than an individual counselling appointment. Students seeking personal support can book a separate appointment through the centre's website.",
+      "ask": "How can someone seek individual support?",
+      "answer": "Book a separate appointment online.",
+      "previousDistractors": [
+        "Ask during the workshop.",
+        "Register for the session twice.",
+        "Ask the organiser to convert the group session into a private appointment."
+      ],
+      "distractors": [
+        "Wait for an assessment after the workshop.",
+        "Ask to convert the group session into a private appointment.",
+        "Register for the workshop twice."
+      ],
+      "reason": "Align waiting, conversion and duplicate registration claims by slot."
+    },
+    {
+      "form": 6,
+      "pos": 29,
+      "source": "A collection point for used electronic devices will be available outside the engineering building on Friday. Please remove personal information from devices before bringing them. The collection team accepts small computers, phones and cables, but cannot take large household appliances.",
+      "ask": "What should people do before donating a device?",
+      "answer": "Remove personal data.",
+      "previousDistractors": [
+        "Remove the battery.",
+        "Register the device.",
+        "Separate the device from its cables before arrival."
+      ],
+      "distractors": [
+        "Separate devices from cables.",
+        "Register each device in advance.",
+        "Remove every device's battery."
+      ],
+      "reason": "Align cable, registration and battery alternatives to avoid repeated claims."
+    },
+    {
+      "form": 6,
+      "pos": 34,
+      "source": "Students who wish to attend the visiting researcher's seminar should register by Tuesday. The talk will be streamed for people who cannot attend in person, but questions from online participants must be submitted through the moderator. The recording will be available for one week afterwards.",
+      "ask": "How long will the recording remain available?",
+      "answer": "One week.",
+      "previousDistractors": [
+        "One day.",
+        "One month.",
+        "Until Tuesday."
+      ],
+      "distractors": [
+        "Until the seminar day ends.",
+        "Until Tuesday's registration deadline.",
+        "For one month after the seminar."
+      ],
+      "reason": "Align the day, Tuesday and month duration alternatives with the original slots."
+    },
+    {
+      "form": 6,
+      "pos": 35,
+      "source": "When engineers evaluate the reliability of a component, they often distinguish between a single large force and many smaller forces applied repeatedly. A metal part may survive one load without visible damage, yet develop tiny cracks after thousands of repeated loading cycles. This process is known as fatigue. The cracks may grow gradually until the part can no longer support its usual load. Engineers investigate fatigue by testing specimens under controlled repeated forces and examining where cracks begin. Regular inspection is also important because a component that looks intact from a distance may already contain small defects.",
+      "ask": "What is the topic?",
+      "answer": "Damage caused by repeated loading.",
+      "previousDistractors": [
+        "A single large force.",
+        "Material weight and reliability.",
+        "How engineers select materials based only on visible defects."
+      ],
+      "distractors": [
+        "Damage from a single overload.",
+        "Material selection based only on visible defects.",
+        "The effect of component weight on reliability."
+      ],
+      "reason": "Align three different lecture topics to avoid two weight or material alternatives."
+    },
+    {
+      "form": 7,
+      "pos": 25,
+      "source": "Customer: I ordered a desk with drawers, but the delivered model has shelves instead.\nEmployee: The order number matches the drawer model. I'll arrange an exchange. Please keep the packaging so the driver can collect it safely.\nCustomer: That's fine.",
+      "ask": "What mistake occurred?",
+      "answer": "The wrong desk model arrived.",
+      "previousDistractors": [
+        "The desk lacks a shelf.",
+        "The order was delayed.",
+        "The order record specifies a different model from the customer's request."
+      ],
+      "distractors": [
+        "The ordered desk was not dispatched.",
+        "The desk arrived with a missing shelf.",
+        "The order record specifies a different model."
+      ],
+      "reason": "Align delayed dispatch and missing-part alternatives; the order record actually matches the requested drawer model."
+    },
+    {
+      "form": 7,
+      "pos": 28,
+      "source": "The sports centre will host a beginner climbing session on Saturday. All necessary equipment is provided, but participants should wear flexible clothing and arrive fifteen minutes early for a safety introduction. Anyone under eighteen must bring the required guardian permission form.",
+      "ask": "Why arrive early?",
+      "answer": "For a safety introduction.",
+      "previousDistractors": [
+        "To collect clothing.",
+        "To reserve equipment.",
+        "To complete a preliminary climbing exercise without instruction."
+      ],
+      "distractors": [
+        "To collect suitable clothing.",
+        "To practise climbing before instruction.",
+        "To reserve equipment."
+      ],
+      "reason": "Align the practice and reservation alternatives to avoid repeated claims."
+    },
+    {
+      "form": 7,
+      "pos": 29,
+      "source": "The language laboratory computers will be unavailable on Friday morning for an update. Students can still access the online exercises from their own devices. Headsets may be borrowed from reception, but must be returned before closing time.",
+      "ask": "What remains accessible?",
+      "answer": "Online exercises from personal devices.",
+      "previousDistractors": [
+        "Remote laboratory computers.",
+        "Offline exercises only.",
+        "The laboratory computers during the update if students bring headsets."
+      ],
+      "distractors": [
+        "The laboratory computers through a remote connection.",
+        "The laboratory computers if students bring headsets.",
+        "Only downloaded exercises without internet access."
+      ],
+      "reason": "Preserve distinct remote access, conditional laboratory access and offline-only claims."
+    },
+    {
+      "form": 7,
+      "pos": 31,
+      "source": "A careers workshop next Wednesday will focus on writing a concise CV. Bring a draft if you have one, but attendance is open to students who have not started. Individual feedback sessions will be offered separately after the workshop through the booking system.",
+      "ask": "Who can attend?",
+      "answer": "Students with or without a draft.",
+      "previousDistractors": [
+        "Students with finished drafts.",
+        "Students with feedback bookings.",
+        "Students who have already received feedback on a CV."
+      ],
+      "distractors": [
+        "Only students with a finished CV draft.",
+        "Only students with an individual consultation booking.",
+        "Only students who have received CV feedback."
+      ],
+      "reason": "The question is about eligibility; an unrestricted subgroup is compatible with the inclusive key. Mark the wrong eligibility restrictions explicitly and exclude the original third choice."
+    },
+    {
+      "form": 7,
+      "pos": 32,
+      "source": "A careers workshop next Wednesday will focus on writing a concise CV. Bring a draft if you have one, but attendance is open to students who have not started. Individual feedback sessions will be offered separately after the workshop through the booking system.",
+      "ask": "How can students obtain individual feedback?",
+      "answer": "Book a separate session.",
+      "previousDistractors": [
+        "Submit a CV draft.",
+        "Wait for written comments.",
+        "Ask the workshop leader to review each draft during the group workshop."
+      ],
+      "distractors": [
+        "Request a draft review during the group workshop.",
+        "Submit a draft with workshop registration.",
+        "Wait for automatic written feedback."
+      ],
+      "reason": "Align the group review, registration and automatic feedback alternatives."
+    },
+    {
+      "form": 7,
+      "pos": 33,
+      "source": "The main entrance to the exhibition closes at seven tonight, one hour before the exhibition itself ends. Visitors already inside may stay until eight. Anyone arriving after seven should return during tomorrow's opening hours rather than use the staff entrance.",
+      "ask": "When does the exhibition end?",
+      "answer": "Eight tonight.",
+      "previousDistractors": [
+        "Seven tonight.",
+        "Eight tomorrow.",
+        "Seven tomorrow evening."
+      ],
+      "distractors": [
+        "Seven tonight.",
+        "Seven tomorrow evening.",
+        "One hour after tomorrow's opening."
+      ],
+      "reason": "Align the different times so tomorrow at seven is not duplicated."
+    },
+    {
+      "form": 7,
+      "pos": 36,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "What happens when cargo is added?",
+      "answer": "The ship displaces more water and sits lower.",
+      "previousDistractors": [
+        "The ship rises and displaces less water.",
+        "It rises because density decreases.",
+        "It sits at the same height but displaces heavier water."
+      ],
+      "distractors": [
+        "The ship displaces less water and rises.",
+        "It stays at the same height but displaces heavier water.",
+        "It rises as its average density decreases."
+      ],
+      "reason": "Align different incorrect physical claims; avoid two indistinguishable rise-only alternatives by retaining the distinct claimed mechanisms."
+    },
+    {
+      "form": 7,
+      "pos": 37,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "What does the lecturer say about displaced water?",
+      "answer": "Its weight relates to the upward force.",
+      "previousDistractors": [
+        "Its volume alone determines total weight.",
+        "Its weight decreases during loading.",
+        "Its weight is unrelated to the force acting on the hull."
+      ],
+      "distractors": [
+        "Its volume alone determines the ship's total weight.",
+        "Its weight is unrelated to the upward force.",
+        "Its weight decreases as cargo is added."
+      ],
+      "reason": "Align the weight-force and loading claims."
+    },
+    {
+      "form": 7,
+      "pos": 38,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "Why calculate loading limits?",
+      "answer": "To maintain a safe margin above the water.",
+      "previousDistractors": [
+        "To maximise cargo weight.",
+        "To keep the ship at constant depth.",
+        "To ensure the ship displaces the smallest volume of water possible."
+      ],
+      "distractors": [
+        "To maximise cargo regardless of deck height.",
+        "To minimise the displaced water volume.",
+        "To maintain constant depth regardless of load."
+      ],
+      "reason": "Align the three different purposes of a loading limit."
+    },
+    {
+      "form": 7,
+      "pos": 40,
+      "source": "A newspaper's headline and its article serve different purposes. A headline must convey a topic quickly within a limited space, while the article can explain qualifications and context. Readers who rely only on headlines may form conclusions that the full article does not support. For instance, a headline describing a study as a breakthrough may omit that the experiment involved a small sample. Media researchers examine how presentation influences readers' interpretation. They may compare reactions to the same article with different headlines to isolate the effect of wording.",
+      "ask": "Why mention a small sample?",
+      "answer": "To illustrate an important qualification a headline may omit.",
+      "previousDistractors": [
+        "To show that small experiments are never useful.",
+        "To connect headline length with study quality.",
+        "To show how readers calculate a study's sample size from its headline."
+      ],
+      "distractors": [
+        "To claim small experiments are never useful.",
+        "To show how readers calculate sample size from headlines.",
+        "To link headline length to study quality."
+      ],
+      "reason": "Align the sample-size calculation and headline-length alternatives."
+    },
+    {
+      "form": 8,
+      "pos": 18,
+      "source": "Student: The online exercise says my answer is incorrect, but the textbook gives the same result.\nTutor: The system expects the answer rounded to two decimal places. Try entering three point one four rather than the longer value.\nStudent: I see; the method was correct.",
+      "ask": "What should the student change?",
+      "answer": "The numerical format.",
+      "previousDistractors": [
+        "The calculation method.",
+        "The measurement unit.",
+        "The target value in the textbook."
+      ],
+      "distractors": [
+        "The calculation method.",
+        "The target value in the textbook.",
+        "The unit of measurement."
+      ],
+      "reason": "Keep calculation, value and unit distinct across old and new option slots."
+    },
+    {
+      "form": 8,
+      "pos": 21,
+      "source": "Student: I volunteered to help with the festival, but I'm only free on Sunday.\nOrganiser: Most setup happens Saturday, but we need people to clear the hall on Sunday afternoon. Would that work?\nStudent: Yes, I can stay until five.",
+      "ask": "Which task is available on Sunday?",
+      "answer": "Clearing the hall.",
+      "previousDistractors": [
+        "Preparing the hall.",
+        "Welcoming visitors.",
+        "Helping the Saturday setup team."
+      ],
+      "distractors": [
+        "Preparing decorations before opening.",
+        "Welcoming visitors at the entrance.",
+        "Checking the equipment for the setup team."
+      ],
+      "reason": "The original first and third both describe preparation before the festival. Exclude the third original and distinguish specific activities."
+    },
+    {
+      "form": 8,
+      "pos": 22,
+      "source": "Student: I volunteered to help with the festival, but I'm only free on Sunday.\nOrganiser: Most setup happens Saturday, but we need people to clear the hall on Sunday afternoon. Would that work?\nStudent: Yes, I can stay until five.",
+      "ask": "What restriction does the student have?",
+      "answer": "Availability ends at five.",
+      "previousDistractors": [
+        "Availability ends at noon.",
+        "Only Saturday is possible.",
+        "The student must leave before the hall clearance begins."
+      ],
+      "distractors": [
+        "Only Saturday morning is possible.",
+        "The student must leave before clearance starts.",
+        "The student is free throughout Sunday evening."
+      ],
+      "reason": "Align availability restrictions to avoid duplicate before-clearance claims."
+    },
+    {
+      "form": 8,
+      "pos": 23,
+      "source": "A: I copied the figures from the graph into our table.\nB: Did you notice the vertical scale is in thousands? The table header says individual units.\nA: Good catch. I'll multiply the values and add the correct label.",
+      "ask": "What error did B notice?",
+      "answer": "The units in the table do not match the graph.",
+      "previousDistractors": [
+        "The values were rounded to thousands.",
+        "The table combines two graphs.",
+        "The graph's vertical scale was copied into the table header."
+      ],
+      "distractors": [
+        "The table header repeats the graph scale.",
+        "The values were rounded to thousands.",
+        "The table combines two different graphs."
+      ],
+      "reason": "Align original table-header, rounding and data-source alternatives."
+    },
+    {
+      "form": 8,
+      "pos": 27,
+      "source": "The workshop on repairing household items starts at eleven in the community centre. Participants may bring one small non-electrical item, such as a torn bag or loose chair joint. Please do not bring appliances requiring mains electricity; the workshop is not equipped for electrical repairs.",
+      "ask": "What can participants bring?",
+      "answer": "A small non-electrical item.",
+      "previousDistractors": [
+        "A small electrical appliance.",
+        "Several household items.",
+        "One large piece of furniture needing a structural repair."
+      ],
+      "distractors": [
+        "Several small electrical appliances.",
+        "One large item of furniture.",
+        "One appliance requiring mains electricity."
+      ],
+      "reason": "Align the three original alternatives; the question restricts both size/count and electrical type."
+    },
+    {
+      "form": 8,
+      "pos": 30,
+      "source": "The university bus service will operate an additional departure at seven thirty on Monday mornings this month. It is intended to reduce crowding on the eight o'clock bus. No extra ticket is required, and the new departure follows the normal route.",
+      "ask": "What remains unchanged?",
+      "answer": "The usual route and ticket arrangements.",
+      "previousDistractors": [
+        "All departure times.",
+        "The number of buses.",
+        "The number of passengers on the eight o'clock departure."
+      ],
+      "distractors": [
+        "All Monday morning departure times.",
+        "Passenger numbers on the eight o'clock bus.",
+        "The number of buses in service this month."
+      ],
+      "reason": "Align schedule, passenger count and fleet count; only the route and tickets are stated unchanged."
+    },
+    {
+      "form": 8,
+      "pos": 31,
+      "source": "The writing centre has introduced a group session on organising research essays. Participants should bring an outline or a research question. The session focuses on planning rather than grammar correction, so students seeking sentence-level feedback should book an individual consultation.",
+      "ask": "What is the group's focus?",
+      "answer": "Organising and planning essays.",
+      "previousDistractors": [
+        "Correcting grammar.",
+        "Formatting references.",
+        "Evaluating completed research projects against marking criteria."
+      ],
+      "distractors": [
+        "Correcting grammar.",
+        "Evaluating finished research projects.",
+        "Formatting research references."
+      ],
+      "reason": "Align assessment and reference alternatives."
+    },
+    {
+      "form": 9,
+      "pos": 21,
+      "source": "Visitor: I'm looking for the exhibition on local architecture.\nGuide: That exhibition ended yesterday. The permanent collection upstairs has a section on historic buildings, and the catalogue from the temporary show is still available.\nVisitor: I'll look upstairs first.",
+      "ask": "What has happened to the temporary exhibition?",
+      "answer": "It has ended.",
+      "previousDistractors": [
+        "It is temporarily closed.",
+        "It reopens tomorrow.",
+        "It has become part of the permanent collection."
+      ],
+      "distractors": [
+        "It is closed only for today.",
+        "It has become part of the permanent collection.",
+        "It reopens tomorrow."
+      ],
+      "reason": "Align the different status claims."
+    },
+    {
+      "form": 9,
+      "pos": 22,
+      "source": "Visitor: I'm looking for the exhibition on local architecture.\nGuide: That exhibition ended yesterday. The permanent collection upstairs has a section on historic buildings, and the catalogue from the temporary show is still available.\nVisitor: I'll look upstairs first.",
+      "ask": "What alternative does the guide offer?",
+      "answer": "A permanent collection section and catalogue.",
+      "previousDistractors": [
+        "A visit to storage.",
+        "An unrelated exhibition.",
+        "A catalogue of unrelated exhibits and a tour downstairs."
+      ],
+      "distractors": [
+        "A visit to the temporary show's storage area.",
+        "An unrelated catalogue and a downstairs tour.",
+        "A new temporary exhibition on modern architecture."
+      ],
+      "reason": "Align storage, catalogue/tour and new exhibition alternatives."
+    },
+    {
+      "form": 9,
+      "pos": 23,
+      "source": "Student: I don't understand why my practical mark is lower than my report mark.\nInstructor: Your measurements were accurate, but you omitted two safety checks. The practical assessment includes the procedure as well as the outcome.\nStudent: I'll practise the checklist before the next session.",
+      "ask": "Why was the practical mark lower?",
+      "answer": "Some safety checks were omitted.",
+      "previousDistractors": [
+        "The instrument was wrong.",
+        "The values were inaccurate.",
+        "The report did not explain how the measurements were taken."
+      ],
+      "distractors": [
+        "The report does not explain the measurement method.",
+        "The wrong instrument was used.",
+        "The recorded measurements were inaccurate."
+      ],
+      "reason": "Align the report, instrument and accuracy explanations."
+    },
+    {
+      "form": 9,
+      "pos": 24,
+      "source": "Student: I don't understand why my practical mark is lower than my report mark.\nInstructor: Your measurements were accurate, but you omitted two safety checks. The practical assessment includes the procedure as well as the outcome.\nStudent: I'll practise the checklist before the next session.",
+      "ask": "What does the assessment include?",
+      "answer": "Both procedure and outcome.",
+      "previousDistractors": [
+        "Only the result.",
+        "Only the safety checklist.",
+        "The written report and attendance at the next session."
+      ],
+      "distractors": [
+        "Only the accuracy of the outcome.",
+        "The written report and attendance.",
+        "The checklist alone, regardless of results."
+      ],
+      "reason": "Align the three assessment criterion claims."
+    },
+    {
+      "form": 9,
+      "pos": 26,
+      "source": "A: The rain has damaged several labels on our outdoor display.\nB: I saved the original files. We can print them again and put them in waterproof sleeves instead of attaching bare paper.\nA: Let's do that before the next visitor group arrives.",
+      "ask": "What improvement do they plan?",
+      "answer": "Protect replacement labels in waterproof sleeves.",
+      "previousDistractors": [
+        "Laminate the original labels.",
+        "Keep new labels indoors.",
+        "Print replacements and attach them directly to the display again."
+      ],
+      "distractors": [
+        "Laminate the original labels without reprinting.",
+        "Attach new labels directly to the display.",
+        "Keep replacement labels indoors."
+      ],
+      "reason": "Align lamination, unprotected replacements and indoor collection."
+    },
+    {
+      "form": 9,
+      "pos": 29,
+      "source": "The campus orchestra invites students to an open rehearsal on Friday. You do not need to play an instrument to attend. Visitors may observe the first hour, after which the musicians will continue working privately on the final programme.",
+      "ask": "Who may attend the open session?",
+      "answer": "Students regardless of musical experience.",
+      "previousDistractors": [
+        "Experienced musicians.",
+        "Music students only.",
+        "Students who plan to join the orchestra as performers."
+      ],
+      "distractors": [
+        "Only students with previous orchestra experience.",
+        "Only students enrolled in music courses.",
+        "Only prospective orchestra performers."
+      ],
+      "reason": "Subsets of students also qualify under the inclusive answer, so explicitly restrict each alternative and ban the two unrestricted original subsets."
+    },
+    {
+      "form": 9,
+      "pos": 30,
+      "source": "The campus orchestra invites students to an open rehearsal on Friday. You do not need to play an instrument to attend. Visitors may observe the first hour, after which the musicians will continue working privately on the final programme.",
+      "ask": "Why must visitors leave after an hour?",
+      "answer": "The orchestra will continue private rehearsal.",
+      "previousDistractors": [
+        "The rehearsal ends.",
+        "The room is needed elsewhere.",
+        "Visitors must take part in an instrument lesson in another room."
+      ],
+      "distractors": [
+        "The room is needed for another public event.",
+        "The rehearsal ends completely.",
+        "Visitors must attend an instrument lesson."
+      ],
+      "reason": "Align room use, rehearsal ending and lessons."
+    },
+    {
+      "form": 10,
+      "pos": 21,
+      "source": "Student: The book on the reading list is an older edition. I have the new one.\nTutor: Most chapters are unchanged, but the chapter on statistics was reorganised. Compare the section headings rather than relying on page numbers.\nStudent: That makes sense.",
+      "ask": "What difference is mentioned?",
+      "answer": "One chapter has been reorganised.",
+      "previousDistractors": [
+        "Several chapters are missing.",
+        "The reading list changed.",
+        "The new edition uses different statistics throughout."
+      ],
+      "distractors": [
+        "The new edition uses different statistics throughout.",
+        "The reading list changed to the newer edition.",
+        "Several chapters have been removed."
+      ],
+      "reason": "Align statistics and missing chapters with original slots."
+    },
+    {
+      "form": 10,
+      "pos": 22,
+      "source": "Student: The book on the reading list is an older edition. I have the new one.\nTutor: Most chapters are unchanged, but the chapter on statistics was reorganised. Compare the section headings rather than relying on page numbers.\nStudent: That makes sense.",
+      "ask": "How should the student find the assigned material?",
+      "answer": "Use section headings.",
+      "previousDistractors": [
+        "Use page numbers.",
+        "Follow chapter numbers.",
+        "Ask for a different book on statistics."
+      ],
+      "distractors": [
+        "Follow chapter numbers without checking headings.",
+        "Use page numbers from the older edition.",
+        "Ask for a different statistics book."
+      ],
+      "reason": "Align chapter-number and page-number distractors."
+    },
+    {
+      "form": 10,
+      "pos": 23,
+      "source": "A: Our club's room is available, but another event finishes there just five minutes before ours starts.\nB: We could prepare the materials in the corridor and carry them in once the room is cleared.\nA: I'll ask two volunteers to arrive early.",
+      "ask": "Why is preparation time limited?",
+      "answer": "A previous event ends shortly before theirs.",
+      "previousDistractors": [
+        "They booked too little time.",
+        "The materials will arrive late.",
+        "The room must be prepared before the previous event starts."
+      ],
+      "distractors": [
+        "The club booked too little time for its own event.",
+        "The room must be prepared before the previous event.",
+        "The materials will arrive after the event begins."
+      ],
+      "reason": "Align booking duration, previous event and late materials."
+    },
+    {
+      "form": 10,
+      "pos": 24,
+      "source": "A: Our club's room is available, but another event finishes there just five minutes before ours starts.\nB: We could prepare the materials in the corridor and carry them in once the room is cleared.\nA: I'll ask two volunteers to arrive early.",
+      "ask": "What do they plan to prepare outside?",
+      "answer": "The materials for their event.",
+      "previousDistractors": [
+        "The previous event's desk.",
+        "The volunteers' schedule.",
+        "The chairs and equipment already installed inside the room."
+      ],
+      "distractors": [
+        "The earlier event's registration desk.",
+        "Chairs and equipment already inside the room.",
+        "The volunteers' arrival schedule."
+      ],
+      "reason": "Align furniture and schedule alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 25,
+      "source": "Student: I'd like to attend the advanced drawing class, although I've never taken the introductory course.\nInstructor: You can show me a portfolio instead. If it demonstrates the necessary skills, I'll approve your registration.\nStudent: I'll bring examples on Monday.",
+      "ask": "What alternative is offered?",
+      "answer": "A portfolio review.",
+      "previousDistractors": [
+        "A trial lesson.",
+        "A teacher's reference.",
+        "An interview about the introductory course."
+      ],
+      "distractors": [
+        "An interview about the introductory course.",
+        "A trial introductory lesson.",
+        "A reference from an earlier drawing teacher."
+      ],
+      "reason": "Align the interview, trial and reference alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 26,
+      "source": "Student: I'd like to attend the advanced drawing class, although I've never taken the introductory course.\nInstructor: You can show me a portfolio instead. If it demonstrates the necessary skills, I'll approve your registration.\nStudent: I'll bring examples on Monday.",
+      "ask": "What will the student do on Monday?",
+      "answer": "Bring examples of previous work.",
+      "previousDistractors": [
+        "Attend the introductory class.",
+        "Bring the syllabus.",
+        "Submit the advanced class registration without review."
+      ],
+      "distractors": [
+        "Attend the introductory class.",
+        "Submit registration without review.",
+        "Bring the course syllabus."
+      ],
+      "reason": "Align registration and syllabus alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 28,
+      "source": "The student union is replacing its online membership system this weekend. Existing members will keep their accounts, but the first time they sign in next week they will be asked to create a new password. No new registration is necessary.",
+      "ask": "When will the replacement happen?",
+      "answer": "This weekend.",
+      "previousDistractors": [
+        "Next month.",
+        "Next week.",
+        "During the first new member registration."
+      ],
+      "distractors": [
+        "During the first sign-in next week.",
+        "At the end of next month.",
+        "During the first new member registration."
+      ],
+      "reason": "Separate the replacement timing from first sign-in; preserve the original distinct alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 31,
+      "source": "The sociology seminar will begin with a short discussion of the assigned article. Students who cannot access the article should contact the lecturer before Wednesday. A printed copy is also available at the library's reserve desk; it cannot be borrowed overnight.",
+      "ask": "What happens at the beginning of the seminar?",
+      "answer": "Discussion of the article.",
+      "previousDistractors": [
+        "A written assessment.",
+        "A library-copy check.",
+        "A lecture introducing the next assigned article."
+      ],
+      "distractors": [
+        "A lecture on the next assigned article.",
+        "A check of library-copy borrowing.",
+        "An individual written assessment of the reading."
+      ],
+      "reason": "Align lecture and assessment claims."
+    },
+    {
+      "form": 10,
+      "pos": 32,
+      "source": "The sociology seminar will begin with a short discussion of the assigned article. Students who cannot access the article should contact the lecturer before Wednesday. A printed copy is also available at the library's reserve desk; it cannot be borrowed overnight.",
+      "ask": "What restriction applies to the library copy?",
+      "answer": "It cannot be taken overnight.",
+      "previousDistractors": [
+        "It is online only.",
+        "Collect it from the lecturer.",
+        "It can only be read during the seminar."
+      ],
+      "distractors": [
+        "It can only be read during the seminar.",
+        "It must be collected from the lecturer by Wednesday.",
+        "It is available only through an online account."
+      ],
+      "reason": "Align reading restriction, collection and online-access alternatives."
+    },
+    {
+      "form": 10,
+      "pos": 40,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "What problem can unclear roles cause?",
+      "answer": "Duplicated effort and neglected tasks.",
+      "previousDistractors": [
+        "Equal workloads.",
+        "Timely completion.",
+        "The team loses the ability to assign any new task."
+      ],
+      "distractors": [
+        "Every task is finished independently and on time.",
+        "All workloads turn out equally demanding.",
+        "The team cannot assign any new task."
+      ],
+      "reason": "Align workload and timely completion claims."
+    },
+    {
+      "form": 10,
+      "pos": 42,
+      "source": "A common feature of effective teams is that members understand who is responsible for particular decisions. Without such clarity, several people may work on the same task while another task remains unfinished. Assigning responsibilities does not mean that members must work in isolation. They can still discuss problems and help each other. A shared task record makes progress visible and allows the team to redistribute work when unexpected difficulties arise. This kind of coordination is especially important when tasks depend on the completion of earlier tasks.",
+      "ask": "When is coordination particularly important?",
+      "answer": "When tasks depend on one another.",
+      "previousDistractors": [
+        "When tasks are independent.",
+        "When everyone does the same work.",
+        "When all decisions are assigned to a single member."
+      ],
+      "distractors": [
+        "When tasks can be completed in any order.",
+        "When one member makes every decision.",
+        "When everyone does the same activity."
+      ],
+      "reason": "Align identical activity and single decision-maker alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 17,
+      "source": "Student: I sent my reference request two weeks ago, but the teacher hasn't responded.\nAdviser: Check that you used the correct address. If the deadline is close, send a short reminder with the submission link.\nStudent: I'll include the exact date.",
+      "ask": "What has the student not received?",
+      "answer": "A response to a reference request.",
+      "previousDistractors": [
+        "A completed reference.",
+        "An application form.",
+        "A reminder of the application deadline."
+      ],
+      "distractors": [
+        "A confirmation of completed reference submission.",
+        "A copy of the application form.",
+        "A reminder of the application deadline."
+      ],
+      "reason": "The absent response is not proof of absent completed submission; replace the broad completed-reference wording with a distinct type of message."
+    },
+    {
+      "form": 11,
+      "pos": 19,
+      "source": "A: The results table has a missing value in row seven.\nB: That participant didn't answer the question. We shouldn't invent a value. Let's mark it as missing and exclude it from that particular calculation.\nA: Agreed.",
+      "ask": "Why is a value missing?",
+      "answer": "A participant did not answer.",
+      "previousDistractors": [
+        "The question was omitted.",
+        "An answer was deleted.",
+        "The participant withdrew before the entire survey."
+      ],
+      "distractors": [
+        "The participant withdrew before the whole survey.",
+        "The original survey omitted the question.",
+        "A recorded answer was deleted during entry."
+      ],
+      "reason": "Align withdrawal, omitted question and removed answer."
+    },
+    {
+      "form": 11,
+      "pos": 21,
+      "source": "Student: I want to reserve a recording booth, but the calendar says every slot is booked.\nTechnician: Some bookings are for equipment only. Click the room filter to see which booths are actually occupied.\nStudent: Oh, there's a space at three.",
+      "ask": "Why did the calendar appear full?",
+      "answer": "It included equipment bookings.",
+      "previousDistractors": [
+        "It included maintenance slots.",
+        "It showed yesterday's reservations.",
+        "The room filter included only the largest booths."
+      ],
+      "distractors": [
+        "The calendar included maintenance slots.",
+        "The filter showed only the largest booths.",
+        "The calendar displayed yesterday's reservations."
+      ],
+      "reason": "Align filter and outdated calendar alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 30,
+      "source": "Students participating in the debate tournament should arrive by nine to confirm their teams. The first round begins at ten. Team members who cannot arrive by nine must notify the organiser in advance so their team can still be included in the schedule.",
+      "ask": "What should late team members do?",
+      "answer": "Notify the organiser beforehand.",
+      "previousDistractors": [
+        "Arrive without notice.",
+        "Withdraw from the tournament.",
+        "Ask another team to register on their behalf after the first round."
+      ],
+      "distractors": [
+        "Arrive at ten without giving notice.",
+        "Ask another team to register after the first round.",
+        "Withdraw and join a later competition."
+      ],
+      "reason": "Align registration and withdrawal alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 31,
+      "source": "The repair workshop is moving from the basement to the ground-floor studio this week. The new studio has more natural light, but fewer storage lockers. Participants should take unfinished projects home after each session unless they have arranged storage with the instructor.",
+      "ask": "What advantage has the new room?",
+      "answer": "More natural light.",
+      "previousDistractors": [
+        "More lockers.",
+        "More equipment.",
+        "More space for storing personal belongings."
+      ],
+      "distractors": [
+        "More storage lockers.",
+        "A larger range of repair equipment.",
+        "A longer opening schedule."
+      ],
+      "reason": "Original first and third both suggest increased storage; exclude overlapping third and use a distinct unsupported benefit."
+    },
+    {
+      "form": 11,
+      "pos": 33,
+      "source": "The academic skills office has published a set of practice tasks for the forthcoming assessment. The tasks are intended to illustrate the question types, not predict the exact examination questions. Answers and explanations will be released after Friday's review session.",
+      "ask": "What is the purpose of the practice tasks?",
+      "answer": "Illustrate question types.",
+      "previousDistractors": [
+        "Predict exam questions.",
+        "Rank the students.",
+        "Provide answers to questions from the forthcoming examination."
+      ],
+      "distractors": [
+        "Predict exact assessment topics.",
+        "Provide answers to actual forthcoming exam questions.",
+        "Rank students by practice results."
+      ],
+      "reason": "Align answer provision and ranking."
+    },
+    {
+      "form": 11,
+      "pos": 37,
+      "source": "A material's stiffness and strength are related but different properties. Stiffness describes how much a material deforms under a given load, while strength concerns the stress it can withstand before failing. A component can be quite stiff yet fail suddenly when a limit is exceeded. Another component may bend noticeably without breaking. Designers must decide which behaviour is acceptable for a particular application. A measuring instrument may require very little deformation for accuracy, whereas a flexible protective component may need to absorb movement. Selecting materials requires understanding both properties rather than using the terms interchangeably.",
+      "ask": "Why mention a measuring instrument?",
+      "answer": "Low deformation can be important for accuracy.",
+      "previousDistractors": [
+        "Accuracy increases with deformation.",
+        "Low stiffness is always desirable.",
+        "Its strength must be measured only after it breaks."
+      ],
+      "distractors": [
+        "Accuracy improves with substantial deformation.",
+        "Strength must be measured only after failure.",
+        "Low stiffness is always desirable."
+      ],
+      "reason": "Align failure measurement and stiffness alternatives."
+    },
+    {
+      "form": 11,
+      "pos": 44,
+      "source": "A scientific explanation is more useful when it can be tested against observations. Consider a claim that a particular condition causes a material to deteriorate faster. Researchers can examine samples under that condition and compare them with samples kept under different conditions. If the expected difference does not appear, they must consider whether their explanation is incomplete or whether the test was unsuitable. A result that challenges an expectation can therefore contribute to knowledge. Scientists do not simply collect observations that support their original idea; they also investigate evidence that might require it to be revised.",
+      "ask": "Why compare samples under different conditions?",
+      "answer": "To investigate whether the condition affects deterioration.",
+      "previousDistractors": [
+        "To keep conditions identical.",
+        "To make deterioration rates equal.",
+        "To determine the expected result without observing deterioration."
+      ],
+      "distractors": [
+        "To ensure equal deterioration rates.",
+        "To keep sample conditions identical.",
+        "To determine the outcome without observing deterioration."
+      ],
+      "reason": "Align equal conditions and equal outcomes, which are different experimental claims."
+    },
+    {
+      "form": 12,
+      "pos": 19,
+      "source": "A: The sensor worked indoors, but outside it stopped sending readings after ten minutes.\nB: The battery may not be the issue. The receiver was still inside the building, behind a thick wall.\nA: Let's test the connection at different distances.",
+      "ask": "What possible cause is suggested?",
+      "answer": "Poor signal transmission through the wall.",
+      "previousDistractors": [
+        "A flat battery.",
+        "Incorrect reading intervals.",
+        "The receiver was exposed to outdoor temperatures."
+      ],
+      "distractors": [
+        "The sensor's battery ran out.",
+        "The receiver was exposed to outdoor temperatures.",
+        "Indoor readings were recorded at the wrong interval."
+      ],
+      "reason": "Align receiver exposure and measurement intervals."
+    },
+    {
+      "form": 12,
+      "pos": 25,
+      "source": "Visitor: Is there a guided tour of the science exhibition this afternoon?\nGuide: The two o'clock tour is full, but you can use the free audio guide. There's another live tour at four if you prefer.\nVisitor: I'll use the audio guide because I leave at three.",
+      "ask": "Why does the visitor choose the audio guide?",
+      "answer": "The later tour is too late for them.",
+      "previousDistractors": [
+        "The audio guide is the only free option.",
+        "The visitor has already taken the tour.",
+        "The visitor prefers a live tour at two to a recorded guide."
+      ],
+      "distractors": [
+        "The visitor prefers the two o'clock live tour.",
+        "The audio guide covers another exhibition.",
+        "The visitor has already attended the four o'clock tour."
+      ],
+      "reason": "Keep three distinct claims; remove the unsupported broad free-option rationale and rotated live-tour choice."
+    },
+    {
+      "form": 12,
+      "pos": 31,
+      "source": "The engineering workshop is offering a basic soldering demonstration next Thursday. Places are limited to eight participants at a time. A second session will be arranged if registrations exceed eight. Please select your preferred time on the online form.",
+      "ask": "Why limit the group size?",
+      "answer": "The session has capacity for eight at a time.",
+      "previousDistractors": [
+        "The entire course accepts only eight registrations.",
+        "The instructor plans eight sessions.",
+        "The demonstration requires a minimum of eight people before it can begin."
+      ],
+      "distractors": [
+        "The instructor plans exactly eight sessions.",
+        "The entire course accepts only eight registrations.",
+        "At least eight people are needed to begin."
+      ],
+      "reason": "Align session count and total registrations."
+    },
+    {
+      "form": 12,
+      "pos": 33,
+      "source": "The university café is trialling an earlier opening time during the winter. From Monday it will open at seven thirty instead of eight. Closing time will remain unchanged. The trial will last four weeks, after which staff will review customer demand.",
+      "ask": "What is being tested?",
+      "answer": "An earlier opening time.",
+      "previousDistractors": [
+        "A later closing time.",
+        "An earlier closing time.",
+        "A permanent change to the café's entire weekly schedule."
+      ],
+      "distractors": [
+        "A later closing time.",
+        "Earlier opening and earlier closing together.",
+        "A permanent change to the whole weekly schedule."
+      ],
+      "reason": "Keep the paired change distinct from later closing; the temporary earlier opening is the only supported policy."
+    },
+    {
+      "form": 12,
+      "pos": 38,
+      "source": "A bridge can be evaluated by considering both its normal operation and how it behaves during unusual conditions. Under ordinary traffic, engineers may monitor movement and strain within expected limits. During very strong winds or heavy loads, the forces acting on the structure can be different. Sensors can provide early evidence of changes, but a single unusual reading does not always indicate damage. It may reflect temperature, a temporary load or a measurement problem. Engineers compare patterns across several sensors and periods before drawing conclusions. Monitoring supports maintenance decisions rather than replacing professional inspection.",
+      "ask": "What role does monitoring play?",
+      "answer": "It supports rather than replaces inspection.",
+      "previousDistractors": [
+        "It replaces expert judgement.",
+        "It replaces maintenance.",
+        "It makes professional inspection unnecessary when sensors are installed."
+      ],
+      "distractors": [
+        "It determines maintenance actions without expert judgement.",
+        "It makes professional inspection unnecessary.",
+        "It is used instead of maintenance during heavy traffic."
+      ],
+      "reason": "Avoid selecting two variants of replacing maintenance or inspection from different slots."
+    },
+    {
+      "form": 12,
+      "pos": 40,
+      "source": "The meaning of a word can vary according to the situation in which it is used. A phrase such as that's interesting can express genuine curiosity, polite acknowledgement or even uncertainty, depending on tone and context. Understanding the dictionary definition is therefore only part of communication. Listeners also consider intonation, the relationship between speakers and what has been said previously. These contextual clues are especially important when people communicate indirectly to avoid sounding too abrupt. Language learners benefit from observing whole conversations rather than studying isolated phrases alone.",
+      "ask": "Why mention that's interesting?",
+      "answer": "It can have different communicative meanings.",
+      "previousDistractors": [
+        "It always expresses uncertainty.",
+        "It always signals disinterest.",
+        "It has a dictionary meaning that never changes with situation."
+      ],
+      "distractors": [
+        "It always expresses uncertainty.",
+        "Its meaning never changes with the situation.",
+        "It is used only when people have no real interest."
+      ],
+      "reason": "Align fixed meaning and disinterest alternatives."
+    },
+    {
+      "form": 12,
+      "pos": 42,
+      "source": "The meaning of a word can vary according to the situation in which it is used. A phrase such as that's interesting can express genuine curiosity, polite acknowledgement or even uncertainty, depending on tone and context. Understanding the dictionary definition is therefore only part of communication. Listeners also consider intonation, the relationship between speakers and what has been said previously. These contextual clues are especially important when people communicate indirectly to avoid sounding too abrupt. Language learners benefit from observing whole conversations rather than studying isolated phrases alone.",
+      "ask": "Why observe entire conversations?",
+      "answer": "To understand how expressions function in context.",
+      "previousDistractors": [
+        "To memorise definitions.",
+        "To ignore indirect speech.",
+        "To learn that isolated expressions always carry the same intention."
+      ],
+      "distractors": [
+        "To memorise every word's dictionary meaning.",
+        "To learn that isolated expressions always have the same intention.",
+        "To avoid noticing indirect speech."
+      ],
+      "reason": "Align fixed-intention and indirect-speech alternatives."
+    },
+    {
+      "form": 12,
+      "pos": 43,
+      "source": "Many ecosystems contain organisms that perform similar functions. Several insect species may pollinate the same plants, or different microorganisms may contribute to decomposition. This overlap can sometimes make an ecosystem more resilient. If one species becomes less abundant, another may partly maintain the same process. However, species are rarely completely interchangeable. They may operate at different temperatures, visit different flowers or respond differently to disturbances. Researchers therefore examine both diversity and the specific functions of species when evaluating ecological resilience.",
+      "ask": "What is the main subject?",
+      "answer": "Functional overlap and resilience in ecosystems.",
+      "previousDistractors": [
+        "Species interchangeability.",
+        "Species size and decomposition.",
+        "How to identify every insect that pollinates a particular plant."
+      ],
+      "distractors": [
+        "Complete interchangeability of species.",
+        "Species size and decomposition speed.",
+        "Identifying every insect that pollinates a plant."
+      ],
+      "reason": "The short 'species interchangeability' could fairly describe the topic; restore the explicitly incorrect absolute claim."
+    },
+    {
+      "form": 13,
+      "pos": 18,
+      "source": "Student: The seminar requires us to discuss a current news article, but mine was published two years ago.\nTutor: It can be useful as background, but find a recent report on the same issue. Bring both so you can compare what has changed.\nStudent: I'll look for one today.",
+      "ask": "What does the tutor recommend?",
+      "answer": "Find a newer article and compare the two.",
+      "previousDistractors": [
+        "Find two older reports.",
+        "Predict future developments.",
+        "Replace the old article without comparing it with anything else."
+      ],
+      "distractors": [
+        "Compare older reports on different issues.",
+        "Replace the old article without comparing it.",
+        "Use the older article to predict future events."
+      ],
+      "reason": "Align replacement and prediction alternatives."
+    },
+    {
+      "form": 13,
+      "pos": 20,
+      "source": "A: The workshop registration page shows a fee, but our invitation says students attend free.\nB: There is a student code in the invitation. Enter it before the payment step, and the charge disappears.\nA: I overlooked the code. Thanks.",
+      "ask": "When should the code be entered?",
+      "answer": "Before payment.",
+      "previousDistractors": [
+        "After payment.",
+        "At the entrance.",
+        "When the registration confirmation arrives."
+      ],
+      "distractors": [
+        "When registration confirmation arrives.",
+        "At the workshop entrance.",
+        "After completing payment."
+      ],
+      "reason": "Align confirmation and payment stages."
+    },
+    {
+      "form": 13,
+      "pos": 22,
+      "source": "Student: The audio in my presentation is much louder than my speaking voice.\nTechnician: Reduce the clip's volume in the presentation settings. Also test both sources using the actual room speakers, not just your headphones.\nStudent: Can I come in fifteen minutes early?",
+      "ask": "Where should the student test the sound?",
+      "answer": "Through the room's speakers.",
+      "previousDistractors": [
+        "Through headphones.",
+        "Through laptop speakers.",
+        "Through the microphone without playing the recorded clip."
+      ],
+      "distractors": [
+        "Through laptop speakers in a quiet room.",
+        "Through headphones at home.",
+        "Through the microphone alone."
+      ],
+      "reason": "Align laptop and headphone alternatives."
+    },
+    {
+      "form": 13,
+      "pos": 24,
+      "source": "A: The experiment instructions say to wait for a stable temperature, but our reading keeps changing slowly.\nB: Let's record several readings at one-minute intervals. If the variation becomes small enough, we can proceed.\nA: I'll make a table for the readings.",
+      "ask": "What will they do next?",
+      "answer": "Record readings over time.",
+      "previousDistractors": [
+        "Take a single reading.",
+        "Adjust the temperature.",
+        "Repeat the entire experiment at a different temperature."
+      ],
+      "distractors": [
+        "Adjust the temperature to its first value.",
+        "Take only one reading after a minute.",
+        "Restart at a different temperature."
+      ],
+      "reason": "Align adjustment and single-reading alternatives."
+    },
+    {
+      "form": 13,
+      "pos": 29,
+      "source": "The department will offer a mock examination on Saturday. The practice paper will use the same question types as the assessment, but the results will not count toward final grades. Students should arrive fifteen minutes before the start to receive instructions.",
+      "ask": "What is true of the result?",
+      "answer": "It does not affect the final grade.",
+      "previousDistractors": [
+        "It replaces the next assessment.",
+        "It determines exam eligibility.",
+        "It contributes to the final grade only if it is higher."
+      ],
+      "distractors": [
+        "It replaces the next graded assessment.",
+        "It counts toward the grade if higher.",
+        "It determines eligibility for the final exam."
+      ],
+      "reason": "Align grade effect and eligibility claims."
+    },
+    {
+      "form": 13,
+      "pos": 30,
+      "source": "The department will offer a mock examination on Saturday. The practice paper will use the same question types as the assessment, but the results will not count toward final grades. Students should arrive fifteen minutes before the start to receive instructions.",
+      "ask": "Why arrive early?",
+      "answer": "To receive instructions.",
+      "previousDistractors": [
+        "To collect graded papers.",
+        "To choose questions.",
+        "To complete the first section before others arrive."
+      ],
+      "distractors": [
+        "To complete the first section early.",
+        "To collect graded practice papers.",
+        "To choose assessment questions."
+      ],
+      "reason": "Align three separate purposes of early arrival."
+    },
+    {
+      "form": 13,
+      "pos": 31,
+      "source": "The campus's south car park will become a temporary delivery area on Monday. Permit holders can use the east car park without an additional charge that day. Please do not leave vehicles in the south area overnight on Sunday.",
+      "ask": "Where may permit holders park on Monday?",
+      "answer": "The east car park.",
+      "previousDistractors": [
+        "The south car park.",
+        "The delivery area.",
+        "A different car park requiring a new permit."
+      ],
+      "distractors": [
+        "The south car park after deliveries end.",
+        "The north car park.",
+        "The delivery area beside the south entrance."
+      ],
+      "reason": "Retain the existing exclusion of the east car park with an extra false permit requirement. Use a distinct unsupported north location in that slot."
+    },
+    {
+      "form": 14,
+      "pos": 21,
+      "source": "Student: I'm working on a group essay, but one member edits the document while I'm writing in the same section.\nTutor: Agree on which sections each person will draft, then use comments for suggestions rather than rewriting each other's work immediately.\nStudent: I'll propose that at our next meeting.",
+      "ask": "What problem does the student describe?",
+      "answer": "Simultaneous conflicting edits.",
+      "previousDistractors": [
+        "Unshared drafts.",
+        "Missing change history.",
+        "Group members are drafting different sections without agreement on the topic."
+      ],
+      "distractors": [
+        "Different sections are being drafted without agreement on the topic.",
+        "A member refuses to share a draft.",
+        "The student cannot view document changes."
+      ],
+      "reason": "Align drafting, sharing and visibility alternatives."
+    },
+    {
+      "form": 14,
+      "pos": 25,
+      "source": "A: The audience survey asks people to rate the event and its refreshments in a single question.\nB: Those are separate issues. Someone might enjoy the talk but dislike the refreshments.\nA: I'll split the question into two.",
+      "ask": "Why is the original question problematic?",
+      "answer": "It combines two different aspects.",
+      "previousDistractors": [
+        "It excludes some attendees.",
+        "It uses different rating scales.",
+        "It asks respondents to explain rather than rate their experience."
+      ],
+      "distractors": [
+        "It treats everyone as attending only the refreshments.",
+        "It asks for explanations instead of ratings.",
+        "It uses different rating scales."
+      ],
+      "reason": "Align the original three distinct problems."
+    },
+    {
+      "form": 14,
+      "pos": 32,
+      "source": "The campus food market will be held indoors this Sunday due to planned roadworks near its usual site. Stallholders should use the loading entrance from eight in the morning. Visitors may enter through the main doors from ten.",
+      "ask": "When may visitors enter?",
+      "answer": "From ten.",
+      "previousDistractors": [
+        "From eight.",
+        "From nine.",
+        "From eleven."
+      ],
+      "distractors": [
+        "From eight.",
+        "From nine.",
+        "From eleven."
+      ],
+      "reason": "The old alternatives repeat eight and one includes the correct time ten with a wrong entrance. For a time-only question, exclude all three old combinations and use distinct incorrect times."
+    },
+    {
+      "form": 14,
+      "pos": 37,
+      "source": "One way to assess whether a communication channel is reliable is to examine what happens when information is lost. In a digital system, a message can be divided into smaller units and transmitted separately. If a unit is damaged or missing, the receiver may request that particular part again rather than repeat the entire transfer. Additional information can also help the receiver detect errors. These features improve reliability, but they require some extra time and data. Designers balance the cost of checking with the consequences of undetected mistakes. A system sending a photograph may tolerate different errors from one transmitting critical measurements.",
+      "ask": "What is a cost of additional error checking?",
+      "answer": "Extra time and data.",
+      "previousDistractors": [
+        "Less data.",
+        "Lower accuracy.",
+        "Reduced ability to detect damaged units."
+      ],
+      "distractors": [
+        "It eliminates detection of damaged units.",
+        "It reduces the data needed for every transfer.",
+        "It prevents retransmission of individual units."
+      ],
+      "reason": "Restore distinct detection, data-volume and retransmission claims; avoid two synonymous accuracy alternatives."
+    },
+    {
+      "form": 14,
+      "pos": 41,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "Which alternative is mentioned?",
+      "answer": "Use dunes or beach nourishment.",
+      "previousDistractors": [
+        "Remove existing dunes.",
+        "Redirect sediment away.",
+        "Build a continuous rigid barrier along every section of shore."
+      ],
+      "distractors": [
+        "Build a continuous rigid barrier.",
+        "Remove dunes so waves reach buildings.",
+        "Redirect sediment away from the beach."
+      ],
+      "reason": "Align three distinct coastal interventions."
+    },
+    {
+      "form": 14,
+      "pos": 42,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "Why evaluate each site separately?",
+      "answer": "Local waves, sediment and space differ.",
+      "previousDistractors": [
+        "All methods have identical effects.",
+        "Only coastline length matters.",
+        "The same wave conditions exist at all sites, but buildings differ in colour."
+      ],
+      "distractors": [
+        "Waves are identical but buildings differ in colour.",
+        "All methods have identical sediment effects.",
+        "Coastline length alone determines the solution."
+      ],
+      "reason": "Align the three claims about site selection."
+    },
+    {
+      "form": 15,
+      "pos": 33,
+      "source": "The sports hall will introduce an online booking system for badminton courts. Existing paper reservations for next week will remain valid. For later dates, players should create an online booking rather than visit the reception desk in person.",
+      "ask": "What happens to existing reservations?",
+      "answer": "They remain valid.",
+      "previousDistractors": [
+        "They are cancelled.",
+        "They need confirmation.",
+        "They must be entered again through the online system."
+      ],
+      "distractors": [
+        "They must be entered again online.",
+        "They are valid only after reception confirms them.",
+        "They will be cancelled."
+      ],
+      "reason": "Align re-entry, confirmation and cancellation alternatives."
+    },
+    {
+      "form": 15,
+      "pos": 34,
+      "source": "The sports hall will introduce an online booking system for badminton courts. Existing paper reservations for next week will remain valid. For later dates, players should create an online booking rather than visit the reception desk in person.",
+      "ask": "How should later bookings be made?",
+      "answer": "Through the online system.",
+      "previousDistractors": [
+        "At reception.",
+        "On paper.",
+        "By reserving a court when arriving to play."
+      ],
+      "distractors": [
+        "Submit a paper form to reception.",
+        "Ask reception to transfer an old reservation.",
+        "Reserve a court upon arriving to play."
+      ],
+      "reason": "Avoid two equivalent paper/reception alternatives; align original mechanisms."
+    },
+    {
+      "form": 15,
+      "pos": 42,
+      "source": "In some workplaces, a written procedure describes the steps required to complete a task safely and consistently. However, a procedure can become outdated when equipment or working conditions change. Workers who notice a mismatch should report it rather than silently developing their own incompatible routines. Reviewing the procedure with the people who actually perform the task can reveal practical difficulties that were not considered when it was written. After revision, training helps ensure that everyone understands the new version. A procedure is most useful when it reflects current practice and remains open to improvement.",
+      "ask": "What supports implementation after revision?",
+      "answer": "Training on the updated procedure.",
+      "previousDistractors": [
+        "Independent interpretation.",
+        "Keep the instructions unavailable.",
+        "Retain training materials from the original procedure only."
+      ],
+      "distractors": [
+        "Keep revised instructions unavailable.",
+        "Let each worker interpret revised steps independently.",
+        "Use only the original training materials."
+      ],
+      "reason": "Align availability and independent interpretation alternatives."
+    },
+    {
+      "form": 16,
+      "pos": 18,
+      "source": "Student: I need to submit two recommendations, but both teachers want to upload theirs directly.\nCoordinator: That's fine. Enter each teacher's email address in your application. The system will send them individual links, and you'll see when each recommendation arrives.\nStudent: I won't have to upload their letters myself, then.",
+      "ask": "What can the student monitor?",
+      "answer": "Whether each recommendation has arrived.",
+      "previousDistractors": [
+        "The letters' content.",
+        "The order of committee review.",
+        "Whether the teachers opened their links without submitting."
+      ],
+      "distractors": [
+        "The full text of submitted letters.",
+        "Whether teachers opened links without submitting.",
+        "The committee's reading order."
+      ],
+      "reason": "Align link-open and committee-order options."
+    },
+    {
+      "form": 16,
+      "pos": 25,
+      "source": "Student: The library has a copy of the article, but it is listed as reference only.\nLibrarian: You can read it here and make a permitted copy of the relevant pages. If you need extended access, we can check whether another library offers a loanable copy.\nStudent: I'll read it here first.",
+      "ask": "What restriction applies to the article?",
+      "answer": "It cannot normally be borrowed.",
+      "previousDistractors": [
+        "A shortened loan.",
+        "A programme restriction.",
+        "It can only be accessed through another library."
+      ],
+      "distractors": [
+        "Loans restricted to one academic programme.",
+        "A shorter loan period than other articles.",
+        "Access only through another library."
+      ],
+      "reason": "Align programme and shortened-loan claims."
+    },
+    {
+      "form": 16,
+      "pos": 26,
+      "source": "Student: The library has a copy of the article, but it is listed as reference only.\nLibrarian: You can read it here and make a permitted copy of the relevant pages. If you need extended access, we can check whether another library offers a loanable copy.\nStudent: I'll read it here first.",
+      "ask": "What further option is offered?",
+      "answer": "Check another library for a loanable copy.",
+      "previousDistractors": [
+        "Extend the reference-only loan.",
+        "Move the article to another shelf.",
+        "Request an unrestricted copy of every page from the current library."
+      ],
+      "distractors": [
+        "Extend the loan of the reference-only copy.",
+        "Request unrestricted copies of all pages.",
+        "Move the article to a different shelf."
+      ],
+      "reason": "Align copying and shelf alternatives."
+    },
+    {
+      "form": 16,
+      "pos": 28,
+      "source": "The academic writing competition accepts individual entries only. Students may discuss general ideas with classmates, but the submitted text must be their own work. Each entry must include a short statement describing any sources consulted. Entries will be reviewed anonymously, so do not put your name in the main document.",
+      "ask": "What must accompany each entry?",
+      "answer": "A statement about sources consulted.",
+      "previousDistractors": [
+        "A tutor's recommendation.",
+        "A list of classmates.",
+        "A copy of every source in its entirety."
+      ],
+      "distractors": [
+        "A list of classmates who wrote the entry.",
+        "A signed tutor recommendation.",
+        "Full copies of every source."
+      ],
+      "reason": "Align classmates and recommendation options."
+    },
+    {
+      "form": 16,
+      "pos": 34,
+      "source": "The student finance office is extending telephone support until seven on Wednesday evenings during the application period. In-person appointments will continue to end at five. Students should have their application reference available when calling so staff can locate the correct record quickly.",
+      "ask": "Why have the reference ready?",
+      "answer": "It helps staff locate the application.",
+      "previousDistractors": [
+        "It proves acceptance.",
+        "It sets the caller's eligibility.",
+        "It replaces the need to book an in-person appointment."
+      ],
+      "distractors": [
+        "It proves the applicant has been accepted.",
+        "It replaces the need for an in-person appointment.",
+        "It determines eligibility for evening support."
+      ],
+      "reason": "Align appointment and eligibility claims."
+    },
+    {
+      "form": 16,
+      "pos": 38,
+      "source": "When a city collects data about traffic, it may use sensors that count vehicles passing a particular point. Such measurements are useful for estimating traffic volume, but they do not necessarily reveal the origins and destinations of travellers. A street with many vehicles may carry people passing through rather than residents making local journeys. Planners can supplement counts with surveys or aggregated journey information to understand these different patterns. The distinction matters because improving a local bus route may not affect through traffic in the same way as changing a regional connection.",
+      "ask": "Why combine data sources?",
+      "answer": "To understand origins, destinations and travel patterns.",
+      "previousDistractors": [
+        "To equalise survey sizes.",
+        "To count vehicles only.",
+        "To replace the need to distinguish local traffic from through traffic."
+      ],
+      "distractors": [
+        "To equalise survey sample sizes.",
+        "To avoid distinguishing local and through traffic.",
+        "To count vehicles at each sensor only."
+      ],
+      "reason": "Align travel-pattern and vehicle-count claims."
+    },
+    {
+      "form": 16,
+      "pos": 43,
+      "source": "In language teaching, a mistake can sometimes provide more useful information than a correct answer. A learner who writes he go every day may understand the meaning and basic word order but has not consistently applied the third-person ending. Correcting the sentence alone gives the learner a model, but asking them to produce several new examples can reveal whether they understand the rule. Teachers distinguish between an occasional slip and a recurring pattern. Repeated errors across different tasks are more informative when deciding which part of grammar requires additional practice.",
+      "ask": "What is the main idea?",
+      "answer": "Errors can reveal specific learning needs.",
+      "previousDistractors": [
+        "Count every mistake equally.",
+        "Avoid all unfamiliar sentences.",
+        "Why model sentences eliminate the need for independent practice."
+      ],
+      "distractors": [
+        "Count every mistake as poor understanding.",
+        "Model sentences eliminate independent practice.",
+        "Avoid errors by using only familiar sentences."
+      ],
+      "reason": "Align independent practice and familiar sentences."
+    },
+    {
+      "form": 17,
+      "pos": 22,
+      "source": "Student: I booked a study appointment for help with academic vocabulary, but the confirmation says grammar consultation.\nTeacher: The same tutor covers both areas. Send a short list of the words you struggle with so she can prepare vocabulary activities.\nStudent: I'll send some examples from my reading.",
+      "ask": "What should be sent before the appointment?",
+      "answer": "Examples of difficult vocabulary.",
+      "previousDistractors": [
+        "Mastered topics.",
+        "A grammar worksheet.",
+        "A copy of the booking confirmation with a new appointment time."
+      ],
+      "distractors": [
+        "Sections the student has already mastered.",
+        "A confirmation with a new appointment time.",
+        "A completed grammar worksheet."
+      ],
+      "reason": "Align confirmation and worksheet alternatives."
+    },
+    {
+      "form": 17,
+      "pos": 23,
+      "source": "A: The model is accurate when we test it at room temperature, but not when the temperature rises.\nB: Perhaps one of our assumptions is no longer valid at higher temperatures. Let's examine which material properties change significantly.\nA: I'll start by reviewing the measurements.",
+      "ask": "What is the problem?",
+      "answer": "Model performance worsens at higher temperatures.",
+      "previousDistractors": [
+        "The model fails at room temperature.",
+        "Room-temperature results are missing.",
+        "The model's predictions are equally inaccurate at both temperatures."
+      ],
+      "distractors": [
+        "The model works only after heating.",
+        "Predictions are equally inaccurate at both temperatures.",
+        "Room-temperature results are missing."
+      ],
+      "reason": "Align distinct failure conditions."
+    },
+    {
+      "form": 17,
+      "pos": 24,
+      "source": "A: The model is accurate when we test it at room temperature, but not when the temperature rises.\nB: Perhaps one of our assumptions is no longer valid at higher temperatures. Let's examine which material properties change significantly.\nA: I'll start by reviewing the measurements.",
+      "ask": "What possibility does B suggest?",
+      "answer": "An assumption may fail under warmer conditions.",
+      "previousDistractors": [
+        "Incorrect room-temperature units.",
+        "Collect more room-temperature readings.",
+        "The higher-temperature test should use the same material properties without review."
+      ],
+      "distractors": [
+        "The room-temperature readings used the wrong unit.",
+        "Use the same material properties without review.",
+        "Collect only more room-temperature readings."
+      ],
+      "reason": "Align distinct claims."
+    },
+    {
+      "form": 17,
+      "pos": 25,
+      "source": "Student: I want to submit my portfolio as a website, but the assessment instructions require a PDF.\nTutor: Submit the required PDF with screenshots and brief explanations. You can include a website link as additional evidence, but the assessors must be able to evaluate the PDF on its own.\nStudent: I'll prepare both.",
+      "ask": "Which format is required?",
+      "answer": "PDF.",
+      "previousDistractors": [
+        "HTML.",
+        "JPEG.",
+        "A website with a written introduction but no PDF."
+      ],
+      "distractors": [
+        "An online portfolio with a downloadable link.",
+        "A collection of separate image files.",
+        "A recorded video presentation."
+      ],
+      "reason": "Exclude overlapping website formats."
+    },
+    {
+      "form": 17,
+      "pos": 26,
+      "source": "Student: I want to submit my portfolio as a website, but the assessment instructions require a PDF.\nTutor: Submit the required PDF with screenshots and brief explanations. You can include a website link as additional evidence, but the assessors must be able to evaluate the PDF on its own.\nStudent: I'll prepare both.",
+      "ask": "What role can the website play?",
+      "answer": "Additional evidence.",
+      "previousDistractors": [
+        "A mandatory step.",
+        "A replacement PDF.",
+        "A place to store explanations that the PDF omits."
+      ],
+      "distractors": [
+        "A mandatory step before PDF assessment.",
+        "Store explanations omitted from the PDF.",
+        "A substitute for an unreadable PDF."
+      ],
+      "reason": "Align omission and replacement alternatives."
+    },
+    {
+      "form": 17,
+      "pos": 37,
+      "source": "When a researcher selects examples to illustrate a broad claim, the examples should represent more than the most convenient cases. Consider an investigation of a new teaching method. If the only students observed are those who volunteered because they already enjoy the subject, the findings may not apply to students with different motivations. A broader sample can help identify where a method succeeds and where it requires adaptation. This does not mean every investigation must include every possible learner. It means that conclusions should reflect the actual population studied and that important sampling limitations should be made explicit.",
+      "ask": "What can a broader sample reveal?",
+      "answer": "Where a method works or needs adaptation.",
+      "previousDistractors": [
+        "How many enjoy every subject.",
+        "Who is easiest to recruit.",
+        "Whether the original volunteers have identical study habits."
+      ],
+      "distractors": [
+        "Count students who enjoy every subject.",
+        "Check whether original volunteers share study habits.",
+        "Identify the easiest people to recruit."
+      ],
+      "reason": "Align study habits and recruitment alternatives."
+    },
+    {
+      "form": 18,
+      "pos": 18,
+      "source": "Student: I calculated the average from all the values, but one reading is much higher than the rest.\nSupervisor: Don't remove it just because it is unusual. First check whether the instrument or recording process failed. If it is a valid measurement, report it and explain how it affects the average.\nStudent: I'll review the original log.",
+      "ask": "What should happen if the reading is valid?",
+      "answer": "Report it and explain its effect.",
+      "previousDistractors": [
+        "Report a typical reading.",
+        "Exclude it from the mean.",
+        "Keep the value in the data but omit discussion of its effect."
+      ],
+      "distractors": [
+        "Report only a mean excluding the unusual value.",
+        "Repeat the measurement and report only a typical result.",
+        "Keep the value without discussing its effect."
+      ],
+      "reason": "Align exclusion and replacement options."
+    },
+    {
+      "form": 18,
+      "pos": 20,
+      "source": "A: The club is considering a cheaper venue, but it is farther from public transport.\nB: We should ask members how they would travel there before booking. A lower hire cost might not be worthwhile if attendance drops.\nA: I'll send a short survey.",
+      "ask": "What will A do?",
+      "answer": "Survey members about travel.",
+      "previousDistractors": [
+        "Negotiate the hire fee.",
+        "Check venue equipment.",
+        "Survey members about the event's programme rather than travel."
+      ],
+      "distractors": [
+        "Negotiate a lower hire fee first.",
+        "Survey members about the programme instead.",
+        "Check the venue's equipment supply."
+      ],
+      "reason": "Align programme survey and equipment alternatives."
+    },
+    {
+      "form": 18,
+      "pos": 25,
+      "source": "Student: I tried to reserve an appointment for individual feedback, but the calendar has no free times.\nCoordinator: The lecturer has added a group feedback session tomorrow. You can attend that and request an individual follow-up if your question remains unresolved.\nStudent: I'll try the group session first.",
+      "ask": "Why is the student unable to book?",
+      "answer": "No individual times are available.",
+      "previousDistractors": [
+        "The deadline passed.",
+        "Another lecturer is listed.",
+        "The lecturer requires students to attend group feedback before making a booking."
+      ],
+      "distractors": [
+        "Group feedback is required before individual bookings.",
+        "The feedback request deadline has passed.",
+        "The calendar shows a different lecturer."
+      ],
+      "reason": "Align deadline, other lecturer and group prerequisite."
+    },
+    {
+      "form": 19,
+      "pos": 17,
+      "source": "Student: My report compares the performance of two devices, but they were tested using different loads.\nTutor: Then the comparison may be misleading. Try to repeat both tests under the same load, or clearly explain why the conditions differ.\nStudent: I'll check whether the equipment is available.",
+      "ask": "What makes the comparison problematic?",
+      "answer": "The devices were tested under different loads.",
+      "previousDistractors": [
+        "Different development stages.",
+        "Incompatible units.",
+        "The report compares the same device under identical conditions."
+      ],
+      "distractors": [
+        "Different development stages.",
+        "Comparing the same device under identical conditions.",
+        "Incompatible measurement units."
+      ],
+      "reason": "Align same-device and unit claims."
+    },
+    {
+      "form": 19,
+      "pos": 28,
+      "source": "The university's interdisciplinary project fair will take place next month. Teams from different departments may share a display space if their proposals concern a related problem. To request a shared space, both teams should submit their project descriptions and a joint layout before the registration deadline.",
+      "ask": "What must the teams submit together?",
+      "answer": "A joint layout and project descriptions.",
+      "previousDistractors": [
+        "One description alone.",
+        "Two unrelated project descriptions.",
+        "A list of team members and separate budgets."
+      ],
+      "distractors": [
+        "One project description without a layout.",
+        "A list of members and separate budgets.",
+        "Two independent layouts without project descriptions."
+      ],
+      "reason": "Align incomplete submissions."
+    },
+    {
+      "form": 19,
+      "pos": 30,
+      "source": "The learning platform will undergo maintenance on Sunday evening. Students may download reading materials beforehand, but submissions and progress synchronisation will be unavailable during the maintenance period. Previously submitted work will remain stored, and the platform should return to service on Monday morning.",
+      "ask": "What can students do beforehand?",
+      "answer": "Download materials for offline reading.",
+      "previousDistractors": [
+        "Delete earlier submissions.",
+        "Download a backup of all stored submissions.",
+        "Synchronise their progress after the system goes offline."
+      ],
+      "distractors": [
+        "Submit new work during maintenance.",
+        "Synchronise progress after the system goes offline.",
+        "Delete old submissions before Sunday evening."
+      ],
+      "reason": "Align temporal claims."
+    },
+    {
+      "form": 19,
+      "pos": 31,
+      "source": "The department's feedback consultation schedule is now available. Students should book only one initial appointment so that everyone has a chance to receive feedback. Additional appointments may be requested afterwards if a tutor recommends a follow-up.",
+      "ask": "Why limit initial appointments?",
+      "answer": "To give everyone an opportunity.",
+      "previousDistractors": [
+        "To reduce feedback.",
+        "To prevent follow-up.",
+        "To ensure every student receives several appointments at once."
+      ],
+      "distractors": [
+        "To prevent tutors recommending follow-up.",
+        "To reduce the number of students receiving feedback.",
+        "To give each student several appointments at once."
+      ],
+      "reason": "Align follow-up and reduced-access alternatives."
+    },
+    {
+      "form": 19,
+      "pos": 33,
+      "source": "The campus museum will loan selected replica objects to teaching groups. Original historical objects will remain in the museum, but replicas may be handled and used in classroom demonstrations. Lecturers should request the items at least five working days before the planned session.",
+      "ask": "Which objects can be borrowed for handling?",
+      "answer": "Selected replicas.",
+      "previousDistractors": [
+        "Historical originals.",
+        "Every museum object.",
+        "Any original object not currently on display."
+      ],
+      "distractors": [
+        "Original objects approved for temporary handling.",
+        "Original objects not currently on display.",
+        "Every object in the historical collection."
+      ],
+      "reason": "Align scope claims."
+    },
+    {
+      "form": 19,
+      "pos": 36,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "What can a paper interface model help investigate?",
+      "answer": "Whether users understand navigation.",
+      "previousDistractors": [
+        "Online loading speed.",
+        "Memory consumption.",
+        "How accurately the final code stores user records."
+      ],
+      "distractors": [
+        "Online data retrieval speed.",
+        "Accuracy of stored user records.",
+        "Memory consumption of the installed app."
+      ],
+      "reason": "Align storage and memory alternatives."
+    },
+    {
+      "form": 19,
+      "pos": 37,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "What limitation is mentioned?",
+      "answer": "It cannot establish actual software performance.",
+      "previousDistractors": [
+        "It cannot be revised.",
+        "It cannot represent different layouts.",
+        "It cannot reveal whether users understand visual navigation."
+      ],
+      "distractors": [
+        "It cannot be revised until the app is finished.",
+        "It cannot reveal whether users understand navigation.",
+        "It cannot represent different screen layouts."
+      ],
+      "reason": "Align navigation and layout alternatives."
+    },
+    {
+      "form": 19,
+      "pos": 46,
+      "source": "The effectiveness of an online educational resource depends partly on whether learners can use it when their circumstances change. A lesson designed only for a large desktop screen may be difficult to navigate on a phone. Similarly, an exercise that relies entirely on sound may exclude learners who need captions or transcripts. Accessible design often benefits a wider group than the one initially considered. Clear labels, flexible layouts and multiple ways of presenting essential information can support learners in different environments. Testing with varied devices and users helps identify barriers that may not be apparent to the people who created the resource.",
+      "ask": "Why test with varied users and devices?",
+      "answer": "To identify barriers the creators may overlook.",
+      "previousDistractors": [
+        "To prove identical usage.",
+        "To compare developers' screens.",
+        "To ensure designers need not consider accessibility during development."
+      ],
+      "distractors": [
+        "To prove identical learner usage.",
+        "To show accessibility need not be considered during development.",
+        "To compare only developers' screens."
+      ],
+      "reason": "Align developer screens and accessibility claims."
+    },
+    {
+      "form": 20,
+      "pos": 17,
+      "source": "Student: I wrote the discussion section using the results from our pilot study.\nSupervisor: Make sure you distinguish pilot findings from the main study. The pilot was intended to test the procedure, not to establish the final effect.\nStudent: I'll label the two sets of results separately.",
+      "ask": "What distinction is important?",
+      "answer": "Pilot findings and main study findings.",
+      "previousDistractors": [
+        "Pilot numbers versus observations.",
+        "Results versus procedure.",
+        "The methods used in the pilot versus the methods used in the final report's conclusion."
+      ],
+      "distractors": [
+        "Pilot methods versus methods in the report's conclusion.",
+        "Pilot numerical results versus written observations.",
+        "Discussion of findings versus procedure description."
+      ],
+      "reason": "Align distinctions."
+    },
+    {
+      "form": 20,
+      "pos": 23,
+      "source": "A: The automatic test checks whether a form can be submitted, but it doesn't verify what happens afterwards.\nB: Add a check for the saved record and reload the page to see whether the data persist.\nA: That should catch failures the current test misses.",
+      "ask": "What is missing from the current test?",
+      "answer": "Verification of the result after submission.",
+      "previousDistractors": [
+        "Input acceptance.",
+        "Required fields.",
+        "A check that the user can navigate to the form from the home page."
+      ],
+      "distractors": [
+        "Input acceptance before submission.",
+        "Navigation to the form from the home page.",
+        "Display of required fields."
+      ],
+      "reason": "Align navigation and required-field checks."
+    },
+    {
+      "form": 20,
+      "pos": 28,
+      "source": "The university's research poster session will include a short public presentation by each team. Presenters should explain the research question and main findings without assuming that visitors have specialised knowledge. Detailed methods can be included on the poster for those who want to explore them further.",
+      "ask": "Where can detailed methods be provided?",
+      "answer": "On the poster.",
+      "previousDistractors": [
+        "In a handout.",
+        "In the introduction.",
+        "Only in a separate presentation for researchers."
+      ],
+      "distractors": [
+        "Only in a separate research presentation.",
+        "In a handout before the event.",
+        "In the spoken introduction instead of findings."
+      ],
+      "reason": "Align delivery channels."
+    },
+    {
+      "form": 20,
+      "pos": 30,
+      "source": "Students using the shared data laboratory should save personal project files in their assigned storage areas rather than on the public desktop. The desktop is cleared automatically each night. Files stored in assigned areas will remain available according to the usual retention policy.",
+      "ask": "Where should project files be kept?",
+      "answer": "In assigned storage areas.",
+      "previousDistractors": [
+        "On the public desktop.",
+        "In another team's area.",
+        "In a shared folder on the public desktop."
+      ],
+      "distractors": [
+        "On the public desktop.",
+        "In an unassigned shared network folder.",
+        "In another team's assigned area."
+      ],
+      "reason": "Exclude overlapping desktop alternative."
+    },
+    {
+      "form": 20,
+      "pos": 34,
+      "source": "The campus project showcase will accept demonstrations in person or through a recorded video. Teams choosing video should submit a file no longer than three minutes, with subtitles if speech is essential. In-person teams should arrive early to test their equipment.",
+      "ask": "Why should in-person teams arrive early?",
+      "answer": "To test their equipment.",
+      "previousDistractors": [
+        "To record a video.",
+        "To receive subtitles.",
+        "To submit a three-minute video before demonstrating."
+      ],
+      "distractors": [
+        "To convert the demonstration into a video.",
+        "To receive subtitles for the spoken presentation.",
+        "To collect visitors' evaluations before presenting."
+      ],
+      "reason": "Exclude overlapping video claim."
+    },
+    {
+      "form": 21,
+      "pos": 32,
+      "source": "The language studio has added a self-review feature for recorded answers. Students may replay their recordings and compare them with the suggested criteria. The feature does not provide an official proficiency score, and students seeking individual assessment should arrange feedback with a qualified teacher.",
+      "ask": "How can students obtain individual assessment?",
+      "answer": "Arrange feedback with a qualified teacher.",
+      "previousDistractors": [
+        "Repeat until a score appears.",
+        "Request a software-generated score.",
+        "Compare recordings with other students' results."
+      ],
+      "distractors": [
+        "Repeat recordings until a score appears.",
+        "Ask the software to send an official certificate.",
+        "Compare recordings with other students."
+      ],
+      "reason": "Distinguish repeated attempt from certificate request."
+    },
+    {
+      "form": 22,
+      "pos": 23,
+      "source": "A: Our team has spent most of the budget on equipment, leaving little for testing materials.\nB: We can borrow some equipment for the second phase and redirect the remaining funds to consumables.\nA: I'll update the budget before making further purchases.",
+      "ask": "What is the budget concern?",
+      "answer": "Too little money remains for testing materials.",
+      "previousDistractors": [
+        "Most funds went to testing materials.",
+        "No money remains for initial equipment.",
+        "The equipment costs less than anticipated but supplies have already been ordered."
+      ],
+      "distractors": [
+        "Equipment was cheaper than expected, but supplies were already ordered.",
+        "No money is available for the initial equipment.",
+        "Most funds were spent on testing materials."
+      ],
+      "reason": "Align the first and third alternatives with their original meanings."
+    },
+    {
+      "form": 22,
+      "pos": 26,
+      "source": "Student: The recorded lecture pauses every few minutes when I watch it from home.\nTechnician: Try selecting a lower video quality. The audio and slides will still be available, and it should require less bandwidth.\nStudent: I'll see whether that stops the interruptions.",
+      "ask": "Why select lower video quality?",
+      "answer": "It requires less bandwidth.",
+      "previousDistractors": [
+        "It increases storage.",
+        "It reduces course content.",
+        "It allows the video to download higher-resolution slides separately."
+      ],
+      "distractors": [
+        "It downloads higher-resolution slides separately.",
+        "It increases account storage capacity.",
+        "It reduces the course content to watch."
+      ],
+      "reason": "Align all three alternatives to avoid mixed-slot overlap."
+    },
+    {
+      "form": 22,
+      "pos": 27,
+      "source": "The library's interlibrary loan service is experiencing longer delivery times this month. Requests for printed books may take up to two weeks. Electronic article requests are unaffected. Students with urgent deadlines should check whether an electronic alternative exists before requesting a printed book.",
+      "ask": "Which requests are delayed?",
+      "answer": "Printed book requests.",
+      "previousDistractors": [
+        "Electronic article requests.",
+        "All loan requests.",
+        "Only urgent requests for electronic articles."
+      ],
+      "distractors": [
+        "Electronic article requests submitted this month.",
+        "All printed and digital requests.",
+        "Renewals of books already on loan."
+      ],
+      "reason": "Remove the overlapping electronic-only subgroup; use an unrelated loan action."
+    },
+    {
+      "form": 22,
+      "pos": 28,
+      "source": "The library's interlibrary loan service is experiencing longer delivery times this month. Requests for printed books may take up to two weeks. Electronic article requests are unaffected. Students with urgent deadlines should check whether an electronic alternative exists before requesting a printed book.",
+      "ask": "What should students with urgent deadlines do?",
+      "answer": "Look for an electronic alternative.",
+      "previousDistractors": [
+        "Request a shorter printed book.",
+        "Cancel electronic requests.",
+        "Wait two weeks before checking the electronic catalogue."
+      ],
+      "distractors": [
+        "Submit a second printed-book request.",
+        "Wait two weeks before checking the electronic catalogue.",
+        "Cancel electronic article requests."
+      ],
+      "reason": "Align waiting and cancelling with their original slots."
+    },
+    {
+      "form": 23,
+      "pos": 19,
+      "source": "A: Our lesson schedule introduces new vocabulary every day, but there is no time set aside for older words.\nB: We should include short retrieval exercises on later dates. Otherwise students may recognise words during the lesson but forget them before they need to use them.\nA: I'll add spaced review sessions.",
+      "ask": "What is missing from the schedule?",
+      "answer": "Review of previously learned vocabulary.",
+      "previousDistractors": [
+        "A schedule for new words.",
+        "A way to identify new vocabulary.",
+        "A final review of only the words introduced on the same day."
+      ],
+      "distractors": [
+        "A schedule for introducing the next new words.",
+        "A way to identify vocabulary at the start of lessons.",
+        "A final review limited to the same day's words."
+      ],
+      "reason": "Distinguish introducing, identifying and reviewing words."
+    },
+    {
+      "form": 23,
+      "pos": 36,
+      "source": "When learners practise speaking, the amount of time spent talking is important, but the type of practice also matters. A person who reads a prepared paragraph aloud can work on pronunciation and rhythm. Responding to an unfamiliar question requires additional skills, including selecting vocabulary and organising ideas without a script. Both activities can be valuable because they target different aspects of speech production. A balanced programme might begin with controlled practice, move to guided responses and then include more spontaneous tasks. The progression helps learners apply familiar language in increasingly demanding communication situations.",
+      "ask": "What can reading aloud help develop?",
+      "answer": "Pronunciation and rhythm.",
+      "previousDistractors": [
+        "Selecting unfamiliar vocabulary.",
+        "Developing unscripted ideas.",
+        "Organising a new argument while deciding what to say."
+      ],
+      "distractors": [
+        "Selecting vocabulary for unfamiliar questions.",
+        "Developing an unscripted response.",
+        "Evaluating the accuracy of another speaker's argument."
+      ],
+      "reason": "Replace a third original that overlaps the second's spontaneous idea organisation."
+    },
+    {
+      "form": 24,
+      "pos": 30,
+      "source": "The quality assurance session will use sample accounts and fictional study records. Testers should not enter private student information into the test environment. When reporting a problem, include the relevant action and expected result, but omit passwords and personal contact details.",
+      "ask": "What should be omitted from reports?",
+      "answer": "Passwords and personal contact details.",
+      "previousDistractors": [
+        "The action taken.",
+        "The expected result.",
+        "The steps taken immediately before the error."
+      ],
+      "distractors": [
+        "The action that produced the problem.",
+        "The expected result.",
+        "The application version used in the test."
+      ],
+      "reason": "Original first and third both describe preceding actions. Exclude third and replace with a distinct non-sensitive diagnostic field."
+    },
+    {
+      "form": 24,
+      "pos": 31,
+      "source": "The language centre has released a new practice examination with all four skill sections. It uses a fixed set of questions for familiarisation rather than an adaptive scoring system. Students can review objective answers after completion and use self-review guidance for written and spoken responses.",
+      "ask": "What limitation is explained?",
+      "answer": "The practice test is not adaptive.",
+      "previousDistractors": [
+        "Only Reading is available.",
+        "Objective answers cannot be reviewed.",
+        "The test changes question selection after each response."
+      ],
+      "distractors": [
+        "Only the Reading section is available.",
+        "Objective answers cannot be reviewed.",
+        "There is no guidance for reviewing open responses."
+      ],
+      "reason": "Keep three distinct alleged limitations rather than an alternative describing the opposite of the correct limitation."
+    }
+  ]
+}

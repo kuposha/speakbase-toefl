@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 15,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 14,
+      "pos": 17,
+      "source": "Student: My tutor's feedback mentions weak evidence, although I included eight references.\nAdviser: The number of references is less important than how they support your claims. Pick one paragraph and explain exactly which finding supports its main point.\nStudent: I'll start with the paragraph about survey results.",
+      "ask": "What distinction does the adviser make?",
+      "answer": "Quantity of sources versus their relevance to claims.",
+      "originalDistractors": [
+        "The reliability of survey findings versus the reliability of interviews.",
+        "The number of claims versus the length of the reference list.",
+        "The use of direct quotations versus paraphrased references."
+      ],
+      "distractors": [
+        "Survey evidence versus interview evidence.",
+        "Reference count versus claim count.",
+        "The use of direct quotations versus paraphrased references."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The adviser distinguishes having many sources from actually connecting their findings to the claims in the report; eight references alone do not ensure strong evidence."
+    },
+    {
+      "form": 14,
+      "pos": 18,
+      "source": "Student: My tutor's feedback mentions weak evidence, although I included eight references.\nAdviser: The number of references is less important than how they support your claims. Pick one paragraph and explain exactly which finding supports its main point.\nStudent: I'll start with the paragraph about survey results.",
+      "ask": "What will the student do first?",
+      "answer": "Review one paragraph's use of evidence.",
+      "originalDistractors": [
+        "Check the formatting of all eight references.",
+        "Collect additional survey responses for every paragraph.",
+        "Choose a new main point for the entire report."
+      ],
+      "distractors": [
+        "Check citation formatting.",
+        "Collect more responses.",
+        "Choose a new main point for the entire report."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student will start with the paragraph about survey results and explain which specific finding supports its main claim."
+    },
+    {
+      "form": 14,
+      "pos": 19,
+      "source": "A: I measured the distance with a ruler, but the scale begins a few millimetres from the edge.\nB: Align the object's end with the zero mark, not the ruler's edge. Alternatively, subtract the starting reading from the ending reading.\nA: That explains my earlier results.",
+      "ask": "What caused the measurement error?",
+      "answer": "The object was aligned with the ruler's edge rather than zero.",
+      "originalDistractors": [
+        "The object was aligned with the zero mark at both ends.",
+        "The starting reading was subtracted from the ending reading twice.",
+        "The ruler was read from its opposite side."
+      ],
+      "distractors": [
+        "The zero mark was used correctly.",
+        "The starting value was subtracted twice.",
+        "The ruler was read from its opposite side."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A notes that the ruler's scale begins away from its physical edge. B explains that using the edge as zero adds an unintended offset."
+    },
+    {
+      "form": 14,
+      "pos": 20,
+      "source": "A: I measured the distance with a ruler, but the scale begins a few millimetres from the edge.\nB: Align the object's end with the zero mark, not the ruler's edge. Alternatively, subtract the starting reading from the ending reading.\nA: That explains my earlier results.",
+      "ask": "What alternative method is described?",
+      "answer": "Subtract the starting reading from the ending reading.",
+      "originalDistractors": [
+        "Subtract the ending reading from the ruler's total length.",
+        "Measure the offset and add it to the ending reading.",
+        "Take the average of the readings at both ends."
+      ],
+      "distractors": [
+        "Subtract the end reading from the ruler's length.",
+        "Add the offset to the final reading.",
+        "Take the average of the readings at both ends."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Instead of aligning exactly with zero, B suggests noting the starting and ending readings and taking their difference to obtain the object's length."
+    },
+    {
+      "form": 14,
+      "pos": 21,
+      "source": "Student: The accommodation application asks for my preferred room type, but I don't know whether choosing a cheaper room affects my chances.\nOfficer: Preferences are considered after eligibility. List several options in order, and we'll offer the highest available one.\nStudent: I'll include both shared and private rooms.",
+      "ask": "How are room preferences considered?",
+      "answer": "After eligibility is established.",
+      "originalDistractors": [
+        "They determine eligibility when a lower-cost room is selected.",
+        "They are considered only if the cheapest room is available.",
+        "They have priority over the eligibility requirements."
+      ],
+      "distractors": [
+        "Before eligibility checks.",
+        "Only for the cheapest room.",
+        "Preferences take priority over the eligibility requirements."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The officer explicitly says eligibility is considered first; preferences affect which available room may be offered after that stage."
+    },
+    {
+      "form": 14,
+      "pos": 22,
+      "source": "Student: The accommodation application asks for my preferred room type, but I don't know whether choosing a cheaper room affects my chances.\nOfficer: Preferences are considered after eligibility. List several options in order, and we'll offer the highest available one.\nStudent: I'll include both shared and private rooms.",
+      "ask": "What does the officer suggest?",
+      "answer": "Rank several room options.",
+      "originalDistractors": [
+        "Rank only the private rooms in different buildings.",
+        "Choose the cheapest room without listing alternatives.",
+        "List several rooms without indicating any order of preference."
+      ],
+      "distractors": [
+        "Choose private rooms only.",
+        "Choose the cheapest room.",
+        "List several rooms without indicating any order of preference."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The officer encourages listing several room choices in priority order, so the highest available preference can be offered after eligibility is established."
+    },
+    {
+      "form": 14,
+      "pos": 23,
+      "source": "A: Our video demonstration looks too complicated for a two-minute introduction.\nB: We can show the final result first, then explain only the essential steps. The full technical process can be linked separately.\nA: That should keep the introduction focused.",
+      "ask": "What is the concern?",
+      "answer": "The demonstration contains too much detail for the introduction.",
+      "originalDistractors": [
+        "The finished result is not visible in the demonstration.",
+        "The video needs more examples of the technical process.",
+        "The two-minute introduction contains too little explanation of the process."
+      ],
+      "distractors": [
+        "The final result is missing.",
+        "The demonstration lacks technical examples.",
+        "The two-minute introduction contains too little explanation of the process."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A says the video is too complicated for a two-minute introduction, so the issue is the amount of technical detail relative to the available time."
+    },
+    {
+      "form": 14,
+      "pos": 24,
+      "source": "A: Our video demonstration looks too complicated for a two-minute introduction.\nB: We can show the final result first, then explain only the essential steps. The full technical process can be linked separately.\nA: That should keep the introduction focused.",
+      "ask": "What solution is proposed?",
+      "answer": "Show the result and key steps, link the full process separately.",
+      "originalDistractors": [
+        "Show the full process first and leave the result for a separate link.",
+        "Keep every step but remove the final demonstration.",
+        "Show only the final result and omit access to the technical process."
+      ],
+      "distractors": [
+        "Show the full process first and link the result.",
+        "Keep every step but remove the final demonstration.",
+        "Show only the result without providing access to the technical process."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B proposes leading with the result, explaining only essential steps during the introduction, and providing the complete process separately."
+    },
+    {
+      "form": 14,
+      "pos": 25,
+      "source": "Student: I tried to join the online consultation, but the meeting link took me to last week's room.\nTutor: The recurring event uses the same calendar entry, but the link was updated yesterday. Use the link in the most recent announcement.\nStudent: I'll open that one.",
+      "ask": "What prevented access?",
+      "answer": "The student used an outdated meeting link.",
+      "originalDistractors": [
+        "The student's calendar event was deleted.",
+        "The consultation was moved to a different week.",
+        "The link was changed after the student joined the correct room."
+      ],
+      "distractors": [
+        "The event was deleted.",
+        "The consultation was postponed.",
+        "The link was changed after the student joined the correct room."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The recurring calendar entry still exists, but its meeting link was updated yesterday. The student followed an older link to last week's room."
+    },
+    {
+      "form": 14,
+      "pos": 26,
+      "source": "Student: I tried to join the online consultation, but the meeting link took me to last week's room.\nTutor: The recurring event uses the same calendar entry, but the link was updated yesterday. Use the link in the most recent announcement.\nStudent: I'll open that one.",
+      "ask": "Where is the correct link?",
+      "answer": "In the latest announcement.",
+      "originalDistractors": [
+        "In the original recurring calendar invitation.",
+        "In an email sent before yesterday's update.",
+        "In the consultation room from last week."
+      ],
+      "distractors": [
+        "In the original invitation.",
+        "In an earlier email.",
+        "In the consultation room from last week."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor directs the student to the newest announcement, where the updated meeting link is available."
+    },
+    {
+      "form": 14,
+      "pos": 27,
+      "source": "The university will hold an open day for prospective students next Saturday. Current students who volunteer as guides should attend a briefing at eight thirty. The first visitor groups arrive at ten. Guides will receive a route map and information about accessible entrances during the briefing.",
+      "ask": "Who must attend the early briefing?",
+      "answer": "Volunteer guides.",
+      "originalDistractors": [
+        "Prospective students arriving in the first group.",
+        "All students visiting the open day.",
+        "Staff responsible for preparing the visitor displays."
+      ],
+      "distractors": [
+        "Prospective students.",
+        "All visitors.",
+        "Staff preparing the displays."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The eight-thirty briefing is for current students volunteering as guides; the first prospective students arrive at ten."
+    },
+    {
+      "form": 14,
+      "pos": 28,
+      "source": "The university will hold an open day for prospective students next Saturday. Current students who volunteer as guides should attend a briefing at eight thirty. The first visitor groups arrive at ten. Guides will receive a route map and information about accessible entrances during the briefing.",
+      "ask": "What will guides receive?",
+      "answer": "Route and accessibility information.",
+      "originalDistractors": [
+        "A list of prospective students and their grades.",
+        "A schedule of lectures and application deadlines.",
+        "Instructions for applying to become a guide."
+      ],
+      "distractors": [
+        "Visitor grades.",
+        "Application deadlines.",
+        "Instructions for applying to become a guide."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Guides receive both a route map and information about accessible entrances so they can direct visitors appropriately."
+    },
+    {
+      "form": 14,
+      "pos": 29,
+      "source": "The student association's small grants programme has opened for applications. Proposals may request funds for materials, venue hire or publicity. Applications for personal living expenses are not eligible. Decisions will be announced within three weeks of the deadline.",
+      "ask": "Which request is ineligible?",
+      "answer": "Personal living expenses.",
+      "originalDistractors": [
+        "Materials for an association event.",
+        "Hire of a venue for a proposed project.",
+        "Publicity for a student activity."
+      ],
+      "distractors": [
+        "Project materials.",
+        "Venue hire.",
+        "Publicity for a student activity."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The grant covers project costs such as materials, venue hire and publicity, but excludes personal living expenses."
+    },
+    {
+      "form": 14,
+      "pos": 30,
+      "source": "The student association's small grants programme has opened for applications. Proposals may request funds for materials, venue hire or publicity. Applications for personal living expenses are not eligible. Decisions will be announced within three weeks of the deadline.",
+      "ask": "When will decisions be announced?",
+      "answer": "Within three weeks after the deadline.",
+      "originalDistractors": [
+        "Three weeks before the application deadline.",
+        "On the day the application period closes.",
+        "Within three weeks of each individual submission."
+      ],
+      "distractors": [
+        "Before the deadline.",
+        "On the deadline.",
+        "Within three weeks of each individual submission."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The three-week period starts at the application deadline, not at the date on which a particular proposal is submitted."
+    },
+    {
+      "form": 14,
+      "pos": 31,
+      "source": "The library will install new shelves in the history section from Tuesday to Thursday. Some books will be temporarily held in storage. If the catalogue shows a book as unavailable during this period, ask staff to reserve it for collection once the shelves are ready.",
+      "ask": "Why may books be unavailable?",
+      "answer": "They are in temporary storage during installation.",
+      "originalDistractors": [
+        "They have been removed from the catalogue permanently.",
+        "They are being loaned to a different library.",
+        "They are reserved for a history course until Thursday."
+      ],
+      "distractors": [
+        "They were removed permanently.",
+        "They were loaned elsewhere.",
+        "They are reserved for a history course until Thursday."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Some history books are held in temporary storage while shelves are installed, so availability in the catalogue may be affected."
+    },
+    {
+      "form": 14,
+      "pos": 32,
+      "source": "The library will install new shelves in the history section from Tuesday to Thursday. Some books will be temporarily held in storage. If the catalogue shows a book as unavailable during this period, ask staff to reserve it for collection once the shelves are ready.",
+      "ask": "What can readers request?",
+      "answer": "A reservation for later collection.",
+      "originalDistractors": [
+        "Delivery of the books to another library immediately.",
+        "Access to the storage room during the installation.",
+        "A replacement copy to be purchased by the library."
+      ],
+      "distractors": [
+        "Immediate delivery.",
+        "Access to storage.",
+        "A replacement copy to be purchased by the library."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Readers can ask staff to reserve an unavailable book for collection when the new shelves are ready."
+    },
+    {
+      "form": 14,
+      "pos": 33,
+      "source": "The sports hall will introduce an online booking system for badminton courts. Existing paper reservations for next week will remain valid. For later dates, players should create an online booking rather than visit the reception desk in person.",
+      "ask": "What happens to existing reservations?",
+      "answer": "They remain valid.",
+      "originalDistractors": [
+        "They must be entered again through the online system.",
+        "They are valid only if confirmed at reception.",
+        "They will be cancelled when online booking begins."
+      ],
+      "distractors": [
+        "They are cancelled.",
+        "They need confirmation.",
+        "They must be entered again through the online system."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Paper reservations already made for next week are explicitly protected by the transition to online booking."
+    },
+    {
+      "form": 14,
+      "pos": 34,
+      "source": "The sports hall will introduce an online booking system for badminton courts. Existing paper reservations for next week will remain valid. For later dates, players should create an online booking rather than visit the reception desk in person.",
+      "ask": "How should later bookings be made?",
+      "answer": "Through the online system.",
+      "originalDistractors": [
+        "By handing a new paper form to reception.",
+        "By asking reception to transfer an old reservation.",
+        "By reserving a court when arriving to play."
+      ],
+      "distractors": [
+        "At reception.",
+        "On paper.",
+        "By reserving a court when arriving to play."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: For dates after next week, the notice directs players to create an online booking instead of visiting reception in person."
+    },
+    {
+      "form": 14,
+      "pos": 35,
+      "source": "In a well-designed experiment, measurements are repeated not simply to obtain more numbers, but to understand variability. If a person measures the same object several times, small differences may arise from positioning the instrument or reading its scale. Calculating an average can reduce the influence of some random errors. However, repetition does not correct a systematic error, such as a scale that consistently reads too high. That problem requires checking the instrument against a reference. Researchers therefore distinguish between variability in repeated readings and a consistent difference from the true value.",
+      "ask": "What distinction is central to the talk?",
+      "answer": "Random variability versus systematic error.",
+      "originalDistractors": [
+        "The distinction between recording numbers and calculating their units.",
+        "The difference between large objects and small objects in measurement.",
+        "The contrast between measuring an object and replacing the instrument."
+      ],
+      "distractors": [
+        "Numbers versus measurement units.",
+        "Large objects versus small objects.",
+        "The contrast between measuring an object and replacing the instrument."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture distinguishes random variation across repeated measurements from a consistent systematic deviation that repetition alone cannot correct."
+    },
+    {
+      "form": 14,
+      "pos": 36,
+      "source": "In a well-designed experiment, measurements are repeated not simply to obtain more numbers, but to understand variability. If a person measures the same object several times, small differences may arise from positioning the instrument or reading its scale. Calculating an average can reduce the influence of some random errors. However, repetition does not correct a systematic error, such as a scale that consistently reads too high. That problem requires checking the instrument against a reference. Researchers therefore distinguish between variability in repeated readings and a consistent difference from the true value.",
+      "ask": "Why repeat measurements?",
+      "answer": "To assess variability and reduce some random effects.",
+      "originalDistractors": [
+        "To remove every consistent instrument error without calibration.",
+        "To make each individual reading exactly the same.",
+        "To increase the true size of the object being measured."
+      ],
+      "distractors": [
+        "To remove systematic errors without calibration.",
+        "To make every reading identical.",
+        "To increase the true size of the object being measured."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Repeated readings reveal variability, and averaging can reduce the influence of some random errors caused by positioning or reading the instrument."
+    },
+    {
+      "form": 14,
+      "pos": 37,
+      "source": "In a well-designed experiment, measurements are repeated not simply to obtain more numbers, but to understand variability. If a person measures the same object several times, small differences may arise from positioning the instrument or reading its scale. Calculating an average can reduce the influence of some random errors. However, repetition does not correct a systematic error, such as a scale that consistently reads too high. That problem requires checking the instrument against a reference. Researchers therefore distinguish between variability in repeated readings and a consistent difference from the true value.",
+      "ask": "What example of systematic error is given?",
+      "answer": "A scale that consistently reads too high.",
+      "originalDistractors": [
+        "A reading that varies slightly whenever the instrument is positioned.",
+        "An object whose size changes from one observation to another.",
+        "A scale that gives readings distributed around the correct value."
+      ],
+      "distractors": [
+        "Readings that vary with instrument positioning.",
+        "An object changing size.",
+        "A scale that gives readings distributed around the correct value."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A scale consistently reading too high illustrates systematic error, because repeating the measurement does not remove its consistent bias."
+    },
+    {
+      "form": 14,
+      "pos": 38,
+      "source": "In a well-designed experiment, measurements are repeated not simply to obtain more numbers, but to understand variability. If a person measures the same object several times, small differences may arise from positioning the instrument or reading its scale. Calculating an average can reduce the influence of some random errors. However, repetition does not correct a systematic error, such as a scale that consistently reads too high. That problem requires checking the instrument against a reference. Researchers therefore distinguish between variability in repeated readings and a consistent difference from the true value.",
+      "ask": "How can a consistent instrument error be investigated?",
+      "answer": "Check against a reference.",
+      "originalDistractors": [
+        "Calculate an average of the same biased readings alone.",
+        "Discard all readings that are close to the average.",
+        "Change the object until the instrument shows the expected value."
+      ],
+      "distractors": [
+        "Average biased readings.",
+        "Discard average readings.",
+        "Change the object until the instrument shows the expected value."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Checking the instrument against a known reference can reveal a persistent discrepancy that averaging repeated observations would not correct."
+    },
+    {
+      "form": 14,
+      "pos": 39,
+      "source": "In some workplaces, a written procedure describes the steps required to complete a task safely and consistently. However, a procedure can become outdated when equipment or working conditions change. Workers who notice a mismatch should report it rather than silently developing their own incompatible routines. Reviewing the procedure with the people who actually perform the task can reveal practical difficulties that were not considered when it was written. After revision, training helps ensure that everyone understands the new version. A procedure is most useful when it reflects current practice and remains open to improvement.",
+      "ask": "What is the main subject?",
+      "answer": "Maintaining effective written work procedures.",
+      "originalDistractors": [
+        "Why workers should memorise the original procedure without change.",
+        "How to replace all written procedures with informal instructions.",
+        "Why safe working depends only on the latest equipment."
+      ],
+      "distractors": [
+        "Memorising fixed procedures.",
+        "Replacing formal instructions.",
+        "Why safe working depends only on the latest equipment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer describes keeping procedures effective through reporting mismatches, involving workers in revision and training them on the updated version."
+    },
+    {
+      "form": 14,
+      "pos": 40,
+      "source": "In some workplaces, a written procedure describes the steps required to complete a task safely and consistently. However, a procedure can become outdated when equipment or working conditions change. Workers who notice a mismatch should report it rather than silently developing their own incompatible routines. Reviewing the procedure with the people who actually perform the task can reveal practical difficulties that were not considered when it was written. After revision, training helps ensure that everyone understands the new version. A procedure is most useful when it reflects current practice and remains open to improvement.",
+      "ask": "Why might a procedure become unsuitable?",
+      "answer": "Equipment or conditions can change.",
+      "originalDistractors": [
+        "The workers always forget how to follow a written document.",
+        "New equipment always performs the original procedure identically.",
+        "A procedure becomes unsuitable whenever it has been reviewed."
+      ],
+      "distractors": [
+        "Workers forget every instruction.",
+        "New equipment works identically.",
+        "A procedure becomes unsuitable whenever it has been reviewed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Changes to equipment or conditions may mean the existing steps no longer reflect the way the task must be performed safely and consistently."
+    },
+    {
+      "form": 14,
+      "pos": 41,
+      "source": "In some workplaces, a written procedure describes the steps required to complete a task safely and consistently. However, a procedure can become outdated when equipment or working conditions change. Workers who notice a mismatch should report it rather than silently developing their own incompatible routines. Reviewing the procedure with the people who actually perform the task can reveal practical difficulties that were not considered when it was written. After revision, training helps ensure that everyone understands the new version. A procedure is most useful when it reflects current practice and remains open to improvement.",
+      "ask": "Why involve people who perform the task?",
+      "answer": "They can identify practical difficulties.",
+      "originalDistractors": [
+        "They can remove the need for any common procedure.",
+        "They can approve equipment changes without reporting problems.",
+        "They can ensure that every original instruction remains unchanged."
+      ],
+      "distractors": [
+        "They remove the need for procedures.",
+        "They can approve equipment changes alone.",
+        "They can ensure that every original instruction remains unchanged."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: People who perform the task can identify real practical difficulties that were overlooked when the procedure was originally written."
+    },
+    {
+      "form": 14,
+      "pos": 42,
+      "source": "In some workplaces, a written procedure describes the steps required to complete a task safely and consistently. However, a procedure can become outdated when equipment or working conditions change. Workers who notice a mismatch should report it rather than silently developing their own incompatible routines. Reviewing the procedure with the people who actually perform the task can reveal practical difficulties that were not considered when it was written. After revision, training helps ensure that everyone understands the new version. A procedure is most useful when it reflects current practice and remains open to improvement.",
+      "ask": "What supports implementation after revision?",
+      "answer": "Training on the updated procedure.",
+      "originalDistractors": [
+        "Keep the revised instructions unavailable until the next review.",
+        "Allow each worker to interpret the revised steps independently.",
+        "Retain training materials from the original procedure only."
+      ],
+      "distractors": [
+        "Independent interpretation.",
+        "Keep the instructions unavailable.",
+        "Retain training materials from the original procedure only."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Training after revision helps workers understand the updated steps and apply the new version consistently."
+    },
+    {
+      "form": 14,
+      "pos": 43,
+      "source": "When a language changes over time, new words may enter its vocabulary while existing words acquire new uses. This process can be especially visible when new technologies become common. A familiar word may be extended to describe an unfamiliar digital action because the two actions share some conceptual similarity. The original meaning does not necessarily disappear. Dictionaries record these developments by examining how words are actually used in texts and speech. Rather than creating changes in language, a descriptive dictionary usually documents changes that have already become established among speakers.",
+      "ask": "What is the topic?",
+      "answer": "How vocabulary develops new uses and how dictionaries record them.",
+      "originalDistractors": [
+        "How dictionaries decide which technologies will become common.",
+        "Why new technology removes every older meaning of a word.",
+        "How pronunciation determines whether a word can enter a dictionary."
+      ],
+      "distractors": [
+        "How dictionaries predict technology.",
+        "Why older meanings always disappear.",
+        "How pronunciation determines whether a word can enter a dictionary."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains how words gain additional uses as language changes and how descriptive dictionaries document established usage."
+    },
+    {
+      "form": 14,
+      "pos": 44,
+      "source": "When a language changes over time, new words may enter its vocabulary while existing words acquire new uses. This process can be especially visible when new technologies become common. A familiar word may be extended to describe an unfamiliar digital action because the two actions share some conceptual similarity. The original meaning does not necessarily disappear. Dictionaries record these developments by examining how words are actually used in texts and speech. Rather than creating changes in language, a descriptive dictionary usually documents changes that have already become established among speakers.",
+      "ask": "Why can an existing word describe a new digital action?",
+      "answer": "The actions may share a conceptual similarity.",
+      "originalDistractors": [
+        "Every new digital action has exactly the same physical form as an old action.",
+        "The original meaning must disappear before a word can be extended.",
+        "A dictionary first requires all speakers to use the word in a new way."
+      ],
+      "distractors": [
+        "The actions have identical physical forms.",
+        "The old meaning must disappear.",
+        "A dictionary first requires all speakers to use the word in a new way."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A familiar term can be extended to a new digital activity when speakers perceive a conceptual similarity between the actions."
+    },
+    {
+      "form": 14,
+      "pos": 45,
+      "source": "When a language changes over time, new words may enter its vocabulary while existing words acquire new uses. This process can be especially visible when new technologies become common. A familiar word may be extended to describe an unfamiliar digital action because the two actions share some conceptual similarity. The original meaning does not necessarily disappear. Dictionaries record these developments by examining how words are actually used in texts and speech. Rather than creating changes in language, a descriptive dictionary usually documents changes that have already become established among speakers.",
+      "ask": "What can happen to the original meaning?",
+      "answer": "It may continue alongside the new one.",
+      "originalDistractors": [
+        "It must disappear as soon as the newer meaning is introduced.",
+        "It becomes a spelling error rather than a meaning.",
+        "It can be retained only if the new meaning is removed."
+      ],
+      "distractors": [
+        "It must disappear.",
+        "It becomes a spelling error.",
+        "It can be retained only if the new meaning is removed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A new sense can coexist with the original sense; extending a word's use does not necessarily erase its previous meaning."
+    },
+    {
+      "form": 14,
+      "pos": 46,
+      "source": "When a language changes over time, new words may enter its vocabulary while existing words acquire new uses. This process can be especially visible when new technologies become common. A familiar word may be extended to describe an unfamiliar digital action because the two actions share some conceptual similarity. The original meaning does not necessarily disappear. Dictionaries record these developments by examining how words are actually used in texts and speech. Rather than creating changes in language, a descriptive dictionary usually documents changes that have already become established among speakers.",
+      "ask": "What role does a descriptive dictionary usually play?",
+      "answer": "Document established patterns of use.",
+      "originalDistractors": [
+        "Prescribe new meanings before speakers begin using them.",
+        "Prevent existing words from acquiring additional senses.",
+        "Record only meanings associated with the newest technologies."
+      ],
+      "distractors": [
+        "Prescribe new meanings.",
+        "Prevent additional meanings.",
+        "Record only meanings associated with the newest technologies."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A descriptive dictionary examines actual usage in speech and texts and typically documents linguistic changes already established among speakers."
+    }
+  ]
+}

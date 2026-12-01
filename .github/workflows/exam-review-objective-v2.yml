@@ -1,0 +1,47 @@
+name: Objective-answer examiner kit v2 and complete content screening
+on:
+  push:
+    branches: [review/exam-review-objective-answers-20261201]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-exam-review-kit
+          run-id: 46716215498
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/kit
+      - name: Upgrade only reviewer protocol and audit original objective material
+        run: |
+          export QA_INDEPENDENT_REVIEW_DIR="$RUNNER_TEMP/kit"
+          node scripts/upgrade-independent-exam-review.cjs
+          node scripts/test-independent-exam-review.cjs
+          QA_CONTENT_SCREEN_DIR="$RUNNER_TEMP/content-screen" node scripts/review-objective-writing-screen.cjs
+      - name: Browser verify independent inputs and export-import
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" QA_INDEPENDENT_REVIEW_DIR="$3" node scripts/test-independent-exam-review-browser.cjs' _ "$HOME" "$PATH" "$RUNNER_TEMP/kit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-exam-review-kit-v2
+          path: ${{ runner.temp }}/kit/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objective-writing-screen
+          path: ${{ runner.temp }}/content-screen/
+          retention-days: 30
+          if-no-files-found: error

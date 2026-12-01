@@ -1,0 +1,93 @@
+name: Reading third academic passage forms 14–19 (review only)
+on:
+  push:
+    branches: [review/reading-academic-third-14-19-20261201]
+permissions:
+  contents: read
+jobs:
+  screen:
+    if: github.ref == 'refs/heads/review/reading-academic-third-14-19-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Screen actual active bank without editing content
+        run: QA_EXAM_REPORT="$RUNNER_TEMP/exam-editorial.json" node scripts/audit-exam-editorial.cjs
+      - name: Verify the balanced six-form selection (review only)
+        run: node scripts/check-listening-balanced.cjs
+      - name: Rebuild and verify all current review-only selections
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/balance-listening-proposals.cjs
+      - name: Verify the 90 exact transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-07-09.cjs
+      - name: Recheck previous 90 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-01-03.cjs
+      - name: Recheck forms 4–6 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-04-06.cjs
+      - name: Check forms 10–12 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-10-12.cjs
+      - name: Check forms 13–15 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-13-15.cjs
+      - name: Check forms 16–18 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-16-18.cjs
+      - name: Check forms 19–21 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-19-21.cjs
+      - name: Check forms 22–24 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-22-24.cjs
+      - name: Rehearse full proposed bank with exact original and adaptive histories
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-editorial.cjs
+      - name: Rehearse exact question redesign with both historical banks preserved
+        run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-question-redesign.cjs
+      - name: Rehearse second redesign with all three preceding banks preserved
+        run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-appointment-redesign.cjs
+      - name: Rehearse two additional redesigns, preserving preceding banks
+        run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-form18-redesign.cjs
+      - name: Consolidate all 720 evidence records against the actual final rehearsed bank
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" QA_LISTENING_COMPLETE_REPORT="$RUNNER_TEMP/listening-complete-evidence.json" node scripts/consolidate-listening-evidence.cjs
+      - name: Verify the first 51 response-screen records and unchanged original bank
+        run: node scripts/check-listening-response-screen-01-03.cjs
+      - name: Verify the next 51 response-screen records
+        run: node scripts/check-listening-response-screen-04-06.cjs
+      - name: Verify the next 102 response-screen records
+        run: node scripts/check-listening-response-screen-07-12.cjs
+      - name: Verify forms 13–18 response-screen records
+        run: node scripts/check-listening-response-screen-13-18.cjs
+      - name: Verify the final 102 response-screen records
+        run: node scripts/check-listening-response-screen-19-24.cjs
+      - name: Verify combined candidate and all preceding version routes
+        run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" QA_LISTENING_COMPLETE_REPORT="$RUNNER_TEMP/listening-complete-evidence.json" node scripts/rehearse-listening-combined.cjs
+      - name: Rehearse 17 topic replacements and create exact audio manifest
+        run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-form24-topics.cjs
+      - name: Validate source-grounded Reading pilot and rank cue
+        run: QA_READING_PILOT_REPORT="$RUNNER_TEMP/reading-academic-pilot.json" node scripts/review-reading-academic-pilot.cjs
+      - name: Validate 55 further academic reading proposals against exact passages
+        run: QA_READING_14_24_REPORT="$RUNNER_TEMP/reading-academic-14-24.json" node scripts/review-reading-academic-14-24.cjs
+      - name: Validate 15 first-form academic questions
+        run: QA_READING_01_REPORT="$RUNNER_TEMP/reading-academic-01.json" node scripts/review-reading-academic-01.cjs
+      - name: Rehearse combined Reading and Listening bank and historical attempts
+        run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" QA_READING_PILOT_REPORT="$RUNNER_TEMP/reading-academic-pilot.json" QA_READING_14_24_REPORT="$RUNNER_TEMP/reading-academic-14-24.json" QA_READING_01_REPORT="$RUNNER_TEMP/reading-academic-01.json" node scripts/rehearse-reading-listening-combined.cjs
+      - name: Validate 30 additional third-passage questions
+        run: QA_READING_THIRD_02_07_REPORT="$RUNNER_TEMP/reading-academic-third-02-07.json" node scripts/review-reading-academic-third-02-07.cjs
+      - name: Validate 30 further third-passage questions
+        run: QA_READING_THIRD_08_13_REPORT="$RUNNER_TEMP/reading-academic-third-08-13.json" node scripts/review-reading-academic-third-08-13.cjs
+      - name: Validate 30 further third-passage questions (forms 14–19)
+        run: QA_READING_THIRD_14_19_REPORT="$RUNNER_TEMP/reading-academic-third-14-19.json" node scripts/review-reading-academic-third-14-19.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exam-editorial-screen
+          path: |
+            ${{ runner.temp }}/exam-editorial.json
+            ${{ runner.temp }}/listening-balanced-all.json
+            ${{ runner.temp }}/listening-editorial-rehearsal/
+            ${{ runner.temp }}/reading-academic-pilot.json
+            ${{ runner.temp }}/reading-academic-14-24.json
+            ${{ runner.temp }}/reading-academic-01.json
+            ${{ runner.temp }}/reading-academic-third-02-07.json
+            ${{ runner.temp }}/reading-academic-third-08-13.json
+            ${{ runner.temp }}/reading-academic-third-14-19.json
+            ${{ runner.temp }}/listening-complete-evidence.json
+          if-no-files-found: error

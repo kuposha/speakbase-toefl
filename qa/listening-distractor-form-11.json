@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 11,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 10,
+      "pos": 17,
+      "source": "Student: I sent my reference request two weeks ago, but the teacher hasn't responded.\nAdviser: Check that you used the correct address. If the deadline is close, send a short reminder with the submission link.\nStudent: I'll include the exact date.",
+      "ask": "What has the student not received?",
+      "answer": "A response to a reference request.",
+      "originalDistractors": [
+        "Confirmation that the reference was submitted.",
+        "A copy of the application form.",
+        "A reminder of the application deadline."
+      ],
+      "distractors": [
+        "A completed reference.",
+        "An application form.",
+        "A reminder of the application deadline."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student sent the reference request two weeks earlier but has not received a reply from the teacher, which is why they seek advice."
+    },
+    {
+      "form": 10,
+      "pos": 18,
+      "source": "Student: I sent my reference request two weeks ago, but the teacher hasn't responded.\nAdviser: Check that you used the correct address. If the deadline is close, send a short reminder with the submission link.\nStudent: I'll include the exact date.",
+      "ask": "What should the reminder contain?",
+      "answer": "The submission link and deadline.",
+      "originalDistractors": [
+        "The teacher's address and a copy of the course timetable.",
+        "The original request without a submission link.",
+        "The application decision and the teacher's reference text."
+      ],
+      "distractors": [
+        "A copy of the course timetable.",
+        "The original request alone.",
+        "The application decision and the teacher's reference text."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The adviser suggests including the submission link in a brief reminder if the deadline is near, and the student adds that they will include the exact date."
+    },
+    {
+      "form": 10,
+      "pos": 19,
+      "source": "A: The results table has a missing value in row seven.\nB: That participant didn't answer the question. We shouldn't invent a value. Let's mark it as missing and exclude it from that particular calculation.\nA: Agreed.",
+      "ask": "Why is a value missing?",
+      "answer": "A participant did not answer.",
+      "originalDistractors": [
+        "The participant withdrew before the entire survey.",
+        "The question was not included in the original survey.",
+        "A recorded answer was removed during data entry."
+      ],
+      "distractors": [
+        "The question was omitted.",
+        "An answer was deleted.",
+        "The participant withdrew before the entire survey."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B says the participant left that question unanswered, so the blank reflects an absent response rather than an error in the formula or the table."
+    },
+    {
+      "form": 10,
+      "pos": 20,
+      "source": "A: The results table has a missing value in row seven.\nB: That participant didn't answer the question. We shouldn't invent a value. Let's mark it as missing and exclude it from that particular calculation.\nA: Agreed.",
+      "ask": "How will they handle it?",
+      "answer": "Mark it missing and omit it from that calculation.",
+      "originalDistractors": [
+        "Estimate a value from the participant's other responses.",
+        "Remove the participant's responses from every calculation.",
+        "Leave the cell blank and include it as zero in the calculation."
+      ],
+      "distractors": [
+        "Estimate a value using the other responses.",
+        "Remove every response from that participant.",
+        "Leave the cell blank and include it as zero in the calculation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: They agree to mark the value as missing and exclude it from the particular calculation, not fabricate a response or discard the participant entirely."
+    },
+    {
+      "form": 10,
+      "pos": 21,
+      "source": "Student: I want to reserve a recording booth, but the calendar says every slot is booked.\nTechnician: Some bookings are for equipment only. Click the room filter to see which booths are actually occupied.\nStudent: Oh, there's a space at three.",
+      "ask": "Why did the calendar appear full?",
+      "answer": "It included equipment bookings.",
+      "originalDistractors": [
+        "The calendar showed booth maintenance slots as bookings.",
+        "The room filter included only the largest booths.",
+        "The calendar was showing the previous day's reservations."
+      ],
+      "distractors": [
+        "It included maintenance slots.",
+        "It showed yesterday's reservations.",
+        "The room filter included only the largest booths."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The technician explains that equipment-only bookings appear alongside room bookings. Filtering for rooms reveals actual booth availability."
+    },
+    {
+      "form": 10,
+      "pos": 22,
+      "source": "Student: I want to reserve a recording booth, but the calendar says every slot is booked.\nTechnician: Some bookings are for equipment only. Click the room filter to see which booths are actually occupied.\nStudent: Oh, there's a space at three.",
+      "ask": "What can the student now do?",
+      "answer": "Reserve an available booth at three.",
+      "originalDistractors": [
+        "Reserve equipment at three without a room.",
+        "Join a waiting list for a booth at three.",
+        "Use a booth after the final booking ends."
+      ],
+      "distractors": [
+        "Reserve equipment alone.",
+        "Join a waiting list.",
+        "Use a booth after the final booking ends."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: After applying the room filter, the student finds a free slot at three, so a booth reservation is possible then."
+    },
+    {
+      "form": 10,
+      "pos": 23,
+      "source": "A: The audience couldn't read the small text on the last slide.\nB: I'll replace the paragraph with three keywords and explain the detail aloud.\nA: Good. We can put the full explanation in the handout.",
+      "ask": "What difficulty did the audience have?",
+      "answer": "Reading the slide text.",
+      "originalDistractors": [
+        "Reading the handout while listening to the talk.",
+        "Understanding the explanation on the first slide.",
+        "Recognizing which speaker was presenting."
+      ],
+      "distractors": [
+        "Reading the handout.",
+        "Following the first slide.",
+        "Recognizing which speaker was presenting."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A reports that the audience could not read the small text on the last slide, which motivates B's proposal to simplify it."
+    },
+    {
+      "form": 10,
+      "pos": 24,
+      "source": "A: The audience couldn't read the small text on the last slide.\nB: I'll replace the paragraph with three keywords and explain the detail aloud.\nA: Good. We can put the full explanation in the handout.",
+      "ask": "Where will the full explanation be available?",
+      "answer": "In the handout.",
+      "originalDistractors": [
+        "In the revised slide's three keywords.",
+        "In a separate follow-up presentation.",
+        "Only in the speaker's spoken explanation."
+      ],
+      "distractors": [
+        "In the slide keywords.",
+        "In a later talk.",
+        "Only in the spoken explanation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The slide will contain only keywords and B will explain the details aloud, but the full written explanation is specifically planned for the handout."
+    },
+    {
+      "form": 10,
+      "pos": 25,
+      "source": "Student: The exchange programme requires a language certificate by March, but my test results won't arrive until April.\nCoordinator: You can submit the application in March with proof of your test registration. The certificate must arrive before final selection in May.\nStudent: I'll upload my registration confirmation.",
+      "ask": "What causes the difficulty?",
+      "answer": "The certificate will arrive after the application deadline.",
+      "originalDistractors": [
+        "The student registered for a test after final selection.",
+        "The certificate will be issued before the programme opens.",
+        "The application deadline is later than the final selection date."
+      ],
+      "distractors": [
+        "The test is after final selection.",
+        "The certificate arrives before applications open.",
+        "The application deadline is later than the final selection date."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The programme requests the certificate in March, but the student's results will arrive in April, creating a mismatch at the application deadline."
+    },
+    {
+      "form": 10,
+      "pos": 26,
+      "source": "Student: The exchange programme requires a language certificate by March, but my test results won't arrive until April.\nCoordinator: You can submit the application in March with proof of your test registration. The certificate must arrive before final selection in May.\nStudent: I'll upload my registration confirmation.",
+      "ask": "What can the student submit in March?",
+      "answer": "Proof of test registration.",
+      "originalDistractors": [
+        "A letter promising to take a test in April.",
+        "A provisional certificate issued by the exchange coordinator.",
+        "The language test result without registration evidence."
+      ],
+      "distractors": [
+        "A promise to take the test.",
+        "A provisional certificate.",
+        "The language test result without registration evidence."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The coordinator allows a March application with evidence of test registration, provided the actual certificate arrives before final selection in May."
+    },
+    {
+      "form": 10,
+      "pos": 27,
+      "source": "The campus shop will stop providing disposable bags next month. Customers may bring their own bags or purchase a reusable one at the till. The change applies to all departments, including the stationery section, but does not affect online delivery packaging.",
+      "ask": "What will change?",
+      "answer": "Disposable bags will no longer be supplied in the shop.",
+      "originalDistractors": [
+        "Reusable bags will no longer be sold at the till.",
+        "Customers must use disposable bags for stationery purchases.",
+        "All packaging for online deliveries will become reusable."
+      ],
+      "distractors": [
+        "Reusable bags will no longer be sold.",
+        "Stationery purchases will require disposable bags.",
+        "Online delivery packaging will become reusable."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: From next month, the shop stops supplying disposable bags in all departments; customers can bring bags or buy a reusable one."
+    },
+    {
+      "form": 10,
+      "pos": 28,
+      "source": "The campus shop will stop providing disposable bags next month. Customers may bring their own bags or purchase a reusable one at the till. The change applies to all departments, including the stationery section, but does not affect online delivery packaging.",
+      "ask": "What is unaffected?",
+      "answer": "Online delivery packaging.",
+      "originalDistractors": [
+        "The supply of disposable bags in the stationery section.",
+        "The availability of disposable bags at the till.",
+        "The requirement to bring a bag when shopping in person."
+      ],
+      "distractors": [
+        "Stationery bags.",
+        "Disposable bags at the till.",
+        "The requirement to bring a bag when shopping in person."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The policy applies to the physical shop, including stationery, but the announcement explicitly exempts online delivery packaging."
+    },
+    {
+      "form": 10,
+      "pos": 29,
+      "source": "Students participating in the debate tournament should arrive by nine to confirm their teams. The first round begins at ten. Team members who cannot arrive by nine must notify the organiser in advance so their team can still be included in the schedule.",
+      "ask": "Why arrive at nine?",
+      "answer": "To confirm teams.",
+      "originalDistractors": [
+        "To begin the first round of debates.",
+        "To attend an hour-long practice debate before the tournament.",
+        "To receive the results of the first round."
+      ],
+      "distractors": [
+        "To begin debates.",
+        "To practise debating.",
+        "To receive the results of the first round."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants should arrive by nine for team confirmation; the first debate round begins separately at ten."
+    },
+    {
+      "form": 10,
+      "pos": 30,
+      "source": "Students participating in the debate tournament should arrive by nine to confirm their teams. The first round begins at ten. Team members who cannot arrive by nine must notify the organiser in advance so their team can still be included in the schedule.",
+      "ask": "What should late team members do?",
+      "answer": "Notify the organiser beforehand.",
+      "originalDistractors": [
+        "Arrive at ten without contacting anyone.",
+        "Ask another team to register on their behalf after the first round.",
+        "Withdraw from the tournament and join a later competition."
+      ],
+      "distractors": [
+        "Arrive without notice.",
+        "Withdraw from the tournament.",
+        "Ask another team to register on their behalf after the first round."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Team members unable to arrive by nine must notify the organiser in advance so the team can still be included in the schedule."
+    },
+    {
+      "form": 10,
+      "pos": 31,
+      "source": "The repair workshop is moving from the basement to the ground-floor studio this week. The new studio has more natural light, but fewer storage lockers. Participants should take unfinished projects home after each session unless they have arranged storage with the instructor.",
+      "ask": "What advantage has the new room?",
+      "answer": "More natural light.",
+      "originalDistractors": [
+        "More lockers for unfinished projects.",
+        "A larger selection of repair equipment.",
+        "More space for storing personal belongings."
+      ],
+      "distractors": [
+        "More lockers.",
+        "More equipment.",
+        "More space for storing personal belongings."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The ground-floor studio offers more natural light than the basement, but storage is actually reduced because there are fewer lockers."
+    },
+    {
+      "form": 10,
+      "pos": 32,
+      "source": "The repair workshop is moving from the basement to the ground-floor studio this week. The new studio has more natural light, but fewer storage lockers. Participants should take unfinished projects home after each session unless they have arranged storage with the instructor.",
+      "ask": "What should participants normally do with unfinished projects?",
+      "answer": "Take them home after class.",
+      "originalDistractors": [
+        "Leave them in any available locker in the studio.",
+        "Move them back to the basement after each session.",
+        "Finish them before the end of every class."
+      ],
+      "distractors": [
+        "Leave them in any locker.",
+        "Move them downstairs.",
+        "Finish them before the end of every class."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants normally take unfinished projects home after class because storage is limited; exceptions require an arrangement with the instructor."
+    },
+    {
+      "form": 10,
+      "pos": 33,
+      "source": "The academic skills office has published a set of practice tasks for the forthcoming assessment. The tasks are intended to illustrate the question types, not predict the exact examination questions. Answers and explanations will be released after Friday's review session.",
+      "ask": "What is the purpose of the practice tasks?",
+      "answer": "Illustrate question types.",
+      "originalDistractors": [
+        "Predict the topics that will appear on the exact assessment.",
+        "Provide answers to questions from the forthcoming examination.",
+        "Rank students before the review session based on practice results."
+      ],
+      "distractors": [
+        "Predict exam questions.",
+        "Rank the students.",
+        "Provide answers to questions from the forthcoming examination."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The office publishes practice tasks to demonstrate the question types, not to forecast the precise questions that will appear in the assessment."
+    },
+    {
+      "form": 10,
+      "pos": 34,
+      "source": "The academic skills office has published a set of practice tasks for the forthcoming assessment. The tasks are intended to illustrate the question types, not predict the exact examination questions. Answers and explanations will be released after Friday's review session.",
+      "ask": "When are explanations released?",
+      "answer": "After Friday's review session.",
+      "originalDistractors": [
+        "When the practice tasks are first published.",
+        "Before Friday's review session begins.",
+        "Only after the forthcoming assessment has ended."
+      ],
+      "distractors": [
+        "When tasks are published.",
+        "Before Friday's session.",
+        "Only after the forthcoming assessment has ended."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The answers and explanations are held until after the Friday review session; students can use the tasks beforehand without seeing the solutions."
+    },
+    {
+      "form": 10,
+      "pos": 35,
+      "source": "A material's stiffness and strength are related but different properties. Stiffness describes how much a material deforms under a given load, while strength concerns the stress it can withstand before failing. A component can be quite stiff yet fail suddenly when a limit is exceeded. Another component may bend noticeably without breaking. Designers must decide which behaviour is acceptable for a particular application. A measuring instrument may require very little deformation for accuracy, whereas a flexible protective component may need to absorb movement. Selecting materials requires understanding both properties rather than using the terms interchangeably.",
+      "ask": "What distinction is explained?",
+      "answer": "Stiffness versus strength.",
+      "originalDistractors": [
+        "Hardness versus the cost of a material.",
+        "Flexibility versus the weight of a component.",
+        "The strength of a load versus its duration."
+      ],
+      "distractors": [
+        "Hardness and cost.",
+        "Flexibility and weight.",
+        "The strength of a load versus its duration."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk distinguishes resistance to deformation under load (stiffness) from the stress a material can withstand before failure (strength)."
+    },
+    {
+      "form": 10,
+      "pos": 36,
+      "source": "A material's stiffness and strength are related but different properties. Stiffness describes how much a material deforms under a given load, while strength concerns the stress it can withstand before failing. A component can be quite stiff yet fail suddenly when a limit is exceeded. Another component may bend noticeably without breaking. Designers must decide which behaviour is acceptable for a particular application. A measuring instrument may require very little deformation for accuracy, whereas a flexible protective component may need to absorb movement. Selecting materials requires understanding both properties rather than using the terms interchangeably.",
+      "ask": "What can a stiff component still do?",
+      "answer": "Fail if its strength limit is exceeded.",
+      "originalDistractors": [
+        "Deform without limit under any load.",
+        "Become stronger every time a load is applied.",
+        "Resist failure regardless of the stress imposed."
+      ],
+      "distractors": [
+        "Bend without limit.",
+        "Grow stronger under every load.",
+        "Resist failure regardless of the stress imposed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A stiff component may deform very little yet fail suddenly when the stress exceeds its strength limit."
+    },
+    {
+      "form": 10,
+      "pos": 37,
+      "source": "A material's stiffness and strength are related but different properties. Stiffness describes how much a material deforms under a given load, while strength concerns the stress it can withstand before failing. A component can be quite stiff yet fail suddenly when a limit is exceeded. Another component may bend noticeably without breaking. Designers must decide which behaviour is acceptable for a particular application. A measuring instrument may require very little deformation for accuracy, whereas a flexible protective component may need to absorb movement. Selecting materials requires understanding both properties rather than using the terms interchangeably.",
+      "ask": "Why mention a measuring instrument?",
+      "answer": "Low deformation can be important for accuracy.",
+      "originalDistractors": [
+        "Its accuracy improves when components bend substantially.",
+        "Its strength must be measured only after it breaks.",
+        "It demonstrates why low stiffness is always desirable."
+      ],
+      "distractors": [
+        "Accuracy increases with deformation.",
+        "Low stiffness is always desirable.",
+        "Its strength must be measured only after it breaks."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A measuring instrument may need to maintain its shape under load so that deformation does not interfere with measurement accuracy."
+    },
+    {
+      "form": 10,
+      "pos": 38,
+      "source": "A material's stiffness and strength are related but different properties. Stiffness describes how much a material deforms under a given load, while strength concerns the stress it can withstand before failing. A component can be quite stiff yet fail suddenly when a limit is exceeded. Another component may bend noticeably without breaking. Designers must decide which behaviour is acceptable for a particular application. A measuring instrument may require very little deformation for accuracy, whereas a flexible protective component may need to absorb movement. Selecting materials requires understanding both properties rather than using the terms interchangeably.",
+      "ask": "What does the lecturer recommend?",
+      "answer": "Consider both properties for the intended use.",
+      "originalDistractors": [
+        "Select the stiffest material regardless of failure behaviour.",
+        "Consider strength only for components that are designed to bend.",
+        "Assume stiffness and strength describe the same property."
+      ],
+      "distractors": [
+        "Choose stiffness alone.",
+        "Consider strength only for flexible parts.",
+        "Assume stiffness and strength describe the same property."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The required behaviour differs by application, so designers must consider both resistance to deformation and the limit before failure."
+    },
+    {
+      "form": 10,
+      "pos": 39,
+      "source": "When urban planners estimate demand for a new park, they may count residents within a certain distance. However, distance measured in a straight line may not reflect the actual journey. A railway, busy road or river can make a nearby park difficult to reach. Mapping walking routes gives a more realistic picture of accessibility. Planners may also consider whether entrances are accessible to people with different mobility needs. This approach shifts attention from simply providing green space to ensuring that people can actually use it. Two neighbourhoods with similar amounts of park area may therefore have very different access.",
+      "ask": "What is the central issue?",
+      "answer": "Actual accessibility of urban parks.",
+      "originalDistractors": [
+        "The total amount of land covered by urban parks.",
+        "How to calculate straight-line distances between buildings.",
+        "The effect of parks on the value of nearby property."
+      ],
+      "distractors": [
+        "Total park area.",
+        "Straight-line distance calculation.",
+        "The effect of parks on the value of nearby property."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture focuses on whether residents can actually reach and use parks, rather than judging provision solely by distance or total area."
+    },
+    {
+      "form": 10,
+      "pos": 40,
+      "source": "When urban planners estimate demand for a new park, they may count residents within a certain distance. However, distance measured in a straight line may not reflect the actual journey. A railway, busy road or river can make a nearby park difficult to reach. Mapping walking routes gives a more realistic picture of accessibility. Planners may also consider whether entrances are accessible to people with different mobility needs. This approach shifts attention from simply providing green space to ensuring that people can actually use it. Two neighbourhoods with similar amounts of park area may therefore have very different access.",
+      "ask": "Why is straight-line distance limited?",
+      "answer": "Physical barriers may lengthen the actual route.",
+      "originalDistractors": [
+        "It counts residents who travel more slowly than others.",
+        "It gives a longer distance than every available walking route.",
+        "It takes into account the location of every accessible entrance."
+      ],
+      "distractors": [
+        "It accounts for walking speed.",
+        "It overestimates every walking route.",
+        "It takes into account the location of every accessible entrance."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Railways, roads and rivers can obstruct a direct journey, so the distance on a map may underestimate the actual walking route."
+    },
+    {
+      "form": 10,
+      "pos": 41,
+      "source": "When urban planners estimate demand for a new park, they may count residents within a certain distance. However, distance measured in a straight line may not reflect the actual journey. A railway, busy road or river can make a nearby park difficult to reach. Mapping walking routes gives a more realistic picture of accessibility. Planners may also consider whether entrances are accessible to people with different mobility needs. This approach shifts attention from simply providing green space to ensuring that people can actually use it. Two neighbourhoods with similar amounts of park area may therefore have very different access.",
+      "ask": "What additional factor is mentioned?",
+      "answer": "Accessibility of entrances for different users.",
+      "originalDistractors": [
+        "The number of trees planted within each park.",
+        "The total area of playgrounds in a neighbourhood.",
+        "The cost of maintaining paths that run through a park."
+      ],
+      "distractors": [
+        "The number of trees.",
+        "Playground area.",
+        "The cost of maintaining paths that run through a park."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Planners may assess whether park entrances are usable by people with different mobility needs, in addition to mapping routes."
+    },
+    {
+      "form": 10,
+      "pos": 42,
+      "source": "When urban planners estimate demand for a new park, they may count residents within a certain distance. However, distance measured in a straight line may not reflect the actual journey. A railway, busy road or river can make a nearby park difficult to reach. Mapping walking routes gives a more realistic picture of accessibility. Planners may also consider whether entrances are accessible to people with different mobility needs. This approach shifts attention from simply providing green space to ensuring that people can actually use it. Two neighbourhoods with similar amounts of park area may therefore have very different access.",
+      "ask": "What can differ between neighbourhoods with equal park area?",
+      "answer": "How easily residents can reach and use parks.",
+      "originalDistractors": [
+        "The area occupied by parks in each neighbourhood.",
+        "The definition of a straight-line distance.",
+        "The total distance across the city as measured on a map."
+      ],
+      "distractors": [
+        "Their total park area.",
+        "The definition of distance.",
+        "The total distance across the city as measured on a map."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Equal park area does not ensure equal access because barriers, walking routes and entrance design may differ."
+    },
+    {
+      "form": 10,
+      "pos": 43,
+      "source": "A scientific explanation is more useful when it can be tested against observations. Consider a claim that a particular condition causes a material to deteriorate faster. Researchers can examine samples under that condition and compare them with samples kept under different conditions. If the expected difference does not appear, they must consider whether their explanation is incomplete or whether the test was unsuitable. A result that challenges an expectation can therefore contribute to knowledge. Scientists do not simply collect observations that support their original idea; they also investigate evidence that might require it to be revised.",
+      "ask": "What is the main idea?",
+      "answer": "Scientific explanations should be testable and open to revision.",
+      "originalDistractors": [
+        "Scientific explanations are established by collecting only confirming observations.",
+        "A scientific claim becomes reliable once its prediction is stated.",
+        "Scientists should keep an explanation unchanged if an experiment fails."
+      ],
+      "distractors": [
+        "Collect only confirming observations.",
+        "Treat predictions as sufficient evidence.",
+        "Scientists should keep an explanation unchanged if an experiment fails."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Testable explanations allow evidence to support or challenge predictions; unexpected results can lead to reconsideration of a claim or method."
+    },
+    {
+      "form": 10,
+      "pos": 44,
+      "source": "A scientific explanation is more useful when it can be tested against observations. Consider a claim that a particular condition causes a material to deteriorate faster. Researchers can examine samples under that condition and compare them with samples kept under different conditions. If the expected difference does not appear, they must consider whether their explanation is incomplete or whether the test was unsuitable. A result that challenges an expectation can therefore contribute to knowledge. Scientists do not simply collect observations that support their original idea; they also investigate evidence that might require it to be revised.",
+      "ask": "Why compare samples under different conditions?",
+      "answer": "To investigate whether the condition affects deterioration.",
+      "originalDistractors": [
+        "To ensure that both groups deteriorate at exactly the same rate.",
+        "To make every sample experience the same conditions.",
+        "To determine the expected result without observing deterioration."
+      ],
+      "distractors": [
+        "To keep conditions identical.",
+        "To make deterioration rates equal.",
+        "To determine the expected result without observing deterioration."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Comparing samples exposed to different conditions tests whether the proposed condition is associated with a change in deterioration."
+    },
+    {
+      "form": 10,
+      "pos": 45,
+      "source": "A scientific explanation is more useful when it can be tested against observations. Consider a claim that a particular condition causes a material to deteriorate faster. Researchers can examine samples under that condition and compare them with samples kept under different conditions. If the expected difference does not appear, they must consider whether their explanation is incomplete or whether the test was unsuitable. A result that challenges an expectation can therefore contribute to knowledge. Scientists do not simply collect observations that support their original idea; they also investigate evidence that might require it to be revised.",
+      "ask": "What can an unexpected result indicate?",
+      "answer": "The explanation or test may need reconsideration.",
+      "originalDistractors": [
+        "The original explanation has necessarily been proven false.",
+        "The samples must have been identical in all respects.",
+        "The experiment should be discarded without considering its design."
+      ],
+      "distractors": [
+        "The explanation is necessarily false.",
+        "All samples must be identical.",
+        "The experiment should be discarded without considering its design."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A missing expected difference might mean the explanation is incomplete or that the test was unsuitable, so both possibilities need examination."
+    },
+    {
+      "form": 10,
+      "pos": 46,
+      "source": "A scientific explanation is more useful when it can be tested against observations. Consider a claim that a particular condition causes a material to deteriorate faster. Researchers can examine samples under that condition and compare them with samples kept under different conditions. If the expected difference does not appear, they must consider whether their explanation is incomplete or whether the test was unsuitable. A result that challenges an expectation can therefore contribute to knowledge. Scientists do not simply collect observations that support their original idea; they also investigate evidence that might require it to be revised.",
+      "ask": "How does contrary evidence contribute?",
+      "answer": "It can reveal the need to revise an explanation.",
+      "originalDistractors": [
+        "It establishes that every part of the original idea is correct.",
+        "It shows that observations are unnecessary when testing a claim.",
+        "It allows scientists to ignore the conditions used in the test."
+      ],
+      "distractors": [
+        "It confirms the original explanation.",
+        "It makes observation unnecessary.",
+        "It allows scientists to ignore the conditions used in the test."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Evidence contrary to a prediction can reveal where an explanation needs revision, making it a useful contribution to knowledge."
+    }
+  ]
+}

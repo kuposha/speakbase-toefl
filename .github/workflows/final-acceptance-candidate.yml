@@ -1,0 +1,94 @@
+name: Final acceptance candidate — full regression, exact account package
+on:
+  push:
+    branches: [review/final-acceptance-candidate-20261201]
+permissions:
+  contents: read
+jobs:
+  all-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node scripts/verify-package42-entry.cjs
+          node scripts/audit-grammar-contracts.cjs
+          node scripts/release-preflight.cjs > "$RUNNER_TEMP/preflight.json"
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Run every existing offline regression, preserving manual exclusions
+        run: |
+          set -euo pipefail
+          node_path="$(command -v node)"
+          edge_path="$(node -p "require('playwright-core').chromium.executablePath()")"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" EDGE_PATH="$3" QA_REPORT="$4" QA_VISUAL_DIR="$6" "$5" scripts/run-all-regressions.cjs' _ "$HOME" "$PATH" "$edge_path" "$RUNNER_TEMP/regression.json" "$node_path" "$RUNNER_TEMP/visual"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-regression-evidence
+          path: |
+            ${{ runner.temp }}/regression.json
+            ${{ runner.temp }}/preflight.json
+            ${{ runner.temp }}/visual
+            grammar-contract-audit.json
+          if-no-files-found: warn
+          retention-days: 30
+  account-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate exact source, combined exam and package
+        run: |
+          node scripts/verify-package42-entry.cjs
+          node scripts/test-combined-exam.cjs
+          node scripts/test-grammar-optional-example-client.cjs
+          node scripts/verify-preserved-form24-audio.cjs
+          node test-exam-history-fingerprints.cjs
+          QA_RELEASE_PARITY_REPORT="$RUNNER_TEMP/parity.json" node scripts/test-release-export-parity.cjs
+          node scripts/build-account-candidate.cjs
+          cp qa/FINAL-ACCEPTANCE-CANDIDATE-20261201.md candidate-bundle/READ-FIRST.md
+          node -e 'const fs=require("fs"),assert=require("assert/strict"),c=require("./candidate-bundle/asset-manifest.json");assert.equal(c.releaseApproved,false);assert.equal(c.commit,process.env.GITHUB_SHA);assert.equal(c.files.filter(x=>x.path.startsWith("audio/exam-listening-topic-20261201/")).length,17);assert.ok(fs.existsSync("candidate-bundle/ai-engine/test_grammar_reconstructed_feedback.py"));console.log("PASS exact isolated bundle",c.files.length,"site files")'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check fastapi==0.128.2 requests==2.32.5 pydantic==2.13.5 starlette==0.50.0 python-multipart==0.0.29 httpx==0.28.1 uvicorn
+      - name: Verify packaged AI contracts in offline namespace
+        working-directory: candidate-bundle/ai-engine
+        run: |
+          python_path="$(command -v python)"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" "$3" -m unittest discover -v' _ "$HOME" "$PATH" "$python_path"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-account-candidate
+          path: candidate-bundle/
+          if-no-files-found: error
+          retention-days: 30
+  static-functional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Verify final static candidate through real controls and synthetic accounts
+        run: |
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" node database/staging/combined-exam-static-test.cjs --synthetic-release' _ "$HOME" "$PATH"

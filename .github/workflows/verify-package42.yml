@@ -1,0 +1,34 @@
+name: Verify package 42 integration (no deployment)
+on:
+  push:
+    branches: [integration/package42]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify all 41 entry assets
+        run: node scripts/verify-package42-entry.cjs
+      - name: Run offline application regressions
+        run: |
+          set -e
+          for test in test-cloud-races-package32.cjs test-cloud-recovery.cjs test-cloud-stability.cjs test-progress-backup.cjs test-stability.cjs test-exam-history-fingerprints.cjs test-acceptance-package41.cjs test-vocabulary-package42.cjs test-exam-history.cjs test-exam-adaptive32.cjs test-adaptive-topic-practice.cjs test-grammar-lesson-evidence.cjs test-auth-event-guards.cjs test-ai-review.cjs test-grammar-pilot-ai.cjs test-grammar-transfer-review.cjs test-speaking-ai-package29.cjs test-media-lifecycle.cjs; do
+            node "$test"
+          done
+      - name: Verify explicit mobile AI origin in approved delivery policy (synthetic only)
+        run: node database/staging/release-generation-test.cjs
+      - name: Verify original 968 audio files against approved tree
+        run: node scripts/check-original-audio.cjs
+      - name: Report remaining release blockers without deployment
+        run: |
+          set +e
+          node scripts/release-preflight.cjs > "${RUNNER_TEMP}/package42-preflight.json"
+          status=$?
+          set -e
+          node -e 'const r=JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/package42-preflight.json","utf8"));console.log(JSON.stringify({staticPackagingReady:r.staticPackagingReady,releaseApproved:r.releaseApproved,publicAssets:{total:r.publicAssets.total,missing:r.publicAssets.missing.length},examAudio:r.examAudio,originalAudio:r.originalAudio.ok,practiceAudio:r.practiceAudio.filter(x=>x.ok).length,speaking29:r.speaking29.ok,blockers:r.blockers},null,2));if(r.releaseApproved)process.exit(1);'
+          echo "Preflight exit status: $status; deployment prohibited."

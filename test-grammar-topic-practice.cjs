@@ -20,7 +20,7 @@ async function run() {
   try {
     const page=await browser.newPage({viewport:{width:390,height:844}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.route(origin+'/cloud.js*',r=>r.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(el=>el.inert=false)"}));
+    await page.route(origin+'/cloud.js*',r=>r.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
     await page.goto(origin);
     const audit=await page.evaluate(()=>{
       const ids=Object.keys(grammarToeflContexts),keys=new Set(),sources=new Set();

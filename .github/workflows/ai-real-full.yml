@@ -1,0 +1,92 @@
+name: Requalify real Grammar and Writing after feedback corrections
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/ai-real-full.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  model:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [grammar, writing]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check fastapi==0.128.2 requests==2.32.5 pydantic==2.13.5 starlette==0.50.0 python-multipart==0.0.29 uvicorn
+      - name: Recover original synthetic evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: real-ai-${{ matrix.suite }}
+          run-id: 46282305969
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous
+      - name: Report original blocked case without personal data
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'previous'/'real-ai-${{ matrix.suite }}.jsonl'
+          for line in p.read_text(encoding='utf-8').splitlines():
+              row=json.loads(line)
+              if row.get('status')=='blocked':
+                  print({k:row.get(k) for k in ('id','skill','httpStatus','errorType')})
+          PY
+      - name: Start Ollama and record model provenance
+        run: |
+          docker pull ollama/ollama:latest
+          docker run -d --name speakbase-qa-ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in {1..30}; do curl -fsS http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 2; done
+          docker exec speakbase-qa-ollama ollama pull qwen3:4b-instruct
+          curl -fsS http://127.0.0.1:11434/api/tags > "$RUNNER_TEMP/model-provenance.json"
+      - name: Run actual synthetic suite, no personal data
+        working-directory: ai-engine
+        run: |
+          export OLLAMA_URL=http://127.0.0.1:11434 OLLAMA_MODEL=qwen3:4b-instruct
+          export SPEAKBASE_AI_TOKEN="$(openssl rand -hex 32)"
+          echo "::add-mask::$SPEAKBASE_AI_TOKEN"
+          python -m uvicorn app:app --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/ai-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS -H "X-Speakbase-Token: $SPEAKBASE_AI_TOKEN" http://127.0.0.1:8765/health >/dev/null && break; sleep 1; done
+          python run_acceptance.py --suite ${{ matrix.suite }} --output "$RUNNER_TEMP/real-ai-${{ matrix.suite }}.jsonl"
+      - name: Report failed case identifiers and safe diagnostic codes
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,re
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          p=root/'real-ai-${{ matrix.suite }}.jsonl'
+          if p.exists():
+              for line in p.read_text(encoding='utf-8').splitlines():
+                  row=json.loads(line)
+                  if row.get('event')=='case' and row.get('status')!='pass':
+                      print({k:row.get(k) for k in ('id','status','httpStatus','errorType')})
+          log=root/'ai-server.log'
+          if log.exists():
+              for line in log.read_text(encoding='utf-8',errors='replace').splitlines():
+                  if re.fullmatch(r'Structured assessment rejected, attempt [12]/2, reason [a-z_]+|Model transport failed: [A-Za-z]+',line.strip()):
+                      print(line.strip())
+          PY
+      - name: Preserve synthetic results even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-ai-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/real-ai-${{ matrix.suite }}.jsonl
+            ${{ runner.temp }}/model-provenance.json
+            ${{ runner.temp }}/previous/real-ai-${{ matrix.suite }}.jsonl
+          if-no-files-found: warn
+      - if: always()
+        run: docker rm -f speakbase-qa-ollama || true

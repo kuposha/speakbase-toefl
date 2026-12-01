@@ -1,0 +1,1285 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "sourceCommit": "f1ae39aac717bb0bb56df05c0326b72024891276",
+  "status": "second transcript screen, not independent human or audio acceptance",
+  "activationAllowed": false,
+  "forms": [
+    {
+      "form": 19,
+      "path": "qa/listening-distractor-form-19.json",
+      "blob": "b7e8565a8194a985810a245c01f679204bc498af"
+    },
+    {
+      "form": 20,
+      "path": "qa/listening-distractor-form-20.json",
+      "blob": "8acd19980b6f1828572a8c73743566c6a855fdc6"
+    },
+    {
+      "form": 21,
+      "path": "qa/listening-distractor-form-21.json",
+      "blob": "86d68b7eb6d8a2c659b7917e78bef4ed4a4b4c26"
+    }
+  ],
+  "items": [
+    {
+      "form": 19,
+      "pos": 17,
+      "ask": "What makes the comparison problematic?",
+      "answer": "The devices were tested under different loads.",
+      "evidence": "they were tested using different loads",
+      "reason": "Different loads undermine comparison.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Different development stages.",
+        "Comparing the same device under identical conditions.",
+        "Incompatible measurement units."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 18,
+      "ask": "What does the tutor recommend?",
+      "answer": "Use comparable conditions or explain the difference.",
+      "evidence": "repeat both tests under the same load, or clearly explain why the conditions differ",
+      "reason": "Comparable tests or explain differences.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Repeat tests without explaining the different loads.",
+        "Report only the lower-load test.",
+        "Compare specifications instead of discussing the tests."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 19,
+      "ask": "Why can't they make one decision?",
+      "answer": "Required information is not yet available.",
+      "evidence": "information we won't receive until next week",
+      "reason": "Required information unavailable.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The agenda is disputed.",
+        "Previous minutes are unapproved.",
+        "The information required for all three decisions has arrived too late."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 20,
+      "ask": "How will they handle the item?",
+      "answer": "Postpone it and record its status.",
+      "evidence": "mark that item as pending in the minutes",
+      "reason": "Postpone and record.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Record a guess as final.",
+        "Postpone the other decisions.",
+        "Leave the item out of the minutes until next week's meeting."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 21,
+      "ask": "Is prior reading required for attendance?",
+      "answer": "No, it is helpful but not compulsory.",
+      "evidence": "You can still attend.",
+      "reason": "Prior reading optional.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Yes, the abstract is compulsory.",
+        "Only previous attendees may skip it.",
+        "Only students with the full paper may attend."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 22,
+      "ask": "What does the lecturer suggest reading?",
+      "answer": "The abstract.",
+      "evidence": "reading the abstract beforehand will help",
+      "reason": "Abstract recommended.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The methods section.",
+        "The publication list.",
+        "The seminar's written transcript."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 23,
+      "ask": "Why is material availability a concern?",
+      "answer": "The design consumes more than expected.",
+      "evidence": "the first design uses more material than expected",
+      "reason": "Unexpected consumption.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Only the revised design is suitable.",
+        "Cutting equipment is unavailable.",
+        "The first prototype was cut using the wrong measurements."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 24,
+      "ask": "What will A prepare?",
+      "answer": "A plan for arranging the cuts.",
+      "evidence": "I'll draw a cutting plan",
+      "reason": "Cutting plan.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A new material budget.",
+        "An assembly schedule.",
+        "A diagram showing the finished prototype without the individual pieces."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 25,
+      "ask": "What may explain the attendance error?",
+      "answer": "A name was missed during manual entry.",
+      "evidence": "a few names may have been missed",
+      "reason": "Manual-entry omission.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The sheet has the wrong date.",
+        "The signature was late.",
+        "The portal automatically marked all participants absent before the seminar."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 26,
+      "ask": "What information should the student send?",
+      "answer": "The session date and seminar leader's name.",
+      "evidence": "Send the date and the seminar leader's name",
+      "reason": "Date and leader.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The topic and attendance percentage.",
+        "The portal screenshot and room number.",
+        "The submission date of the course assignment and the tutor's email."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 27,
+      "ask": "Who may request a shared space?",
+      "answer": "Teams addressing related problems.",
+      "evidence": "if their proposals concern a related problem",
+      "reason": "Related problems.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Teams from one department only.",
+        "Teams with identical titles.",
+        "Teams that have already submitted separate display layouts."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 28,
+      "ask": "What must the teams submit together?",
+      "answer": "A joint layout and project descriptions.",
+      "evidence": "submit their project descriptions and a joint layout",
+      "reason": "Descriptions and layout.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "One project description without a layout.",
+        "A list of members and separate budgets.",
+        "Two independent layouts without project descriptions."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 29,
+      "ask": "What will be unavailable during maintenance?",
+      "answer": "Submissions and synchronisation.",
+      "evidence": "submissions and progress synchronisation will be unavailable",
+      "reason": "Both unavailable.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Retention of submitted work.",
+        "Reading previously downloaded materials.",
+        "Storage of earlier progress records."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 30,
+      "ask": "What can students do beforehand?",
+      "answer": "Download materials for offline reading.",
+      "evidence": "Students may download reading materials beforehand",
+      "reason": "Advance downloads.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Submit new work during maintenance.",
+        "Synchronise progress after the system goes offline.",
+        "Delete old submissions before Sunday evening."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 31,
+      "ask": "Why limit initial appointments?",
+      "answer": "To give everyone an opportunity.",
+      "evidence": "so that everyone has a chance to receive feedback",
+      "reason": "Fair access.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To prevent tutors recommending follow-up.",
+        "To reduce the number of students receiving feedback.",
+        "To give each student several appointments at once."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 32,
+      "ask": "When may additional appointments be requested?",
+      "answer": "After an initial appointment when follow-up is recommended.",
+      "evidence": "Additional appointments may be requested afterwards if a tutor recommends a follow-up",
+      "reason": "Follow-up after recommendation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Before the first appointment.",
+        "When the schedule is published.",
+        "Only when the original appointment is cancelled."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 33,
+      "ask": "Which objects can be borrowed for handling?",
+      "answer": "Selected replicas.",
+      "evidence": "replicas may be handled and used in classroom demonstrations",
+      "reason": "Replicas available.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Original objects approved for temporary handling.",
+        "Original objects not currently on display.",
+        "Every object in the historical collection."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 34,
+      "ask": "When should lecturers submit requests?",
+      "answer": "At least five working days beforehand.",
+      "evidence": "at least five working days before the planned session",
+      "reason": "Five working days before.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Five days afterwards.",
+        "The day before.",
+        "Within five working days of the loan being returned."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 35,
+      "ask": "What is the central idea?",
+      "answer": "Prototypes should address specific design uncertainties.",
+      "evidence": "select a prototype according to the uncertainty they need to reduce",
+      "reason": "Specific design uncertainty.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Replicate the final product at every stage.",
+        "Test visual details first.",
+        "A paper prototype provides the same technical evidence as finished software."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 36,
+      "ask": "What can a paper interface model help investigate?",
+      "answer": "Whether users understand navigation.",
+      "evidence": "whether users understand the navigation",
+      "reason": "Navigation understanding.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Online data retrieval speed.",
+        "Accuracy of stored user records.",
+        "Memory consumption of the installed app."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 37,
+      "ask": "What limitation is mentioned?",
+      "answer": "It cannot establish actual software performance.",
+      "evidence": "cannot reveal whether the eventual application will load quickly",
+      "reason": "No actual performance measurement.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "It cannot be revised until the app is finished.",
+        "It cannot reveal whether users understand navigation.",
+        "It cannot represent different screen layouts."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 38,
+      "ask": "Why use different prototypes at different stages?",
+      "answer": "Different uncertainties require different kinds of evidence.",
+      "evidence": "Later prototypes may address technical performance or visual refinement",
+      "reason": "Different evidence for different stages.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Every stage needs identical refinement.",
+        "All models need identical materials.",
+        "Technical performance can be evaluated only before navigation is considered."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 39,
+      "ask": "What distinction is explained?",
+      "answer": "Displayed resolution versus actual measurement accuracy.",
+      "evidence": "the number of digits does not automatically tell us how accurate the measurement is",
+      "reason": "Resolution distinct from accuracy.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Instrument size and display area.",
+        "Recording versus converting units.",
+        "The effect of decimal notation on the cost of an instrument."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 40,
+      "ask": "Why can many decimal places be misleading?",
+      "answer": "They do not guarantee an accurate measurement.",
+      "evidence": "consistently giving an incorrect value",
+      "reason": "More digits do not ensure accuracy.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "More digits improve calibration.",
+        "The display corrects systematic error.",
+        "More decimal places show that the measured object is smaller."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 41,
+      "ask": "What does resolution describe?",
+      "answer": "The smallest change the instrument can display.",
+      "evidence": "the smallest change it can display",
+      "reason": "Smallest displayable change.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Maximum measurable value.",
+        "Mean difference between readings.",
+        "The size of the instrument's calibration reference."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 42,
+      "ask": "How should measurements be reported?",
+      "answer": "With precision supported by the method.",
+      "evidence": "more decimal places than the method can support may give readers a misleading impression",
+      "reason": "Method-supported precision.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Use all displayed digits.",
+        "Always round down.",
+        "With identical precision regardless of the instrument used."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 43,
+      "ask": "What is the topic?",
+      "answer": "Accessibility and flexible design in online learning.",
+      "evidence": "Clear labels, flexible layouts and multiple ways of presenting essential information",
+      "reason": "Flexible accessible design.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Desktop-only lessons.",
+        "Audio duration and outcomes.",
+        "How to choose a single presentation format for every learner."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 44,
+      "ask": "What problem can a desktop-only design create?",
+      "answer": "It may be difficult to use on a phone.",
+      "evidence": "difficult to navigate on a phone",
+      "reason": "Phone navigation difficulty.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It offers more information formats.",
+        "It adapts automatically.",
+        "It may require fewer navigation steps on every device."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 45,
+      "ask": "How can transcripts improve an audio resource?",
+      "answer": "They provide another way to access information.",
+      "evidence": "exclude learners who need captions or transcripts",
+      "reason": "Alternative access to audio information.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They turn listening into speaking.",
+        "They prevent other formats.",
+        "They determine how accurately a learner can pronounce each word."
+      ]
+    },
+    {
+      "form": 19,
+      "pos": 46,
+      "ask": "Why test with varied users and devices?",
+      "answer": "To identify barriers the creators may overlook.",
+      "evidence": "identify barriers that may not be apparent to the people who created the resource",
+      "reason": "Find overlooked barriers.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To prove identical learner usage.",
+        "To show accessibility need not be considered during development.",
+        "To compare only developers' screens."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 17,
+      "ask": "What distinction is important?",
+      "answer": "Pilot findings and main study findings.",
+      "evidence": "distinguish pilot findings from the main study",
+      "reason": "Pilot versus main findings.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Pilot methods versus methods in the report's conclusion.",
+        "Pilot numerical results versus written observations.",
+        "Discussion of findings versus procedure description."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 18,
+      "ask": "What was the pilot designed to test?",
+      "answer": "The procedure.",
+      "evidence": "The pilot was intended to test the procedure",
+      "reason": "Procedure testing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The main hypothesis.",
+        "The report length.",
+        "How representative the final sample was of the entire population."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 19,
+      "ask": "Why might the original schedule be unfair?",
+      "answer": "Some volunteers may not have transport at that time.",
+      "evidence": "exclude people who depend on public transport",
+      "reason": "Early scheduling excludes some.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Volunteers may leave early.",
+        "The briefing overlaps bus arrivals.",
+        "The setup schedule depends on buses that stop running after the event."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 20,
+      "ask": "What change is proposed?",
+      "answer": "Delay the briefing slightly.",
+      "evidence": "move the briefing twenty minutes later",
+      "reason": "Slight delay.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Start setup earlier.",
+        "Shorten the event.",
+        "Delay the entire event until the following day."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 21,
+      "ask": "What does the tutor recommend?",
+      "answer": "Find evidence using a different method or population.",
+      "evidence": "a study that uses a different method or examines a different population",
+      "reason": "Different methods or population.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Find more studies using the same method.",
+        "Select only contradicting sources.",
+        "Compare the dates of the existing references without examining their findings."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 22,
+      "ask": "Why compare different studies?",
+      "answer": "To evaluate the strength and limitations of their evidence.",
+      "evidence": "whether the evidence has comparable strengths and limitations",
+      "reason": "Evaluate evidence quality.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To compare participant numbers alone.",
+        "To prove agreement guarantees reliability.",
+        "To exclude evidence that has a different conclusion from the others."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 23,
+      "ask": "What is missing from the current test?",
+      "answer": "Verification of the result after submission.",
+      "evidence": "it doesn't verify what happens afterwards",
+      "reason": "Post-submission outcome missing.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Input acceptance before submission.",
+        "Navigation to the form from the home page.",
+        "Display of required fields."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 24,
+      "ask": "What further action does B suggest?",
+      "answer": "Check the saved record and reload.",
+      "evidence": "Add a check for the saved record and reload the page",
+      "reason": "Saved record and reload.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Submit a different form.",
+        "Check button appearance.",
+        "Reload the form before entering any information."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 25,
+      "ask": "What is the problem?",
+      "answer": "The housing deadline comes before the funding decision.",
+      "evidence": "My accommodation offer expires tomorrow, but the scholarship decision isn't due until next week",
+      "reason": "Housing deadline precedes funding.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Funding arrives before applications open.",
+        "Funding expires before housing opens.",
+        "The housing offer requires a funding decision that has already been made."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 26,
+      "ask": "What should the student do?",
+      "answer": "Ask housing about an extension promptly.",
+      "evidence": "Contact housing today to ask whether they can extend the acceptance deadline",
+      "reason": "Prompt extension request.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Ask the scholarship office for an extension.",
+        "Accept a different room.",
+        "Wait for the funding result and then ask whether the old offer can be restored."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 27,
+      "ask": "How should presenters address visitors?",
+      "answer": "Use explanations accessible to non-specialists.",
+      "evidence": "without assuming that visitors have specialised knowledge",
+      "reason": "Non-specialist explanations.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Assume specialist knowledge.",
+        "Explain only technical methods.",
+        "Avoid mentioning the research question in the presentation."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 28,
+      "ask": "Where can detailed methods be provided?",
+      "answer": "On the poster.",
+      "evidence": "Detailed methods can be included on the poster",
+      "reason": "Poster methods.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Only in a separate research presentation.",
+        "In a handout before the event.",
+        "In the spoken introduction instead of findings."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 29,
+      "ask": "What happens to files on the public desktop?",
+      "answer": "They are cleared each night.",
+      "evidence": "The desktop is cleared automatically each night",
+      "reason": "Nightly deletion.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Moved to assigned storage.",
+        "Kept until project completion.",
+        "They are cleared only when the retention period expires."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 30,
+      "ask": "Where should project files be kept?",
+      "answer": "In assigned storage areas.",
+      "evidence": "save personal project files in their assigned storage areas",
+      "reason": "Assigned storage.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "On the public desktop.",
+        "In an unassigned shared network folder.",
+        "In another team's assigned area."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 31,
+      "ask": "What is the first session about?",
+      "answer": "Eligibility and documents.",
+      "evidence": "The first covers eligibility and documentation",
+      "reason": "First session eligibility and documentation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Financial planning.",
+        "Destination costs.",
+        "Individual feedback on completed applications."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 32,
+      "ask": "Who is encouraged to attend both?",
+      "answer": "First-time applicants.",
+      "evidence": "those preparing their first application are encouraged to attend both",
+      "reason": "First-time applicants.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Students with offers.",
+        "Students who have completed previous study-abroad programmes.",
+        "Applicants who need financial advice but not documentation."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 33,
+      "ask": "What is required for videos involving essential speech?",
+      "answer": "Subtitles.",
+      "evidence": "with subtitles if speech is essential",
+      "reason": "Subtitles required.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Transcripts instead of videos.",
+        "A voice-over.",
+        "A video longer than three minutes to include explanations."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 34,
+      "ask": "Why should in-person teams arrive early?",
+      "answer": "To test their equipment.",
+      "evidence": "arrive early to test their equipment",
+      "reason": "Equipment testing.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To convert the demonstration into a video.",
+        "To receive subtitles for the spoken presentation.",
+        "To collect visitors' evaluations before presenting."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 35,
+      "ask": "What distinction does the lecturer make?",
+      "answer": "Activity measures versus learning outcome measures.",
+      "evidence": "Activity measures are valuable for understanding engagement, but outcome measures are needed to evaluate learning itself.",
+      "reason": "Activity versus outcome.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Starting ability versus lesson length.",
+        "Answers versus stored grades.",
+        "The relationship between application usage and the cost of development."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 36,
+      "ask": "Why is exercise count alone insufficient?",
+      "answer": "It does not necessarily show transfer of skills.",
+      "evidence": "does not necessarily show whether learners can communicate more effectively in unfamiliar situations",
+      "reason": "Counts not proof of transfer.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It directly measures communication.",
+        "It reveals improvement without task context.",
+        "It shows whether starting ability was equal across learners."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 37,
+      "ask": "What additional assessment is suggested?",
+      "answer": "Tasks using unfamiliar examples.",
+      "evidence": "apply skills to new examples",
+      "reason": "Unfamiliar tasks.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Repeat identical exercises.",
+        "Count application visits.",
+        "Measure the time each learner spends viewing instructions."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 38,
+      "ask": "Why consider starting ability?",
+      "answer": "To interpret changes in performance more meaningfully.",
+      "evidence": "compare performance over time while taking account of differences in starting ability",
+      "reason": "Interpret change relative to baseline.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To give identical final scores.",
+        "To measure engagement instead.",
+        "To determine which learner completed the largest number of exercises."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 39,
+      "ask": "What is the main subject?",
+      "answer": "Evaluating risks through likelihood and consequences.",
+      "evidence": "both the likelihood of an event and its possible consequences",
+      "reason": "Probability and consequences.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Failure frequency alone.",
+        "Preparing backup files.",
+        "Estimating the duration of a presentation using technical data."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 40,
+      "ask": "Why is probability alone insufficient?",
+      "answer": "Different failures may have different consequences.",
+      "evidence": "Comparing probabilities alone would miss the difference in consequences.",
+      "reason": "Different consequences.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "All failures have identical effects.",
+        "Probability measures recovery duration.",
+        "A less frequent failure necessarily costs less to recover from."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 41,
+      "ask": "What role does the backup file play?",
+      "answer": "It reduces the impact of a possible failure.",
+      "evidence": "the team can recover quickly using a backup file",
+      "reason": "Backup mitigates impact.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It prevents all failures.",
+        "It increases failure probability.",
+        "It allows the team to ignore the consequences of failure."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 42,
+      "ask": "How should safeguards be selected?",
+      "answer": "In proportion to the likelihood and impact of possible outcomes.",
+      "evidence": "choose safeguards proportionate to the situation",
+      "reason": "Proportionate safeguards.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Based on likelihood alone.",
+        "Use identical safeguards for every failure.",
+        "According to consequences without considering how probable they are."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 43,
+      "ask": "What is the main idea?",
+      "answer": "Wayfinding depends on useful information at decision points.",
+      "evidence": "information people need at decision points",
+      "reason": "Wayfinding at choice points.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Accurate maps guarantee effectiveness.",
+        "Visitors should memorise the layout.",
+        "Wayfinding depends mainly on the total number of signs in a building."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 44,
+      "ask": "Why can an accurate map still be difficult to use?",
+      "answer": "Its presentation may not support a visitor's navigation needs.",
+      "evidence": "may not be presented in a way that helps someone find a particular office",
+      "reason": "Accurate layout insufficient.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It cannot show room layouts.",
+        "It suits every visitor by definition.",
+        "Its accuracy depends entirely on the number of signs installed."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 45,
+      "ask": "Where should signs be placed?",
+      "answer": "Where people make directional choices.",
+      "evidence": "Signs should be placed where visitors choose between directions",
+      "reason": "Directional choices.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Only at entrances.",
+        "After reaching a destination.",
+        "At places where visitors do not need to choose a direction."
+      ]
+    },
+    {
+      "form": 20,
+      "pos": 46,
+      "ask": "Why observe first-time visitors?",
+      "answer": "To identify points where navigation becomes confusing.",
+      "evidence": "reveal where they become uncertain",
+      "reason": "Find confusion points.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To measure architectural accuracy.",
+        "To compare appointments.",
+        "To count how many people enter the building without using the map."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 17,
+      "ask": "Why is the file rejected?",
+      "answer": "It exceeds the size limit.",
+      "evidence": "rejects files larger than five megabytes",
+      "reason": "File exceeds size limit.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Too many pages.",
+        "Illegible scanned text.",
+        "The system requires the document to be uploaded in several separate files."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 18,
+      "ask": "What should be preserved when reducing size?",
+      "answer": "Legibility and all relevant document details.",
+      "evidence": "keeping all text legible. Avoid cropping out any stamps or margins that form part of the document.",
+      "reason": "Preserve legibility and relevant details.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Original resolution alone.",
+        "Page count without stamps.",
+        "Only the central text and the document title."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 19,
+      "ask": "What distinction is missing?",
+      "answer": "Skipped questions versus incorrect answers.",
+      "evidence": "does not distinguish skipped questions from wrong answers",
+      "reason": "Skipped versus wrong.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Before versus after the deadline.",
+        "Correct versus incorrect answers.",
+        "Questions marked for later review versus questions already graded."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 20,
+      "ask": "Why add a skipped status?",
+      "answer": "It can help identify time-management issues.",
+      "evidence": "identify time-management problems as well as knowledge gaps",
+      "reason": "Time-management diagnosis.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It awards partial credit.",
+        "It measures only answer accuracy.",
+        "It prevents learners from returning to earlier questions during practice."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 21,
+      "ask": "What information is missing from history?",
+      "answer": "The scheduled date of the completed lesson.",
+      "evidence": "also save the scheduled lesson date",
+      "reason": "Scheduled date missing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Actual completion date.",
+        "Appointment date.",
+        "The duration of the study session."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 22,
+      "ask": "Why keep both dates?",
+      "answer": "They describe completion time and the planned lesson separately.",
+      "evidence": "Keep the actual completion date, but also save the scheduled lesson date.",
+      "reason": "Two distinct dates.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Replace the actual date.",
+        "Count the lesson twice.",
+        "To automatically move every future lesson to an earlier date."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 23,
+      "ask": "Why is the current key incorrect?",
+      "answer": "Question positions changed.",
+      "evidence": "We changed the question order",
+      "reason": "Positions changed.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Answer order changed.",
+        "Identifiers changed.",
+        "The correct answers were removed during the revision."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 24,
+      "ask": "What solution does B propose?",
+      "answer": "Associate answers with stable identifiers.",
+      "evidence": "Match each answer to a stable question identifier",
+      "reason": "Stable ID.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Regenerate keys from positions.",
+        "Use wording as position labels.",
+        "Save a second copy of the key for every possible ordering."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 25,
+      "ask": "Where can the student explain the issue?",
+      "answer": "In the optional comment field.",
+      "evidence": "There is an optional comment field at the end.",
+      "reason": "Optional comment.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "In a speed rating.",
+        "In an additional compulsory field about the teacher.",
+        "In a request to change the overall course usefulness rating."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 26,
+      "ask": "Why provide a specific example?",
+      "answer": "It helps staff identify what can be improved.",
+      "evidence": "so the feedback is actionable",
+      "reason": "Specific actionable feedback.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To assign an individual grade.",
+        "To replace the course rating.",
+        "It establishes that every learner experienced the same difficulty."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 27,
+      "ask": "What help will staff provide?",
+      "answer": "Technical support for submission and publishing.",
+      "evidence": "help with file formats, accessibility checks and publishing errors",
+      "reason": "Technical support.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Complete assessed projects.",
+        "Redesign portfolios.",
+        "Choosing the content students must include for assessment."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 28,
+      "ask": "Why bring assignment requirements?",
+      "answer": "To receive advice suited to the assessment.",
+      "evidence": "so advice can be relevant to the assessment",
+      "reason": "Relevant advice.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To have the project marked.",
+        "To replace portfolio files.",
+        "To obtain permission for staff to complete the assignment."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 29,
+      "ask": "Why use practice accounts?",
+      "answer": "Their data may be cleared after testing.",
+      "evidence": "practice data may be cleared after the trial",
+      "reason": "Practice data can be cleared.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They permanently store coursework.",
+        "They link to real grades.",
+        "They prevent the need to report calendar problems."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 30,
+      "ask": "What should a bug report include?",
+      "answer": "The selected date and steps that reproduce the problem.",
+      "evidence": "including the date selected and the action attempted",
+      "reason": "Reproduction steps and date.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Login details and grades.",
+        "Trial end date only.",
+        "A list of features the tester has not used."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 31,
+      "ask": "What does the feature allow?",
+      "answer": "Replay and review recorded answers.",
+      "evidence": "replay their recordings and compare them with the suggested criteria",
+      "reason": "Replay and self-review.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Issue official scores.",
+        "Send recordings to teachers.",
+        "Replace recordings with model answers."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 32,
+      "ask": "How can students obtain individual assessment?",
+      "answer": "Arrange feedback with a qualified teacher.",
+      "evidence": "arrange feedback with a qualified teacher",
+      "reason": "Teacher assessment.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Repeat recordings until a score appears.",
+        "Ask the software to send an official certificate.",
+        "Compare recordings with other students."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 33,
+      "ask": "What format will evening appointments use?",
+      "answer": "Online meetings.",
+      "evidence": "additional evening appointments will be offered online only",
+      "reason": "Online evening format.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Office appointments.",
+        "Either format.",
+        "Telephone appointments for submitting paper records."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 34,
+      "ask": "Who should arrange a daytime visit?",
+      "answer": "Students needing to submit original paper documents.",
+      "evidence": "Students who need to submit original paper documents should arrange a daytime visit",
+      "reason": "Daytime paper document visit.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Students needing general advice.",
+        "Students preferring evening meetings.",
+        "All students attending during the application season."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 35,
+      "ask": "What is the central distinction?",
+      "answer": "Practice-test results versus validated comparable assessment scores.",
+      "evidence": "A practice result and a formally validated examination score are not automatically interchangeable.",
+      "reason": "Practice versus validated scores.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Question count versus exam duration.",
+        "Written tests versus interviews.",
+        "The use of a single test result to select every future learning activity."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 36,
+      "ask": "Why might scores differ between versions?",
+      "answer": "The versions may differ in difficulty.",
+      "evidence": "two versions of a language test contain very different levels of difficulty",
+      "reason": "Difficulty differs.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Question counts vary.",
+        "Equal counts guarantee equal difficulty.",
+        "Only differences in how often a learner practises can affect the result."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 37,
+      "ask": "What methods can help investigate comparability?",
+      "answer": "Reviews, trial administrations and statistical analysis.",
+      "evidence": "systematic reviews, trial administrations and statistical analysis",
+      "reason": "Three comparability methods.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Count questions only.",
+        "Compare highest scores.",
+        "Ask learners to choose their preferred version after seeing the answers."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 38,
+      "ask": "How should unvalidated practice scores be interpreted?",
+      "answer": "As useful practice information, not official equivalent scores.",
+      "evidence": "their results should be interpreted cautiously unless evidence supports their comparability",
+      "reason": "Practice information, not validated equivalents.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Official scores if all questions are answered.",
+        "Proof of equivalent difficulty.",
+        "As results that have no value for learning or familiarisation."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 39,
+      "ask": "What is the main issue?",
+      "answer": "Handling conflicting changes during data synchronisation.",
+      "evidence": "detecting conflicts and deciding how changes should be combined or presented to the user",
+      "reason": "Synchronisation conflicts.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Prevent offline edits.",
+        "Speed up uploads.",
+        "How to store two copies without ever reconnecting them."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 40,
+      "ask": "What can happen when both copies change?",
+      "answer": "Automatically replacing one may lose information.",
+      "evidence": "Simply replacing one copy with the other could lose information.",
+      "reason": "Overwrite loses data.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Both become identical automatically.",
+        "Online copies retain every offline edit.",
+        "Every edit can be retained simply by choosing the newest complete copy."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 41,
+      "ask": "Why may different data require different strategies?",
+      "answer": "Some changes can be merged while others conflict directly.",
+      "evidence": "Independent notes may be merged, while two different edits to the same value may need a choice.",
+      "reason": "Merge or resolve based on data.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "All data share one merge rule.",
+        "Independent notes always conflict.",
+        "Edits to the same value can be stored as a single value without choosing."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 42,
+      "ask": "What should developers test?",
+      "answer": "Conflict scenarios as well as normal uploads.",
+      "evidence": "testing such cases rather than only checking that a normal upload succeeds",
+      "reason": "Conflict testing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Normal uploads only.",
+        "Initial download speed.",
+        "Only whether the user can create a record while connected."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 43,
+      "ask": "What is the topic?",
+      "answer": "Developing spontaneous, meaningful second-language speech.",
+      "evidence": "formulate ideas while managing grammar and vocabulary in real time",
+      "reason": "Spontaneous meaningful production.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Memorising fixed replies.",
+        "Recognising grammar without speaking.",
+        "Replacing vocabulary practice with the study of written rules."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 44,
+      "ask": "Why may a learner hesitate despite recognising grammar?",
+      "answer": "Producing language in real time requires additional skills.",
+      "evidence": "hesitate when producing a similar idea spontaneously",
+      "reason": "Recognition versus production.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Written recognition guarantees fluency.",
+        "Grammar rules must be forgotten.",
+        "Written sentences require more real-time formulation than spoken responses."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 45,
+      "ask": "What structured technique is recommended?",
+      "answer": "Expand a simple sentence with reasons and examples.",
+      "evidence": "beginning with a simple sentence and gradually adding a reason, detail or example",
+      "reason": "Expand sentence.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Memorise a complete answer.",
+        "Remove supporting details.",
+        "Repeat isolated vocabulary without connecting it to an idea."
+      ]
+    },
+    {
+      "form": 21,
+      "pos": 46,
+      "ask": "Why repeat with a different example?",
+      "answer": "To practise flexible language use.",
+      "evidence": "encourages flexible use rather than memorisation of one fixed response",
+      "reason": "Flexible use.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To repeat an answer verbatim.",
+        "To test pronunciation alone.",
+        "To replace the original grammatical construction with an unrelated rule."
+      ]
+    }
+  ]
+}

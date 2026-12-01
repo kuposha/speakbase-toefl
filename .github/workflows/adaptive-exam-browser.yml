@@ -1,0 +1,30 @@
+name: Adaptive exam browser acceptance (offline)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - 'exam-studio.js'
+      - 'learning.js'
+      - 'test-exam-adaptive32-browser.cjs'
+      - '.github/workflows/adaptive-exam-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Run real DOM router and history scenarios on loopback only
+        run: |
+          node_path="$(command -v node)"
+          edge_path="$(node -p "require('playwright-core').chromium.executablePath()")"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" EDGE_PATH="$3" "$4" test-exam-adaptive32-browser.cjs' _ "$HOME" "$PATH" "$edge_path" "$node_path"

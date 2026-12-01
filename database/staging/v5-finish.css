@@ -1,0 +1,86 @@
+/* Source-aligned V5 finish. Candidate only, after approved package42 CSS.
+ * No learning markup, behavior, answer keys or progress changes. */
+:root[data-theme="light"]{
+ --page:#f3f7fd;--line:#dce6f3;--ink:#15263e;--text:#15263e;
+ --surface-raised:#eaf2ff;--shadow-card:0 12px 35px #173a6e0a;
+ --hero-bg:linear-gradient(116deg,#1745b4 0%,#2563df 57%,#148db5 100%);
+}
+:root[data-theme="dark"]{
+ --page:#101a2b;--sidebar:#18263c;--surface:#18263c;--panel:#18263c;
+ --ink:#f2f6fe;--text:#f2f6fe;--muted:#b6c8e0;--line:#34465f;
+ --surface-raised:#243c5d;--shadow-card:0 12px 35px #00000012;
+ --mint:#174c42;--mint-ink:#a4f0d2;--sky:#21465d;--sky-ink:#a9e3ff;
+}
+:root[data-theme] body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-theme] main .intro h1{font-size:clamp(28px,3vw,39px);line-height:1.13;font-weight:800;letter-spacing:-1.45px}
+:root[data-theme] main .intro .eyebrow{font-size:12px;letter-spacing:1.35px;font-weight:800;color:var(--accent)}
+:root[data-theme] #app .panel{border-radius:20px;box-shadow:var(--shadow-card)}
+:root[data-theme] #app .study-hero{min-height:288px;padding:29px;border-radius:25px;box-shadow:0 16px 32px #1e60d522}
+:root[data-theme] #app .study-hero h2{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1.13;letter-spacing:-1.2px}
+:root[data-theme] #app .dashboard-metrics{gap:18px}
+:root[data-theme] #app .dashboard-metrics .metric-card{padding:23px}
+:root[data-theme] #app .metric-number{font-size:36px;font-weight:820;letter-spacing:-1.8px;line-height:1.15}
+:root[data-theme] #app .metric-number small{font-size:16px;font-weight:600;letter-spacing:0}
+:root[data-theme] #app .dashboard-layout{gap:18px}
+:root[data-theme] #app .metric-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px}
+@media(min-width:1051px){
+ :root[data-theme] body>aside{width:244px}
+ :root[data-theme] body>main{margin-left:244px;padding-inline:clamp(22px,3.8vw,54px);max-width:calc(100% - 244px)}
+ :root[data-theme] #app .dashboard-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:811px) and (max-width:1050px){
+ :root[data-theme] body>aside{width:210px}
+ :root[data-theme] body>main{margin-left:210px;padding-inline:25px;max-width:calc(100% - 210px)}
+ :root[data-theme] #app .dashboard-metrics{gap:12px}
+ :root[data-theme] #app .dashboard-metrics .metric-card{padding:17px}
+ :root[data-theme] #app .metric-number{font-size:29px}
+ :root[data-theme] #app .metric-icon{width:36px;height:36px;flex-basis:36px}
+}
+@media(max-width:800px){
+ :root[data-theme] #app .dashboard-metrics{gap:12px}
+ :root[data-theme] #app .dashboard-metrics .metric-card{padding:17px}
+}
+@media(max-width:560px){
+ :root[data-theme] #app .panel{border-radius:17px}
+ :root[data-theme] #app .study-hero{padding:22px;min-height:288px;border-radius:21px}
+ :root[data-theme] #app .metric-number{font-size:29px}
+ :root[data-theme] #app .metric-number small{font-size:14px}
+ :root[data-theme] #app .metric-icon{width:42px;height:42px;flex-basis:42px}
+ :root[data-theme] #app .study-hero h2{font-size:clamp(27px,7vw,31px)}
+}
+@media(max-width:360px){:root[data-theme] #app .dashboard-metrics .metric-card{padding:14px}}
+@media(prefers-reduced-motion:reduce){:root[data-theme] *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Match the prototype's continuous desktop top bar: retain route breadcrumb,
+   and let the existing brand and header share the same horizontal boundary. */
+@media(min-width:811px){
+ :root[data-theme] body>aside .brand{height:76px;background:var(--surface);border-bottom:1px solid var(--line);align-items:center}
+ :root[data-theme] body>main>header{border-bottom-color:var(--line)}
+}
+
+/* Mobile finishing pass: keep the compact visual header but make both
+   controls real 44px targets, and show a readable sync state rather than
+   ellipsizing it to an ambiguous "Сохран...". */
+@media(max-width:810px){
+ :root[data-theme] #mobileMenuToggle{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important}
+ :root[data-theme] header .actions{flex-wrap:wrap;row-gap:2px}
+ :root[data-theme] header .sync-status{flex:0 0 100%;width:100%;max-width:100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:right;font-size:11px;line-height:1.3}
+ :root[data-theme] header .sync-status:empty{display:none}
+}
+
+/* Personal-route calendar: V5 keeps the month and selected lesson together.
+   At narrow widths the same two panels stack without horizontal scrolling. */
+:root[data-theme] #app .personal-calendar-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px;margin-block:18px}
+:root[data-theme] #app .personal-calendar-layout>div{min-width:0}
+:root[data-theme] #app .personal-calendar-layout>div>.panel{margin:0;min-width:0}
+:root[data-theme] #app .personal-calendar-month .calendar{margin:0;gap:12px}
+:root[data-theme] #app .personal-calendar-month .calendar-today{display:block;width:100%;min-height:44px;text-align:center}
+:root[data-theme] #app .personal-calendar-detail{overflow-wrap:anywhere}
+:root[data-theme] #app .personal-calendar-detail .actions{flex-wrap:wrap}
+@media(min-width:1051px) and (max-width:1199px){
+ :root[data-theme] #app .personal-calendar-month .calendar-grid,:root[data-theme] #app .personal-calendar-month .calendar-weekdays{gap:4px}
+ :root[data-theme] #app .personal-calendar-month .calendar-day{font-size:13px;min-height:40px}
+}
+@media(max-width:1050px){
+ :root[data-theme] #app .personal-calendar-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+}

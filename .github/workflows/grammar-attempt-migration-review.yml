@@ -1,0 +1,104 @@
+name: Grammar attempt migration and combined candidate (no deployment)
+on:
+  push:
+    branches: [review/grammar-attempt-migration-20261201]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reproduce reviewed runtime and verify exact entry asset manifest
+        run: |
+          set -e
+          node scripts/prepare-grammar-attempt-migration-review.cjs | tee "${RUNNER_TEMP}/combined-entry-review.txt"
+          git diff --binary -- grammar-curriculum-bulk-data.js scripts/package42-entry.sha1 > "${RUNNER_TEMP}/combined-runtime-entry.patch"
+      - name: All methodology checks and unchanged open AI catalogue
+        run: |
+          set -e
+          node scripts/audit-grammar-contracts.cjs "$RUNNER_TEMP/grammar-contract-audit.json"
+          node test-grammar-contract-safety.cjs
+          node test-grammar-attempt-migration.cjs "$RUNNER_TEMP/grammar-contract-audit.json"
+          node test-grammar-lesson-evidence.cjs
+          node test-learning-system.cjs
+          node test-adaptive-topic-practice.cjs
+          node test-a1-methodology-20261201.cjs
+          node test-a2-methodology-20261201.cjs
+          node test-a2-methodology-continuation-20261201.cjs
+          node test-b1-methodology-20261201.cjs
+          node test-b1-methodology-continuation-20261201.cjs
+          node test-b2-methodology-20261201.cjs
+          node test-b2-methodology-part2-20261201.cjs
+          node test-b2-methodology-part3-20261201.cjs
+          node test-c1-methodology-20261201.cjs
+          node test-c1-methodology-part2-20261201.cjs
+          node test-grammar-reviewed.cjs
+          node test-grammar-content-integrity.cjs
+          node test-grammar-toefl.cjs
+          node test-grammar-fill-integrity.cjs
+          node scripts/grammar-review-catalog.cjs --check
+          git diff --ignore-cr-at-eol --exit-code -- materials/grammar-lessons ai-engine/grammar-catalog.json
+      - name: Install pinned Chromium for offline browser QA
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+          echo "EDGE_PATH=$(node -p "require('playwright-core').chromium.executablePath()")" >> "$GITHUB_ENV"
+      - name: Browser regressions for grammar, recovery, microphone and progress
+        run: |
+          set -e
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-curriculum-bulk.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-a101-lesson.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-a102-engine.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-progress.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-daily-grammar.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-auth-event-guards.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-media-lifecycle.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-cloud-recovery.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-cloud-stability.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-progress-backup.cjs
+          node database/staging/release-generation-test.cjs
+      - name: Verify original audio and package isolated candidate
+        run: |
+          set -e
+          node scripts/verify-package42-entry.cjs
+          node scripts/check-original-audio.cjs
+          node scripts/check-speaking29-audio.cjs
+          node scripts/release-preflight.cjs > "$RUNNER_TEMP/preflight.json"
+          node scripts/build-account-candidate.cjs
+          node -e 'const p=require("./candidate-bundle/asset-manifest.json");if(p.releaseApproved!==false||p.staticPackagingReady!==true||p.mode!=="isolated-staging")process.exit(1);console.log(JSON.stringify({files:p.files.length,releaseApproved:p.releaseApproved,mode:p.mode,audio:p.files.filter(x=>x.path.startsWith("audio/")).length}))'
+      - name: Verify synthetic staging refuses production and private assets
+        run: |
+          set -e
+          if node candidate-bundle/serve.cjs; then exit 1; fi
+          if SB_STAGING_URL=https://arkxkmeqrmtgzkbomdmd.supabase.co SB_STAGING_PUBLISHABLE_KEY=sb_publishable_synthetic_only node candidate-bundle/serve.cjs --isolated-staging; then exit 1; fi
+          SB_STAGING_URL=https://example-staging.supabase.co SB_STAGING_PUBLISHABLE_KEY=sb_publishable_synthetic_only node candidate-bundle/serve.cjs --isolated-staging > "$RUNNER_TEMP/candidate-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4174/ -o "$RUNNER_TEMP/index.html" && break; sleep 1; done
+          grep -F 'database/staging/admin-studio.cjs' "$RUNNER_TEMP/index.html"
+          curl -fsS http://127.0.0.1:4174/cloud.js -o "$RUNNER_TEMP/cloud.js"
+          grep -F 'https://example-staging.supabase.co' "$RUNNER_TEMP/cloud.js" >/dev/null
+          if grep -F 'arkxkmeqrmtgzkbomdmd.supabase.co' "$RUNNER_TEMP/cloud.js"; then exit 1; fi
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/.env)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/database/staging/access-contract.sql)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: external.example' http://127.0.0.1:4174/)" = 403
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grammar-attempt-migration-review
+          path: |
+            candidate-bundle/asset-manifest.json
+            scripts/package42-entry.sha1
+            ${{ runner.temp }}/combined-runtime-entry.patch
+            ${{ runner.temp }}/combined-entry-review.txt
+            ${{ runner.temp }}/preflight.json
+            ${{ runner.temp }}/grammar-contract-audit.json
+          if-no-files-found: error
+          retention-days: 7

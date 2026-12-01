@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 9,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 8,
+      "pos": 17,
+      "source": "Student: I registered for a ceramics class, but the confirmation shows a different level.\nCoordinator: The beginner class was full when you applied. I can put you on its waiting list, or move you to next month's beginner group now.\nStudent: I'll take the confirmed place next month.",
+      "ask": "What is the difficulty?",
+      "answer": "The student's current booking is at the wrong level.",
+      "originalDistractors": [
+        "The preferred class has moved to another room.",
+        "The confirmation has not been sent.",
+        "The beginner class begins earlier than expected."
+      ],
+      "distractors": [
+        "The classroom has moved.",
+        "The confirmation never arrived.",
+        "The beginner class begins earlier than expected."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student registered for ceramics and received confirmation at another level because the beginner class was full when the application arrived."
+    },
+    {
+      "form": 8,
+      "pos": 18,
+      "source": "Student: I registered for a ceramics class, but the confirmation shows a different level.\nCoordinator: The beginner class was full when you applied. I can put you on its waiting list, or move you to next month's beginner group now.\nStudent: I'll take the confirmed place next month.",
+      "ask": "What option does the student select?",
+      "answer": "A beginner place next month.",
+      "originalDistractors": [
+        "A place in the present class until next month.",
+        "A waiting-list place for the current beginner class.",
+        "A confirmed place in a different level next month."
+      ],
+      "distractors": [
+        "Stay in the present class.",
+        "Join the current waiting list.",
+        "A confirmed place in a different level next month."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The coordinator offers a waiting list or a confirmed beginner place next month. The student explicitly chooses the latter rather than waiting."
+    },
+    {
+      "form": 8,
+      "pos": 19,
+      "source": "A: The online meeting recording ends before the final decision.\nB: My connection dropped, but I took notes. We agreed to keep the current design and test a second version next week.\nA: Could you add that decision to the shared minutes?",
+      "ask": "What is missing from the recording?",
+      "answer": "The final decision.",
+      "originalDistractors": [
+        "The details of the earlier design discussion.",
+        "The reason the connection dropped.",
+        "The date when the meeting began."
+      ],
+      "distractors": [
+        "The earlier discussion.",
+        "The connection problem.",
+        "The date when the meeting began."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A notes that the recording stops before the last decision. B's notes supply the agreement that was omitted from the recording."
+    },
+    {
+      "form": 8,
+      "pos": 20,
+      "source": "A: The online meeting recording ends before the final decision.\nB: My connection dropped, but I took notes. We agreed to keep the current design and test a second version next week.\nA: Could you add that decision to the shared minutes?",
+      "ask": "What does A request?",
+      "answer": "Add the decision to the written minutes.",
+      "originalDistractors": [
+        "Attach the recording to the minutes.",
+        "Arrange a new vote on the existing design.",
+        "Add a summary of the technical connection problem."
+      ],
+      "distractors": [
+        "Attach the recording.",
+        "Arrange another vote.",
+        "Add a summary of the technical connection problem."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A wants the agreement to retain the current design and test another version recorded in the shared written minutes, rather than reopening the decision."
+    },
+    {
+      "form": 8,
+      "pos": 21,
+      "source": "Visitor: I'm looking for the exhibition on local architecture.\nGuide: That exhibition ended yesterday. The permanent collection upstairs has a section on historic buildings, and the catalogue from the temporary show is still available.\nVisitor: I'll look upstairs first.",
+      "ask": "What has happened to the temporary exhibition?",
+      "answer": "It has ended.",
+      "originalDistractors": [
+        "It is temporarily closed for the day.",
+        "It has become part of the permanent collection.",
+        "It is being prepared for reopening tomorrow."
+      ],
+      "distractors": [
+        "It is temporarily closed.",
+        "It reopens tomorrow.",
+        "It has become part of the permanent collection."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The guide says the temporary exhibition ended yesterday, so it is no longer available as a live exhibition."
+    },
+    {
+      "form": 8,
+      "pos": 22,
+      "source": "Visitor: I'm looking for the exhibition on local architecture.\nGuide: That exhibition ended yesterday. The permanent collection upstairs has a section on historic buildings, and the catalogue from the temporary show is still available.\nVisitor: I'll look upstairs first.",
+      "ask": "What alternative does the guide offer?",
+      "answer": "A permanent collection section and catalogue.",
+      "originalDistractors": [
+        "A guided visit to the temporary show's storage area.",
+        "A catalogue of unrelated exhibits and a tour downstairs.",
+        "A new temporary exhibition on modern architecture."
+      ],
+      "distractors": [
+        "A visit to storage.",
+        "An unrelated exhibition.",
+        "A catalogue of unrelated exhibits and a tour downstairs."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The guide offers the historic-buildings section of the permanent collection upstairs and the catalogue from the completed temporary show."
+    },
+    {
+      "form": 8,
+      "pos": 23,
+      "source": "Student: I don't understand why my practical mark is lower than my report mark.\nInstructor: Your measurements were accurate, but you omitted two safety checks. The practical assessment includes the procedure as well as the outcome.\nStudent: I'll practise the checklist before the next session.",
+      "ask": "Why was the practical mark lower?",
+      "answer": "Some safety checks were omitted.",
+      "originalDistractors": [
+        "The report did not explain how the measurements were taken.",
+        "The student used the wrong measuring instrument.",
+        "Some of the recorded values were inaccurate."
+      ],
+      "distractors": [
+        "The instrument was wrong.",
+        "The values were inaccurate.",
+        "The report did not explain how the measurements were taken."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The instructor explicitly acknowledges the accuracy of the measurements but deducts marks for two omitted safety checks in the practical procedure."
+    },
+    {
+      "form": 8,
+      "pos": 24,
+      "source": "Student: I don't understand why my practical mark is lower than my report mark.\nInstructor: Your measurements were accurate, but you omitted two safety checks. The practical assessment includes the procedure as well as the outcome.\nStudent: I'll practise the checklist before the next session.",
+      "ask": "What does the assessment include?",
+      "answer": "Both procedure and outcome.",
+      "originalDistractors": [
+        "The accuracy of the outcome without considering the procedure.",
+        "The written report and attendance at the next session.",
+        "The safety checklist without considering the result."
+      ],
+      "distractors": [
+        "Only the result.",
+        "Only the safety checklist.",
+        "The written report and attendance at the next session."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The instructor explains that the practical assessment evaluates how the work is performed as well as the result; accurate measurements alone are insufficient."
+    },
+    {
+      "form": 8,
+      "pos": 25,
+      "source": "A: The rain has damaged several labels on our outdoor display.\nB: I saved the original files. We can print them again and put them in waterproof sleeves instead of attaching bare paper.\nA: Let's do that before the next visitor group arrives.",
+      "ask": "What was damaged?",
+      "answer": "The outdoor labels.",
+      "originalDistractors": [
+        "The display's supporting frame.",
+        "The protective sleeves already fitted to the display.",
+        "The printed visitor handouts kept indoors."
+      ],
+      "distractors": [
+        "The supporting frame.",
+        "The protective sleeves.",
+        "The printed visitor handouts kept indoors."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A says rain has damaged several outdoor labels. The original digital files survive and can be used to replace them."
+    },
+    {
+      "form": 8,
+      "pos": 26,
+      "source": "A: The rain has damaged several labels on our outdoor display.\nB: I saved the original files. We can print them again and put them in waterproof sleeves instead of attaching bare paper.\nA: Let's do that before the next visitor group arrives.",
+      "ask": "What improvement do they plan?",
+      "answer": "Protect replacement labels in waterproof sleeves.",
+      "originalDistractors": [
+        "Laminate the original labels without reprinting.",
+        "Print replacements and attach them directly to the display again.",
+        "Keep the replacement labels indoors for visitors to collect."
+      ],
+      "distractors": [
+        "Laminate the original labels.",
+        "Keep new labels indoors.",
+        "Print replacements and attach them directly to the display again."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: They plan to reprint the labels using the saved files and protect them with waterproof sleeves, unlike the bare paper used before."
+    },
+    {
+      "form": 8,
+      "pos": 27,
+      "source": "The central computer room will remain open until ten during the final assessment week. Students working after eight should enter through the side door and show their campus cards. The main entrance will close at its regular time, and visitors without university identification cannot enter after eight.",
+      "ask": "How can students enter after eight?",
+      "answer": "Use the side door and show a campus card.",
+      "originalDistractors": [
+        "Use the main entrance and present a campus card.",
+        "Use the side door with any form of personal identification.",
+        "Enter through the main entrance before it closes at ten."
+      ],
+      "distractors": [
+        "Use the main entrance with a campus card.",
+        "Use the side door with any ID.",
+        "Enter through the main entrance before it closes at ten."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: After eight, students must use the side door and show their campus cards because the main entrance closes at its regular time."
+    },
+    {
+      "form": 8,
+      "pos": 28,
+      "source": "The central computer room will remain open until ten during the final assessment week. Students working after eight should enter through the side door and show their campus cards. The main entrance will close at its regular time, and visitors without university identification cannot enter after eight.",
+      "ask": "Who cannot enter late?",
+      "answer": "Visitors without university identification.",
+      "originalDistractors": [
+        "Students whose classes finish after eight.",
+        "Students who have not reserved a computer in advance.",
+        "University students using the computer room for final assessments."
+      ],
+      "distractors": [
+        "Students with late classes.",
+        "Students without reservations.",
+        "University students using the computer room for final assessments."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The notice bars visitors without university identification after eight; students who present their campus cards may still use the side entrance."
+    },
+    {
+      "form": 8,
+      "pos": 29,
+      "source": "The campus orchestra invites students to an open rehearsal on Friday. You do not need to play an instrument to attend. Visitors may observe the first hour, after which the musicians will continue working privately on the final programme.",
+      "ask": "Who may attend the open session?",
+      "answer": "Students regardless of musical experience.",
+      "originalDistractors": [
+        "Students who have played in an orchestra before.",
+        "Only students enrolled in a music course.",
+        "Students who plan to join the orchestra as performers."
+      ],
+      "distractors": [
+        "Experienced musicians.",
+        "Music students only.",
+        "Students who plan to join the orchestra as performers."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The open rehearsal is available to students even if they do not play an instrument, so musical experience is not a requirement for attendance."
+    },
+    {
+      "form": 8,
+      "pos": 30,
+      "source": "The campus orchestra invites students to an open rehearsal on Friday. You do not need to play an instrument to attend. Visitors may observe the first hour, after which the musicians will continue working privately on the final programme.",
+      "ask": "Why must visitors leave after an hour?",
+      "answer": "The orchestra will continue private rehearsal.",
+      "originalDistractors": [
+        "The musicians need the room for a different public event.",
+        "The rehearsal ends completely after the first hour.",
+        "Visitors must take part in an instrument lesson in another room."
+      ],
+      "distractors": [
+        "The rehearsal ends.",
+        "The room is needed elsewhere.",
+        "Visitors must take part in an instrument lesson in another room."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Visitors can watch the first hour, after which the orchestra rehearses the final programme privately, so the open portion ends earlier than the rehearsal itself."
+    },
+    {
+      "form": 8,
+      "pos": 31,
+      "source": "Applications for the student innovation fund must include a one-page description of the problem and an estimated budget. A complete prototype is not required. Shortlisted applicants will be invited to explain their ideas in person the following month.",
+      "ask": "What is not required at application?",
+      "answer": "A complete prototype.",
+      "originalDistractors": [
+        "An estimated budget for the proposed project.",
+        "A description of the problem the project addresses.",
+        "A one-page summary submitted with the application."
+      ],
+      "distractors": [
+        "An estimated budget.",
+        "A problem description.",
+        "A one-page summary submitted with the application."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The application requires a one-page problem description and estimated budget, but a completed prototype is explicitly unnecessary at that stage."
+    },
+    {
+      "form": 8,
+      "pos": 32,
+      "source": "Applications for the student innovation fund must include a one-page description of the problem and an estimated budget. A complete prototype is not required. Shortlisted applicants will be invited to explain their ideas in person the following month.",
+      "ask": "What happens to shortlisted applicants?",
+      "answer": "They present their ideas in person.",
+      "originalDistractors": [
+        "They receive funding automatically the following month.",
+        "They submit a complete prototype before being contacted.",
+        "They must rewrite the proposal in a longer document immediately."
+      ],
+      "distractors": [
+        "They receive funding automatically.",
+        "They submit a complete prototype.",
+        "They must rewrite the proposal in a longer document immediately."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Shortlisted applicants will be invited the following month to explain their ideas in person; being shortlisted does not itself guarantee funding."
+    },
+    {
+      "form": 8,
+      "pos": 33,
+      "source": "The campus mailroom will close early on Friday for an inventory check. Parcels that arrive after three will be available on Monday. If you receive an urgent delivery notification, contact the mailroom before travelling there, because collection outside opening hours is not guaranteed.",
+      "ask": "When can late Friday parcels usually be collected?",
+      "answer": "Monday.",
+      "originalDistractors": [
+        "Friday after the inventory check.",
+        "Saturday morning during special collection hours.",
+        "Tuesday after the inventory is completed."
+      ],
+      "distractors": [
+        "Friday.",
+        "Saturday.",
+        "Tuesday after the inventory is completed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Parcels arriving after three on Friday become available on Monday because of the early mailroom closure for inventory."
+    },
+    {
+      "form": 8,
+      "pos": 34,
+      "source": "The campus mailroom will close early on Friday for an inventory check. Parcels that arrive after three will be available on Monday. If you receive an urgent delivery notification, contact the mailroom before travelling there, because collection outside opening hours is not guaranteed.",
+      "ask": "What should urgent recipients do?",
+      "answer": "Contact the mailroom first.",
+      "originalDistractors": [
+        "Travel to the mailroom as soon as the notification arrives.",
+        "Wait outside until staff can release the parcel.",
+        "Ask the delivery company to arrange collection from the mailroom."
+      ],
+      "distractors": [
+        "Travel there immediately.",
+        "Wait outside the office.",
+        "Ask the delivery company to arrange collection from the mailroom."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The notice advises contacting the mailroom before travelling there if an urgent notification arrives, since collection outside opening hours is not guaranteed."
+    },
+    {
+      "form": 8,
+      "pos": 35,
+      "source": "When metal bridges become warmer, their components tend to expand. If a long bridge were built without room for this movement, expansion could create stress in its structure. Engineers often include joints that allow neighbouring sections to move a small distance relative to each other. These joints must accommodate temperature changes while still providing a suitable surface for traffic. Maintenance teams inspect them because debris or corrosion can interfere with movement. The visible gap in a bridge is therefore not necessarily a defect; it may be a deliberate feature that protects the structure.",
+      "ask": "What is the purpose of the talk?",
+      "answer": "Explain why bridges need expansion joints.",
+      "originalDistractors": [
+        "Explain how bridge decks are chosen for different traffic volumes.",
+        "Describe how corrosion affects the foundations of bridges.",
+        "Compare the properties of metals used in bridge construction."
+      ],
+      "distractors": [
+        "Explain deck selection.",
+        "Describe foundation corrosion.",
+        "Compare the properties of metals used in bridge construction."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains why engineers leave movable joints in metal bridges to accommodate thermal expansion and protect the structure."
+    },
+    {
+      "form": 8,
+      "pos": 36,
+      "source": "When metal bridges become warmer, their components tend to expand. If a long bridge were built without room for this movement, expansion could create stress in its structure. Engineers often include joints that allow neighbouring sections to move a small distance relative to each other. These joints must accommodate temperature changes while still providing a suitable surface for traffic. Maintenance teams inspect them because debris or corrosion can interfere with movement. The visible gap in a bridge is therefore not necessarily a defect; it may be a deliberate feature that protects the structure.",
+      "ask": "What can occur if expansion is prevented?",
+      "answer": "Stress may develop in the structure.",
+      "originalDistractors": [
+        "Neighbouring bridge sections become more flexible without changing size.",
+        "The material cools down as traffic passes over it.",
+        "Gaps between the sections increase as the metal becomes warmer."
+      ],
+      "distractors": [
+        "Sections become more flexible.",
+        "Traffic cools the metal.",
+        "Gaps between the sections increase as the metal becomes warmer."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If the metal cannot expand freely when heated, the restriction may generate stresses within the bridge structure."
+    },
+    {
+      "form": 8,
+      "pos": 37,
+      "source": "When metal bridges become warmer, their components tend to expand. If a long bridge were built without room for this movement, expansion could create stress in its structure. Engineers often include joints that allow neighbouring sections to move a small distance relative to each other. These joints must accommodate temperature changes while still providing a suitable surface for traffic. Maintenance teams inspect them because debris or corrosion can interfere with movement. The visible gap in a bridge is therefore not necessarily a defect; it may be a deliberate feature that protects the structure.",
+      "ask": "What role do the joints play?",
+      "answer": "Allow limited movement between sections.",
+      "originalDistractors": [
+        "Prevent the metal from changing temperature.",
+        "Join all sections into a completely rigid surface.",
+        "Allow sections to be removed during normal traffic."
+      ],
+      "distractors": [
+        "Prevent temperature changes.",
+        "Make sections rigid.",
+        "Allow sections to be removed during normal traffic."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The joints accommodate a small amount of relative movement between adjacent sections while maintaining a usable traffic surface."
+    },
+    {
+      "form": 8,
+      "pos": 38,
+      "source": "When metal bridges become warmer, their components tend to expand. If a long bridge were built without room for this movement, expansion could create stress in its structure. Engineers often include joints that allow neighbouring sections to move a small distance relative to each other. These joints must accommodate temperature changes while still providing a suitable surface for traffic. Maintenance teams inspect them because debris or corrosion can interfere with movement. The visible gap in a bridge is therefore not necessarily a defect; it may be a deliberate feature that protects the structure.",
+      "ask": "Why inspect the joints?",
+      "answer": "Obstructions or corrosion may prevent movement.",
+      "originalDistractors": [
+        "They determine how many vehicles can use the bridge each day.",
+        "They reveal whether metal expansion has stopped permanently.",
+        "They show which sections should be joined into a rigid surface."
+      ],
+      "distractors": [
+        "They determine traffic capacity.",
+        "They reveal stopped expansion.",
+        "They show which sections should be joined into a rigid surface."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Debris or corrosion can obstruct the movement the joints are designed to allow, so maintenance teams inspect them regularly."
+    },
+    {
+      "form": 8,
+      "pos": 39,
+      "source": "People often remember the general meaning of a story more accurately than its exact wording. This ability helps them retain useful information without storing every sentence. However, when they later reconstruct a story, they may include details that fit its meaning even though those details were never presented. Psychologists investigate such errors by asking participants to recall passages and then compare their recollections with the original text. The phenomenon illustrates that memory is an active reconstruction rather than a perfect recording of experience. Familiar expectations can support comprehension but also influence what is later remembered.",
+      "ask": "What is the lecturer discussing?",
+      "answer": "Memory as an active reconstruction.",
+      "originalDistractors": [
+        "The relationship between story length and reading speed.",
+        "The way exact wording is stored permanently in memory.",
+        "The effect of reading a story aloud on its meaning."
+      ],
+      "distractors": [
+        "Story length and reading speed.",
+        "Permanent storage of exact wording.",
+        "The effect of reading a story aloud on its meaning."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer describes recall as reconstruction: people often remember meaning and may supply plausible details that were absent from the original."
+    },
+    {
+      "form": 8,
+      "pos": 40,
+      "source": "People often remember the general meaning of a story more accurately than its exact wording. This ability helps them retain useful information without storing every sentence. However, when they later reconstruct a story, they may include details that fit its meaning even though those details were never presented. Psychologists investigate such errors by asking participants to recall passages and then compare their recollections with the original text. The phenomenon illustrates that memory is an active reconstruction rather than a perfect recording of experience. Familiar expectations can support comprehension but also influence what is later remembered.",
+      "ask": "What tends to be retained well?",
+      "answer": "The overall meaning of a story.",
+      "originalDistractors": [
+        "The order of every word in the passage.",
+        "The exact sentences containing unfamiliar details.",
+        "The length of every paragraph in the original text."
+      ],
+      "distractors": [
+        "Every word's order.",
+        "Exact unfamiliar details.",
+        "The length of every paragraph in the original text."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: People tend to retain the general meaning more accurately than exact wording, even though reconstructing that meaning can introduce details."
+    },
+    {
+      "form": 8,
+      "pos": 41,
+      "source": "People often remember the general meaning of a story more accurately than its exact wording. This ability helps them retain useful information without storing every sentence. However, when they later reconstruct a story, they may include details that fit its meaning even though those details were never presented. Psychologists investigate such errors by asking participants to recall passages and then compare their recollections with the original text. The phenomenon illustrates that memory is an active reconstruction rather than a perfect recording of experience. Familiar expectations can support comprehension but also influence what is later remembered.",
+      "ask": "Why might people remember an unpresented detail?",
+      "answer": "It fits their understanding of the story.",
+      "originalDistractors": [
+        "They recall the wording of every sentence accurately.",
+        "They deliberately decide to replace the original story.",
+        "They forget the general meaning but retain all minor facts."
+      ],
+      "distractors": [
+        "They remember every sentence.",
+        "They deliberately alter the story.",
+        "They forget the general meaning but retain all minor facts."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A detail that fits the remembered meaning may be incorporated during reconstruction even if it did not appear in the passage."
+    },
+    {
+      "form": 8,
+      "pos": 42,
+      "source": "People often remember the general meaning of a story more accurately than its exact wording. This ability helps them retain useful information without storing every sentence. However, when they later reconstruct a story, they may include details that fit its meaning even though those details were never presented. Psychologists investigate such errors by asking participants to recall passages and then compare their recollections with the original text. The phenomenon illustrates that memory is an active reconstruction rather than a perfect recording of experience. Familiar expectations can support comprehension but also influence what is later remembered.",
+      "ask": "How do psychologists study the errors?",
+      "answer": "Compare recall with the original passage.",
+      "originalDistractors": [
+        "Compare the time needed to read two unrelated stories.",
+        "Compare recall scores without checking the actual passages.",
+        "Ask participants to identify only the longest sentence in a story."
+      ],
+      "distractors": [
+        "Compare reading speeds.",
+        "Compare recall scores only.",
+        "Ask participants to identify only the longest sentence in a story."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Psychologists compare what participants recall with the original passage to detect details that were altered or added."
+    },
+    {
+      "form": 8,
+      "pos": 43,
+      "source": "Some materials are selected because they resist the flow of heat, while others are chosen because they transfer it readily. A cooking pan benefits from a conductive base that distributes heat, but its handle may be made of an insulating material so it can be held safely. The two parts have different functions even though they belong to the same object. Engineers regularly choose materials by considering the role of each component rather than seeking one material that is best in every respect. Cost, strength and durability may also influence the final decision.",
+      "ask": "What is the main point?",
+      "answer": "Material selection depends on the function of each component.",
+      "originalDistractors": [
+        "The most conductive material is ideal for every part of a product.",
+        "Heat resistance is the only factor in selecting materials.",
+        "Components made of different materials cannot perform related functions."
+      ],
+      "distractors": [
+        "One conductive material suits every component.",
+        "Heat resistance is the only factor.",
+        "Components made of different materials cannot perform related functions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The pan illustrates how components of one object may need different properties because they perform different functions."
+    },
+    {
+      "form": 8,
+      "pos": 44,
+      "source": "Some materials are selected because they resist the flow of heat, while others are chosen because they transfer it readily. A cooking pan benefits from a conductive base that distributes heat, but its handle may be made of an insulating material so it can be held safely. The two parts have different functions even though they belong to the same object. Engineers regularly choose materials by considering the role of each component rather than seeking one material that is best in every respect. Cost, strength and durability may also influence the final decision.",
+      "ask": "Why use a conductive pan base?",
+      "answer": "To distribute heat effectively.",
+      "originalDistractors": [
+        "To prevent heat from spreading to the cooking surface.",
+        "To make the entire pan act as an insulator.",
+        "To reduce the transfer of heat from the stove to the base."
+      ],
+      "distractors": [
+        "To prevent heat spreading.",
+        "To insulate the pan.",
+        "To reduce the transfer of heat from the stove to the base."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A conductive base transfers and distributes heat to the cooking surface, making that property useful for the base's function."
+    },
+    {
+      "form": 8,
+      "pos": 45,
+      "source": "Some materials are selected because they resist the flow of heat, while others are chosen because they transfer it readily. A cooking pan benefits from a conductive base that distributes heat, but its handle may be made of an insulating material so it can be held safely. The two parts have different functions even though they belong to the same object. Engineers regularly choose materials by considering the role of each component rather than seeking one material that is best in every respect. Cost, strength and durability may also influence the final decision.",
+      "ask": "Why might a handle be insulating?",
+      "answer": "To limit heat reaching the user's hand.",
+      "originalDistractors": [
+        "To spread heat from the base toward the user's fingers.",
+        "To make the handle transfer heat at the same rate as the base.",
+        "To ensure the handle becomes hot before the cooking surface."
+      ],
+      "distractors": [
+        "To conduct heat to fingers.",
+        "To match the base's heat transfer rate.",
+        "To ensure the handle becomes hot before the cooking surface."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: An insulating handle limits heat transfer toward the hand, unlike the conductive base that is intended to distribute heat."
+    },
+    {
+      "form": 8,
+      "pos": 46,
+      "source": "Some materials are selected because they resist the flow of heat, while others are chosen because they transfer it readily. A cooking pan benefits from a conductive base that distributes heat, but its handle may be made of an insulating material so it can be held safely. The two parts have different functions even though they belong to the same object. Engineers regularly choose materials by considering the role of each component rather than seeking one material that is best in every respect. Cost, strength and durability may also influence the final decision.",
+      "ask": "What other considerations are mentioned?",
+      "answer": "Cost, strength and durability.",
+      "originalDistractors": [
+        "Colour, appearance and packaging.",
+        "Only thermal conductivity and resistance.",
+        "The temperature of the food and length of cooking."
+      ],
+      "distractors": [
+        "Colour, appearance and packaging.",
+        "Thermal conductivity alone.",
+        "The temperature of the food and length of cooking."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer notes that practical considerations beyond heat transfer include cost, strength and how durable the material will be."
+    }
+  ]
+}

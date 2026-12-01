@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict'),{build,validate}=require('../../scripts/prepare-release-cutover.cjs');
+const accounts=['00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003','00000000-0000-4000-8000-000000000004'].map((id,i)=>i===0?{id,role:'admin',name:"QA O'Neil"}:i===1?{id,role:'student',name:'QA Student'}:{id,role:'reset_only'});
+const fixture={accounts};
+assert.equal(validate(fixture).length,4);
+const sql=build(fixture);
+assert.match(sql,/rollback;\s*$/);
+assert.equal((sql.match(/^begin;$/gm)||[]).length,1);
+assert.ok(!/^commit;$/m.test(sql));
+assert.ok(sql.includes("QA O''Neil"));
+assert.throws(()=>build(fixture,{commit:true}),/approval/);
+assert.throws(()=>validate({accounts:[...accounts,accounts[0]]}),/four/);
+assert.throws(()=>validate({accounts:[accounts[0],{...accounts[1],role:'admin'},...accounts.slice(2)]}),/Exactly one/);
+assert.throws(()=>validate({accounts:[accounts[0],{...accounts[1],id:accounts[0].id},...accounts.slice(2)]}),/duplicate/);
+assert.throws(()=>validate({accounts:[accounts[0],accounts[1],{...accounts[2],name:'Not allowed'},accounts[3]]}),/display-name/);
+assert.throws(()=>validate({accounts:[{...accounts[0],id:"00000000'; DROP TABLE auth.users;"},...accounts.slice(1)]}),/Invalid/);
+assert.ok(build({...fixture,approval:'OWNER_APPROVED_RELEASE_CUTOVER'},{commit:true}).endsWith('commit;\n'));
+console.log('PASS cutover builder: strict UUID inventory and roles, quoted names, rollback default, commit gated; no database contacted');

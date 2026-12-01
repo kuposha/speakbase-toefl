@@ -1,0 +1,3 @@
+# Review-only question redesign
+
+Form 9, zero-based position 31: the source states two distinct required application components, so the existing negative question has overlapping distractors. The proposed positive question tests the explicitly optional prototype with three distinct incorrect claims. New prompt, answer and explanation are stored separately and rehearsed as a new immutable candidate version on top of the full 720-item draft overlay. All 2,880 original items and the earlier proposed overlay are checked unchanged, including answer positions, audio and 96 adaptive routes. No activation, no human/audio acceptance, no change to the original hold until review approval.

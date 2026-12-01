@@ -1,0 +1,118 @@
+name: Full package 42 release-candidate QA (no deployment)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/full-package42-qa.yml'
+      - 'scripts/run-all-regressions.cjs'
+      - 'scripts/sync-package42-editable-sources.cjs'
+      - 'build-grammar-curriculum.cjs'
+      - 'materials/grammar-reviewed/**'
+      - 'materials/grammar-lessons/**'
+      - 'test-*.cjs'
+      - 'scripts/browser-cloud-fixture.cjs'
+      - 'scripts/audit-source-scope.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recover editable sources from exact runtime
+        run: node scripts/sync-package42-editable-sources.cjs
+      - name: Save review-only source candidate
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- materials/grammar-reviewed materials/grammar-lessons qa/package42-source-recovery.json
+          if git diff --cached --name-only | grep -Ev '^(materials/grammar-(reviewed|lessons)/|qa/package42-source-recovery\.json$)'; then exit 1; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Recover editable grammar sources from exact package42 runtime'
+            git push origin HEAD:refs/heads/review/package42-source-recovery-${GITHUB_SHA:0:12}
+          fi
+      - name: Confirm 91 editable snapshots and lectures
+        run: |
+          node test-grammar-reviewed.cjs
+          node test-grammar-content-integrity.cjs
+          node scripts/verify-package42-entry.cjs
+      - name: Rebuild from editable sources in disposable checkout
+        run: |
+          node build-grammar-curriculum.cjs
+          node scripts/verify-package42-entry.cjs
+          node test-grammar-reviewed.cjs
+          git diff --exit-code -- grammar-curriculum-bulk-data.js
+      - name: Audit source navigation without changing evidence
+        if: always()
+        run: node test-grammar-source-navigation.cjs
+      - name: Compare reference scope without claiming page review
+        if: always()
+        run: QA_SOURCE_REPORT="$RUNNER_TEMP/qa-source-scope.json" node scripts/audit-source-scope.cjs
+      - name: Preserve source scope audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package42-source-scope
+          path: ${{ runner.temp }}/qa-source-scope.json
+  regressions:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1423608f8de28254efbb8d3e3e4d5aaf262275e2
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            audio/exam-speaking-29
+            qa
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate candidate audio in disposable checkout only
+        run: |
+          # Exact candidate now lives in integration. Do not silently overwrite it.
+          diff -qr audio/exam-speaking-29 ../candidate/audio/exam-speaking-29
+          node scripts/check-speaking29-audio.cjs
+          node scripts/check-original-audio.cjs
+          node -e "const r=require('./audio/exam-speaking-29/generation-log.json');if(r.humanListeningReview!=='pending')process.exit(1)"
+          node scripts/release-preflight.cjs > "$RUNNER_TEMP/candidate-preflight.json"
+      - name: Recover editable sources in disposable checkout
+        run: node scripts/sync-package42-editable-sources.cjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Run all offline Node suites with no external network
+        run: |
+          node_path="$(command -v node)"
+          edge_path="$(node -p "require('playwright-core').chromium.executablePath()")"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" EDGE_PATH="$3" QA_REPORT="$4" QA_VISUAL_DIR="$6" "$5" scripts/run-all-regressions.cjs' _ "$HOME" "$PATH" "$edge_path" "$RUNNER_TEMP/qa-full-regression.json" "$node_path" "$RUNNER_TEMP/qa-visual"
+      - name: Preserve regression results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package42-full-regression
+          path: |
+            ${{ runner.temp }}/qa-full-regression.json
+            ${{ runner.temp }}/candidate-preflight.json
+            ${{ runner.temp }}/qa-visual
+          if-no-files-found: warn

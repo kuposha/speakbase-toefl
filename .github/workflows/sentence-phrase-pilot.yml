@@ -1,0 +1,24 @@
+name: Versioned phrase layout pilot (ten tasks, review only)
+on:
+  push:
+    branches: [review/sentence-phrase-layout-pilot-20261201]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node qa/writing-speaking-final/check.cjs
+          node scripts/test-sentence-phrase-pilot.cjs
+          node scripts/build-sentence-phrase-pilot.cjs "$RUNNER_TEMP/phrase-pilot"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sentence-phrase-pilot
+          path: ${{ runner.temp }}/phrase-pilot
+          if-no-files-found: error
+          retention-days: 30

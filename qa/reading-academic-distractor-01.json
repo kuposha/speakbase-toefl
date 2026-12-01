@@ -1,0 +1,339 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "source-grounded review proposals",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 1,
+      "pos": 35,
+      "title": "Urban trees",
+      "kind": "detail",
+      "source": "Trees can reduce heat in cities in two main ways. Their crowns intercept sunlight before it reaches roads, pavements and buildings, while water released by leaves can evaporate and draw heat from the surrounding air. The importance of these mechanisms varies from one street to another. A narrow street between tall buildings may already receive little direct sunlight, so additional shade may have a smaller effect there than in an exposed square.\n\nResearchers who compare streets with similar building layouts can more easily separate the influence of trees from shade provided by buildings. They also need to consider the age of the trees. Newly planted trees generally have smaller crowns than mature specimens, so a planting programme may take years to deliver its full shading benefit.\n\nWater availability presents another limitation. During drought, trees may release less water through their leaves, reducing cooling from evaporation even when their crowns still provide shade. A policy that counts the number of newly planted trees therefore gives only a partial picture of future cooling. It is also important to consider the locations of those trees, their expected growth, and their access to water. These considerations can help cities decide where planting is likely to make the greatest difference.",
+      "ask": "How does evaporation from leaves affect the air nearby?",
+      "answer": "It removes heat from the air.",
+      "originalDistractors": [
+        "It blocks sunlight before it reaches buildings.",
+        "It stores heat in the pavement.",
+        "It increases the amount of shade cast by buildings."
+      ],
+      "distractors": [
+        "It reduces the sunlight reaching the street.",
+        "It transfers heat into the surrounding air.",
+        "It increases the amount of water stored in the soil."
+      ],
+      "why": "The first paragraph says that evaporation draws heat from the surrounding air.",
+      "evidence": "water released by leaves can evaporate and draw heat from the surrounding air",
+      "rationale": "Evaporation removes heat. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 36,
+      "title": "Urban trees",
+      "kind": "vocab",
+      "source": "Trees can reduce heat in cities in two main ways. Their crowns intercept sunlight before it reaches roads, pavements and buildings, while water released by leaves can evaporate and draw heat from the surrounding air. The importance of these mechanisms varies from one street to another. A narrow street between tall buildings may already receive little direct sunlight, so additional shade may have a smaller effect there than in an exposed square.\n\nResearchers who compare streets with similar building layouts can more easily separate the influence of trees from shade provided by buildings. They also need to consider the age of the trees. Newly planted trees generally have smaller crowns than mature specimens, so a planting programme may take years to deliver its full shading benefit.\n\nWater availability presents another limitation. During drought, trees may release less water through their leaves, reducing cooling from evaporation even when their crowns still provide shade. A policy that counts the number of newly planted trees therefore gives only a partial picture of future cooling. It is also important to consider the locations of those trees, their expected growth, and their access to water. These considerations can help cities decide where planting is likely to make the greatest difference.",
+      "ask": "In the passage, the word \"intercept\" is closest in meaning to...",
+      "answer": "Stop or catch before reaching a destination.",
+      "originalDistractors": [
+        "Reflect in several directions.",
+        "Measure at regular intervals.",
+        "Release gradually."
+      ],
+      "distractors": [
+        "Redirect toward a surface.",
+        "Absorb after contact.",
+        "Allow to pass through."
+      ],
+      "why": "The crowns intercept sunlight before it reaches surfaces; they stop part of it from reaching those surfaces.",
+      "evidence": "Their crowns intercept sunlight before it reaches roads",
+      "rationale": "Intercept means stop before arrival. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 37,
+      "title": "Urban trees",
+      "kind": "inference",
+      "source": "Trees can reduce heat in cities in two main ways. Their crowns intercept sunlight before it reaches roads, pavements and buildings, while water released by leaves can evaporate and draw heat from the surrounding air. The importance of these mechanisms varies from one street to another. A narrow street between tall buildings may already receive little direct sunlight, so additional shade may have a smaller effect there than in an exposed square.\n\nResearchers who compare streets with similar building layouts can more easily separate the influence of trees from shade provided by buildings. They also need to consider the age of the trees. Newly planted trees generally have smaller crowns than mature specimens, so a planting programme may take years to deliver its full shading benefit.\n\nWater availability presents another limitation. During drought, trees may release less water through their leaves, reducing cooling from evaporation even when their crowns still provide shade. A policy that counts the number of newly planted trees therefore gives only a partial picture of future cooling. It is also important to consider the locations of those trees, their expected growth, and their access to water. These considerations can help cities decide where planting is likely to make the greatest difference.",
+      "ask": "What can be inferred about planting trees in a square with little existing shade?",
+      "answer": "New trees may eventually provide a greater shading benefit there than on an already shaded street.",
+      "originalDistractors": [
+        "New trees will immediately provide the same shade as mature trees.",
+        "The square will need no other cooling measures.",
+        "Trees in the square will always evaporate more water."
+      ],
+      "distractors": [
+        "Planting new trees there is likely to reduce the cooling benefit of existing buildings.",
+        "The trees may provide less additional shade because the square receives more sunlight.",
+        "Trees in the square will provide the full benefit of a mature crown as soon as they are planted."
+      ],
+      "why": "The passage contrasts exposed squares with streets already shaded by buildings and notes that tree crowns grow over time.",
+      "evidence": "additional shade may have a smaller effect there than in an exposed square",
+      "rationale": "The square has greater potential shading benefit once trees mature. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 38,
+      "title": "Urban trees",
+      "kind": "purpose",
+      "source": "Trees can reduce heat in cities in two main ways. Their crowns intercept sunlight before it reaches roads, pavements and buildings, while water released by leaves can evaporate and draw heat from the surrounding air. The importance of these mechanisms varies from one street to another. A narrow street between tall buildings may already receive little direct sunlight, so additional shade may have a smaller effect there than in an exposed square.\n\nResearchers who compare streets with similar building layouts can more easily separate the influence of trees from shade provided by buildings. They also need to consider the age of the trees. Newly planted trees generally have smaller crowns than mature specimens, so a planting programme may take years to deliver its full shading benefit.\n\nWater availability presents another limitation. During drought, trees may release less water through their leaves, reducing cooling from evaporation even when their crowns still provide shade. A policy that counts the number of newly planted trees therefore gives only a partial picture of future cooling. It is also important to consider the locations of those trees, their expected growth, and their access to water. These considerations can help cities decide where planting is likely to make the greatest difference.",
+      "ask": "Why does the author mention drought?",
+      "answer": "To show that the evaporative cooling benefit depends on water availability.",
+      "originalDistractors": [
+        "To argue that trees cannot survive in cities.",
+        "To explain how tall buildings provide shade.",
+        "To show why young trees grow faster than mature ones."
+      ],
+      "distractors": [
+        "To explain why drought affects the amount of shade cast by buildings.",
+        "To identify a factor that determines how streets are laid out.",
+        "To illustrate why trees require more years to reach maturity in shaded areas."
+      ],
+      "why": "Drought may reduce water release from leaves while shade remains, demonstrating that one cooling mechanism depends on water.",
+      "evidence": "During drought, trees may release less water through their leaves",
+      "rationale": "Drought shows water availability limits evaporative cooling. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 39,
+      "title": "Urban trees",
+      "kind": "main",
+      "source": "Trees can reduce heat in cities in two main ways. Their crowns intercept sunlight before it reaches roads, pavements and buildings, while water released by leaves can evaporate and draw heat from the surrounding air. The importance of these mechanisms varies from one street to another. A narrow street between tall buildings may already receive little direct sunlight, so additional shade may have a smaller effect there than in an exposed square.\n\nResearchers who compare streets with similar building layouts can more easily separate the influence of trees from shade provided by buildings. They also need to consider the age of the trees. Newly planted trees generally have smaller crowns than mature specimens, so a planting programme may take years to deliver its full shading benefit.\n\nWater availability presents another limitation. During drought, trees may release less water through their leaves, reducing cooling from evaporation even when their crowns still provide shade. A policy that counts the number of newly planted trees therefore gives only a partial picture of future cooling. It is also important to consider the locations of those trees, their expected growth, and their access to water. These considerations can help cities decide where planting is likely to make the greatest difference.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "The cooling benefits of urban trees depend on shade, evaporation, tree growth and local conditions.",
+      "originalDistractors": [
+        "Planting as many trees as possible immediately eliminates urban heat.",
+        "Building layout is the only meaningful factor in city temperatures.",
+        "Mature trees cool urban areas exclusively through evaporation."
+      ],
+      "distractors": [
+        "A city's ability to reduce heat through vegetation depends mainly on the number of trees it plants.",
+        "Shade from trees and shade from buildings have essentially the same effect in every urban setting.",
+        "The most important contribution of urban trees is evaporation, regardless of their age or position."
+      ],
+      "why": "The passage explains both cooling mechanisms and how street layout, tree age and water availability affect them.",
+      "evidence": "their expected growth, and their access to water",
+      "rationale": "The passage integrates both mechanisms and their constraints. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 40,
+      "title": "Glacier records",
+      "kind": "detail",
+      "source": "Glaciers can preserve information about the environments in which their ice formed. In regions where snowfall accumulates year after year, older snow becomes compressed beneath newer layers and gradually turns into ice. Researchers collect cylinders of ice, known as ice cores, to examine this preserved material. The physical and chemical characteristics of different layers can offer clues about past conditions.\n\nOne particularly valuable source of information is air trapped within the ice. Tiny bubbles retain samples of earlier atmospheres, allowing scientists to investigate changes in the composition of the air. Dust and chemical traces can provide a different kind of evidence. For instance, particles deposited after a volcanic eruption may help researchers identify a period of volcanic activity. These indicators need not tell exactly the same story, because they represent different aspects of past environments.\n\nInterpreting a core requires care. Near the bottom of a glacier, movement and pressure may deform the layers, making their original arrangement harder to reconstruct. An unusually high concentration of a substance does not automatically reveal the cause of the change. Scientists compare several indicators and consider the condition of the ice before proposing an explanation. In this way, a glacier can provide a rich record of past environments without preserving every event in an equally clear form.",
+      "ask": "How does accumulated snow gradually become ice in a glacier?",
+      "answer": "Pressure from newer layers compresses the older snow.",
+      "originalDistractors": [
+        "Volcanic particles dissolve the snow.",
+        "Air bubbles prevent the snow from melting.",
+        "Glacier movement removes the newer layers."
+      ],
+      "distractors": [
+        "New snow melts because of air trapped within older layers.",
+        "Dust deposits create a layer that prevents older snow from compressing.",
+        "Ice crystals form as exposed snow absorbs moisture from surrounding air."
+      ],
+      "why": "The opening paragraph describes older snow becoming compressed beneath newer layers.",
+      "evidence": "older snow becomes compressed beneath newer layers",
+      "rationale": "Overlying snow compresses older snow. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 41,
+      "title": "Glacier records",
+      "kind": "vocab",
+      "source": "Glaciers can preserve information about the environments in which their ice formed. In regions where snowfall accumulates year after year, older snow becomes compressed beneath newer layers and gradually turns into ice. Researchers collect cylinders of ice, known as ice cores, to examine this preserved material. The physical and chemical characteristics of different layers can offer clues about past conditions.\n\nOne particularly valuable source of information is air trapped within the ice. Tiny bubbles retain samples of earlier atmospheres, allowing scientists to investigate changes in the composition of the air. Dust and chemical traces can provide a different kind of evidence. For instance, particles deposited after a volcanic eruption may help researchers identify a period of volcanic activity. These indicators need not tell exactly the same story, because they represent different aspects of past environments.\n\nInterpreting a core requires care. Near the bottom of a glacier, movement and pressure may deform the layers, making their original arrangement harder to reconstruct. An unusually high concentration of a substance does not automatically reveal the cause of the change. Scientists compare several indicators and consider the condition of the ice before proposing an explanation. In this way, a glacier can provide a rich record of past environments without preserving every event in an equally clear form.",
+      "ask": "In the passage, the word \"deform\" is closest in meaning to...",
+      "answer": "Change the shape or arrangement of.",
+      "originalDistractors": [
+        "Make easier to identify.",
+        "Measure the chemical content of.",
+        "Protect from movement."
+      ],
+      "distractors": [
+        "Separate into individual samples.",
+        "Preserve in its original position.",
+        "Identify the age of."
+      ],
+      "why": "Deformation makes the original arrangement of layers harder to reconstruct.",
+      "evidence": "movement and pressure may deform the layers",
+      "rationale": "Deform means alter shape or arrangement. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 42,
+      "title": "Glacier records",
+      "kind": "inference",
+      "source": "Glaciers can preserve information about the environments in which their ice formed. In regions where snowfall accumulates year after year, older snow becomes compressed beneath newer layers and gradually turns into ice. Researchers collect cylinders of ice, known as ice cores, to examine this preserved material. The physical and chemical characteristics of different layers can offer clues about past conditions.\n\nOne particularly valuable source of information is air trapped within the ice. Tiny bubbles retain samples of earlier atmospheres, allowing scientists to investigate changes in the composition of the air. Dust and chemical traces can provide a different kind of evidence. For instance, particles deposited after a volcanic eruption may help researchers identify a period of volcanic activity. These indicators need not tell exactly the same story, because they represent different aspects of past environments.\n\nInterpreting a core requires care. Near the bottom of a glacier, movement and pressure may deform the layers, making their original arrangement harder to reconstruct. An unusually high concentration of a substance does not automatically reveal the cause of the change. Scientists compare several indicators and consider the condition of the ice before proposing an explanation. In this way, a glacier can provide a rich record of past environments without preserving every event in an equally clear form.",
+      "ask": "What can be inferred about interpreting an unusually dusty layer?",
+      "answer": "Researchers should consider other indicators before deciding what caused it.",
+      "originalDistractors": [
+        "It must represent a volcanic eruption.",
+        "It cannot contain trapped atmospheric air.",
+        "It is always younger than the ice above it."
+      ],
+      "distractors": [
+        "Researchers can identify its cause by measuring the dust concentration alone.",
+        "The layer is likely to provide more reliable information about the atmosphere than the surrounding ice.",
+        "The layer must have formed during a period when snow accumulated more slowly."
+      ],
+      "why": "The final paragraph warns that an unusual concentration does not establish its cause and recommends comparing indicators.",
+      "evidence": "An unusually high concentration of a substance does not automatically reveal the cause of the change",
+      "rationale": "Dust alone cannot establish cause. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 43,
+      "title": "Glacier records",
+      "kind": "purpose",
+      "source": "Glaciers can preserve information about the environments in which their ice formed. In regions where snowfall accumulates year after year, older snow becomes compressed beneath newer layers and gradually turns into ice. Researchers collect cylinders of ice, known as ice cores, to examine this preserved material. The physical and chemical characteristics of different layers can offer clues about past conditions.\n\nOne particularly valuable source of information is air trapped within the ice. Tiny bubbles retain samples of earlier atmospheres, allowing scientists to investigate changes in the composition of the air. Dust and chemical traces can provide a different kind of evidence. For instance, particles deposited after a volcanic eruption may help researchers identify a period of volcanic activity. These indicators need not tell exactly the same story, because they represent different aspects of past environments.\n\nInterpreting a core requires care. Near the bottom of a glacier, movement and pressure may deform the layers, making their original arrangement harder to reconstruct. An unusually high concentration of a substance does not automatically reveal the cause of the change. Scientists compare several indicators and consider the condition of the ice before proposing an explanation. In this way, a glacier can provide a rich record of past environments without preserving every event in an equally clear form.",
+      "ask": "Why does the author mention air bubbles and volcanic particles?",
+      "answer": "To illustrate different kinds of evidence preserved in ice.",
+      "originalDistractors": [
+        "To explain how pressure turns snow into ice.",
+        "To argue that atmospheric changes cause every eruption.",
+        "To describe instruments for measuring glacier thickness."
+      ],
+      "distractors": [
+        "To compare how accurately two methods determine the age of ice layers.",
+        "To describe two factors responsible for changes in glacier pressure.",
+        "To establish a direct connection between volcanic activity and atmospheric composition."
+      ],
+      "why": "The second paragraph distinguishes atmospheric samples from particles that may indicate volcanic activity.",
+      "evidence": "Tiny bubbles retain samples of earlier atmospheres",
+      "rationale": "Bubbles and particles illustrate different types of evidence. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 44,
+      "title": "Glacier records",
+      "kind": "main",
+      "source": "Glaciers can preserve information about the environments in which their ice formed. In regions where snowfall accumulates year after year, older snow becomes compressed beneath newer layers and gradually turns into ice. Researchers collect cylinders of ice, known as ice cores, to examine this preserved material. The physical and chemical characteristics of different layers can offer clues about past conditions.\n\nOne particularly valuable source of information is air trapped within the ice. Tiny bubbles retain samples of earlier atmospheres, allowing scientists to investigate changes in the composition of the air. Dust and chemical traces can provide a different kind of evidence. For instance, particles deposited after a volcanic eruption may help researchers identify a period of volcanic activity. These indicators need not tell exactly the same story, because they represent different aspects of past environments.\n\nInterpreting a core requires care. Near the bottom of a glacier, movement and pressure may deform the layers, making their original arrangement harder to reconstruct. An unusually high concentration of a substance does not automatically reveal the cause of the change. Scientists compare several indicators and consider the condition of the ice before proposing an explanation. In this way, a glacier can provide a rich record of past environments without preserving every event in an equally clear form.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Glacier ice preserves several kinds of past environmental evidence, but interpreting that evidence requires careful comparison.",
+      "originalDistractors": [
+        "Ice cores provide perfectly complete records of all past events.",
+        "Scientists can identify every ancient eruption from air bubbles alone.",
+        "Glacier layers are useful only when no pressure has affected them."
+      ],
+      "distractors": [
+        "Glacier researchers can reconstruct past environments mainly by measuring atmospheric gases.",
+        "Glacier records are most useful for determining the sequence of volcanic eruptions.",
+        "The structure of ice layers is sufficient to explain unusual chemical concentrations in a core."
+      ],
+      "why": "The passage explains how ice records form, what they contain, and why their interpretation has limitations.",
+      "evidence": "Scientists compare several indicators and consider the condition of the ice",
+      "rationale": "Multiple indicators and limitations. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 45,
+      "title": "Cloud formation",
+      "kind": "detail",
+      "source": "Clouds form when water vapour in the atmosphere changes into tiny liquid droplets or ice crystals. Although invisible water vapour may be present in warm air, visible clouds usually appear only after the air has cooled sufficiently. A common way for this cooling to occur is through upward movement. As air rises into regions of lower atmospheric pressure, it expands, and its temperature generally decreases.\n\nCooling can bring moist air to saturation, a condition in which the air cannot maintain all its water in the form of vapour. Water then begins to condense. Small airborne particles, such as dust or sea salt, provide surfaces on which droplets can form. Without such surfaces, droplet formation is more difficult under ordinary atmospheric conditions. The presence of water vapour alone is therefore not a complete explanation for cloud development.\n\nCloud formation does not necessarily lead to rainfall. Newly formed droplets are very small and fall slowly, so air movements can keep them suspended for long periods. Precipitation becomes possible when droplets or ice particles grow large enough to fall through the air more effectively. Some clouds disappear before their particles reach this size. Understanding the distinction between condensation and precipitation helps explain why a cloudy sky does not always produce rain at ground level.",
+      "ask": "Why does rising air often cool?",
+      "answer": "It expands under lower pressure.",
+      "originalDistractors": [
+        "Water droplets immediately fall out of it.",
+        "Dust particles absorb all its heat.",
+        "It mixes exclusively with warmer air."
+      ],
+      "distractors": [
+        "It loses water vapour through condensation before its temperature changes.",
+        "Its movement reduces the amount of sunlight reaching the atmosphere.",
+        "It comes into contact with colder water droplets that absorb its heat."
+      ],
+      "why": "The first paragraph connects lower pressure, expansion and a decrease in temperature.",
+      "evidence": "As air rises into regions of lower atmospheric pressure, it expands",
+      "rationale": "Expansion at lower pressure cools air. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 46,
+      "title": "Cloud formation",
+      "kind": "vocab",
+      "source": "Clouds form when water vapour in the atmosphere changes into tiny liquid droplets or ice crystals. Although invisible water vapour may be present in warm air, visible clouds usually appear only after the air has cooled sufficiently. A common way for this cooling to occur is through upward movement. As air rises into regions of lower atmospheric pressure, it expands, and its temperature generally decreases.\n\nCooling can bring moist air to saturation, a condition in which the air cannot maintain all its water in the form of vapour. Water then begins to condense. Small airborne particles, such as dust or sea salt, provide surfaces on which droplets can form. Without such surfaces, droplet formation is more difficult under ordinary atmospheric conditions. The presence of water vapour alone is therefore not a complete explanation for cloud development.\n\nCloud formation does not necessarily lead to rainfall. Newly formed droplets are very small and fall slowly, so air movements can keep them suspended for long periods. Precipitation becomes possible when droplets or ice particles grow large enough to fall through the air more effectively. Some clouds disappear before their particles reach this size. Understanding the distinction between condensation and precipitation helps explain why a cloudy sky does not always produce rain at ground level.",
+      "ask": "In the passage, the word \"suspended\" is closest in meaning to...",
+      "answer": "Held or remaining in the air.",
+      "originalDistractors": [
+        "Frozen into solid particles.",
+        "Falling rapidly to the ground.",
+        "Separated into chemical elements."
+      ],
+      "distractors": [
+        "Combined into larger drops.",
+        "Carried downwards.",
+        "Changed into vapour."
+      ],
+      "why": "The third paragraph describes tiny droplets remaining in the air because they fall slowly.",
+      "evidence": "air movements can keep them suspended for long periods",
+      "rationale": "Remain in the air. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 47,
+      "title": "Cloud formation",
+      "kind": "inference",
+      "source": "Clouds form when water vapour in the atmosphere changes into tiny liquid droplets or ice crystals. Although invisible water vapour may be present in warm air, visible clouds usually appear only after the air has cooled sufficiently. A common way for this cooling to occur is through upward movement. As air rises into regions of lower atmospheric pressure, it expands, and its temperature generally decreases.\n\nCooling can bring moist air to saturation, a condition in which the air cannot maintain all its water in the form of vapour. Water then begins to condense. Small airborne particles, such as dust or sea salt, provide surfaces on which droplets can form. Without such surfaces, droplet formation is more difficult under ordinary atmospheric conditions. The presence of water vapour alone is therefore not a complete explanation for cloud development.\n\nCloud formation does not necessarily lead to rainfall. Newly formed droplets are very small and fall slowly, so air movements can keep them suspended for long periods. Precipitation becomes possible when droplets or ice particles grow large enough to fall through the air more effectively. Some clouds disappear before their particles reach this size. Understanding the distinction between condensation and precipitation helps explain why a cloudy sky does not always produce rain at ground level.",
+      "ask": "What can be inferred about a cloud whose droplets remain very small?",
+      "answer": "It may disappear without producing rain at ground level.",
+      "originalDistractors": [
+        "It must produce heavier rain than a cloud with large droplets.",
+        "It cannot contain water vapour.",
+        "It must be formed by warm air descending."
+      ],
+      "distractors": [
+        "It may produce rain earlier than a cloud containing large particles.",
+        "It may contain fewer airborne particles than a cloud that produces rain.",
+        "It is likely to produce rainfall as soon as the air reaches saturation."
+      ],
+      "why": "The passage explains that precipitation requires sufficient particle growth and that some clouds disappear before that happens.",
+      "evidence": "Some clouds disappear before their particles reach this size",
+      "rationale": "Small particles may fail to precipitate. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 48,
+      "title": "Cloud formation",
+      "kind": "purpose",
+      "source": "Clouds form when water vapour in the atmosphere changes into tiny liquid droplets or ice crystals. Although invisible water vapour may be present in warm air, visible clouds usually appear only after the air has cooled sufficiently. A common way for this cooling to occur is through upward movement. As air rises into regions of lower atmospheric pressure, it expands, and its temperature generally decreases.\n\nCooling can bring moist air to saturation, a condition in which the air cannot maintain all its water in the form of vapour. Water then begins to condense. Small airborne particles, such as dust or sea salt, provide surfaces on which droplets can form. Without such surfaces, droplet formation is more difficult under ordinary atmospheric conditions. The presence of water vapour alone is therefore not a complete explanation for cloud development.\n\nCloud formation does not necessarily lead to rainfall. Newly formed droplets are very small and fall slowly, so air movements can keep them suspended for long periods. Precipitation becomes possible when droplets or ice particles grow large enough to fall through the air more effectively. Some clouds disappear before their particles reach this size. Understanding the distinction between condensation and precipitation helps explain why a cloudy sky does not always produce rain at ground level.",
+      "ask": "Why does the author mention dust and sea salt?",
+      "answer": "To provide examples of particles that support droplet formation.",
+      "originalDistractors": [
+        "To identify the main source of atmospheric heat.",
+        "To explain why all clouds contain ice.",
+        "To show that rainfall always removes airborne particles."
+      ],
+      "distractors": [
+        "To illustrate substances that increase the temperature of rising air.",
+        "To explain how the chemical composition of droplets determines when they fall.",
+        "To show why the largest particles in a cloud are usually made of solid material."
+      ],
+      "why": "The second paragraph uses these examples to explain how airborne surfaces assist condensation.",
+      "evidence": "provide surfaces on which droplets can form",
+      "rationale": "Particles assist condensation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 1,
+      "pos": 49,
+      "title": "Cloud formation",
+      "kind": "main",
+      "source": "Clouds form when water vapour in the atmosphere changes into tiny liquid droplets or ice crystals. Although invisible water vapour may be present in warm air, visible clouds usually appear only after the air has cooled sufficiently. A common way for this cooling to occur is through upward movement. As air rises into regions of lower atmospheric pressure, it expands, and its temperature generally decreases.\n\nCooling can bring moist air to saturation, a condition in which the air cannot maintain all its water in the form of vapour. Water then begins to condense. Small airborne particles, such as dust or sea salt, provide surfaces on which droplets can form. Without such surfaces, droplet formation is more difficult under ordinary atmospheric conditions. The presence of water vapour alone is therefore not a complete explanation for cloud development.\n\nCloud formation does not necessarily lead to rainfall. Newly formed droplets are very small and fall slowly, so air movements can keep them suspended for long periods. Precipitation becomes possible when droplets or ice particles grow large enough to fall through the air more effectively. Some clouds disappear before their particles reach this size. Understanding the distinction between condensation and precipitation helps explain why a cloudy sky does not always produce rain at ground level.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Cooling and condensation can create clouds, while precipitation requires further growth of their particles.",
+      "originalDistractors": [
+        "Clouds form solely because the air contains dust.",
+        "Rising air always produces rain immediately.",
+        "Clouds form when falling air becomes warmer and drier."
+      ],
+      "distractors": [
+        "Clouds develop mainly because particles increase the amount of water vapour in the air.",
+        "The likelihood of rainfall can be predicted directly from the amount of water vapour in rising air.",
+        "Cloud development requires enough cooling for water to condense, and the same condition is sufficient for precipitation."
+      ],
+      "why": "The passage distinguishes the conditions for cloud formation from those needed for precipitation.",
+      "evidence": "the distinction between condensation and precipitation",
+      "rationale": "Cloud formation differs from rain formation. Proposed alternatives remain subject to independent review."
+    }
+  ]
+}

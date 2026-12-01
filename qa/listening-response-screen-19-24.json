@@ -1,0 +1,2049 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "sourceCommit": "639e6bc0b31c73e0e566b1e1dfd3cb827706f81d",
+  "status": "second text-based pragmatic screen, not independent human/audio acceptance",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 19,
+      "pos": 0,
+      "source": "What would you suggest as a starting point?",
+      "answer": "Begin with the introductory chapter before attempting the exercises.",
+      "originalDistractors": [
+        "The exercises are at the end of the book.",
+        "The chapter is twenty pages long.",
+        "I completed the course last year."
+      ],
+      "distractors": [
+        "The exercises are at the end of the book.",
+        "The chapter is twenty pages long.",
+        "I completed the course last year."
+      ],
+      "pragmaticRationale": "Starting-point recommendation; key proposes introductory chapter before exercises.",
+      "alternativeRationale": "Exercise location, chapter length and past completion do not advise a starting point.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 1,
+      "source": "Could you give me some background on this issue?",
+      "answer": "Certainly, the problem first arose when the timetable changed.",
+      "originalDistractors": [
+        "The new timetable is attached to the email.",
+        "The issue is listed in the report.",
+        "I attended the last meeting."
+      ],
+      "distractors": [
+        "The new timetable is attached to the email.",
+        "The issue is listed in the report.",
+        "I attended the last meeting."
+      ],
+      "pragmaticRationale": "Request for background; key explains origin of problem.",
+      "alternativeRationale": "Attachment, report listing and meeting attendance do not provide background.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 2,
+      "source": "Are you sure we have the latest version?",
+      "answer": "Let's compare the revision dates before we proceed.",
+      "originalDistractors": [
+        "I downloaded the file this morning.",
+        "The document is stored in the shared folder.",
+        "The previous version has twelve pages."
+      ],
+      "distractors": [
+        "The download folder contains three documents.",
+        "The document is stored in the shared folder.",
+        "The previous version has twelve pages."
+      ],
+      "pragmaticRationale": "Latest-version assurance; key proposes checking revision dates.",
+      "alternativeRationale": "Download date can indirectly imply latest version; replace that inference cue.",
+      "decision": "proposed-revision",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 3,
+      "source": "Would you mind checking in with the other team?",
+      "answer": "Of course, I'll ask how their work is progressing.",
+      "originalDistractors": [
+        "The other team works on the third floor.",
+        "I received their report yesterday.",
+        "The teams use the same equipment."
+      ],
+      "distractors": [
+        "The other team works on the third floor.",
+        "I received their report yesterday.",
+        "The teams use the same equipment."
+      ],
+      "pragmaticRationale": "Request to check in; key agrees to contact team about progress.",
+      "alternativeRationale": "Location, previous receipt and equipment do not agree to contact.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 4,
+      "source": "How did you arrive at that estimate?",
+      "answer": "I multiplied the unit cost by the expected quantity.",
+      "originalDistractors": [
+        "The estimate is shown in the spreadsheet.",
+        "The order was submitted on Monday.",
+        "We obtained the prices from a supplier."
+      ],
+      "distractors": [
+        "The estimate is shown in the spreadsheet.",
+        "The order was submitted on Monday.",
+        "We obtained the prices from a supplier."
+      ],
+      "pragmaticRationale": "Estimate method; key identifies calculation.",
+      "alternativeRationale": "Spreadsheet location, order date and supplier prices do not describe calculation.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 5,
+      "source": "I think this needs further investigation.",
+      "answer": "Agreed; we should collect some additional evidence.",
+      "originalDistractors": [
+        "The investigation began last month.",
+        "The evidence is in the project folder.",
+        "The results were presented yesterday."
+      ],
+      "distractors": [
+        "The investigation began last month.",
+        "The evidence is in the project folder.",
+        "The results were presented yesterday."
+      ],
+      "pragmaticRationale": "Call for further investigation; key agrees and proposes evidence.",
+      "alternativeRationale": "Earlier investigation, folder and past presentation do not agree to further work.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 6,
+      "source": "Could we put this discussion on hold?",
+      "answer": "Yes, let's return to it after the urgent issue is resolved.",
+      "originalDistractors": [
+        "The discussion started at ten.",
+        "I took notes during the discussion.",
+        "The urgent issue was raised yesterday."
+      ],
+      "distractors": [
+        "The discussion started at ten.",
+        "I took notes during the discussion.",
+        "The urgent issue was raised yesterday."
+      ],
+      "pragmaticRationale": "Request to put discussion on hold; key agrees with condition for resumption.",
+      "alternativeRationale": "Start time, notes and issue date do not accept deferral.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 7,
+      "source": "Do you have a backup plan?",
+      "answer": "Yes, we can use the other workshop if this one is unavailable.",
+      "originalDistractors": [
+        "The workshop is in the main building.",
+        "We booked the room last week.",
+        "The plan is in the shared document."
+      ],
+      "distractors": [
+        "The workshop is in the main building.",
+        "We booked the room last week.",
+        "The plan is in the shared document."
+      ],
+      "pragmaticRationale": "Backup plan inquiry; key states alternate workshop.",
+      "alternativeRationale": "Location, earlier booking and document do not identify fallback.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 8,
+      "source": "What are the implications of this change?",
+      "answer": "It may increase the time needed for each test.",
+      "originalDistractors": [
+        "The change was approved yesterday.",
+        "We run the tests on Tuesdays.",
+        "The new procedure has four stages."
+      ],
+      "distractors": [
+        "The change was approved yesterday.",
+        "We run the tests on Tuesdays.",
+        "The new procedure has four stages."
+      ],
+      "pragmaticRationale": "Implications of change; key predicts longer testing.",
+      "alternativeRationale": "Approval, routine and number of stages do not state effect.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 9,
+      "source": "Would you be able to look into this?",
+      "answer": "Certainly, I'll investigate and report back.",
+      "originalDistractors": [
+        "The problem was reported on Monday.",
+        "The report is on my desk.",
+        "I attended the previous discussion."
+      ],
+      "distractors": [
+        "The problem was reported on Monday.",
+        "The report is on my desk.",
+        "I attended the previous discussion."
+      ],
+      "pragmaticRationale": "Investigation request; key agrees and promises report.",
+      "alternativeRationale": "Initial report, location and attendance do not accept request.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 10,
+      "source": "Have you taken the additional costs into account?",
+      "answer": "Yes, I've included transport and installation in the total.",
+      "originalDistractors": [
+        "The invoice is in euros.",
+        "The transport company sent its quote yesterday.",
+        "The equipment was installed last month."
+      ],
+      "distractors": [
+        "The invoice is in euros.",
+        "The transport company sent its quote yesterday.",
+        "The equipment was installed last month."
+      ],
+      "pragmaticRationale": "Additional cost inclusion; key confirms transport and installation.",
+      "alternativeRationale": "Currency, quote receipt and installed date do not establish inclusion.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 11,
+      "source": "I don't think we should rush the decision.",
+      "answer": "Agreed; let's compare the alternatives carefully.",
+      "originalDistractors": [
+        "The alternatives are listed on the first page.",
+        "The decision is recorded in the minutes.",
+        "We discussed the matter yesterday."
+      ],
+      "distractors": [
+        "The alternatives are listed on the first page.",
+        "The decision is recorded in the minutes.",
+        "We discussed the matter yesterday."
+      ],
+      "pragmaticRationale": "Reluctance to rush; key agrees to compare carefully.",
+      "alternativeRationale": "List location, minutes and previous discussion do not address pace.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 12,
+      "source": "What would be the most practical solution?",
+      "answer": "Use the existing equipment with a compatible adapter.",
+      "originalDistractors": [
+        "The equipment was purchased last year.",
+        "The adapter comes in two sizes.",
+        "The previous solution was discussed on Friday."
+      ],
+      "distractors": [
+        "The equipment was purchased last year.",
+        "The adapter comes in two sizes.",
+        "The previous solution was discussed on Friday."
+      ],
+      "pragmaticRationale": "Practical solution inquiry; key proposes compatible adapter.",
+      "alternativeRationale": "Purchase date, size and prior discussion do not specify solution.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 13,
+      "source": "Could you be a bit more specific?",
+      "answer": "Of course, I mean the readings taken after the second trial.",
+      "originalDistractors": [
+        "The readings were taken in the laboratory.",
+        "The results are stored on the computer.",
+        "The second trial lasted longer."
+      ],
+      "distractors": [
+        "The readings were taken in the laboratory.",
+        "The results are stored on the computer.",
+        "The second trial lasted longer."
+      ],
+      "pragmaticRationale": "Specificity request; key clarifies which readings.",
+      "alternativeRationale": "Lab, storage and trial length do not clarify which readings.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 14,
+      "source": "Do you think the result is representative?",
+      "answer": "It's difficult to say because we tested only a small group.",
+      "originalDistractors": [
+        "The group met last Thursday.",
+        "The result is in the final column.",
+        "The test took forty minutes."
+      ],
+      "distractors": [
+        "The group met last Thursday.",
+        "The result is in the final column.",
+        "The test took forty minutes."
+      ],
+      "pragmaticRationale": "Representativeness; key notes small group limits confidence.",
+      "alternativeRationale": "Meeting date, column and duration do not evaluate sample.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 15,
+      "source": "Would you be willing to revise your proposal?",
+      "answer": "Yes, I'll adjust it in light of the feedback.",
+      "originalDistractors": [
+        "The proposal is attached to the message.",
+        "The feedback arrived yesterday.",
+        "I submitted the original on Monday."
+      ],
+      "distractors": [
+        "The proposal is attached to the message.",
+        "The feedback arrived yesterday.",
+        "I submitted the original on Monday."
+      ],
+      "pragmaticRationale": "Revision request; key commits to revision.",
+      "alternativeRationale": "Attachment, feedback receipt and prior submission do not agree.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 19,
+      "pos": 16,
+      "source": "What's the main obstacle at the moment?",
+      "answer": "We haven't received permission to use the required data.",
+      "originalDistractors": [
+        "The data are stored in the database.",
+        "The request was sent last week.",
+        "The current stage is described in the plan."
+      ],
+      "distractors": [
+        "The data are stored in the database.",
+        "The request was sent last week.",
+        "The current stage is described in the plan."
+      ],
+      "pragmaticRationale": "Current obstacle; key identifies absent data permission.",
+      "alternativeRationale": "Storage, request date and stage do not state obstacle.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 0,
+      "source": "What prompted you to reconsider?",
+      "answer": "The new evidence contradicted our initial assumption.",
+      "originalDistractors": [
+        "The original decision was made last month.",
+        "I reviewed the proposal on Tuesday.",
+        "The new evidence is in the appendix."
+      ],
+      "distractors": [
+        "The original decision was made last month.",
+        "I reviewed the proposal on Tuesday.",
+        "The new evidence is in the appendix."
+      ],
+      "pragmaticRationale": "Reason for reconsidering; key cites contradictory evidence.",
+      "alternativeRationale": "Decision date, review date and appendix do not state what prompted change.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 1,
+      "source": "Could we establish some ground rules first?",
+      "answer": "Yes, let's agree on how decisions will be made.",
+      "originalDistractors": [
+        "The first meeting is at nine.",
+        "The rules are printed on page three.",
+        "The committee has six members."
+      ],
+      "distractors": [
+        "The first meeting is at nine.",
+        "The rules are printed on page three.",
+        "The committee has six members."
+      ],
+      "pragmaticRationale": "Ground-rule proposal; key agrees to establish decision process.",
+      "alternativeRationale": "Meeting time, printed rules and committee size do not directly agree.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 2,
+      "source": "Is this interpretation consistent with the data?",
+      "answer": "Mostly, although it doesn't explain the final two observations.",
+      "originalDistractors": [
+        "The data are in the shared spreadsheet.",
+        "The interpretation appears in the final report.",
+        "We collected the observations in May."
+      ],
+      "distractors": [
+        "The data are in the shared spreadsheet.",
+        "The interpretation appears in the final report.",
+        "We collected the observations in May."
+      ],
+      "pragmaticRationale": "Consistency with data; key gives qualified evaluation.",
+      "alternativeRationale": "Storage, report and collection date do not evaluate consistency.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 20,
+      "pos": 3,
+      "source": "Would you object to a trial period?",
+      "answer": "No, testing it for a month seems reasonable.",
+      "originalDistractors": [
+        "The trial begins on Monday.",
+        "The original contract lasts a year.",
+        "The equipment is available next month."
+      ],
+      "distractors": [
+        "The trial proposal is printed on two pages.",
+        "The original contract lasts a year.",
+        "The equipment is available next month."
+      ],
+      "pragmaticRationale": "Objection to trial; key explicitly accepts month.",
+      "alternativeRationale": "Trial already scheduled could be interpreted as acquiescence; replace scheduling claim.",
+      "decision": "proposed-revision",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 4,
+      "source": "How should we handle the remaining uncertainty?",
+      "answer": "Report it clearly and identify what needs further testing.",
+      "originalDistractors": [
+        "The uncertainty appeared in the second trial.",
+        "I recorded the values to two decimal places.",
+        "The previous report has been approved."
+      ],
+      "distractors": [
+        "The uncertainty appeared in the second trial.",
+        "I recorded the values to two decimal places.",
+        "The previous report has been approved."
+      ],
+      "pragmaticRationale": "Managing uncertainty; key recommends transparent report and testing.",
+      "alternativeRationale": "Origin, decimal precision and approval do not give strategy.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 5,
+      "source": "Can you verify that the link works?",
+      "answer": "Yes, I'll open it from another browser.",
+      "originalDistractors": [
+        "The link was sent this morning.",
+        "The browser is installed on my laptop.",
+        "The website contains several pages."
+      ],
+      "distractors": [
+        "The link was sent this morning.",
+        "The browser is installed on my laptop.",
+        "The website contains several pages."
+      ],
+      "pragmaticRationale": "Verify link; key agrees to open in another browser.",
+      "alternativeRationale": "Sent date, installed browser and page count do not verify.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 6,
+      "source": "I think we're talking at cross purposes.",
+      "answer": "Let's clarify what each of us means.",
+      "originalDistractors": [
+        "We started the conversation at ten.",
+        "I understood the first example.",
+        "The discussion is about the final report."
+      ],
+      "distractors": [
+        "We started the conversation at ten.",
+        "I understood the first example.",
+        "The discussion is about the final report."
+      ],
+      "pragmaticRationale": "Talking at cross purposes; key proposes clarification.",
+      "alternativeRationale": "Start time, one understood example and topic do not resolve misunderstanding.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 7,
+      "source": "What would you need to make that decision?",
+      "answer": "A clearer estimate of the cost and expected benefit.",
+      "originalDistractors": [
+        "The decision is due next Friday.",
+        "I received the proposal yesterday.",
+        "The budget is recorded in the spreadsheet."
+      ],
+      "distractors": [
+        "The decision is due next Friday.",
+        "I received the proposal yesterday.",
+        "The budget is recorded in the spreadsheet."
+      ],
+      "pragmaticRationale": "Evidence needed for decision; key asks clearer cost-benefit estimate.",
+      "alternativeRationale": "Due date, receipt and spreadsheet location do not identify missing information.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 8,
+      "source": "Could you draw my attention to the main changes?",
+      "answer": "Certainly, I'll highlight the revised sections.",
+      "originalDistractors": [
+        "The changes were approved on Monday.",
+        "I downloaded the document this morning.",
+        "The new report has twelve pages."
+      ],
+      "distractors": [
+        "The changes were approved on Monday.",
+        "I downloaded the document this morning.",
+        "The new report has twelve pages."
+      ],
+      "pragmaticRationale": "Highlight changes; key agrees to mark revisions.",
+      "alternativeRationale": "Approval, download and length do not highlight changes.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 9,
+      "source": "Do the advantages outweigh the drawbacks?",
+      "answer": "In this case, I think the long-term savings justify the cost.",
+      "originalDistractors": [
+        "The costs are listed on page two.",
+        "The advantages were discussed yesterday.",
+        "The trial will last a month."
+      ],
+      "distractors": [
+        "The costs are listed on page two.",
+        "The advantages were discussed yesterday.",
+        "The trial will last a month."
+      ],
+      "pragmaticRationale": "Trade-off assessment; key judges savings justify cost.",
+      "alternativeRationale": "Cost location, prior discussion and trial duration do not make judgment.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 10,
+      "source": "I'm not sure our findings support that claim.",
+      "answer": "Then let's limit the conclusion to what the evidence shows.",
+      "originalDistractors": [
+        "The claim appears in the introduction.",
+        "We collected the data on Monday.",
+        "The report is ready for formatting."
+      ],
+      "distractors": [
+        "The claim appears in the introduction.",
+        "We collected the data on Monday.",
+        "The report is ready for formatting."
+      ],
+      "pragmaticRationale": "Claim not supported; key limits conclusion to evidence.",
+      "alternativeRationale": "Claim location, collection date and formatting do not address validity.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 11,
+      "source": "Could we revisit that assumption?",
+      "answer": "Yes, it may no longer apply under these conditions.",
+      "originalDistractors": [
+        "The assumption was made in March.",
+        "The conditions are listed in the protocol.",
+        "The original report is in the folder."
+      ],
+      "distractors": [
+        "The assumption was made in March.",
+        "The conditions are listed in the protocol.",
+        "The original report is in the folder."
+      ],
+      "pragmaticRationale": "Revisit assumption; key agrees because conditions differ.",
+      "alternativeRationale": "Original date, protocol and folder do not agree to revisit.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 20,
+      "pos": 12,
+      "source": "What was the reasoning behind your choice?",
+      "answer": "It minimised the risk of delaying the whole project.",
+      "originalDistractors": [
+        "The choice was recorded in the minutes.",
+        "We reviewed three proposals.",
+        "The project is due in June."
+      ],
+      "distractors": [
+        "The choice was recorded in the minutes.",
+        "We reviewed three proposals.",
+        "The project is due in June."
+      ],
+      "pragmaticRationale": "Reason behind choice; key cites lower delay risk.",
+      "alternativeRationale": "Minutes, proposal count and deadline do not explain reasoning.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 13,
+      "source": "Have we allowed for unexpected delays?",
+      "answer": "Yes, the schedule includes two spare days.",
+      "originalDistractors": [
+        "The original schedule was approved yesterday.",
+        "The delay occurred during the first trial.",
+        "The timetable is in the shared folder."
+      ],
+      "distractors": [
+        "The original schedule was approved yesterday.",
+        "The delay occurred during the first trial.",
+        "The timetable is in the shared folder."
+      ],
+      "pragmaticRationale": "Allowance for delays; key confirms spare days.",
+      "alternativeRationale": "Approval, past delay and timetable location do not state contingency.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 14,
+      "source": "Could you distinguish between the two outcomes?",
+      "answer": "Certainly, one concerns accuracy and the other concerns speed.",
+      "originalDistractors": [
+        "The two outcomes are listed on page four.",
+        "I recorded the measurements separately.",
+        "The trial lasted twenty minutes."
+      ],
+      "distractors": [
+        "The two outcomes are listed on page four.",
+        "I recorded the measurements separately.",
+        "The trial lasted twenty minutes."
+      ],
+      "pragmaticRationale": "Distinguish outcomes; key contrasts accuracy and speed.",
+      "alternativeRationale": "Page, separate recording and duration do not distinguish meaning.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 15,
+      "source": "I'd like to follow up on our earlier discussion.",
+      "answer": "Of course, what questions remain unresolved?",
+      "originalDistractors": [
+        "The earlier discussion lasted an hour.",
+        "I saved a copy of the agenda.",
+        "The next meeting will be on Tuesday."
+      ],
+      "distractors": [
+        "The earlier discussion lasted an hour.",
+        "I saved a copy of the agenda.",
+        "The next meeting will be on Tuesday."
+      ],
+      "pragmaticRationale": "Follow-up request; key invites unresolved questions.",
+      "alternativeRationale": "Duration, agenda copy and next meeting do not engage now.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 20,
+      "pos": 16,
+      "source": "How confident are you in that conclusion?",
+      "answer": "Fairly confident, but I'd like to repeat the test.",
+      "originalDistractors": [
+        "The conclusion is on the last page.",
+        "The test was performed on Tuesday.",
+        "The results have been entered in the table."
+      ],
+      "distractors": [
+        "The conclusion is on the last page.",
+        "The test was performed on Tuesday.",
+        "The results have been entered in the table."
+      ],
+      "pragmaticRationale": "Confidence inquiry; key states qualified confidence.",
+      "alternativeRationale": "Page, test date and table do not express confidence.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 0,
+      "source": "What do you make of the discrepancy?",
+      "answer": "It may be due to the different test conditions.",
+      "originalDistractors": [
+        "The discrepancy appears in the second column.",
+        "I copied both sets of results yesterday.",
+        "The test was run twice last week."
+      ],
+      "distractors": [
+        "The discrepancy appears in the second column.",
+        "I copied both sets of results yesterday.",
+        "The test was run twice last week."
+      ],
+      "pragmaticRationale": "Discrepancy evaluation; key suggests different test conditions.",
+      "alternativeRationale": "Column, copying and repeated tests do not explain discrepancy.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 1,
+      "source": "Could you get the ball rolling?",
+      "answer": "Sure, I'll send the initial request today.",
+      "originalDistractors": [
+        "The request was discussed last Friday.",
+        "The project has a three-month schedule.",
+        "I received the final approval yesterday."
+      ],
+      "distractors": [
+        "The request was discussed last Friday.",
+        "The project has a three-month schedule.",
+        "I received the final approval yesterday."
+      ],
+      "pragmaticRationale": "Initiate process idiom; key agrees to send request.",
+      "alternativeRationale": "Discussion, schedule and approval do not initiate.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 2,
+      "source": "How did you come across this source?",
+      "answer": "I found it while searching the library database.",
+      "originalDistractors": [
+        "The article was published in 2024.",
+        "The source is listed in my bibliography.",
+        "I read the article yesterday afternoon."
+      ],
+      "distractors": [
+        "The article was published in 2024.",
+        "The source is listed in my bibliography.",
+        "I read the article yesterday afternoon."
+      ],
+      "pragmaticRationale": "How source was found; key identifies database search.",
+      "alternativeRationale": "Publication, bibliography and reading date do not identify discovery method.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 3,
+      "source": "Would you be open to making some adjustments?",
+      "answer": "Yes, especially if they improve accessibility.",
+      "originalDistractors": [
+        "The adjustments were listed in the proposal.",
+        "I saw the updated design yesterday.",
+        "The original version is still available."
+      ],
+      "distractors": [
+        "The adjustments were listed in the proposal.",
+        "I saw the updated design yesterday.",
+        "The original version is still available."
+      ],
+      "pragmaticRationale": "Openness to adjustment; key agrees conditionally.",
+      "alternativeRationale": "List, viewing and original availability do not express willingness.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 4,
+      "source": "I think the schedule is a little optimistic.",
+      "answer": "Let's add some extra time for unexpected problems.",
+      "originalDistractors": [
+        "The schedule begins next Monday.",
+        "The meeting lasts thirty minutes.",
+        "I printed the timetable yesterday."
+      ],
+      "distractors": [
+        "The schedule begins next Monday.",
+        "The meeting lasts thirty minutes.",
+        "I printed the timetable yesterday."
+      ],
+      "pragmaticRationale": "Optimistic schedule; key proposes contingency time.",
+      "alternativeRationale": "Start date, meeting duration and print do not adjust schedule.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 5,
+      "source": "Can you confirm that this has been dealt with?",
+      "answer": "Yes, the corrected record is now saved.",
+      "originalDistractors": [
+        "The record contains two entries.",
+        "I received the request this morning.",
+        "The file is in the archive."
+      ],
+      "distractors": [
+        "The record contains two entries.",
+        "I received the request this morning.",
+        "The file is in the archive."
+      ],
+      "pragmaticRationale": "Confirmation of resolution; key confirms corrected record.",
+      "alternativeRationale": "Record count, request receipt and archive location do not establish resolution.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 6,
+      "source": "What's your impression of the new system?",
+      "answer": "It's easier to navigate, although the search could improve.",
+      "originalDistractors": [
+        "The system was introduced last month.",
+        "The search button is in the header.",
+        "We received our login details yesterday."
+      ],
+      "distractors": [
+        "The system was introduced last month.",
+        "The search button is in the header.",
+        "We received our login details yesterday."
+      ],
+      "pragmaticRationale": "System opinion; key gives strengths and weakness.",
+      "alternativeRationale": "Launch date, button location and login receipt do not evaluate.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 21,
+      "pos": 7,
+      "source": "Would you mind expanding on that point?",
+      "answer": "Of course, I'll explain how it affects the results.",
+      "originalDistractors": [
+        "The point is mentioned in section two.",
+        "I noted it during the discussion.",
+        "The results are displayed in a graph."
+      ],
+      "distractors": [
+        "The point is mentioned in section two.",
+        "I noted it during the discussion.",
+        "The results are displayed in a graph."
+      ],
+      "pragmaticRationale": "Elaboration request; key offers explanation.",
+      "alternativeRationale": "Section, note-taking and graph do not expand point.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 8,
+      "source": "Are there any grounds for an appeal?",
+      "answer": "Possibly, if the documented procedure wasn't followed.",
+      "originalDistractors": [
+        "The decision was sent by email.",
+        "The appeal form has two pages.",
+        "The office closes at five."
+      ],
+      "distractors": [
+        "The decision was sent by email.",
+        "The appeal form has two pages.",
+        "The office closes at five."
+      ],
+      "pragmaticRationale": "Appeal grounds; key gives procedural condition.",
+      "alternativeRationale": "Decision channel, form length and hours do not establish grounds.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 9,
+      "source": "I think we need to get to the bottom of this.",
+      "answer": "Agreed; let's trace the error back to its source.",
+      "originalDistractors": [
+        "The error is displayed on the screen.",
+        "The report contains three sections.",
+        "The source file was saved yesterday."
+      ],
+      "distractors": [
+        "The error is displayed on the screen.",
+        "The report contains three sections.",
+        "The source file was saved yesterday."
+      ],
+      "pragmaticRationale": "Investigate cause idiom; key agrees to trace source.",
+      "alternativeRationale": "Display, report length and file date do not investigate.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 10,
+      "source": "Could you leave that with me for now?",
+      "answer": "Certainly, I'll let you review it before we decide.",
+      "originalDistractors": [
+        "I reviewed it before the meeting.",
+        "The document is in the shared folder.",
+        "The decision is listed on the agenda."
+      ],
+      "distractors": [
+        "I reviewed it before the meeting.",
+        "The document is in the shared folder.",
+        "The decision is listed on the agenda."
+      ],
+      "pragmaticRationale": "Request to leave item for review; key agrees to wait.",
+      "alternativeRationale": "Prior review, file location and agenda do not accept request.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 11,
+      "source": "What do you propose we do instead?",
+      "answer": "Use a smaller pilot study before committing to the full project.",
+      "originalDistractors": [
+        "The original study involved sixty people.",
+        "The proposal was submitted yesterday.",
+        "The full project begins next year."
+      ],
+      "distractors": [
+        "The original study involved sixty people.",
+        "The proposal was submitted yesterday.",
+        "The full project begins next year."
+      ],
+      "pragmaticRationale": "Alternative proposal; key suggests small pilot.",
+      "alternativeRationale": "Original sample, submission and start date do not propose alternative.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 12,
+      "source": "Would you mind if I challenged that assumption?",
+      "answer": "Not at all; let's examine whether it's justified.",
+      "originalDistractors": [
+        "The assumption appears in the first paragraph.",
+        "I checked the calculation yesterday.",
+        "The results will be published next month."
+      ],
+      "distractors": [
+        "The assumption appears in the first paragraph.",
+        "I checked the calculation yesterday.",
+        "The results will be published next month."
+      ],
+      "pragmaticRationale": "Permission to challenge assumption; key grants.",
+      "alternativeRationale": "Paragraph, prior check and publication do not grant permission.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 21,
+      "pos": 13,
+      "source": "Have you checked the figures against the original data?",
+      "answer": "Yes, the totals now match the source file.",
+      "originalDistractors": [
+        "The figures are rounded to whole numbers.",
+        "The source file is on the server.",
+        "I entered the figures this morning."
+      ],
+      "distractors": [
+        "The figures are rounded to whole numbers.",
+        "The source file is on the server.",
+        "I entered the figures this morning."
+      ],
+      "pragmaticRationale": "Source comparison status; key confirms matching totals.",
+      "alternativeRationale": "Rounding, location and entry date do not confirm comparison.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 21,
+      "pos": 14,
+      "source": "Can we avoid drawing a premature conclusion?",
+      "answer": "Yes, we should wait for the remaining observations.",
+      "originalDistractors": [
+        "The conclusion is on page six.",
+        "The first observations were recorded on Tuesday.",
+        "The remaining data are in the laboratory."
+      ],
+      "distractors": [
+        "The conclusion is on page six.",
+        "The first observations were recorded on Tuesday.",
+        "The remaining data are in the laboratory."
+      ],
+      "pragmaticRationale": "Avoid premature conclusion; key agrees to wait.",
+      "alternativeRationale": "Page, prior observations and laboratory location do not support waiting.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 15,
+      "source": "How would you go about resolving this?",
+      "answer": "I'd identify the cause first and then test a targeted correction.",
+      "originalDistractors": [
+        "The problem was reported yesterday.",
+        "I saved the error message in the folder.",
+        "The correction was discussed last week."
+      ],
+      "distractors": [
+        "The problem was reported yesterday.",
+        "I saved the error message in the folder.",
+        "The correction was discussed last week."
+      ],
+      "pragmaticRationale": "How to resolve; key proposes diagnosis and correction test.",
+      "alternativeRationale": "Reported date, log and prior discussion do not give method.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 21,
+      "pos": 16,
+      "source": "I appreciate you taking the time to explain.",
+      "answer": "You're welcome; let me know if anything remains unclear.",
+      "originalDistractors": [
+        "I explained the same issue yesterday.",
+        "The explanation is on the second page.",
+        "The meeting is about to finish."
+      ],
+      "distractors": [
+        "I explained the same issue yesterday.",
+        "The explanation is on the second page.",
+        "The meeting is about to finish."
+      ],
+      "pragmaticRationale": "Gratitude; key acknowledges and invites further clarification.",
+      "alternativeRationale": "Previous explanation, page and meeting end do not acknowledge thanks.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 0,
+      "source": "Could you send me the updated itinerary?",
+      "answer": "Certainly, I'll include the revised departure time.",
+      "originalDistractors": [
+        "The itinerary includes three destinations.",
+        "The original departure was at nine.",
+        "The tickets were booked last week."
+      ],
+      "distractors": [
+        "The itinerary includes three destinations.",
+        "The original departure was at nine.",
+        "The tickets were booked last week."
+      ],
+      "pragmaticRationale": "Itinerary request; key agrees and specifies revised departure.",
+      "alternativeRationale": "Destination count, original time and booking date do not send itinerary.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 1,
+      "source": "What do you think is causing the delay?",
+      "answer": "The supplier is still waiting for a replacement part.",
+      "originalDistractors": [
+        "The supplier is based in the city.",
+        "The delivery was expected yesterday.",
+        "I placed the order last Monday."
+      ],
+      "distractors": [
+        "The supplier is based in the city.",
+        "The delivery was expected yesterday.",
+        "I placed the order last Monday."
+      ],
+      "pragmaticRationale": "Cause of delay; key identifies awaited part.",
+      "alternativeRationale": "Supplier location, expected delivery and order date do not identify cause.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 2,
+      "source": "Can I use the same reference for both applications?",
+      "answer": "Check whether each programme requires a separate submission.",
+      "originalDistractors": [
+        "The application form includes two sections.",
+        "I requested a reference last week.",
+        "Both programmes begin in September."
+      ],
+      "distractors": [
+        "The application form includes two sections.",
+        "I requested a reference last week.",
+        "Both programmes begin in September."
+      ],
+      "pragmaticRationale": "Reference reuse question; key advises checking programme requirements.",
+      "alternativeRationale": "Form sections, earlier request and start date do not determine reuse.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 3,
+      "source": "Would you mind keeping this confidential?",
+      "answer": "Of course, I won't share it without permission.",
+      "originalDistractors": [
+        "The document has four pages.",
+        "I read the message this morning.",
+        "The file is in the project folder."
+      ],
+      "distractors": [
+        "The document has four pages.",
+        "I read the message this morning.",
+        "The file is in the project folder."
+      ],
+      "pragmaticRationale": "Confidentiality request; key agrees.",
+      "alternativeRationale": "Length, reading and storage do not commit to confidentiality.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 4,
+      "source": "Have you had a chance to test the new layout?",
+      "answer": "Yes, it is easier to navigate on a smaller screen.",
+      "originalDistractors": [
+        "The layout was revised last month.",
+        "I received the link yesterday.",
+        "The screen is six inches wide."
+      ],
+      "distractors": [
+        "The layout was revised last month.",
+        "I received the link yesterday.",
+        "The screen is six inches wide."
+      ],
+      "pragmaticRationale": "Layout test status; key confirms usability finding.",
+      "alternativeRationale": "Revision date, link receipt and screen size do not confirm test.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 22,
+      "pos": 5,
+      "source": "What's the procedure for reporting a fault?",
+      "answer": "Fill in the maintenance form with a description of the problem.",
+      "originalDistractors": [
+        "The fault occurred during the morning session.",
+        "The maintenance office is downstairs.",
+        "I recorded the equipment serial number."
+      ],
+      "distractors": [
+        "The fault occurred during the morning session.",
+        "The maintenance office has a separate telephone extension.",
+        "I recorded the equipment serial number."
+      ],
+      "pragmaticRationale": "Fault-reporting procedure; key names form and description.",
+      "alternativeRationale": "Office location can be a reasonable reporting channel; replace with a neutral administrative detail.",
+      "decision": "proposed-revision",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 22,
+      "pos": 6,
+      "source": "Do you think we should seek another opinion?",
+      "answer": "Yes, particularly because the two reports disagree.",
+      "originalDistractors": [
+        "The reports were submitted on Friday.",
+        "I read both reports yesterday.",
+        "The second report is longer than the first."
+      ],
+      "distractors": [
+        "The reports were submitted on Friday.",
+        "I read both reports yesterday.",
+        "The second report is longer than the first."
+      ],
+      "pragmaticRationale": "Another opinion proposal; key agrees because reports disagree.",
+      "alternativeRationale": "Submission, reading and length do not establish need.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 7,
+      "source": "I'd prefer to discuss this in person.",
+      "answer": "Certainly, let's arrange a time to meet.",
+      "originalDistractors": [
+        "The discussion started at ten.",
+        "I saved the notes from our call.",
+        "The office has a conference room."
+      ],
+      "distractors": [
+        "The discussion started at ten.",
+        "I saved the notes from our call.",
+        "The office has a conference room."
+      ],
+      "pragmaticRationale": "Preference for in-person discussion; key agrees to arrange meeting.",
+      "alternativeRationale": "Past time, call notes and conference room do not arrange meeting.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 8,
+      "source": "Can you give me a clearer indication of the timeline?",
+      "answer": "We expect the first review to take about two weeks.",
+      "originalDistractors": [
+        "The review team has four members.",
+        "The plan was approved yesterday.",
+        "The first report has six sections."
+      ],
+      "distractors": [
+        "The review team has four members.",
+        "The plan was approved yesterday.",
+        "The first report has six sections."
+      ],
+      "pragmaticRationale": "Timeline clarification; key estimates two weeks.",
+      "alternativeRationale": "Team size, approval and report length do not give duration.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 9,
+      "source": "I don't think the instructions cover this situation.",
+      "answer": "Then let's ask the coordinator before proceeding.",
+      "originalDistractors": [
+        "The instructions are in the handbook.",
+        "I printed the latest version yesterday.",
+        "The coordinator's office is on the first floor."
+      ],
+      "distractors": [
+        "The instructions are in the handbook.",
+        "I printed the latest version yesterday.",
+        "The coordinator's office is on the first floor."
+      ],
+      "pragmaticRationale": "Instructions gap; key recommends asking coordinator.",
+      "alternativeRationale": "Handbook, printed copy and office location do not resolve gap.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 10,
+      "source": "Could you check that the document is legible?",
+      "answer": "Certainly, I'll open the scan at full size.",
+      "originalDistractors": [
+        "The document was scanned yesterday.",
+        "The scan is attached to the email.",
+        "The original has three pages."
+      ],
+      "distractors": [
+        "The document was scanned yesterday.",
+        "The scan is attached to the email.",
+        "The original has three pages."
+      ],
+      "pragmaticRationale": "Legibility check; key agrees to view full size.",
+      "alternativeRationale": "Scan date, attachment and page count do not check readability.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 11,
+      "source": "How did you establish the priorities?",
+      "answer": "I considered which tasks the others depend on.",
+      "originalDistractors": [
+        "The priorities are listed in the plan.",
+        "We completed the first task yesterday.",
+        "The deadline is next month."
+      ],
+      "distractors": [
+        "The priorities are listed in the plan.",
+        "We completed the first task yesterday.",
+        "The deadline is next month."
+      ],
+      "pragmaticRationale": "Priority-setting method; key cites dependencies.",
+      "alternativeRationale": "List, prior completion and deadline do not explain method.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 12,
+      "source": "Would you be able to assist with the setup?",
+      "answer": "Yes, I'll arrive early to help arrange the equipment.",
+      "originalDistractors": [
+        "The equipment arrived this morning.",
+        "The setup will take place in the main hall.",
+        "I attended the previous session."
+      ],
+      "distractors": [
+        "The equipment arrived this morning.",
+        "The setup will take place in the main hall.",
+        "I attended the previous session."
+      ],
+      "pragmaticRationale": "Setup assistance request; key agrees to arrive early.",
+      "alternativeRationale": "Arrival of equipment, location and prior attendance do not agree.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 13,
+      "source": "Is there scope for a smaller pilot?",
+      "answer": "Yes, we could test the method with five participants first.",
+      "originalDistractors": [
+        "The original pilot lasted two weeks.",
+        "The participants were recruited last month.",
+        "The full study is described in the proposal."
+      ],
+      "distractors": [
+        "The original pilot lasted two weeks.",
+        "The participants were recruited last month.",
+        "The full study is described in the proposal."
+      ],
+      "pragmaticRationale": "Smaller pilot feasibility; key suggests five participants.",
+      "alternativeRationale": "Previous duration, recruitment date and proposal do not offer smaller pilot.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 14,
+      "source": "Could you confirm receipt of my application?",
+      "answer": "Yes, it arrived this morning and is awaiting review.",
+      "originalDistractors": [
+        "The application deadline is next Tuesday.",
+        "The review usually takes two weeks.",
+        "The application form is available online."
+      ],
+      "distractors": [
+        "The application deadline is next Tuesday.",
+        "The review usually takes two weeks.",
+        "The application form is available online."
+      ],
+      "pragmaticRationale": "Receipt confirmation; key confirms arrival and status.",
+      "alternativeRationale": "Deadline, review duration and form do not confirm receipt.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 15,
+      "source": "What do you suggest we do about the remaining errors?",
+      "answer": "Fix the ones affecting functionality, then review the rest.",
+      "originalDistractors": [
+        "The errors are listed in the test report.",
+        "I noticed the first error yesterday.",
+        "The latest version is in the shared folder."
+      ],
+      "distractors": [
+        "The errors are listed in the test report.",
+        "I noticed the first error yesterday.",
+        "The latest version is in the shared folder."
+      ],
+      "pragmaticRationale": "Remaining errors; key prioritizes functionality.",
+      "alternativeRationale": "Report, discovery date and version location do not give strategy.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 22,
+      "pos": 16,
+      "source": "I'm glad you brought that to my attention.",
+      "answer": "I thought it was important to clarify before we continued.",
+      "originalDistractors": [
+        "The issue was raised at the last meeting.",
+        "I recorded the changes in the notes.",
+        "The discussion lasted thirty minutes."
+      ],
+      "distractors": [
+        "The issue was raised at the last meeting.",
+        "I recorded the changes in the notes.",
+        "The discussion lasted thirty minutes."
+      ],
+      "pragmaticRationale": "Appreciation for notification; key responds with rationale.",
+      "alternativeRationale": "Prior issue, notes and duration do not acknowledge appreciation.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": false
+    },
+    {
+      "form": 23,
+      "pos": 0,
+      "source": "Could you tell me whether the course has prerequisites?",
+      "answer": "Yes, you need to have completed introductory statistics.",
+      "originalDistractors": [
+        "The course starts in September.",
+        "The statistics classroom is upstairs.",
+        "The registration form has three pages."
+      ],
+      "distractors": [
+        "The course starts in September.",
+        "The statistics classroom is upstairs.",
+        "The registration form has three pages."
+      ],
+      "pragmaticRationale": "Prerequisites inquiry; key specifies statistics requirement.",
+      "alternativeRationale": "Start date, classroom and form length do not state prerequisite.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 1,
+      "source": "What would you do differently next time?",
+      "answer": "I'd test the equipment before inviting participants.",
+      "originalDistractors": [
+        "The last session lasted two hours.",
+        "The participants arrived at nine.",
+        "I used the same equipment last time."
+      ],
+      "distractors": [
+        "The last session lasted two hours.",
+        "The participants arrived at nine.",
+        "I used the same equipment last time."
+      ],
+      "pragmaticRationale": "Future improvement; key recommends equipment testing first.",
+      "alternativeRationale": "Past duration, arrival and equipment reuse do not propose change.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 2,
+      "source": "Can you clarify the scope of this task?",
+      "answer": "It covers the first stage only, not the final implementation.",
+      "originalDistractors": [
+        "The task was assigned yesterday.",
+        "The document is in the shared folder.",
+        "The final report is due next month."
+      ],
+      "distractors": [
+        "The task was assigned yesterday.",
+        "The document is in the shared folder.",
+        "The final report is due next month."
+      ],
+      "pragmaticRationale": "Scope clarification; key limits to first stage.",
+      "alternativeRationale": "Assignment date, file and deadline do not delimit scope.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 3,
+      "source": "I think we're making an assumption here.",
+      "answer": "You're right; let's check whether the evidence supports it.",
+      "originalDistractors": [
+        "The assumption appears in the report.",
+        "We collected the observations on Monday.",
+        "I attended the discussion yesterday."
+      ],
+      "distractors": [
+        "The assumption appears in the report.",
+        "We collected the observations on Monday.",
+        "I attended the discussion yesterday."
+      ],
+      "pragmaticRationale": "Concern about assumption; key agrees to test evidence.",
+      "alternativeRationale": "Report, collection and attendance do not check assumption.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 4,
+      "source": "Would you be able to adapt this for beginners?",
+      "answer": "Yes, I'll simplify the instructions and include an example.",
+      "originalDistractors": [
+        "The beginners' class starts on Monday.",
+        "I received the instructions yesterday.",
+        "The example is on the last page."
+      ],
+      "distractors": [
+        "The beginners' class starts on Monday.",
+        "I received the instructions yesterday.",
+        "The example is on the last page."
+      ],
+      "pragmaticRationale": "Beginner adaptation request; key agrees to simplify.",
+      "alternativeRationale": "Start date, receipt and example location do not commit to adaptation.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 5,
+      "source": "How can we make the process more efficient?",
+      "answer": "We could remove the duplicate data-entry step.",
+      "originalDistractors": [
+        "The process was introduced last year.",
+        "The data are saved in two folders.",
+        "The report is due at the end of the month."
+      ],
+      "distractors": [
+        "The process was introduced last year.",
+        "The data are saved in two folders.",
+        "The report is due at the end of the month."
+      ],
+      "pragmaticRationale": "Efficiency question; key proposes removing duplicate entry.",
+      "alternativeRationale": "Launch date, storage and deadline do not improve process.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 6,
+      "source": "Are there any outstanding issues?",
+      "answer": "Yes, we still need to resolve the login problem.",
+      "originalDistractors": [
+        "The issues were discussed yesterday.",
+        "The login form is on the homepage.",
+        "I saved a copy of the test report."
+      ],
+      "distractors": [
+        "The issues were discussed yesterday.",
+        "The login form is on the homepage.",
+        "I saved a copy of the test report."
+      ],
+      "pragmaticRationale": "Outstanding issues; key identifies login.",
+      "alternativeRationale": "Discussion date, form location and saved report do not state unresolved issue.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 7,
+      "source": "Could you document the changes you've made?",
+      "answer": "Of course, I'll update the revision log.",
+      "originalDistractors": [
+        "The revision log contains five entries.",
+        "The changes were made yesterday.",
+        "I received the document on Monday."
+      ],
+      "distractors": [
+        "The revision log contains five entries.",
+        "The changes were made yesterday.",
+        "I received the document on Monday."
+      ],
+      "pragmaticRationale": "Documentation request; key agrees to update log.",
+      "alternativeRationale": "Entry count, date and receipt do not promise documentation.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 8,
+      "source": "What is the basis for your recommendation?",
+      "answer": "The results of the trial and the participants' feedback.",
+      "originalDistractors": [
+        "The recommendation was sent by email.",
+        "The trial lasted a week.",
+        "The feedback is stored in the project folder."
+      ],
+      "distractors": [
+        "The recommendation was sent by email.",
+        "The trial lasted a week.",
+        "The feedback is stored in the project folder."
+      ],
+      "pragmaticRationale": "Basis of recommendation; key cites evidence and feedback.",
+      "alternativeRationale": "Email, duration and folder do not explain basis.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 9,
+      "source": "I don't think we've considered the users' perspective.",
+      "answer": "Let's ask them to try the new design and describe their experience.",
+      "originalDistractors": [
+        "The users registered last month.",
+        "The design was updated yesterday.",
+        "I reviewed the first prototype."
+      ],
+      "distractors": [
+        "The users registered last month.",
+        "The design was updated yesterday.",
+        "I reviewed the first prototype."
+      ],
+      "pragmaticRationale": "User perspective concern; key recommends testing with users.",
+      "alternativeRationale": "Registration date, design update and own review do not obtain user perspective.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 10,
+      "source": "Would you be willing to test a second version?",
+      "answer": "Yes, I'd like to compare it with the first.",
+      "originalDistractors": [
+        "The second version has a different layout.",
+        "The first version was published in June.",
+        "I saved the test results yesterday."
+      ],
+      "distractors": [
+        "The second version has a different layout.",
+        "The first version was published in June.",
+        "I saved the test results yesterday."
+      ],
+      "pragmaticRationale": "Second-version testing request; key agrees to compare.",
+      "alternativeRationale": "Layout, publication and saved results do not indicate willingness.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 11,
+      "source": "How does this fit into the overall plan?",
+      "answer": "It completes the preparation needed for the next stage.",
+      "originalDistractors": [
+        "The overall plan has four sections.",
+        "The preparation started last week.",
+        "The next stage is scheduled for June."
+      ],
+      "distractors": [
+        "The overall plan has four sections.",
+        "The preparation started last week.",
+        "The next stage is scheduled for June."
+      ],
+      "pragmaticRationale": "Fit into plan; key explains prerequisite preparation.",
+      "alternativeRationale": "Section count, start and schedule do not explain relationship.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 12,
+      "source": "Could we establish a clear criterion for success?",
+      "answer": "Yes, let's define what the finished result must demonstrate.",
+      "originalDistractors": [
+        "The criteria were discussed last Tuesday.",
+        "The result is shown in the final report.",
+        "The project is due next month."
+      ],
+      "distractors": [
+        "The criteria were discussed last Tuesday.",
+        "The result is shown in the final report.",
+        "The project is due next month."
+      ],
+      "pragmaticRationale": "Define success criterion; key agrees to define required result.",
+      "alternativeRationale": "Prior discussion, report and due date do not define criterion.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 13,
+      "source": "Is there a reason we cannot proceed today?",
+      "answer": "We're still waiting for permission to access the test environment.",
+      "originalDistractors": [
+        "The test environment was set up last week.",
+        "The permission form has two pages.",
+        "The meeting is scheduled for this afternoon."
+      ],
+      "distractors": [
+        "The test environment was set up last week.",
+        "The permission form has two pages.",
+        "The meeting is scheduled for this afternoon."
+      ],
+      "pragmaticRationale": "Reason cannot proceed; key identifies pending access permission.",
+      "alternativeRationale": "Setup, form length and meeting time do not identify barrier.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 14,
+      "source": "Have you considered the possible side effects?",
+      "answer": "Yes, the change may affect existing saved records.",
+      "originalDistractors": [
+        "The change is listed in the revision log.",
+        "The records were saved yesterday.",
+        "I reviewed the updated form."
+      ],
+      "distractors": [
+        "The change is listed in the revision log.",
+        "The records were saved yesterday.",
+        "I reviewed the updated form."
+      ],
+      "pragmaticRationale": "Side effects inquiry; key identifies risk to records.",
+      "alternativeRationale": "Log, save date and review do not identify consequence.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 15,
+      "source": "I think we should retain the previous version.",
+      "answer": "Agreed; it will give us a recovery option if the update fails.",
+      "originalDistractors": [
+        "The previous version was published in May.",
+        "I downloaded the update yesterday.",
+        "The new version has several improvements."
+      ],
+      "distractors": [
+        "The previous version was published in May.",
+        "I downloaded the update yesterday.",
+        "The new version has several improvements."
+      ],
+      "pragmaticRationale": "Retain old version proposal; key agrees for recovery.",
+      "alternativeRationale": "Prior publication, download and new improvements do not directly respond to retention.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 23,
+      "pos": 16,
+      "source": "Could you summarise the remaining work?",
+      "answer": "We need to finish the content, run the tests and publish the update.",
+      "originalDistractors": [
+        "The content is stored in the shared folder.",
+        "The tests were run on Monday.",
+        "The update was announced last week."
+      ],
+      "distractors": [
+        "The content is stored in the shared folder.",
+        "The tests were run on Monday.",
+        "The update was announced last week."
+      ],
+      "pragmaticRationale": "Summarize remaining work; key states three tasks.",
+      "alternativeRationale": "Storage, past run and announcement do not identify remaining work.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 0,
+      "source": "Could you check whether everyone has received the update?",
+      "answer": "Yes, I'll confirm with the group and resend it if necessary.",
+      "originalDistractors": [
+        "The update was announced yesterday.",
+        "The group has six members.",
+        "I saved a copy of the message."
+      ],
+      "distractors": [
+        "The update was announced yesterday.",
+        "The group has six members.",
+        "I saved a copy of the message."
+      ],
+      "pragmaticRationale": "Confirm group receipt; key agrees to verify and resend.",
+      "alternativeRationale": "Announcement, group size and saved message do not verify receipt.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 1,
+      "source": "What needs to happen before we can release it?",
+      "answer": "We need to finish the regression tests and resolve any major defects.",
+      "originalDistractors": [
+        "The release was originally planned for Friday.",
+        "The test report has six sections.",
+        "The current version is on the server."
+      ],
+      "distractors": [
+        "The release was originally planned for Friday.",
+        "The test report has six sections.",
+        "The current version is on the server."
+      ],
+      "pragmaticRationale": "Release prerequisites; key names tests and defect resolution.",
+      "alternativeRationale": "Planned date, report length and server location do not define prerequisites.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 2,
+      "source": "Would you be able to reproduce the problem?",
+      "answer": "Yes, it occurs when I reload the page during an unfinished task.",
+      "originalDistractors": [
+        "The page was redesigned last month.",
+        "The unfinished task is in the history.",
+        "I received the error report yesterday."
+      ],
+      "distractors": [
+        "The page was redesigned last month.",
+        "The unfinished task is in the history.",
+        "I received the error report yesterday."
+      ],
+      "pragmaticRationale": "Reproduce problem request; key states triggering action.",
+      "alternativeRationale": "Redesign, history and report receipt do not reproduce.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 3,
+      "source": "How do we know the recording was saved correctly?",
+      "answer": "We can reopen it in a new session and play it back.",
+      "originalDistractors": [
+        "The recording lasts thirty seconds.",
+        "The audio file is in the recordings folder.",
+        "The microphone was connected before the test."
+      ],
+      "distractors": [
+        "The recording lasts thirty seconds.",
+        "The audio file is in the recordings folder.",
+        "The microphone was connected before the test."
+      ],
+      "pragmaticRationale": "Recording integrity; key proposes new-session playback.",
+      "alternativeRationale": "Duration, folder and connection do not establish saved playback.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 4,
+      "source": "Do you think this is enough evidence?",
+      "answer": "It confirms one scenario, but we should test the other account too.",
+      "originalDistractors": [
+        "The evidence was collected on Tuesday.",
+        "The account was created last month.",
+        "I read the test report yesterday."
+      ],
+      "distractors": [
+        "The evidence was collected on Tuesday.",
+        "The account was created last month.",
+        "I read the test report yesterday."
+      ],
+      "pragmaticRationale": "Evidence sufficiency; key qualifies one scenario and requests other account.",
+      "alternativeRationale": "Date, account creation and report reading do not judge sufficiency.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 5,
+      "source": "Could you tell me what remains unresolved?",
+      "answer": "The connection works locally, but remote synchronisation still needs checking.",
+      "originalDistractors": [
+        "The connection was configured last week.",
+        "The test report is in the shared folder.",
+        "The local server starts automatically."
+      ],
+      "distractors": [
+        "The connection was configured last week.",
+        "The test report is in the shared folder.",
+        "The local server starts automatically."
+      ],
+      "pragmaticRationale": "Unresolved issue inquiry; key identifies remote sync.",
+      "alternativeRationale": "Configuration, report and local launch do not identify unresolved issue.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 6,
+      "source": "What should we do if a test fails?",
+      "answer": "Identify the cause, correct it and rerun the affected checks.",
+      "originalDistractors": [
+        "The test was added last month.",
+        "The error message is in the log.",
+        "The checks take several minutes."
+      ],
+      "distractors": [
+        "The test was added last month.",
+        "The error message is in the log.",
+        "The checks take several minutes."
+      ],
+      "pragmaticRationale": "Failed test response; key proposes diagnose, fix, rerun.",
+      "alternativeRationale": "Addition date, log location and duration do not prescribe full response.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 7,
+      "source": "I think the result should be labelled more clearly.",
+      "answer": "Agreed; it is a practice result, not an official score.",
+      "originalDistractors": [
+        "The result appears on the final screen.",
+        "The official exam takes longer.",
+        "I saved the practice report yesterday."
+      ],
+      "distractors": [
+        "The result appears on the final screen.",
+        "The official exam takes longer.",
+        "I saved the practice report yesterday."
+      ],
+      "pragmaticRationale": "Label clarity concern; key agrees and distinguishes informal result.",
+      "alternativeRationale": "Screen, exam duration and save date do not clarify label.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 8,
+      "source": "Can we confirm the data stay separate?",
+      "answer": "We should check that one account cannot access the other's records.",
+      "originalDistractors": [
+        "The records are stored in the database.",
+        "Each account has a profile page.",
+        "The test accounts were created yesterday."
+      ],
+      "distractors": [
+        "The records are stored in the database.",
+        "Each account has a profile page.",
+        "The test accounts were created yesterday."
+      ],
+      "pragmaticRationale": "Data separation confirmation; key proposes access isolation check.",
+      "alternativeRationale": "Database, profile page and creation date do not verify separation.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 9,
+      "source": "Would you mind checking the published version as well?",
+      "answer": "Of course, I'll verify it rather than assume the deployment succeeded.",
+      "originalDistractors": [
+        "The published site has a new homepage.",
+        "The deployment started at noon.",
+        "I downloaded the source archive yesterday."
+      ],
+      "distractors": [
+        "The published site has a new homepage.",
+        "The deployment started at noon.",
+        "I downloaded the source archive yesterday."
+      ],
+      "pragmaticRationale": "Published-version check request; key agrees to verify.",
+      "alternativeRationale": "Homepage, deployment time and source download do not commit to check.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 10,
+      "source": "What is your assessment of the current state?",
+      "answer": "Most features work, but the unresolved tests prevent a final release claim.",
+      "originalDistractors": [
+        "The current version was built yesterday.",
+        "The release notes have four sections.",
+        "We tested the login page on Monday."
+      ],
+      "distractors": [
+        "The current version was built yesterday.",
+        "The release notes have four sections.",
+        "We tested the login page on Monday."
+      ],
+      "pragmaticRationale": "Current-state assessment; key qualifies readiness.",
+      "alternativeRationale": "Build date, notes and login test do not evaluate overall state.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 11,
+      "source": "Could you distinguish what was tested from what was inferred?",
+      "answer": "Certainly, I'll list the observed results separately from assumptions.",
+      "originalDistractors": [
+        "The test report was written yesterday.",
+        "The assumptions are listed in the appendix.",
+        "I saved the observations in a table."
+      ],
+      "distractors": [
+        "The test report was written yesterday.",
+        "The assumptions are listed in the appendix.",
+        "I saved the observations in a table."
+      ],
+      "pragmaticRationale": "Distinguish tested and inferred; key promises separate results.",
+      "alternativeRationale": "Report date, appendix and table do not promise distinction.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 12,
+      "source": "Have we checked the recovery procedure?",
+      "answer": "Not yet; let's verify that a previous version can be restored.",
+      "originalDistractors": [
+        "The recovery file is in the archive.",
+        "The previous version is dated Monday.",
+        "I read the recovery instructions yesterday."
+      ],
+      "distractors": [
+        "The recovery file is in the archive.",
+        "The previous version is dated Monday.",
+        "I read the recovery instructions yesterday."
+      ],
+      "pragmaticRationale": "Recovery checked; key says not yet and proposes verification.",
+      "alternativeRationale": "Archive, version date and read instructions do not establish restore success.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 13,
+      "source": "What would make this ready for users?",
+      "answer": "Complete the required features and verify realistic user journeys.",
+      "originalDistractors": [
+        "The users registered last month.",
+        "The project was started in October.",
+        "The required features are listed in the plan."
+      ],
+      "distractors": [
+        "The users registered last month.",
+        "The project was started in October.",
+        "The required features are listed in the plan."
+      ],
+      "pragmaticRationale": "Ready-for-users criteria; key names features and realistic journeys.",
+      "alternativeRationale": "Registration date, start date and listed features do not give readiness criteria.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 14,
+      "source": "Could you avoid exposing sensitive information in the report?",
+      "answer": "Certainly, I'll report the outcome without including credentials.",
+      "originalDistractors": [
+        "The report contains five sections.",
+        "The credentials were created last week.",
+        "I saved the test log in the folder."
+      ],
+      "distractors": [
+        "The report contains five sections.",
+        "The credentials were created last week.",
+        "I saved the test log in the folder."
+      ],
+      "pragmaticRationale": "Sensitive-information request; key agrees to omit credentials.",
+      "alternativeRationale": "Section count, credential date and stored log do not agree.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 15,
+      "source": "How should we deal with a check we cannot perform?",
+      "answer": "Record the reason and avoid marking it as passed.",
+      "originalDistractors": [
+        "The check appears on the test list.",
+        "The report will be ready on Friday.",
+        "I ran the other checks yesterday."
+      ],
+      "distractors": [
+        "The check appears on the test list.",
+        "The report will be ready on Friday.",
+        "I ran the other checks yesterday."
+      ],
+      "pragmaticRationale": "Unperformable check handling; key says document reason and don't mark pass.",
+      "alternativeRationale": "Test list, report deadline and prior checks do not address unverified result.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    },
+    {
+      "form": 24,
+      "pos": 16,
+      "source": "Are you happy to proceed with the release?",
+      "answer": "Only once the required checks have been completed successfully.",
+      "originalDistractors": [
+        "The release notes have been drafted.",
+        "The new version is on the test server.",
+        "The team met about the release yesterday."
+      ],
+      "distractors": [
+        "The release notes have been drafted.",
+        "The new version is on the test server.",
+        "The team met about the release yesterday."
+      ],
+      "pragmaticRationale": "Release willingness; key gives conditional approval.",
+      "alternativeRationale": "Draft notes, test server and meeting do not indicate consent.",
+      "decision": "screened-no-new-edit",
+      "topicReviewFlag": true
+    }
+  ]
+}

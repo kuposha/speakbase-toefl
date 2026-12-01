@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 1,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "All 30 comprehension items of form 1. Correct answers, prompts, recordings and explanations are unchanged. Revisions are author-reviewed against transcripts, not independently calibrated. Length check covers both extremes; it is not a substitute for plausibility review.",
+  "items": [
+    {
+      "form": 0,
+      "pos": 17,
+      "source": "Maya: Hi, I reserved a study room for our group tomorrow, but the confirmation says the room is only available for thirty minutes.\nClerk: That's the default booking length. How many people are in your group?\nMaya: Four. We need about two hours to practise our presentation.\nClerk: The smaller rooms can be extended if nobody has booked the next slot. Room eight is free for the whole afternoon, though it doesn't have a projector.\nMaya: That's fine. We can bring a laptop. Could you transfer the booking to room eight?\nClerk: Certainly. I'll send an updated confirmation.",
+      "ask": "Why does Maya speak to the clerk?",
+      "answer": "Her current reservation is too short.",
+      "originalDistractors": [
+        "She needs a projector for the rehearsal.",
+        "She wants to add another person to the group.",
+        "She has not received a booking confirmation."
+      ],
+      "distractors": [
+        "She needs a projector for the rehearsal.",
+        "She wants a larger group.",
+        "She never received confirmation."
+      ],
+      "rationale": "Initial problem is duration; projector belongs to the offered alternative, group already has four members, confirmation exists."
+    },
+    {
+      "form": 0,
+      "pos": 18,
+      "source": "Maya: Hi, I reserved a study room for our group tomorrow, but the confirmation says the room is only available for thirty minutes.\nClerk: That's the default booking length. How many people are in your group?\nMaya: Four. We need about two hours to practise our presentation.\nClerk: The smaller rooms can be extended if nobody has booked the next slot. Room eight is free for the whole afternoon, though it doesn't have a projector.\nMaya: That's fine. We can bring a laptop. Could you transfer the booking to room eight?\nClerk: Certainly. I'll send an updated confirmation.",
+      "ask": "What limitation does room eight have?",
+      "answer": "It has no projector.",
+      "originalDistractors": [
+        "It is only available for thirty minutes.",
+        "It is reserved for individual study.",
+        "It is too small for Maya's group."
+      ],
+      "distractors": [
+        "It closes at noon.",
+        "It is reserved for individual study.",
+        "It costs extra."
+      ],
+      "rationale": "Afternoon availability contradicts closing at noon; individual-only access and fees are unsupported."
+    },
+    {
+      "form": 0,
+      "pos": 19,
+      "source": "Student: Professor, we collected responses for our project, but almost everyone who answered was from the same department.\nProfessor: Then you should be careful about saying the results represent the entire college. How did you recruit people?\nStudent: We shared the survey in our department's group chat.\nProfessor: Try posting it through the student association, which reaches several departments. Keep a record of where responses come from.\nStudent: Should we delete the first responses?\nProfessor: No. Include them, but describe the recruitment method and report the limitation in your paper.",
+      "ask": "What problem does the student identify?",
+      "answer": "The respondents mainly come from one department.",
+      "originalDistractors": [
+        "Most respondents did not finish the survey.",
+        "The survey was distributed before the questions were finalised.",
+        "The student cannot identify how people were recruited."
+      ],
+      "distractors": [
+        "Many respondents left questions blank.",
+        "Recruitment began before the survey was ready.",
+        "The recruitment channel is unknown."
+      ],
+      "rationale": "Same-department representation is the issue; the survey chat is identified."
+    },
+    {
+      "form": 0,
+      "pos": 20,
+      "source": "Student: Professor, we collected responses for our project, but almost everyone who answered was from the same department.\nProfessor: Then you should be careful about saying the results represent the entire college. How did you recruit people?\nStudent: We shared the survey in our department's group chat.\nProfessor: Try posting it through the student association, which reaches several departments. Keep a record of where responses come from.\nStudent: Should we delete the first responses?\nProfessor: No. Include them, but describe the recruitment method and report the limitation in your paper.",
+      "ask": "Why does the professor mention the student association?",
+      "answer": "It can help reach a broader group.",
+      "originalDistractors": [
+        "It can help the student revise the survey questions.",
+        "It can confirm the identities of the first respondents.",
+        "It can decide which responses should be excluded."
+      ],
+      "distractors": [
+        "It can rewrite the survey.",
+        "It can confirm the identities of the first respondents.",
+        "It can decide which responses should be excluded."
+      ],
+      "rationale": "Association reaches several departments; it does not edit or remove responses."
+    },
+    {
+      "form": 0,
+      "pos": 21,
+      "source": "Jon: I came to pick up a camera for the documentary workshop. I booked one for the weekend.\nAssistant: I see your reservation. Have you completed the equipment induction?\nJon: I did the online safety module yesterday.\nAssistant: That covers general rules, but you also need a brief in-person demonstration. We have one at eleven today. It lasts fifteen minutes.\nJon: I have class until eleven twenty. Is there another option?\nAssistant: There's a demonstration at two. I'll hold your camera until then.\nJon: Great. I'll come back after lunch.",
+      "ask": "Why can't Jon collect the camera immediately?",
+      "answer": "He has not completed the in-person demonstration.",
+      "originalDistractors": [
+        "He has not completed the online safety module.",
+        "His reservation starts at eleven o'clock.",
+        "The camera needs to be inspected before use."
+      ],
+      "distractors": [
+        "He missed the online module.",
+        "His booking starts at eleven.",
+        "The camera needs to be inspected before use."
+      ],
+      "rationale": "The online module is completed; only the in-person induction is missing."
+    },
+    {
+      "form": 0,
+      "pos": 22,
+      "source": "Jon: I came to pick up a camera for the documentary workshop. I booked one for the weekend.\nAssistant: I see your reservation. Have you completed the equipment induction?\nJon: I did the online safety module yesterday.\nAssistant: That covers general rules, but you also need a brief in-person demonstration. We have one at eleven today. It lasts fifteen minutes.\nJon: I have class until eleven twenty. Is there another option?\nAssistant: There's a demonstration at two. I'll hold your camera until then.\nJon: Great. I'll come back after lunch.",
+      "ask": "Why does Jon reject the eleven o'clock session?",
+      "answer": "He has a class at that time.",
+      "originalDistractors": [
+        "He needs more time to complete the online module.",
+        "He has reserved the camera for two o'clock.",
+        "He wants to attend a longer demonstration."
+      ],
+      "distractors": [
+        "His module is unfinished.",
+        "He needs more time to complete the online module.",
+        "He wants to attend a longer demonstration."
+      ],
+      "rationale": "Class ends at 11:20; the demonstration is at eleven."
+    },
+    {
+      "form": 0,
+      "pos": 23,
+      "source": "Leah: Are you still coming to the language exchange on Wednesday?\nMateo: I want to, but I'm worried my English isn't good enough for the discussion group.\nLeah: The first thirty minutes are organised in pairs. The host gives you question cards, so you don't have to invent a topic.\nMateo: That sounds manageable. What happens afterwards?\nLeah: There's an informal group conversation, but you can stay with a partner if you prefer.\nMateo: In that case, I'll join the paired session and decide later whether to stay.",
+      "ask": "Why is Mateo hesitant about attending?",
+      "answer": "He doubts his ability to participate in English.",
+      "originalDistractors": [
+        "He prefers an individual language lesson.",
+        "He has not chosen a discussion topic.",
+        "He thinks the event requires everyone to stay for both parts."
+      ],
+      "distractors": [
+        "He wants private tuition.",
+        "He has no discussion topic.",
+        "He thinks the event requires everyone to stay for both parts."
+      ],
+      "rationale": "Mateo doubts his English; other concerns are not his stated reason."
+    },
+    {
+      "form": 0,
+      "pos": 24,
+      "source": "Leah: Are you still coming to the language exchange on Wednesday?\nMateo: I want to, but I'm worried my English isn't good enough for the discussion group.\nLeah: The first thirty minutes are organised in pairs. The host gives you question cards, so you don't have to invent a topic.\nMateo: That sounds manageable. What happens afterwards?\nLeah: There's an informal group conversation, but you can stay with a partner if you prefer.\nMateo: In that case, I'll join the paired session and decide later whether to stay.",
+      "ask": "How do question cards help participants?",
+      "answer": "They provide topics for the paired conversation.",
+      "originalDistractors": [
+        "They indicate when participants should change partners.",
+        "They explain the rules of the later group session.",
+        "They let the host select participants by proficiency."
+      ],
+      "distractors": [
+        "They assign conversation partners.",
+        "They indicate when participants should change partners.",
+        "They let the host select participants by proficiency."
+      ],
+      "rationale": "Cards supply topics, not pairing, timing or assessment."
+    },
+    {
+      "form": 0,
+      "pos": 25,
+      "source": "Student: I printed my conference badge, but it shows the name of my previous department.\nAssistant: Your registration was created before you transferred. I can update the record and print a replacement badge now.\nStudent: Thank you. I need it before the opening session.",
+      "ask": "Why does the student need help?",
+      "answer": "The badge shows an outdated department.",
+      "originalDistractors": [
+        "The badge has been issued for the wrong conference.",
+        "The student wants to change the opening session registration.",
+        "The student's name is missing from the badge."
+      ],
+      "distractors": [
+        "The conference name is wrong.",
+        "The opening session has changed.",
+        "The badge omits the student's name."
+      ],
+      "rationale": "The student has a badge but the department is outdated."
+    },
+    {
+      "form": 0,
+      "pos": 26,
+      "source": "Student: I printed my conference badge, but it shows the name of my previous department.\nAssistant: Your registration was created before you transferred. I can update the record and print a replacement badge now.\nStudent: Thank you. I need it before the opening session.",
+      "ask": "What will the assistant do?",
+      "answer": "Update the record and print a replacement.",
+      "originalDistractors": [
+        "Print another badge using the original registration details.",
+        "Ask the student to request an update from the former department.",
+        "Reserve a place in a later opening session."
+      ],
+      "distractors": [
+        "Reprint the existing record.",
+        "Ask the student to request an update from the former department.",
+        "Reserve a later session."
+      ],
+      "rationale": "Assistant changes the record before printing; no referral or rescheduling."
+    },
+    {
+      "form": 0,
+      "pos": 27,
+      "source": "Attention, students using the science building. On Monday morning the main entrance will be closed while the automatic doors are replaced. Please enter through the courtyard door beside the bicycle racks. The laboratory timetable will remain unchanged. Anyone who needs step-free access should contact reception before arriving so staff can direct them to the accessible side entrance. The main entrance is expected to reopen by Tuesday afternoon.",
+      "ask": "What is the announcement mainly about?",
+      "answer": "A temporary change to building access.",
+      "originalDistractors": [
+        "A change to the laboratory timetable during maintenance.",
+        "A permanent relocation of the science building's reception.",
+        "New accessibility requirements for all campus buildings."
+      ],
+      "distractors": [
+        "A revised laboratory timetable.",
+        "A permanent relocation of the science building's reception.",
+        "New laboratory safety rules."
+      ],
+      "rationale": "Timetable unchanged; main entrance temporarily closed."
+    },
+    {
+      "form": 0,
+      "pos": 28,
+      "source": "Attention, students using the science building. On Monday morning the main entrance will be closed while the automatic doors are replaced. Please enter through the courtyard door beside the bicycle racks. The laboratory timetable will remain unchanged. Anyone who needs step-free access should contact reception before arriving so staff can direct them to the accessible side entrance. The main entrance is expected to reopen by Tuesday afternoon.",
+      "ask": "Which entrance should most students use on Monday morning?",
+      "answer": "The courtyard door near the bicycle racks.",
+      "originalDistractors": [
+        "The accessible side entrance after contacting reception.",
+        "The main entrance after the morning laboratories begin.",
+        "The door beside the building's reception desk."
+      ],
+      "distractors": [
+        "The accessible side entrance after contacting reception.",
+        "The original main entrance.",
+        "The door beside the building's reception desk."
+      ],
+      "rationale": "Courtyard is general route; accessible side entrance is specifically for step-free access."
+    },
+    {
+      "form": 0,
+      "pos": 29,
+      "source": "This is a reminder for students presenting at Friday's research conference. Please send your presentation slides to the organising team by Wednesday evening, even if you plan to bring your own laptop. We will test all files on the venue computers. Posters can be delivered to the registration desk from eight o'clock on Friday morning. Presenters who need extra setup time should email us before Thursday so we can arrange early access.",
+      "ask": "Why must presenters send slides in advance?",
+      "answer": "The organisers need to test the files on venue computers.",
+      "originalDistractors": [
+        "To allow the organisers to review the research findings.",
+        "To determine which presenters need extra setup time.",
+        "To convert every presentation into a poster."
+      ],
+      "distractors": [
+        "The organisers want to assess the research findings.",
+        "The organisers need to schedule extra setup time.",
+        "The organisers plan to convert slides into posters."
+      ],
+      "rationale": "They are checking files on venue computers, not judging content."
+    },
+    {
+      "form": 0,
+      "pos": 30,
+      "source": "This is a reminder for students presenting at Friday's research conference. Please send your presentation slides to the organising team by Wednesday evening, even if you plan to bring your own laptop. We will test all files on the venue computers. Posters can be delivered to the registration desk from eight o'clock on Friday morning. Presenters who need extra setup time should email us before Thursday so we can arrange early access.",
+      "ask": "When can posters be delivered?",
+      "answer": "From eight on Friday morning.",
+      "originalDistractors": [
+        "On Wednesday evening with the presentation slides.",
+        "On Thursday after requesting early access.",
+        "On Friday after the first presentation has ended."
+      ],
+      "distractors": [
+        "On Wednesday evening.",
+        "On Thursday after requesting early access.",
+        "After the opening presentation."
+      ],
+      "rationale": "Slide deadline Wednesday; poster delivery begins Friday at eight."
+    },
+    {
+      "form": 0,
+      "pos": 31,
+      "source": "The campus garden's Saturday workshop has been moved indoors because heavy rain is forecast. Instead of planting seedlings, participants will learn how to plan a small growing area and prepare seed labels. Please meet in room fourteen of the community centre at ten, as originally scheduled. Gardening gloves will not be necessary, but bring a notebook if you have one. The outdoor planting session will be rearranged for a later date.",
+      "ask": "Why has the workshop changed?",
+      "answer": "Heavy rain is expected.",
+      "originalDistractors": [
+        "The outdoor growing area is not ready for planting.",
+        "The community centre is unavailable at the original time.",
+        "The organisers have decided to change the workshop's theme permanently."
+      ],
+      "distractors": [
+        "The soil is unsuitable.",
+        "Room fourteen is unavailable.",
+        "The workshop was overbooked."
+      ],
+      "rationale": "Rain is stated explicitly; room is arranged and no overbooking mentioned."
+    },
+    {
+      "form": 0,
+      "pos": 32,
+      "source": "The campus garden's Saturday workshop has been moved indoors because heavy rain is forecast. Instead of planting seedlings, participants will learn how to plan a small growing area and prepare seed labels. Please meet in room fourteen of the community centre at ten, as originally scheduled. Gardening gloves will not be necessary, but bring a notebook if you have one. The outdoor planting session will be rearranged for a later date.",
+      "ask": "What activity will participants do instead of planting?",
+      "answer": "Plan a growing area and prepare labels.",
+      "originalDistractors": [
+        "Prepare the outdoor soil and plant seedlings under cover.",
+        "Learn to use gardening gloves and outdoor equipment.",
+        "Design a planting area and transplant seedlings immediately."
+      ],
+      "distractors": [
+        "Prepare soil for seedlings.",
+        "Learn to use gardening gloves and outdoor equipment.",
+        "Design a planting area and transplant seedlings immediately."
+      ],
+      "rationale": "Indoor activities are planning and labels; planting postponed."
+    },
+    {
+      "form": 0,
+      "pos": 33,
+      "source": "The campus lost-property office will be open on Saturday morning this month. Anyone collecting an item must describe it and provide identification. Items found after Friday afternoon will be processed on Monday rather than made available during the weekend.",
+      "ask": "What is required to collect an item?",
+      "answer": "A description and identification.",
+      "originalDistractors": [
+        "A receipt and the date the item was lost.",
+        "A description and the name of the person who found it.",
+        "Identification and an appointment made on Friday."
+      ],
+      "distractors": [
+        "A purchase receipt.",
+        "A description and the name of the person who found it.",
+        "A collection appointment."
+      ],
+      "rationale": "Description and identification are both required; none of these are required."
+    },
+    {
+      "form": 0,
+      "pos": 34,
+      "source": "The campus lost-property office will be open on Saturday morning this month. Anyone collecting an item must describe it and provide identification. Items found after Friday afternoon will be processed on Monday rather than made available during the weekend.",
+      "ask": "When will items found late on Friday be processed?",
+      "answer": "Monday.",
+      "originalDistractors": [
+        "Saturday during the additional opening hours.",
+        "Friday evening before the office closes.",
+        "The following Saturday morning."
+      ],
+      "distractors": [
+        "Friday.",
+        "Saturday.",
+        "Sunday."
+      ],
+      "rationale": "Monday explicitly contrasted with weekend opening and Friday cutoff."
+    },
+    {
+      "form": 0,
+      "pos": 35,
+      "source": "Today I'd like to explain why two neighbourhoods in the same city can have different temperatures. Dark paved surfaces absorb solar energy during the day. Some of that energy is stored and released after sunset. In contrast, planted areas can cool their surroundings because water evaporates from leaves and soil. Building arrangement matters as well. A narrow street may receive less direct sunlight but also have less ventilation. This means that a single thermometer in the city centre cannot describe every local condition. In a research project, we might place sensors in several streets, record their surroundings, and compare temperatures at the same time of day. The goal is to separate the effects of materials, vegetation, and local airflow rather than attributing every difference to one cause.",
+      "ask": "What is the main purpose of the talk?",
+      "answer": "To explain factors that cause temperature differences within cities.",
+      "originalDistractors": [
+        "To explain why average city temperatures rise over decades.",
+        "To describe how researchers select sites for new buildings.",
+        "To compare the advantages of different street paving materials."
+      ],
+      "distractors": [
+        "To explain why average city temperatures rise over decades.",
+        "To describe building-site selection.",
+        "To compare the advantages of different street paving materials."
+      ],
+      "rationale": "Talk focuses on intra-city differences, not temporal trends or paving alone."
+    },
+    {
+      "form": 0,
+      "pos": 36,
+      "source": "Today I'd like to explain why two neighbourhoods in the same city can have different temperatures. Dark paved surfaces absorb solar energy during the day. Some of that energy is stored and released after sunset. In contrast, planted areas can cool their surroundings because water evaporates from leaves and soil. Building arrangement matters as well. A narrow street may receive less direct sunlight but also have less ventilation. This means that a single thermometer in the city centre cannot describe every local condition. In a research project, we might place sensors in several streets, record their surroundings, and compare temperatures at the same time of day. The goal is to separate the effects of materials, vegetation, and local airflow rather than attributing every difference to one cause.",
+      "ask": "Why can paved areas remain warm after sunset?",
+      "answer": "They release energy stored during the day.",
+      "originalDistractors": [
+        "They receive direct sunlight throughout the night.",
+        "They cool more quickly because they contain no vegetation.",
+        "They prevent warm air from moving between buildings."
+      ],
+      "distractors": [
+        "They receive direct sunlight throughout the night.",
+        "They retain moisture from plants.",
+        "They prevent warm air from moving between buildings."
+      ],
+      "rationale": "Stored energy is released after sunset; no night sunlight or moisture mechanism stated for paving."
+    },
+    {
+      "form": 0,
+      "pos": 37,
+      "source": "Today I'd like to explain why two neighbourhoods in the same city can have different temperatures. Dark paved surfaces absorb solar energy during the day. Some of that energy is stored and released after sunset. In contrast, planted areas can cool their surroundings because water evaporates from leaves and soil. Building arrangement matters as well. A narrow street may receive less direct sunlight but also have less ventilation. This means that a single thermometer in the city centre cannot describe every local condition. In a research project, we might place sensors in several streets, record their surroundings, and compare temperatures at the same time of day. The goal is to separate the effects of materials, vegetation, and local airflow rather than attributing every difference to one cause.",
+      "ask": "What is one possible disadvantage of a narrow street?",
+      "answer": "Ventilation may be limited.",
+      "originalDistractors": [
+        "It receives more direct sunlight than wider streets.",
+        "It prevents paved surfaces from releasing stored heat.",
+        "It exposes plants to greater evaporation from the soil."
+      ],
+      "distractors": [
+        "Sunlight may increase.",
+        "Heat storage may stop.",
+        "Plants may dry out."
+      ],
+      "rationale": "Reduced ventilation is explicitly mentioned; less direct sunlight is a separate effect."
+    },
+    {
+      "form": 0,
+      "pos": 38,
+      "source": "Today I'd like to explain why two neighbourhoods in the same city can have different temperatures. Dark paved surfaces absorb solar energy during the day. Some of that energy is stored and released after sunset. In contrast, planted areas can cool their surroundings because water evaporates from leaves and soil. Building arrangement matters as well. A narrow street may receive less direct sunlight but also have less ventilation. This means that a single thermometer in the city centre cannot describe every local condition. In a research project, we might place sensors in several streets, record their surroundings, and compare temperatures at the same time of day. The goal is to separate the effects of materials, vegetation, and local airflow rather than attributing every difference to one cause.",
+      "ask": "Why does the lecturer recommend sensors in several streets?",
+      "answer": "To compare local conditions and identify different influences.",
+      "originalDistractors": [
+        "To determine the average temperature of every city in the region.",
+        "To measure the same street at different stages of construction.",
+        "To choose the street with the most accurate existing thermometer."
+      ],
+      "distractors": [
+        "To estimate temperatures across the region.",
+        "To measure the same street at different stages of construction.",
+        "To choose the street with the most accurate existing thermometer."
+      ],
+      "rationale": "Multiple streets permit comparison of local influences."
+    },
+    {
+      "form": 0,
+      "pos": 39,
+      "source": "A useful distinction in learning research is the difference between recognition and recall. When students read a familiar page, the words may look recognisable, which creates a feeling of understanding. But during an exam they may need to produce the information without seeing it. This is where retrieval practice becomes useful. For example, after studying a short explanation, close the book and write down what you remember. Then reopen the book and check what was missing or inaccurate. The checking step matters because repeated mistakes can become familiar too. Another strategy is to space practice over several days rather than repeat the same exercise many times in one sitting. Spacing makes retrieval a little more demanding, but that demand can help strengthen memory. These techniques complement initial reading; they do not remove the need to understand the subject.",
+      "ask": "What distinction does the lecturer make?",
+      "answer": "Recognising material and recalling it independently.",
+      "originalDistractors": [
+        "Understanding a topic and reading about it for the first time.",
+        "Memorising a page and repeating it while looking at the text.",
+        "Learning information in a classroom and learning it independently."
+      ],
+      "distractors": [
+        "Reading and understanding.",
+        "Memorising a page and repeating it while looking at the text.",
+        "Classroom and independent learning."
+      ],
+      "rationale": "Recognition versus unaided recall is the lecturer's explicit distinction."
+    },
+    {
+      "form": 0,
+      "pos": 40,
+      "source": "A useful distinction in learning research is the difference between recognition and recall. When students read a familiar page, the words may look recognisable, which creates a feeling of understanding. But during an exam they may need to produce the information without seeing it. This is where retrieval practice becomes useful. For example, after studying a short explanation, close the book and write down what you remember. Then reopen the book and check what was missing or inaccurate. The checking step matters because repeated mistakes can become familiar too. Another strategy is to space practice over several days rather than repeat the same exercise many times in one sitting. Spacing makes retrieval a little more demanding, but that demand can help strengthen memory. These techniques complement initial reading; they do not remove the need to understand the subject.",
+      "ask": "What example of retrieval practice is given?",
+      "answer": "Closing a book and writing down remembered information.",
+      "originalDistractors": [
+        "Copying a familiar explanation into a notebook while reading it.",
+        "Reading the same paragraph repeatedly until its words look familiar.",
+        "Highlighting the information that seems most likely to appear on an exam."
+      ],
+      "distractors": [
+        "Copying a familiar explanation into a notebook while reading it.",
+        "Rereading until the text feels familiar.",
+        "Highlighting likely exam material."
+      ],
+      "rationale": "Closing book and writing what one remembers is retrieval, not copying."
+    },
+    {
+      "form": 0,
+      "pos": 41,
+      "source": "A useful distinction in learning research is the difference between recognition and recall. When students read a familiar page, the words may look recognisable, which creates a feeling of understanding. But during an exam they may need to produce the information without seeing it. This is where retrieval practice becomes useful. For example, after studying a short explanation, close the book and write down what you remember. Then reopen the book and check what was missing or inaccurate. The checking step matters because repeated mistakes can become familiar too. Another strategy is to space practice over several days rather than repeat the same exercise many times in one sitting. Spacing makes retrieval a little more demanding, but that demand can help strengthen memory. These techniques complement initial reading; they do not remove the need to understand the subject.",
+      "ask": "Why is checking the recalled information important?",
+      "answer": "It helps prevent repeated errors from becoming familiar.",
+      "originalDistractors": [
+        "It makes the original passage look less familiar.",
+        "It eliminates the need for initial reading.",
+        "It allows students to skip material they cannot remember."
+      ],
+      "distractors": [
+        "It makes the original passage look less familiar.",
+        "It eliminates the need for initial reading.",
+        "It allows students to skip material they cannot remember."
+      ],
+      "rationale": "Checking prevents familiarization with errors; it does not replace reading."
+    },
+    {
+      "form": 0,
+      "pos": 42,
+      "source": "A useful distinction in learning research is the difference between recognition and recall. When students read a familiar page, the words may look recognisable, which creates a feeling of understanding. But during an exam they may need to produce the information without seeing it. This is where retrieval practice becomes useful. For example, after studying a short explanation, close the book and write down what you remember. Then reopen the book and check what was missing or inaccurate. The checking step matters because repeated mistakes can become familiar too. Another strategy is to space practice over several days rather than repeat the same exercise many times in one sitting. Spacing makes retrieval a little more demanding, but that demand can help strengthen memory. These techniques complement initial reading; they do not remove the need to understand the subject.",
+      "ask": "What is the benefit of spacing practice?",
+      "answer": "More demanding retrieval can strengthen memory.",
+      "originalDistractors": [
+        "It allows every retrieval attempt to feel easier than the last.",
+        "It prevents students from needing to check their answers.",
+        "It makes several repetitions in one sitting equally effective."
+      ],
+      "distractors": [
+        "It makes recall easier.",
+        "It removes the need for feedback.",
+        "It makes several repetitions in one sitting equally effective."
+      ],
+      "rationale": "Spacing increases effort and may strengthen memory; other choices contradict the mechanism."
+    },
+    {
+      "form": 0,
+      "pos": 43,
+      "source": "Many rivers have been straightened to move water quickly through agricultural or urban areas. Straight channels can be efficient for transport or drainage, but they often reduce the variety of habitats. A restoration project may reconnect the channel with part of its floodplain, allowing high flows to spread over a wider area. It might also create shallow gravel beds and deeper pools, which support organisms with different requirements. However, a project cannot be evaluated just by looking at its appearance immediately after construction. Sediment arriving from upstream may fill new pools, and changing water levels can affect newly planted vegetation. Researchers therefore monitor the site over several seasons. They compare physical conditions, water quality, and the presence of aquatic organisms. The aim is not necessarily to recreate an exact historical river, but to restore processes that can support a functioning ecosystem under present conditions.",
+      "ask": "What is the main subject of the talk?",
+      "answer": "How river restoration projects work and are evaluated.",
+      "originalDistractors": [
+        "How straight river channels improve agricultural drainage.",
+        "How researchers identify the original course of a river.",
+        "How aquatic organisms compete for food in restored pools."
+      ],
+      "distractors": [
+        "How straight channels support drainage.",
+        "How researchers identify the original course of a river.",
+        "How organisms compete in pools."
+      ],
+      "rationale": "Restoration and assessment are broad focus; other topics are peripheral or absent."
+    },
+    {
+      "form": 0,
+      "pos": 44,
+      "source": "Many rivers have been straightened to move water quickly through agricultural or urban areas. Straight channels can be efficient for transport or drainage, but they often reduce the variety of habitats. A restoration project may reconnect the channel with part of its floodplain, allowing high flows to spread over a wider area. It might also create shallow gravel beds and deeper pools, which support organisms with different requirements. However, a project cannot be evaluated just by looking at its appearance immediately after construction. Sediment arriving from upstream may fill new pools, and changing water levels can affect newly planted vegetation. Researchers therefore monitor the site over several seasons. They compare physical conditions, water quality, and the presence of aquatic organisms. The aim is not necessarily to recreate an exact historical river, but to restore processes that can support a functioning ecosystem under present conditions.",
+      "ask": "What is a possible benefit of reconnecting a floodplain?",
+      "answer": "High water can spread across a wider area.",
+      "originalDistractors": [
+        "Water flows faster through a narrower channel.",
+        "Sediment is prevented from entering from upstream.",
+        "All newly planted vegetation remains above floodwater."
+      ],
+      "distractors": [
+        "Water flows faster through a narrower channel.",
+        "Upstream sediment stops entering.",
+        "All newly planted vegetation remains above floodwater."
+      ],
+      "rationale": "High flows spread across a wider area; sediment and plant changes remain possible."
+    },
+    {
+      "form": 0,
+      "pos": 45,
+      "source": "Many rivers have been straightened to move water quickly through agricultural or urban areas. Straight channels can be efficient for transport or drainage, but they often reduce the variety of habitats. A restoration project may reconnect the channel with part of its floodplain, allowing high flows to spread over a wider area. It might also create shallow gravel beds and deeper pools, which support organisms with different requirements. However, a project cannot be evaluated just by looking at its appearance immediately after construction. Sediment arriving from upstream may fill new pools, and changing water levels can affect newly planted vegetation. Researchers therefore monitor the site over several seasons. They compare physical conditions, water quality, and the presence of aquatic organisms. The aim is not necessarily to recreate an exact historical river, but to restore processes that can support a functioning ecosystem under present conditions.",
+      "ask": "Why does the lecturer mention gravel beds and pools?",
+      "answer": "They illustrate habitat variety for different organisms.",
+      "originalDistractors": [
+        "They show how to improve transport through a channel.",
+        "They are examples of features that reduce the need for monitoring.",
+        "They demonstrate how to reproduce a river's exact historical course."
+      ],
+      "distractors": [
+        "They improve channel navigation.",
+        "They replace water monitoring.",
+        "They demonstrate how to reproduce a river's exact historical course."
+      ],
+      "rationale": "Gravel beds and pools illustrate varied habitats; monitoring remains important."
+    },
+    {
+      "form": 0,
+      "pos": 46,
+      "source": "Many rivers have been straightened to move water quickly through agricultural or urban areas. Straight channels can be efficient for transport or drainage, but they often reduce the variety of habitats. A restoration project may reconnect the channel with part of its floodplain, allowing high flows to spread over a wider area. It might also create shallow gravel beds and deeper pools, which support organisms with different requirements. However, a project cannot be evaluated just by looking at its appearance immediately after construction. Sediment arriving from upstream may fill new pools, and changing water levels can affect newly planted vegetation. Researchers therefore monitor the site over several seasons. They compare physical conditions, water quality, and the presence of aquatic organisms. The aim is not necessarily to recreate an exact historical river, but to restore processes that can support a functioning ecosystem under present conditions.",
+      "ask": "Why is long-term monitoring needed?",
+      "answer": "Conditions can change after construction.",
+      "originalDistractors": [
+        "The original construction plans may be unavailable.",
+        "Water quality must be measured only before planting begins.",
+        "The restored river must eventually match its historical appearance."
+      ],
+      "distractors": [
+        "The historical channel must be recreated.",
+        "Construction plans need approval.",
+        "Water quality never varies."
+      ],
+      "rationale": "Conditions evolve across seasons; exact historical reconstruction is not the goal."
+    }
+  ]
+}

@@ -1,0 +1,1268 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "review-only",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "items": [
+    {
+      "form": 2,
+      "pos": 40,
+      "title": "Insect pollination",
+      "kind": "detail",
+      "source": "For many flowering plants, producing pollen is only the first step towards reproduction. Pollen must also reach a suitable part of a flower. Insects can carry it between plants as they collect nectar or pollen for food. The effectiveness of this process, however, varies among visitors. An insect that reaches nectar without touching the flower's reproductive structures may leave with little pollen, despite spending considerable time at the flower.\n\nResearchers therefore distinguish the frequency of visits from the amount of pollen transferred during a visit. Imagine two insect species visiting a particular crop. One makes twenty visits in an hour but deposits only a few grains each time; the other visits less frequently but transfers many more grains on each occasion. Counting insects alone would not reveal which species contributes more to pollination. Investigators can instead examine the pollen left on previously unvisited flowers after individual visits.\n\nSuch measurements still represent only part of the reproductive process. The pollen must be compatible with the receiving plant, and developing seeds may be limited by water or other resources. A study that measures both pollen delivery and eventual seed production can help distinguish problems with pollination from limitations that occur later.",
+      "ask": "Why may a frequent visitor transfer little pollen?",
+      "answer": "It may collect nectar without touching reproductive structures.",
+      "originalDistractors": [
+        "It may deposit all its pollen on each visit.",
+        "Its visits may make the flower produce less nectar.",
+        "Its visits may occur before seeds start to develop."
+      ],
+      "distractors": [
+        "It may leave many grains on every flower.",
+        "Its visits may be too brief to reach the nectar.",
+        "It may feed mainly on pollen already deposited on flowers."
+      ],
+      "why": "The opening paragraph identifies contact with reproductive structures as the relevant mechanism. Visit duration and later seed development do not establish contact.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 2,
+      "pos": 41,
+      "title": "Insect pollination",
+      "kind": "vocab",
+      "source": "For many flowering plants, producing pollen is only the first step towards reproduction. Pollen must also reach a suitable part of a flower. Insects can carry it between plants as they collect nectar or pollen for food. The effectiveness of this process, however, varies among visitors. An insect that reaches nectar without touching the flower's reproductive structures may leave with little pollen, despite spending considerable time at the flower.\n\nResearchers therefore distinguish the frequency of visits from the amount of pollen transferred during a visit. Imagine two insect species visiting a particular crop. One makes twenty visits in an hour but deposits only a few grains each time; the other visits less frequently but transfers many more grains on each occasion. Counting insects alone would not reveal which species contributes more to pollination. Investigators can instead examine the pollen left on previously unvisited flowers after individual visits.\n\nSuch measurements still represent only part of the reproductive process. The pollen must be compatible with the receiving plant, and developing seeds may be limited by water or other resources. A study that measures both pollen delivery and eventual seed production can help distinguish problems with pollination from limitations that occur later.",
+      "ask": "The word \"compatible\" in the passage is closest in meaning to:",
+      "answer": "Suitable for successful reproduction.",
+      "originalDistractors": [
+        "Abundant in the surrounding area.",
+        "Similar in physical size.",
+        "Recently produced."
+      ],
+      "distractors": [
+        "Available in large quantities.",
+        "Physically similar in size.",
+        "Able to survive dry conditions."
+      ],
+      "why": "Pollen must be suitable for the receiving plant; abundance, size and age are not the meaning in this sentence.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 2,
+      "pos": 42,
+      "title": "Insect pollination",
+      "kind": "inference",
+      "source": "For many flowering plants, producing pollen is only the first step towards reproduction. Pollen must also reach a suitable part of a flower. Insects can carry it between plants as they collect nectar or pollen for food. The effectiveness of this process, however, varies among visitors. An insect that reaches nectar without touching the flower's reproductive structures may leave with little pollen, despite spending considerable time at the flower.\n\nResearchers therefore distinguish the frequency of visits from the amount of pollen transferred during a visit. Imagine two insect species visiting a particular crop. One makes twenty visits in an hour but deposits only a few grains each time; the other visits less frequently but transfers many more grains on each occasion. Counting insects alone would not reveal which species contributes more to pollination. Investigators can instead examine the pollen left on previously unvisited flowers after individual visits.\n\nSuch measurements still represent only part of the reproductive process. The pollen must be compatible with the receiving plant, and developing seeds may be limited by water or other resources. A study that measures both pollen delivery and eventual seed production can help distinguish problems with pollination from limitations that occur later.",
+      "ask": "What is a reasonable conclusion about the two insects in the example?",
+      "answer": "The more frequent visitor is not necessarily the more effective pollinator.",
+      "originalDistractors": [
+        "The less frequent visitor must contribute more pollen in total.",
+        "Both insects will produce identical seed yields.",
+        "The more frequent insect carries more pollen on its body."
+      ],
+      "distractors": [
+        "The less frequent visitor must contribute more pollen in total, regardless of how often it visits.",
+        "Both species deposit equal quantities per visit.",
+        "The frequent visitor must carry more pollen on its body than the other species does."
+      ],
+      "why": "Total delivery depends on both visit frequency and deposition per visit. Neither the total nor seed yield is supplied.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 2,
+      "pos": 43,
+      "title": "Insect pollination",
+      "kind": "purpose",
+      "source": "For many flowering plants, producing pollen is only the first step towards reproduction. Pollen must also reach a suitable part of a flower. Insects can carry it between plants as they collect nectar or pollen for food. The effectiveness of this process, however, varies among visitors. An insect that reaches nectar without touching the flower's reproductive structures may leave with little pollen, despite spending considerable time at the flower.\n\nResearchers therefore distinguish the frequency of visits from the amount of pollen transferred during a visit. Imagine two insect species visiting a particular crop. One makes twenty visits in an hour but deposits only a few grains each time; the other visits less frequently but transfers many more grains on each occasion. Counting insects alone would not reveal which species contributes more to pollination. Investigators can instead examine the pollen left on previously unvisited flowers after individual visits.\n\nSuch measurements still represent only part of the reproductive process. The pollen must be compatible with the receiving plant, and developing seeds may be limited by water or other resources. A study that measures both pollen delivery and eventual seed production can help distinguish problems with pollination from limitations that occur later.",
+      "ask": "Why does the author describe previously unvisited flowers?",
+      "answer": "To explain how deposition from a single visit can be measured.",
+      "originalDistractors": [
+        "To suggest that insects generally prefer unopened flowers.",
+        "To show that pollen is produced only after an insect visit.",
+        "To explain why water limits seed formation."
+      ],
+      "distractors": [
+        "To explain why insects select certain flowers rather than others.",
+        "To compare pollen production across several flowers.",
+        "To illustrate how researchers measure the number of visits to a particular flower over time."
+      ],
+      "why": "Starting with an unvisited flower helps isolate pollen deposited by the observed visit; the example is methodological, not about preference or water.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 2,
+      "pos": 44,
+      "title": "Insect pollination",
+      "kind": "main",
+      "source": "For many flowering plants, producing pollen is only the first step towards reproduction. Pollen must also reach a suitable part of a flower. Insects can carry it between plants as they collect nectar or pollen for food. The effectiveness of this process, however, varies among visitors. An insect that reaches nectar without touching the flower's reproductive structures may leave with little pollen, despite spending considerable time at the flower.\n\nResearchers therefore distinguish the frequency of visits from the amount of pollen transferred during a visit. Imagine two insect species visiting a particular crop. One makes twenty visits in an hour but deposits only a few grains each time; the other visits less frequently but transfers many more grains on each occasion. Counting insects alone would not reveal which species contributes more to pollination. Investigators can instead examine the pollen left on previously unvisited flowers after individual visits.\n\nSuch measurements still represent only part of the reproductive process. The pollen must be compatible with the receiving plant, and developing seeds may be limited by water or other resources. A study that measures both pollen delivery and eventual seed production can help distinguish problems with pollination from limitations that occur later.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Evaluating insect pollination requires measures of pollen transfer as well as later reproductive conditions.",
+      "originalDistractors": [
+        "The number of insect visits is the most reliable predictor of seed production.",
+        "Most flowering plants rely on a single highly efficient insect species.",
+        "Seed production is generally limited by nectar rather than pollen."
+      ],
+      "distractors": [
+        "Assessing pollination requires counting the total visits and identifying which insects spend the most time on flowers.",
+        "The production of seeds depends primarily on how often insects visit.",
+        "Measuring pollen transfer alone reveals whether a plant will produce seeds, irrespective of compatibility or available resources."
+      ],
+      "why": "The passage moves from insect contact to deposition measurements and then to compatibility and resource limits.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 3,
+      "pos": 40,
+      "title": "Public clocks",
+      "kind": "detail",
+      "source": "Before people routinely carried personal timepieces, public clocks could provide a common reference for activities in a town. A clock displayed on a tower was visible from a distance, while a bell extended its reach to residents who could not see the dial. Yet the existence of a public clock did not guarantee that everyone understood time in exactly the same way. Agricultural work, for example, could still be organised around daylight rather than fixed hours.\n\nThe value of a shared time reference became particularly apparent when activities required coordination among people who did not live or work together. Suppose a market opens at a stated hour. If sellers and customers use different clocks, some may arrive before the gates open while others miss part of the trading period. A commonly recognised reference reduces such discrepancies without requiring every participant to own a clock.\n\nThe clock itself, however, also required maintenance and adjustment. A poorly maintained mechanism could display a time that differed from that of a neighbouring town. The public clock was consequently both a technological object and a social institution: its usefulness depended not merely on its mechanism but also on people's willingness to recognise its indications as authoritative.",
+      "ask": "What advantage did the bell of a tower clock provide?",
+      "answer": "People beyond sight of the dial could receive the time signal.",
+      "originalDistractors": [
+        "It enabled the clock to keep more accurate time.",
+        "It let residents change the time shown on the dial.",
+        "It allowed the clock to operate without maintenance."
+      ],
+      "distractors": [
+        "It allowed residents to check the accuracy of the dial against neighbouring clocks.",
+        "It made mechanical adjustments unnecessary.",
+        "It gave people an audible signal only when they were close enough to read the dial."
+      ],
+      "why": "The first paragraph describes sound extending the reach of the visible dial. The bell does not adjust accuracy or remove maintenance needs.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 3,
+      "pos": 41,
+      "title": "Public clocks",
+      "kind": "vocab",
+      "source": "Before people routinely carried personal timepieces, public clocks could provide a common reference for activities in a town. A clock displayed on a tower was visible from a distance, while a bell extended its reach to residents who could not see the dial. Yet the existence of a public clock did not guarantee that everyone understood time in exactly the same way. Agricultural work, for example, could still be organised around daylight rather than fixed hours.\n\nThe value of a shared time reference became particularly apparent when activities required coordination among people who did not live or work together. Suppose a market opens at a stated hour. If sellers and customers use different clocks, some may arrive before the gates open while others miss part of the trading period. A commonly recognised reference reduces such discrepancies without requiring every participant to own a clock.\n\nThe clock itself, however, also required maintenance and adjustment. A poorly maintained mechanism could display a time that differed from that of a neighbouring town. The public clock was consequently both a technological object and a social institution: its usefulness depended not merely on its mechanism but also on people's willingness to recognise its indications as authoritative.",
+      "ask": "The word \"discrepancies\" in the passage is closest in meaning to:",
+      "answer": "Differences or inconsistencies.",
+      "originalDistractors": [
+        "Regularly scheduled activities.",
+        "Unexpected mechanical repairs.",
+        "Accepted public rules."
+      ],
+      "distractors": [
+        "Regular sequences.",
+        "Unexpected differences in the design of clocks.",
+        "Mechanical interruptions."
+      ],
+      "why": "The market example describes different clocks leading to inconsistent arrival times.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 3,
+      "pos": 42,
+      "title": "Public clocks",
+      "kind": "inference",
+      "source": "Before people routinely carried personal timepieces, public clocks could provide a common reference for activities in a town. A clock displayed on a tower was visible from a distance, while a bell extended its reach to residents who could not see the dial. Yet the existence of a public clock did not guarantee that everyone understood time in exactly the same way. Agricultural work, for example, could still be organised around daylight rather than fixed hours.\n\nThe value of a shared time reference became particularly apparent when activities required coordination among people who did not live or work together. Suppose a market opens at a stated hour. If sellers and customers use different clocks, some may arrive before the gates open while others miss part of the trading period. A commonly recognised reference reduces such discrepancies without requiring every participant to own a clock.\n\nThe clock itself, however, also required maintenance and adjustment. A poorly maintained mechanism could display a time that differed from that of a neighbouring town. The public clock was consequently both a technological object and a social institution: its usefulness depended not merely on its mechanism but also on people's willingness to recognise its indications as authoritative.",
+      "ask": "What can be inferred about a farmer who continued to follow daylight?",
+      "answer": "A public clock could coexist with older ways of organising work.",
+      "originalDistractors": [
+        "The farmer could not hear any public time signals.",
+        "The farmer's community had no need for trade.",
+        "Public clocks were designed primarily for agricultural work."
+      ],
+      "distractors": [
+        "The farmer could not access the town's time signal because of the location of the farm.",
+        "Daylight-based work required a private clock.",
+        "Public clocks were intended chiefly for farmers rather than for people whose activities needed coordination."
+      ],
+      "why": "The passage explicitly contrasts daylight-based work with fixed hours; it does not claim that either system excluded the other.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 3,
+      "pos": 43,
+      "title": "Public clocks",
+      "kind": "purpose",
+      "source": "Before people routinely carried personal timepieces, public clocks could provide a common reference for activities in a town. A clock displayed on a tower was visible from a distance, while a bell extended its reach to residents who could not see the dial. Yet the existence of a public clock did not guarantee that everyone understood time in exactly the same way. Agricultural work, for example, could still be organised around daylight rather than fixed hours.\n\nThe value of a shared time reference became particularly apparent when activities required coordination among people who did not live or work together. Suppose a market opens at a stated hour. If sellers and customers use different clocks, some may arrive before the gates open while others miss part of the trading period. A commonly recognised reference reduces such discrepancies without requiring every participant to own a clock.\n\nThe clock itself, however, also required maintenance and adjustment. A poorly maintained mechanism could display a time that differed from that of a neighbouring town. The public clock was consequently both a technological object and a social institution: its usefulness depended not merely on its mechanism but also on people's willingness to recognise its indications as authoritative.",
+      "ask": "Why does the author introduce the example of a market?",
+      "answer": "To illustrate the practical value of coordinating activities by a shared time reference.",
+      "originalDistractors": [
+        "To describe the historical construction of market gates.",
+        "To argue that merchants should possess individual clocks.",
+        "To explain how tower bells were repaired."
+      ],
+      "distractors": [
+        "To show how merchants could improve coordination by buying individual timepieces and setting them independently.",
+        "To describe the timing of the market's gates.",
+        "To demonstrate that a public clock must regulate the opening of every market in a town."
+      ],
+      "why": "The example shows inconsistent arrival times and how a common reference reduces them.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 3,
+      "pos": 44,
+      "title": "Public clocks",
+      "kind": "main",
+      "source": "Before people routinely carried personal timepieces, public clocks could provide a common reference for activities in a town. A clock displayed on a tower was visible from a distance, while a bell extended its reach to residents who could not see the dial. Yet the existence of a public clock did not guarantee that everyone understood time in exactly the same way. Agricultural work, for example, could still be organised around daylight rather than fixed hours.\n\nThe value of a shared time reference became particularly apparent when activities required coordination among people who did not live or work together. Suppose a market opens at a stated hour. If sellers and customers use different clocks, some may arrive before the gates open while others miss part of the trading period. A commonly recognised reference reduces such discrepancies without requiring every participant to own a clock.\n\nThe clock itself, however, also required maintenance and adjustment. A poorly maintained mechanism could display a time that differed from that of a neighbouring town. The public clock was consequently both a technological object and a social institution: its usefulness depended not merely on its mechanism but also on people's willingness to recognise its indications as authoritative.",
+      "ask": "Which statement best captures the passage's central point?",
+      "answer": "Public clocks supported coordination when people accepted them as a shared reference.",
+      "originalDistractors": [
+        "Public clocks replaced all daylight-based schedules immediately.",
+        "The principal benefit of tower clocks was their mechanical accuracy.",
+        "Clock maintenance became unnecessary once towns installed bells."
+      ],
+      "distractors": [
+        "Public clocks became useful because accurate mechanisms made people's schedules identical.",
+        "Tower clocks made private timepieces obsolete.",
+        "Public clocks coordinated trade but offered no shared time reference for people outside markets."
+      ],
+      "why": "The final paragraph unites the technological and social aspects; the earlier examples explain why agreement matters.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 4,
+      "pos": 40,
+      "title": "Water filtration",
+      "kind": "detail",
+      "source": "A filter can improve the quality of water by retaining some of the material carried in it. The simplest examples involve a physical barrier with openings through which water can pass. Particles larger than the openings are likely to remain behind, while smaller substances may pass through. The appearance of filtered water is therefore not a sufficient indication of its chemical or biological safety.\n\nDifferent filtration materials address different problems. A bed of sand, for instance, can capture suspended particles as water travels through the spaces between grains. A material such as activated carbon can retain some dissolved compounds on its extensive internal surface. This latter process, known as adsorption, does not depend simply on the size of visible particles. Combining materials can thus remove a wider range of contaminants than using a single physical barrier.\n\nPerformance also changes during use. As material accumulates, a filter may slow the passage of water; a medium that retains dissolved substances may eventually reach its capacity. These changes do not necessarily occur at the same time. A filter could allow water to flow normally even after losing much of its ability to retain a particular dissolved compound. Testing water quality and maintaining the filter according to its purpose are therefore essential.",
+      "ask": "How does activated carbon retain some dissolved compounds?",
+      "answer": "They attach to its internal surface.",
+      "originalDistractors": [
+        "They become too large to enter any opening.",
+        "They evaporate as water flows past the carbon.",
+        "They are converted into suspended sand grains."
+      ],
+      "distractors": [
+        "They lodge between the grains as suspended material.",
+        "They evaporate inside the filter.",
+        "They react with carbon to form particles that are too large to pass through the filter."
+      ],
+      "why": "The second paragraph defines adsorption as retention on a surface, not evaporation or ordinary particle sieving.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 4,
+      "pos": 41,
+      "title": "Water filtration",
+      "kind": "vocab",
+      "source": "A filter can improve the quality of water by retaining some of the material carried in it. The simplest examples involve a physical barrier with openings through which water can pass. Particles larger than the openings are likely to remain behind, while smaller substances may pass through. The appearance of filtered water is therefore not a sufficient indication of its chemical or biological safety.\n\nDifferent filtration materials address different problems. A bed of sand, for instance, can capture suspended particles as water travels through the spaces between grains. A material such as activated carbon can retain some dissolved compounds on its extensive internal surface. This latter process, known as adsorption, does not depend simply on the size of visible particles. Combining materials can thus remove a wider range of contaminants than using a single physical barrier.\n\nPerformance also changes during use. As material accumulates, a filter may slow the passage of water; a medium that retains dissolved substances may eventually reach its capacity. These changes do not necessarily occur at the same time. A filter could allow water to flow normally even after losing much of its ability to retain a particular dissolved compound. Testing water quality and maintaining the filter according to its purpose are therefore essential.",
+      "ask": "The word \"suspended\" in the passage is closest in meaning to:",
+      "answer": "Carried within a fluid rather than settled.",
+      "originalDistractors": [
+        "Temporarily prohibited from use.",
+        "Chemically combined into a new substance.",
+        "Attached permanently to a surface."
+      ],
+      "distractors": [
+        "Carried on the outer surface.",
+        "Dissolved completely in the water.",
+        "Prevented from flowing temporarily."
+      ],
+      "why": "Suspended particles are material carried in water, which a sand bed can capture.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 4,
+      "pos": 42,
+      "title": "Water filtration",
+      "kind": "inference",
+      "source": "A filter can improve the quality of water by retaining some of the material carried in it. The simplest examples involve a physical barrier with openings through which water can pass. Particles larger than the openings are likely to remain behind, while smaller substances may pass through. The appearance of filtered water is therefore not a sufficient indication of its chemical or biological safety.\n\nDifferent filtration materials address different problems. A bed of sand, for instance, can capture suspended particles as water travels through the spaces between grains. A material such as activated carbon can retain some dissolved compounds on its extensive internal surface. This latter process, known as adsorption, does not depend simply on the size of visible particles. Combining materials can thus remove a wider range of contaminants than using a single physical barrier.\n\nPerformance also changes during use. As material accumulates, a filter may slow the passage of water; a medium that retains dissolved substances may eventually reach its capacity. These changes do not necessarily occur at the same time. A filter could allow water to flow normally even after losing much of its ability to retain a particular dissolved compound. Testing water quality and maintaining the filter according to its purpose are therefore essential.",
+      "ask": "A filter still allows water to flow at its original rate. What can be concluded from this observation alone?",
+      "answer": "Its ability to remove a dissolved compound remains uncertain.",
+      "originalDistractors": [
+        "It must retain every compound it removed when new.",
+        "Its physical barrier must have become damaged.",
+        "The filtered water must be free of biological contaminants."
+      ],
+      "distractors": [
+        "It must still remove every compound that it could remove when it was new.",
+        "Its physical barrier must have failed.",
+        "Its ability to remove visible particles guarantees that the filtered water is chemically and biologically safe."
+      ],
+      "why": "The final paragraph explicitly separates flow from adsorption capacity; normal flow cannot establish contaminant removal.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 4,
+      "pos": 43,
+      "title": "Water filtration",
+      "kind": "purpose",
+      "source": "A filter can improve the quality of water by retaining some of the material carried in it. The simplest examples involve a physical barrier with openings through which water can pass. Particles larger than the openings are likely to remain behind, while smaller substances may pass through. The appearance of filtered water is therefore not a sufficient indication of its chemical or biological safety.\n\nDifferent filtration materials address different problems. A bed of sand, for instance, can capture suspended particles as water travels through the spaces between grains. A material such as activated carbon can retain some dissolved compounds on its extensive internal surface. This latter process, known as adsorption, does not depend simply on the size of visible particles. Combining materials can thus remove a wider range of contaminants than using a single physical barrier.\n\nPerformance also changes during use. As material accumulates, a filter may slow the passage of water; a medium that retains dissolved substances may eventually reach its capacity. These changes do not necessarily occur at the same time. A filter could allow water to flow normally even after losing much of its ability to retain a particular dissolved compound. Testing water quality and maintaining the filter according to its purpose are therefore essential.",
+      "ask": "Why does the author contrast sand with activated carbon?",
+      "answer": "To demonstrate that filtration materials can remove substances through different mechanisms.",
+      "originalDistractors": [
+        "To recommend replacing all sand filters with carbon.",
+        "To show that only visible particles can be removed.",
+        "To explain why dissolved material always slows water flow."
+      ],
+      "distractors": [
+        "To explain why a filter must contain both materials in equal quantities to function effectively.",
+        "To recommend carbon instead of sand.",
+        "To illustrate how all dissolved contaminants can be removed by choosing openings smaller than the particles."
+      ],
+      "why": "The contrast illustrates complementary physical capture and adsorption, not a universal preference for carbon.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 4,
+      "pos": 44,
+      "title": "Water filtration",
+      "kind": "main",
+      "source": "A filter can improve the quality of water by retaining some of the material carried in it. The simplest examples involve a physical barrier with openings through which water can pass. Particles larger than the openings are likely to remain behind, while smaller substances may pass through. The appearance of filtered water is therefore not a sufficient indication of its chemical or biological safety.\n\nDifferent filtration materials address different problems. A bed of sand, for instance, can capture suspended particles as water travels through the spaces between grains. A material such as activated carbon can retain some dissolved compounds on its extensive internal surface. This latter process, known as adsorption, does not depend simply on the size of visible particles. Combining materials can thus remove a wider range of contaminants than using a single physical barrier.\n\nPerformance also changes during use. As material accumulates, a filter may slow the passage of water; a medium that retains dissolved substances may eventually reach its capacity. These changes do not necessarily occur at the same time. A filter could allow water to flow normally even after losing much of its ability to retain a particular dissolved compound. Testing water quality and maintaining the filter according to its purpose are therefore essential.",
+      "ask": "What is the passage mainly concerned with?",
+      "answer": "How filtration mechanisms and changing performance affect what can be inferred about water quality.",
+      "originalDistractors": [
+        "Why water with a normal appearance is always chemically safe.",
+        "How to increase water flow by eliminating all filtration materials.",
+        "Why sand and carbon have identical contaminant removal capacities."
+      ],
+      "distractors": [
+        "Water quality depends on the visible clarity of filtered water and the rate at which it flows through the barrier.",
+        "The passage explains how to restore a filter's original flow rate.",
+        "Different filters can remove contaminants, but their performance can be determined solely by comparing the sizes of their openings."
+      ],
+      "why": "The passage links different removal mechanisms and changes during use to the need for appropriate quality assessment.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 5,
+      "pos": 40,
+      "title": "The printing process",
+      "kind": "detail",
+      "source": "In printing with movable metal type, individual letters can be arranged into lines and pages, used to produce many impressions, and subsequently returned to storage for another job. This differs from a process in which an entire page is carved into a single block. Both methods can produce multiple copies, but movable type allows the printer to reuse individual components in new combinations.\n\nPreparing a page nevertheless involves more than selecting the required letters. The spaces between words and the alignment of the lines have to be controlled so that the completed arrangement remains secure when ink is applied and paper is pressed against it. Printers can examine an initial impression, or proof, before producing a large number of copies. An incorrect letter discovered at this point can be replaced without having to reconstruct every other line on the page.\n\nThe advantages of reusable type vary with the kind of material being printed. A publisher expecting to print another edition of the same book might choose to preserve a prepared arrangement, whereas a workshop with limited quantities of type may dismantle it immediately to begin another job. Decisions about production therefore involve a balance between the cost of preparing pages and the value of keeping the materials available for reuse.",
+      "ask": "What is one difference between movable type and a carved page block?",
+      "answer": "Individual characters can be reused in different combinations.",
+      "originalDistractors": [
+        "Only movable type can produce more than one impression.",
+        "Page blocks require no preparation before printing.",
+        "Movable type eliminates the need for ink."
+      ],
+      "distractors": [
+        "A carved block permits letters to be moved individually between pages.",
+        "Only movable type produces repeat impressions.",
+        "Movable type allows a printer to produce pages without first arranging characters."
+      ],
+      "why": "The opening contrasts reuse of components with a fixed page, while explicitly noting that both methods produce copies.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 5,
+      "pos": 41,
+      "title": "The printing process",
+      "kind": "vocab",
+      "source": "In printing with movable metal type, individual letters can be arranged into lines and pages, used to produce many impressions, and subsequently returned to storage for another job. This differs from a process in which an entire page is carved into a single block. Both methods can produce multiple copies, but movable type allows the printer to reuse individual components in new combinations.\n\nPreparing a page nevertheless involves more than selecting the required letters. The spaces between words and the alignment of the lines have to be controlled so that the completed arrangement remains secure when ink is applied and paper is pressed against it. Printers can examine an initial impression, or proof, before producing a large number of copies. An incorrect letter discovered at this point can be replaced without having to reconstruct every other line on the page.\n\nThe advantages of reusable type vary with the kind of material being printed. A publisher expecting to print another edition of the same book might choose to preserve a prepared arrangement, whereas a workshop with limited quantities of type may dismantle it immediately to begin another job. Decisions about production therefore involve a balance between the cost of preparing pages and the value of keeping the materials available for reuse.",
+      "ask": "The word \"dismantle\" in the passage is closest in meaning to:",
+      "answer": "Take apart.",
+      "originalDistractors": [
+        "Make more secure.",
+        "Preserve for later use.",
+        "Examine for errors."
+      ],
+      "distractors": [
+        "Secure firmly.",
+        "Set aside.",
+        "Check carefully."
+      ],
+      "why": "A workshop dismantles the prepared arrangement to free the type for another job.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 5,
+      "pos": 42,
+      "title": "The printing process",
+      "kind": "inference",
+      "source": "In printing with movable metal type, individual letters can be arranged into lines and pages, used to produce many impressions, and subsequently returned to storage for another job. This differs from a process in which an entire page is carved into a single block. Both methods can produce multiple copies, but movable type allows the printer to reuse individual components in new combinations.\n\nPreparing a page nevertheless involves more than selecting the required letters. The spaces between words and the alignment of the lines have to be controlled so that the completed arrangement remains secure when ink is applied and paper is pressed against it. Printers can examine an initial impression, or proof, before producing a large number of copies. An incorrect letter discovered at this point can be replaced without having to reconstruct every other line on the page.\n\nThe advantages of reusable type vary with the kind of material being printed. A publisher expecting to print another edition of the same book might choose to preserve a prepared arrangement, whereas a workshop with limited quantities of type may dismantle it immediately to begin another job. Decisions about production therefore involve a balance between the cost of preparing pages and the value of keeping the materials available for reuse.",
+      "ask": "Why might a workshop with scarce type be reluctant to preserve many prepared pages?",
+      "answer": "Those pages would occupy letters that could otherwise be used for new jobs.",
+      "originalDistractors": [
+        "Stored pages would produce more printing errors than new pages.",
+        "Preserved pages cannot be printed again without carving a block.",
+        "Metal letters become unusable whenever they remain arranged."
+      ],
+      "distractors": [
+        "It would have to replace the letters on a stored page each time it printed a new impression.",
+        "Preserved pages cannot be reused.",
+        "The metal letters would gradually become unusable because the arrangement prevents them from being dismantled later."
+      ],
+      "why": "The final paragraph describes the competing value of reusing limited type and saving a prepared arrangement.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 5,
+      "pos": 43,
+      "title": "The printing process",
+      "kind": "purpose",
+      "source": "In printing with movable metal type, individual letters can be arranged into lines and pages, used to produce many impressions, and subsequently returned to storage for another job. This differs from a process in which an entire page is carved into a single block. Both methods can produce multiple copies, but movable type allows the printer to reuse individual components in new combinations.\n\nPreparing a page nevertheless involves more than selecting the required letters. The spaces between words and the alignment of the lines have to be controlled so that the completed arrangement remains secure when ink is applied and paper is pressed against it. Printers can examine an initial impression, or proof, before producing a large number of copies. An incorrect letter discovered at this point can be replaced without having to reconstruct every other line on the page.\n\nThe advantages of reusable type vary with the kind of material being printed. A publisher expecting to print another edition of the same book might choose to preserve a prepared arrangement, whereas a workshop with limited quantities of type may dismantle it immediately to begin another job. Decisions about production therefore involve a balance between the cost of preparing pages and the value of keeping the materials available for reuse.",
+      "ask": "Why does the author explain the use of a proof?",
+      "answer": "To illustrate how errors can be corrected before printing many copies.",
+      "originalDistractors": [
+        "To show that printing a second edition requires a different alphabet.",
+        "To explain how ink permanently joins the letters together.",
+        "To demonstrate that spacing is unimportant after the first impression."
+      ],
+      "distractors": [
+        "To explain how printers test whether ink will permanently join letters.",
+        "To describe how a printer selects an alphabet.",
+        "To show why the spacing of a prepared page becomes irrelevant once the initial impression is examined."
+      ],
+      "why": "The proof example shows the practical benefit of finding and correcting errors early.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 5,
+      "pos": 44,
+      "title": "The printing process",
+      "kind": "main",
+      "source": "In printing with movable metal type, individual letters can be arranged into lines and pages, used to produce many impressions, and subsequently returned to storage for another job. This differs from a process in which an entire page is carved into a single block. Both methods can produce multiple copies, but movable type allows the printer to reuse individual components in new combinations.\n\nPreparing a page nevertheless involves more than selecting the required letters. The spaces between words and the alignment of the lines have to be controlled so that the completed arrangement remains secure when ink is applied and paper is pressed against it. Printers can examine an initial impression, or proof, before producing a large number of copies. An incorrect letter discovered at this point can be replaced without having to reconstruct every other line on the page.\n\nThe advantages of reusable type vary with the kind of material being printed. A publisher expecting to print another edition of the same book might choose to preserve a prepared arrangement, whereas a workshop with limited quantities of type may dismantle it immediately to begin another job. Decisions about production therefore involve a balance between the cost of preparing pages and the value of keeping the materials available for reuse.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Movable type provides reusable components, but preparing and retaining page arrangements involves practical trade-offs.",
+      "originalDistractors": [
+        "Movable type makes page preparation and proofreading unnecessary.",
+        "Carved blocks are unsuitable whenever several copies are required.",
+        "The best printing strategy is to preserve every arrangement indefinitely."
+      ],
+      "distractors": [
+        "Movable type reduces the need to carve entire pages, but printers should always store every finished arrangement to avoid preparing it again.",
+        "Movable type removes the need to proofread pages.",
+        "Carved blocks and movable type require identical preparation because both are designed for repeated impressions."
+      ],
+      "why": "All three paragraphs concern reuse, preparation and decisions about retaining arrangements.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 6,
+      "pos": 40,
+      "title": "Coastal dunes",
+      "kind": "detail",
+      "source": "Coastal dunes develop where wind carries dry sand inland from a beach. When the wind encounters an obstacle, its movement close to the ground may slow, allowing some of the transported sand to accumulate. Low vegetation can provide such an obstacle. Plants that tolerate burial may continue to grow through the newly deposited sand, creating further opportunities for accumulation.\n\nThis relationship does not mean that every dune remains in a fixed position. Where sand is abundant and vegetation is sparse, wind can transport material across the dune surface. A dune may migrate even though its general shape remains recognisable. In more densely vegetated areas, roots and stems can help stabilise parts of the surface, reducing the amount of sand available for transport during ordinary windy conditions.\n\nCoastal managers sometimes install fences to encourage sand deposition in selected areas. A fence does not create sand, however; it modifies the movement of sand already supplied by the beach. If the beach is losing sediment and little dry sand is available, a fence may have a limited effect. Management must therefore account for the supply of material as well as the local obstacles that influence its movement. Both factors help determine whether a dune grows, changes position or declines.",
+      "ask": "How can low vegetation contribute to dune formation?",
+      "answer": "It slows near-ground wind and encourages sand deposition.",
+      "originalDistractors": [
+        "It prevents any sand from reaching the beach.",
+        "It increases the speed of wind close to the ground.",
+        "It removes sand through its roots."
+      ],
+      "distractors": [
+        "It blocks all transport of sand away from the beach.",
+        "It speeds up near-ground wind.",
+        "It captures sediment by removing sand particles through the plant's root system."
+      ],
+      "why": "The first paragraph describes an obstacle slowing wind so transported grains accumulate.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 6,
+      "pos": 41,
+      "title": "Coastal dunes",
+      "kind": "vocab",
+      "source": "Coastal dunes develop where wind carries dry sand inland from a beach. When the wind encounters an obstacle, its movement close to the ground may slow, allowing some of the transported sand to accumulate. Low vegetation can provide such an obstacle. Plants that tolerate burial may continue to grow through the newly deposited sand, creating further opportunities for accumulation.\n\nThis relationship does not mean that every dune remains in a fixed position. Where sand is abundant and vegetation is sparse, wind can transport material across the dune surface. A dune may migrate even though its general shape remains recognisable. In more densely vegetated areas, roots and stems can help stabilise parts of the surface, reducing the amount of sand available for transport during ordinary windy conditions.\n\nCoastal managers sometimes install fences to encourage sand deposition in selected areas. A fence does not create sand, however; it modifies the movement of sand already supplied by the beach. If the beach is losing sediment and little dry sand is available, a fence may have a limited effect. Management must therefore account for the supply of material as well as the local obstacles that influence its movement. Both factors help determine whether a dune grows, changes position or declines.",
+      "ask": "The word \"migrate\" in the passage is closest in meaning to:",
+      "answer": "Move from one location to another.",
+      "originalDistractors": [
+        "Become permanently attached to the ground.",
+        "Break into chemically different material.",
+        "Increase in height without changing location."
+      ],
+      "distractors": [
+        "Remain fixed in one location.",
+        "Grow taller without moving.",
+        "Change into another kind of material."
+      ],
+      "why": "The passage contrasts migration with remaining fixed, even when the dune's shape is recognisable.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 6,
+      "pos": 42,
+      "title": "Coastal dunes",
+      "kind": "inference",
+      "source": "Coastal dunes develop where wind carries dry sand inland from a beach. When the wind encounters an obstacle, its movement close to the ground may slow, allowing some of the transported sand to accumulate. Low vegetation can provide such an obstacle. Plants that tolerate burial may continue to grow through the newly deposited sand, creating further opportunities for accumulation.\n\nThis relationship does not mean that every dune remains in a fixed position. Where sand is abundant and vegetation is sparse, wind can transport material across the dune surface. A dune may migrate even though its general shape remains recognisable. In more densely vegetated areas, roots and stems can help stabilise parts of the surface, reducing the amount of sand available for transport during ordinary windy conditions.\n\nCoastal managers sometimes install fences to encourage sand deposition in selected areas. A fence does not create sand, however; it modifies the movement of sand already supplied by the beach. If the beach is losing sediment and little dry sand is available, a fence may have a limited effect. Management must therefore account for the supply of material as well as the local obstacles that influence its movement. Both factors help determine whether a dune grows, changes position or declines.",
+      "ask": "What would most likely limit the success of a sand-trapping fence?",
+      "answer": "A shortage of dry sand supplied by the beach.",
+      "originalDistractors": [
+        "The presence of sand that can be transported by wind.",
+        "The accumulation of sand beside the fence.",
+        "A nearby dune that retains its general shape."
+      ],
+      "distractors": [
+        "An unusually large supply of transportable dry sand from the beach.",
+        "A dune retaining its shape.",
+        "The accumulation of sand next to the fence after wind crosses the beach."
+      ],
+      "why": "The final paragraph explains that fences redistribute existing material; without available sand there is little to trap.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 6,
+      "pos": 43,
+      "title": "Coastal dunes",
+      "kind": "purpose",
+      "source": "Coastal dunes develop where wind carries dry sand inland from a beach. When the wind encounters an obstacle, its movement close to the ground may slow, allowing some of the transported sand to accumulate. Low vegetation can provide such an obstacle. Plants that tolerate burial may continue to grow through the newly deposited sand, creating further opportunities for accumulation.\n\nThis relationship does not mean that every dune remains in a fixed position. Where sand is abundant and vegetation is sparse, wind can transport material across the dune surface. A dune may migrate even though its general shape remains recognisable. In more densely vegetated areas, roots and stems can help stabilise parts of the surface, reducing the amount of sand available for transport during ordinary windy conditions.\n\nCoastal managers sometimes install fences to encourage sand deposition in selected areas. A fence does not create sand, however; it modifies the movement of sand already supplied by the beach. If the beach is losing sediment and little dry sand is available, a fence may have a limited effect. Management must therefore account for the supply of material as well as the local obstacles that influence its movement. Both factors help determine whether a dune grows, changes position or declines.",
+      "ask": "Why does the author note that a migrating dune can retain its shape?",
+      "answer": "To distinguish the appearance of a dune from the movement of its material.",
+      "originalDistractors": [
+        "To argue that dunes always increase in size while moving.",
+        "To explain that roots are necessary for every moving dune.",
+        "To show that coastal fences prevent all migration."
+      ],
+      "distractors": [
+        "To show that the shape of the dune determines exactly how fast its material moves inland.",
+        "To argue that migrating dunes always grow.",
+        "To demonstrate that the presence of vegetation stops all sand movement across the dune surface."
+      ],
+      "why": "The example clarifies that a recognisable shape does not imply a fixed location.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 6,
+      "pos": 44,
+      "title": "Coastal dunes",
+      "kind": "main",
+      "source": "Coastal dunes develop where wind carries dry sand inland from a beach. When the wind encounters an obstacle, its movement close to the ground may slow, allowing some of the transported sand to accumulate. Low vegetation can provide such an obstacle. Plants that tolerate burial may continue to grow through the newly deposited sand, creating further opportunities for accumulation.\n\nThis relationship does not mean that every dune remains in a fixed position. Where sand is abundant and vegetation is sparse, wind can transport material across the dune surface. A dune may migrate even though its general shape remains recognisable. In more densely vegetated areas, roots and stems can help stabilise parts of the surface, reducing the amount of sand available for transport during ordinary windy conditions.\n\nCoastal managers sometimes install fences to encourage sand deposition in selected areas. A fence does not create sand, however; it modifies the movement of sand already supplied by the beach. If the beach is losing sediment and little dry sand is available, a fence may have a limited effect. Management must therefore account for the supply of material as well as the local obstacles that influence its movement. Both factors help determine whether a dune grows, changes position or declines.",
+      "ask": "What is the passage mainly about?",
+      "answer": "The interaction of sand supply, wind and obstacles in shaping coastal dunes.",
+      "originalDistractors": [
+        "The reasons all coastal dunes become fixed once plants appear.",
+        "The use of fences as an independent source of sand.",
+        "The chemical changes that make beach sand resistant to wind."
+      ],
+      "distractors": [
+        "Sand supply and wind shape dunes, but installing a fence can replace the need for an adequate source of sand.",
+        "Vegetation permanently fixes coastal dunes in place.",
+        "Coastal dune management depends chiefly on selecting obstacles that prevent any wind from reaching the beach."
+      ],
+      "why": "The three paragraphs explain formation, movement and the supply-dependent limits of management.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 7,
+      "pos": 40,
+      "title": "Thermal mass",
+      "kind": "detail",
+      "source": "Building materials differ in how much heat they can store as their temperature changes. A thick masonry wall, for example, can absorb a substantial amount of energy during a warm period and release it later. This property, often called thermal mass, can moderate indoor temperature changes, but it does not automatically reduce the total amount of heat entering a building.\n\nConsider a building in a climate with warm afternoons and cool nights. Exposed interior masonry can absorb some heat during the afternoon, slowing the rise in indoor temperature. If cool outdoor air is allowed to circulate at night, the masonry can release part of the stored energy. The following morning, the material is again relatively cool and ready to absorb heat. This arrangement depends on an opportunity for the stored energy to leave the building.\n\nIn a climate where nights remain warm, the same material may retain much of its heat from one day to the next. The benefit then becomes less certain, especially if the building has little ventilation. Insulation serves a related but distinct function: it slows the transfer of heat through the building envelope. Designers must consider how heat storage, heat transfer and daily temperature changes interact, rather than choosing a material based on thermal mass alone.",
+      "ask": "How does exposed masonry help during a warm afternoon in the example?",
+      "answer": "It absorbs some energy and slows the increase in indoor temperature.",
+      "originalDistractors": [
+        "It immediately releases all stored energy into the room.",
+        "It prevents every transfer of heat through the building envelope.",
+        "It lowers the outdoor air temperature at night."
+      ],
+      "distractors": [
+        "It releases the energy stored during previous warm periods, accelerating indoor warming.",
+        "It blocks all heat transfer.",
+        "It lowers the temperature of the outside air before the building can absorb any of its heat."
+      ],
+      "why": "The second paragraph says interior masonry absorbs energy during the afternoon. Night cooling is a separate step.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 7,
+      "pos": 41,
+      "title": "Thermal mass",
+      "kind": "vocab",
+      "source": "Building materials differ in how much heat they can store as their temperature changes. A thick masonry wall, for example, can absorb a substantial amount of energy during a warm period and release it later. This property, often called thermal mass, can moderate indoor temperature changes, but it does not automatically reduce the total amount of heat entering a building.\n\nConsider a building in a climate with warm afternoons and cool nights. Exposed interior masonry can absorb some heat during the afternoon, slowing the rise in indoor temperature. If cool outdoor air is allowed to circulate at night, the masonry can release part of the stored energy. The following morning, the material is again relatively cool and ready to absorb heat. This arrangement depends on an opportunity for the stored energy to leave the building.\n\nIn a climate where nights remain warm, the same material may retain much of its heat from one day to the next. The benefit then becomes less certain, especially if the building has little ventilation. Insulation serves a related but distinct function: it slows the transfer of heat through the building envelope. Designers must consider how heat storage, heat transfer and daily temperature changes interact, rather than choosing a material based on thermal mass alone.",
+      "ask": "The word \"moderate\" in the passage is closest in meaning to:",
+      "answer": "Make less extreme.",
+      "originalDistractors": [
+        "Measure more precisely.",
+        "Cause to occur earlier.",
+        "Keep permanently unchanged."
+      ],
+      "distractors": [
+        "Keep completely unchanged.",
+        "Measure more exactly.",
+        "Make occur sooner."
+      ],
+      "why": "Thermal mass can reduce the severity of temperature swings; it does not eliminate all changes.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 7,
+      "pos": 42,
+      "title": "Thermal mass",
+      "kind": "inference",
+      "source": "Building materials differ in how much heat they can store as their temperature changes. A thick masonry wall, for example, can absorb a substantial amount of energy during a warm period and release it later. This property, often called thermal mass, can moderate indoor temperature changes, but it does not automatically reduce the total amount of heat entering a building.\n\nConsider a building in a climate with warm afternoons and cool nights. Exposed interior masonry can absorb some heat during the afternoon, slowing the rise in indoor temperature. If cool outdoor air is allowed to circulate at night, the masonry can release part of the stored energy. The following morning, the material is again relatively cool and ready to absorb heat. This arrangement depends on an opportunity for the stored energy to leave the building.\n\nIn a climate where nights remain warm, the same material may retain much of its heat from one day to the next. The benefit then becomes less certain, especially if the building has little ventilation. Insulation serves a related but distinct function: it slows the transfer of heat through the building envelope. Designers must consider how heat storage, heat transfer and daily temperature changes interact, rather than choosing a material based on thermal mass alone.",
+      "ask": "Which building would be less likely to benefit from the cooling cycle described?",
+      "answer": "A building with warm nights and little ventilation.",
+      "originalDistractors": [
+        "A building with cool nights and exposed masonry.",
+        "A building whose masonry can release energy overnight.",
+        "A building with indoor material that is cool in the morning."
+      ],
+      "distractors": [
+        "A building where cool air can circulate freely throughout the night.",
+        "A building with exposed masonry.",
+        "A building whose interior materials release accumulated heat and are relatively cool by morning."
+      ],
+      "why": "Without a cool period and ventilation, stored energy may remain and the daily cooling cycle cannot readily reset.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 7,
+      "pos": 43,
+      "title": "Thermal mass",
+      "kind": "purpose",
+      "source": "Building materials differ in how much heat they can store as their temperature changes. A thick masonry wall, for example, can absorb a substantial amount of energy during a warm period and release it later. This property, often called thermal mass, can moderate indoor temperature changes, but it does not automatically reduce the total amount of heat entering a building.\n\nConsider a building in a climate with warm afternoons and cool nights. Exposed interior masonry can absorb some heat during the afternoon, slowing the rise in indoor temperature. If cool outdoor air is allowed to circulate at night, the masonry can release part of the stored energy. The following morning, the material is again relatively cool and ready to absorb heat. This arrangement depends on an opportunity for the stored energy to leave the building.\n\nIn a climate where nights remain warm, the same material may retain much of its heat from one day to the next. The benefit then becomes less certain, especially if the building has little ventilation. Insulation serves a related but distinct function: it slows the transfer of heat through the building envelope. Designers must consider how heat storage, heat transfer and daily temperature changes interact, rather than choosing a material based on thermal mass alone.",
+      "ask": "Why does the author discuss insulation in the final paragraph?",
+      "answer": "To distinguish slowing heat transfer from storing heat.",
+      "originalDistractors": [
+        "To argue that insulation prevents materials from storing energy.",
+        "To explain why cool nights are no longer relevant.",
+        "To claim that all masonry provides effective insulation."
+      ],
+      "distractors": [
+        "To explain why storing heat is unnecessary whenever insulation is present.",
+        "To claim masonry is always insulating.",
+        "To demonstrate that insulation and thermal mass both reduce the amount of energy a material can store."
+      ],
+      "why": "The paragraph explicitly identifies insulation as a separate function; it is not equivalent to thermal mass.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 7,
+      "pos": 44,
+      "title": "Thermal mass",
+      "kind": "main",
+      "source": "Building materials differ in how much heat they can store as their temperature changes. A thick masonry wall, for example, can absorb a substantial amount of energy during a warm period and release it later. This property, often called thermal mass, can moderate indoor temperature changes, but it does not automatically reduce the total amount of heat entering a building.\n\nConsider a building in a climate with warm afternoons and cool nights. Exposed interior masonry can absorb some heat during the afternoon, slowing the rise in indoor temperature. If cool outdoor air is allowed to circulate at night, the masonry can release part of the stored energy. The following morning, the material is again relatively cool and ready to absorb heat. This arrangement depends on an opportunity for the stored energy to leave the building.\n\nIn a climate where nights remain warm, the same material may retain much of its heat from one day to the next. The benefit then becomes less certain, especially if the building has little ventilation. Insulation serves a related but distinct function: it slows the transfer of heat through the building envelope. Designers must consider how heat storage, heat transfer and daily temperature changes interact, rather than choosing a material based on thermal mass alone.",
+      "ask": "Which statement best expresses the central idea?",
+      "answer": "Thermal mass can reduce temperature swings, but its usefulness depends on heat release and local conditions.",
+      "originalDistractors": [
+        "Thick walls always lower the total amount of heat entering buildings.",
+        "Insulation and thermal mass are different names for the same property.",
+        "Thermal mass is most beneficial where nighttime cooling is impossible."
+      ],
+      "distractors": [
+        "Thermal mass stores energy and moderates temperature, but its benefits depend only on how thick the building's walls are.",
+        "Thick walls always prevent indoor warming.",
+        "Thermal mass works best when buildings retain stored energy from previous days and prevent it from escaping at night."
+      ],
+      "why": "The passage contrasts potential benefits with the conditions necessary for repeated cooling.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 8,
+      "pos": 40,
+      "title": "Learning a second language",
+      "kind": "detail",
+      "source": "A learner who encounters a new expression in a second language may understand it with the help of the surrounding sentence. Understanding an expression in this setting, however, is not the same as being able to produce it independently. When speakers must formulate a message, they have to select appropriate words and arrange them while also attending to meaning and the responses of other people.\n\nPractice can target these different demands in different ways. A learner might first recognise an expression in a written dialogue, then complete a sentence using the expression, and finally use it in a conversation where the wording has not been supplied. Each step reduces the amount of support available. The final activity may reveal a difficulty that was not apparent in the recognition exercise, even if the learner performed well on that exercise.\n\nThis distinction has implications for feedback. If a learner gives an accurate response only after seeing several possible answers, repeating the same recognition activity may not address the difficulty of recalling the expression without support. Conversely, an unsuccessful conversation does not show that the learner has understood nothing. Teachers can use evidence from several kinds of activities to identify where assistance is still needed and select appropriate subsequent practice.",
+      "ask": "What changes across the three activities in the second paragraph?",
+      "answer": "The learner receives progressively less assistance with wording.",
+      "originalDistractors": [
+        "The expressions become unrelated to the original dialogue.",
+        "The learner receives more possible answers at each stage.",
+        "The need to communicate meaning is gradually removed."
+      ],
+      "distractors": [
+        "The activities provide an increasingly large number of possible responses.",
+        "The expressions become less familiar.",
+        "The learner gradually stops paying attention to the meaning of the expression and the people receiving it."
+      ],
+      "why": "The paragraph explicitly states that each step reduces support, culminating in conversation without supplied wording.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 8,
+      "pos": 41,
+      "title": "Learning a second language",
+      "kind": "vocab",
+      "source": "A learner who encounters a new expression in a second language may understand it with the help of the surrounding sentence. Understanding an expression in this setting, however, is not the same as being able to produce it independently. When speakers must formulate a message, they have to select appropriate words and arrange them while also attending to meaning and the responses of other people.\n\nPractice can target these different demands in different ways. A learner might first recognise an expression in a written dialogue, then complete a sentence using the expression, and finally use it in a conversation where the wording has not been supplied. Each step reduces the amount of support available. The final activity may reveal a difficulty that was not apparent in the recognition exercise, even if the learner performed well on that exercise.\n\nThis distinction has implications for feedback. If a learner gives an accurate response only after seeing several possible answers, repeating the same recognition activity may not address the difficulty of recalling the expression without support. Conversely, an unsuccessful conversation does not show that the learner has understood nothing. Teachers can use evidence from several kinds of activities to identify where assistance is still needed and select appropriate subsequent practice.",
+      "ask": "The word \"subsequent\" in the passage is closest in meaning to:",
+      "answer": "Following or later.",
+      "originalDistractors": [
+        "Independent of previous events.",
+        "Repeated in identical form.",
+        "Unusually difficult."
+      ],
+      "distractors": [
+        "Unrelated to earlier events.",
+        "Identical in form.",
+        "Occurring before something else."
+      ],
+      "why": "Teachers select practice that follows their assessment of current difficulties.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 8,
+      "pos": 42,
+      "title": "Learning a second language",
+      "kind": "inference",
+      "source": "A learner who encounters a new expression in a second language may understand it with the help of the surrounding sentence. Understanding an expression in this setting, however, is not the same as being able to produce it independently. When speakers must formulate a message, they have to select appropriate words and arrange them while also attending to meaning and the responses of other people.\n\nPractice can target these different demands in different ways. A learner might first recognise an expression in a written dialogue, then complete a sentence using the expression, and finally use it in a conversation where the wording has not been supplied. Each step reduces the amount of support available. The final activity may reveal a difficulty that was not apparent in the recognition exercise, even if the learner performed well on that exercise.\n\nThis distinction has implications for feedback. If a learner gives an accurate response only after seeing several possible answers, repeating the same recognition activity may not address the difficulty of recalling the expression without support. Conversely, an unsuccessful conversation does not show that the learner has understood nothing. Teachers can use evidence from several kinds of activities to identify where assistance is still needed and select appropriate subsequent practice.",
+      "ask": "A learner selects a correct phrase from four choices but cannot use it in conversation. What does the passage suggest?",
+      "answer": "The learner may need practice retrieving the phrase without prompts.",
+      "originalDistractors": [
+        "The learner necessarily misunderstood the written dialogue.",
+        "The learner should stop practising conversation until every word is mastered.",
+        "The recognition task proves the phrase is fully mastered."
+      ],
+      "distractors": [
+        "The learner has fully mastered the phrase because the correct option was recognized in writing.",
+        "The dialogue was necessarily misunderstood.",
+        "The learner should focus exclusively on recognising additional phrases rather than retrieving familiar expressions independently."
+      ],
+      "why": "The passage distinguishes recognition with support from independent production; the results need not contradict each other.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 8,
+      "pos": 43,
+      "title": "Learning a second language",
+      "kind": "purpose",
+      "source": "A learner who encounters a new expression in a second language may understand it with the help of the surrounding sentence. Understanding an expression in this setting, however, is not the same as being able to produce it independently. When speakers must formulate a message, they have to select appropriate words and arrange them while also attending to meaning and the responses of other people.\n\nPractice can target these different demands in different ways. A learner might first recognise an expression in a written dialogue, then complete a sentence using the expression, and finally use it in a conversation where the wording has not been supplied. Each step reduces the amount of support available. The final activity may reveal a difficulty that was not apparent in the recognition exercise, even if the learner performed well on that exercise.\n\nThis distinction has implications for feedback. If a learner gives an accurate response only after seeing several possible answers, repeating the same recognition activity may not address the difficulty of recalling the expression without support. Conversely, an unsuccessful conversation does not show that the learner has understood nothing. Teachers can use evidence from several kinds of activities to identify where assistance is still needed and select appropriate subsequent practice.",
+      "ask": "Why does the author mention an unsuccessful conversation?",
+      "answer": "To illustrate why production difficulties should not be equated with complete lack of understanding.",
+      "originalDistractors": [
+        "To show that conversation is less valuable than written exercises.",
+        "To suggest that learners should receive no feedback on speaking.",
+        "To argue that only recognition tasks can measure learning."
+      ],
+      "distractors": [
+        "To show that unsuccessful speech is evidence of a complete failure to understand the expression.",
+        "To recommend replacing conversation with recognition tasks.",
+        "To illustrate why a teacher should assess knowledge through conversation alone instead of collecting evidence from several activities."
+      ],
+      "why": "The example qualifies the interpretation of one activity and motivates using multiple kinds of evidence.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 8,
+      "pos": 44,
+      "title": "Learning a second language",
+      "kind": "main",
+      "source": "A learner who encounters a new expression in a second language may understand it with the help of the surrounding sentence. Understanding an expression in this setting, however, is not the same as being able to produce it independently. When speakers must formulate a message, they have to select appropriate words and arrange them while also attending to meaning and the responses of other people.\n\nPractice can target these different demands in different ways. A learner might first recognise an expression in a written dialogue, then complete a sentence using the expression, and finally use it in a conversation where the wording has not been supplied. Each step reduces the amount of support available. The final activity may reveal a difficulty that was not apparent in the recognition exercise, even if the learner performed well on that exercise.\n\nThis distinction has implications for feedback. If a learner gives an accurate response only after seeing several possible answers, repeating the same recognition activity may not address the difficulty of recalling the expression without support. Conversely, an unsuccessful conversation does not show that the learner has understood nothing. Teachers can use evidence from several kinds of activities to identify where assistance is still needed and select appropriate subsequent practice.",
+      "ask": "What is the main idea of the passage?",
+      "answer": "Different language tasks reveal different abilities, and practice should address the particular support a learner still needs.",
+      "originalDistractors": [
+        "Successful recognition guarantees accurate independent speech.",
+        "Conversation alone provides enough information to diagnose all language difficulties.",
+        "Learners should receive the same exercise repeatedly regardless of their performance."
+      ],
+      "distractors": [
+        "Language recognition and production place different demands on learners, but recognition alone reliably identifies which expressions have been mastered.",
+        "Recognition guarantees successful speech.",
+        "Teaching should rely on repeating activities with the same level of assistance until a learner makes no errors in them."
+      ],
+      "why": "The passage distinguishes recognition, supported production and independent use, then applies the distinction to feedback.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 9,
+      "pos": 40,
+      "title": "Lichen communities",
+      "kind": "detail",
+      "source": "A lichen is an association in which a fungus lives with a photosynthetic partner, such as a green alga or a cyanobacterium. The photosynthetic organism produces organic compounds using light, while the fungal partner forms much of the visible structure. This association allows many lichens to grow on surfaces where ordinary rooted plants would have difficulty establishing themselves, including bare rock and tree bark.\n\nSome lichens tolerate periods of drying by greatly reducing their metabolic activity. When water becomes available again, activity can resume. Tolerance of dry periods does not imply that lichens grow continuously in dry conditions. In fact, the amount of time they remain sufficiently hydrated can affect how much growth occurs over a year. A shaded surface may stay moist longer than an exposed surface but may also provide less light for photosynthesis.\n\nEcologists surveying lichens therefore consider several local conditions rather than treating the presence of a species as a direct measure of a single environmental factor. Two surfaces in the same forest may support different communities because of differences in moisture, exposure, or the properties of their bark. Comparing lichens across locations is most informative when such differences are recorded alongside the observations of the organisms themselves.",
+      "ask": "Which contribution does the photosynthetic partner make to a lichen?",
+      "answer": "It produces organic compounds using light.",
+      "originalDistractors": [
+        "It supplies roots that penetrate the underlying rock.",
+        "It forms all of the visible fungal structure.",
+        "It maintains constant growth in the absence of water."
+      ],
+      "distractors": [
+        "It supplies roots that penetrate the rock beneath the association.",
+        "It forms the fungal structure.",
+        "It provides the fungus with water even when the surface remains completely dry."
+      ],
+      "why": "The opening describes photosynthesis as the partner's contribution; the fungus forms much of the visible structure.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 9,
+      "pos": 41,
+      "title": "Lichen communities",
+      "kind": "vocab",
+      "source": "A lichen is an association in which a fungus lives with a photosynthetic partner, such as a green alga or a cyanobacterium. The photosynthetic organism produces organic compounds using light, while the fungal partner forms much of the visible structure. This association allows many lichens to grow on surfaces where ordinary rooted plants would have difficulty establishing themselves, including bare rock and tree bark.\n\nSome lichens tolerate periods of drying by greatly reducing their metabolic activity. When water becomes available again, activity can resume. Tolerance of dry periods does not imply that lichens grow continuously in dry conditions. In fact, the amount of time they remain sufficiently hydrated can affect how much growth occurs over a year. A shaded surface may stay moist longer than an exposed surface but may also provide less light for photosynthesis.\n\nEcologists surveying lichens therefore consider several local conditions rather than treating the presence of a species as a direct measure of a single environmental factor. Two surfaces in the same forest may support different communities because of differences in moisture, exposure, or the properties of their bark. Comparing lichens across locations is most informative when such differences are recorded alongside the observations of the organisms themselves.",
+      "ask": "The word \"resume\" in the passage is closest in meaning to:",
+      "answer": "Begin again.",
+      "originalDistractors": [
+        "Become permanently weaker.",
+        "Remain unchanged.",
+        "Move to another surface."
+      ],
+      "distractors": [
+        "Continue without interruption.",
+        "Become active for the first time.",
+        "Move to a different location."
+      ],
+      "why": "The text explains that activity decreases during drying and starts again when water returns.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 9,
+      "pos": 42,
+      "title": "Lichen communities",
+      "kind": "inference",
+      "source": "A lichen is an association in which a fungus lives with a photosynthetic partner, such as a green alga or a cyanobacterium. The photosynthetic organism produces organic compounds using light, while the fungal partner forms much of the visible structure. This association allows many lichens to grow on surfaces where ordinary rooted plants would have difficulty establishing themselves, including bare rock and tree bark.\n\nSome lichens tolerate periods of drying by greatly reducing their metabolic activity. When water becomes available again, activity can resume. Tolerance of dry periods does not imply that lichens grow continuously in dry conditions. In fact, the amount of time they remain sufficiently hydrated can affect how much growth occurs over a year. A shaded surface may stay moist longer than an exposed surface but may also provide less light for photosynthesis.\n\nEcologists surveying lichens therefore consider several local conditions rather than treating the presence of a species as a direct measure of a single environmental factor. Two surfaces in the same forest may support different communities because of differences in moisture, exposure, or the properties of their bark. Comparing lichens across locations is most informative when such differences are recorded alongside the observations of the organisms themselves.",
+      "ask": "Why might a shaded surface not necessarily support faster lichen growth?",
+      "answer": "It may remain moist longer but receive less light.",
+      "originalDistractors": [
+        "It must have less available moisture than an exposed surface.",
+        "Its shade makes metabolic activity impossible.",
+        "Its lichens cannot tolerate drying."
+      ],
+      "distractors": [
+        "The surface must be drier than exposed rock because it receives less sunlight.",
+        "Its shade prevents photosynthesis entirely.",
+        "Its lichens cannot reactivate their metabolism after any period in which the surface has dried."
+      ],
+      "why": "The passage presents a trade-off between hydration time and available light, so one factor alone cannot predict growth.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 9,
+      "pos": 43,
+      "title": "Lichen communities",
+      "kind": "purpose",
+      "source": "A lichen is an association in which a fungus lives with a photosynthetic partner, such as a green alga or a cyanobacterium. The photosynthetic organism produces organic compounds using light, while the fungal partner forms much of the visible structure. This association allows many lichens to grow on surfaces where ordinary rooted plants would have difficulty establishing themselves, including bare rock and tree bark.\n\nSome lichens tolerate periods of drying by greatly reducing their metabolic activity. When water becomes available again, activity can resume. Tolerance of dry periods does not imply that lichens grow continuously in dry conditions. In fact, the amount of time they remain sufficiently hydrated can affect how much growth occurs over a year. A shaded surface may stay moist longer than an exposed surface but may also provide less light for photosynthesis.\n\nEcologists surveying lichens therefore consider several local conditions rather than treating the presence of a species as a direct measure of a single environmental factor. Two surfaces in the same forest may support different communities because of differences in moisture, exposure, or the properties of their bark. Comparing lichens across locations is most informative when such differences are recorded alongside the observations of the organisms themselves.",
+      "ask": "Why does the author compare two surfaces in the same forest?",
+      "answer": "To show that local conditions can differ even within one broader habitat.",
+      "originalDistractors": [
+        "To demonstrate that all lichens in a forest share the same partners.",
+        "To explain why forests contain no bare rock.",
+        "To argue that bark properties are irrelevant to lichen surveys."
+      ],
+      "distractors": [
+        "To show why a single forest necessarily supports lichens with identical moisture requirements.",
+        "To explain the absence of bare rock.",
+        "To demonstrate that the properties of bark do not influence which species are found within a habitat."
+      ],
+      "why": "The example illustrates why ecologists should record local differences rather than infer one cause from species presence.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 9,
+      "pos": 44,
+      "title": "Lichen communities",
+      "kind": "main",
+      "source": "A lichen is an association in which a fungus lives with a photosynthetic partner, such as a green alga or a cyanobacterium. The photosynthetic organism produces organic compounds using light, while the fungal partner forms much of the visible structure. This association allows many lichens to grow on surfaces where ordinary rooted plants would have difficulty establishing themselves, including bare rock and tree bark.\n\nSome lichens tolerate periods of drying by greatly reducing their metabolic activity. When water becomes available again, activity can resume. Tolerance of dry periods does not imply that lichens grow continuously in dry conditions. In fact, the amount of time they remain sufficiently hydrated can affect how much growth occurs over a year. A shaded surface may stay moist longer than an exposed surface but may also provide less light for photosynthesis.\n\nEcologists surveying lichens therefore consider several local conditions rather than treating the presence of a species as a direct measure of a single environmental factor. Two surfaces in the same forest may support different communities because of differences in moisture, exposure, or the properties of their bark. Comparing lichens across locations is most informative when such differences are recorded alongside the observations of the organisms themselves.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Lichens have a distinctive biological association, and their growth and distribution reflect several interacting environmental conditions.",
+      "originalDistractors": [
+        "Lichens grow steadily whenever they can survive a dry period.",
+        "The photosynthetic partner determines distribution regardless of the surrounding conditions.",
+        "Lichen surveys can identify every environmental factor from species presence alone."
+      ],
+      "distractors": [
+        "The association between fungi and photosynthetic organisms enables lichens to survive in dry places, where they continue growing without interruption.",
+        "Lichen growth depends exclusively on light.",
+        "Lichens reveal local environmental conditions because the presence of any species indicates a single factor regardless of other influences."
+      ],
+      "why": "The passage links the association and its moisture-light limitations to careful ecological comparison.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 10,
+      "pos": 40,
+      "title": "Mechanical gears",
+      "kind": "detail",
+      "source": "Gears transmit rotation between toothed wheels. When two external gears mesh, the teeth of one push against those of the other, causing the wheels to rotate in opposite directions. The relationship between their rotational speeds depends on the number of teeth on each wheel. A driving gear with twenty teeth must complete two rotations to move all forty teeth of a larger driven gear past the point of contact.\n\nThe larger gear therefore rotates at half the speed of the smaller driving gear. In an ideal system, this reduction in speed is accompanied by an increase in torque, the turning effect of a force. The arrangement does not create energy: the increased turning effect is exchanged for slower rotation. In an actual machine, friction and other losses mean that some of the input energy is dissipated rather than delivered to the output.\n\nA third external gear can be inserted between the original pair. It reverses the direction of rotation a second time, so that the final gear turns in the same direction as the first. Its number of teeth does not change the overall speed ratio between the first and final gears in this simple arrangement. Designers can use such intermediate gears to adjust direction or span a distance without altering the intended speed ratio.",
+      "ask": "In the initial example, how fast does the forty-tooth gear rotate relative to the twenty-tooth driving gear?",
+      "answer": "At half its speed.",
+      "originalDistractors": [
+        "At twice its speed.",
+        "At the same speed.",
+        "At four times its speed."
+      ],
+      "distractors": [
+        "At twice its speed.",
+        "At the same rotational speed.",
+        "At one quarter of its speed."
+      ],
+      "why": "The twenty-tooth gear turns twice for each full rotation of the forty-tooth gear.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 10,
+      "pos": 41,
+      "title": "Mechanical gears",
+      "kind": "vocab",
+      "source": "Gears transmit rotation between toothed wheels. When two external gears mesh, the teeth of one push against those of the other, causing the wheels to rotate in opposite directions. The relationship between their rotational speeds depends on the number of teeth on each wheel. A driving gear with twenty teeth must complete two rotations to move all forty teeth of a larger driven gear past the point of contact.\n\nThe larger gear therefore rotates at half the speed of the smaller driving gear. In an ideal system, this reduction in speed is accompanied by an increase in torque, the turning effect of a force. The arrangement does not create energy: the increased turning effect is exchanged for slower rotation. In an actual machine, friction and other losses mean that some of the input energy is dissipated rather than delivered to the output.\n\nA third external gear can be inserted between the original pair. It reverses the direction of rotation a second time, so that the final gear turns in the same direction as the first. Its number of teeth does not change the overall speed ratio between the first and final gears in this simple arrangement. Designers can use such intermediate gears to adjust direction or span a distance without altering the intended speed ratio.",
+      "ask": "The word \"dissipated\" in the passage is closest in meaning to:",
+      "answer": "Dispersed or lost from useful output.",
+      "originalDistractors": [
+        "Concentrated into a smaller space.",
+        "Repeated at equal intervals.",
+        "Stored without any change."
+      ],
+      "distractors": [
+        "Transferred entirely to the output.",
+        "Stored for later use.",
+        "Concentrated into a small region."
+      ],
+      "why": "Energy dissipated through friction is no longer available as useful mechanical output in the described system.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 10,
+      "pos": 42,
+      "title": "Mechanical gears",
+      "kind": "inference",
+      "source": "Gears transmit rotation between toothed wheels. When two external gears mesh, the teeth of one push against those of the other, causing the wheels to rotate in opposite directions. The relationship between their rotational speeds depends on the number of teeth on each wheel. A driving gear with twenty teeth must complete two rotations to move all forty teeth of a larger driven gear past the point of contact.\n\nThe larger gear therefore rotates at half the speed of the smaller driving gear. In an ideal system, this reduction in speed is accompanied by an increase in torque, the turning effect of a force. The arrangement does not create energy: the increased turning effect is exchanged for slower rotation. In an actual machine, friction and other losses mean that some of the input energy is dissipated rather than delivered to the output.\n\nA third external gear can be inserted between the original pair. It reverses the direction of rotation a second time, so that the final gear turns in the same direction as the first. Its number of teeth does not change the overall speed ratio between the first and final gears in this simple arrangement. Designers can use such intermediate gears to adjust direction or span a distance without altering the intended speed ratio.",
+      "ask": "Suppose the designer replaces the intermediate gear with one having more teeth. Which feature of the arrangement should remain unchanged?",
+      "answer": "The speed ratio between the first and final gears.",
+      "originalDistractors": [
+        "The rotational speed of the intermediate gear itself.",
+        "The distance between the centres of adjacent gears.",
+        "The amount of frictional energy lost by the system."
+      ],
+      "distractors": [
+        "The speed at which the intermediate gear rotates around its own axis.",
+        "The distance between adjacent centres.",
+        "The total amount of useful energy delivered to the final gear despite friction and other losses."
+      ],
+      "why": "The passage says the intermediate gear size does not determine the overall ratio; its own speed and geometry may change, and losses are not guaranteed to remain constant.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 10,
+      "pos": 43,
+      "title": "Mechanical gears",
+      "kind": "purpose",
+      "source": "Gears transmit rotation between toothed wheels. When two external gears mesh, the teeth of one push against those of the other, causing the wheels to rotate in opposite directions. The relationship between their rotational speeds depends on the number of teeth on each wheel. A driving gear with twenty teeth must complete two rotations to move all forty teeth of a larger driven gear past the point of contact.\n\nThe larger gear therefore rotates at half the speed of the smaller driving gear. In an ideal system, this reduction in speed is accompanied by an increase in torque, the turning effect of a force. The arrangement does not create energy: the increased turning effect is exchanged for slower rotation. In an actual machine, friction and other losses mean that some of the input energy is dissipated rather than delivered to the output.\n\nA third external gear can be inserted between the original pair. It reverses the direction of rotation a second time, so that the final gear turns in the same direction as the first. Its number of teeth does not change the overall speed ratio between the first and final gears in this simple arrangement. Designers can use such intermediate gears to adjust direction or span a distance without altering the intended speed ratio.",
+      "ask": "Why does the author mention friction in the second paragraph?",
+      "answer": "To qualify the ideal description by noting losses in actual machines.",
+      "originalDistractors": [
+        "To explain why external gears rotate in opposite directions.",
+        "To suggest that torque is unrelated to rotational speed.",
+        "To show that energy increases when gears have more teeth."
+      ],
+      "distractors": [
+        "To show how friction increases the energy available to a gear when its rotation slows.",
+        "To explain opposite rotation.",
+        "To illustrate why ideal and actual machines produce exactly the same turning effect from the same input."
+      ],
+      "why": "Friction is introduced after the ideal energy exchange to distinguish real machines from the ideal model.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 10,
+      "pos": 44,
+      "title": "Mechanical gears",
+      "kind": "main",
+      "source": "Gears transmit rotation between toothed wheels. When two external gears mesh, the teeth of one push against those of the other, causing the wheels to rotate in opposite directions. The relationship between their rotational speeds depends on the number of teeth on each wheel. A driving gear with twenty teeth must complete two rotations to move all forty teeth of a larger driven gear past the point of contact.\n\nThe larger gear therefore rotates at half the speed of the smaller driving gear. In an ideal system, this reduction in speed is accompanied by an increase in torque, the turning effect of a force. The arrangement does not create energy: the increased turning effect is exchanged for slower rotation. In an actual machine, friction and other losses mean that some of the input energy is dissipated rather than delivered to the output.\n\nA third external gear can be inserted between the original pair. It reverses the direction of rotation a second time, so that the final gear turns in the same direction as the first. Its number of teeth does not change the overall speed ratio between the first and final gears in this simple arrangement. Designers can use such intermediate gears to adjust direction or span a distance without altering the intended speed ratio.",
+      "ask": "What is the main purpose of the passage?",
+      "answer": "To explain how gear arrangements affect speed, torque and rotation direction.",
+      "originalDistractors": [
+        "To show that larger gears always create additional energy.",
+        "To compare the chemical properties of materials used to make gears.",
+        "To establish that adding any gear changes the overall speed ratio."
+      ],
+      "distractors": [
+        "To explain gear ratios and turning effects, showing that an intermediate gear changes the overall speed ratio.",
+        "To establish that gears create energy.",
+        "To explain how the number of teeth on an intermediate gear determines both the overall speed ratio and output direction."
+      ],
+      "why": "The passage describes tooth ratios, the torque-speed trade-off and the effect of an intermediate gear.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 11,
+      "pos": 40,
+      "title": "Tree rings",
+      "kind": "detail",
+      "source": "In many trees growing in strongly seasonal climates, wood formed during one growing season can be distinguished from wood formed in the next. Variations in cell size and density often produce visible rings in a cross-section of the trunk. A sequence of such rings can offer information about the tree's past growth, but the width of an individual ring rarely identifies a cause by itself.\n\nA year with unusually little rainfall may produce a narrow ring in a tree whose growth is limited by water availability. At another location, however, low temperatures or competition for light may be more important. Researchers select trees with attention to the environmental factor they wish to investigate. They can also compare ring patterns from several trees, reducing the influence of events that affected only one specimen, such as local damage.\n\nSequences from living trees can sometimes be matched with overlapping sequences in older wood. Distinctive patterns of wider and narrower rings provide a basis for aligning the records, extending the chronology beyond the lifespan of any individual tree. This procedure requires agreement across multiple features of the sequences; simply matching a single narrow ring would be unreliable. The resulting chronology is valuable because it combines records while retaining information about their relative timing.",
+      "ask": "Why do researchers compare ring patterns from several trees?",
+      "answer": "To reduce the influence of events affecting only one tree.",
+      "originalDistractors": [
+        "To remove seasonal variation from every tree's record.",
+        "To ensure every tree grew in identical conditions.",
+        "To measure the age of trees without examining rings."
+      ],
+      "distractors": [
+        "To establish that the trees experienced identical rainfall and light levels every year.",
+        "To eliminate seasonal growth patterns.",
+        "To calculate the trees' growth rates without comparing the widths of their individual rings."
+      ],
+      "why": "The second paragraph gives local damage as an example of individual variation that comparison can help distinguish.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 11,
+      "pos": 41,
+      "title": "Tree rings",
+      "kind": "vocab",
+      "source": "In many trees growing in strongly seasonal climates, wood formed during one growing season can be distinguished from wood formed in the next. Variations in cell size and density often produce visible rings in a cross-section of the trunk. A sequence of such rings can offer information about the tree's past growth, but the width of an individual ring rarely identifies a cause by itself.\n\nA year with unusually little rainfall may produce a narrow ring in a tree whose growth is limited by water availability. At another location, however, low temperatures or competition for light may be more important. Researchers select trees with attention to the environmental factor they wish to investigate. They can also compare ring patterns from several trees, reducing the influence of events that affected only one specimen, such as local damage.\n\nSequences from living trees can sometimes be matched with overlapping sequences in older wood. Distinctive patterns of wider and narrower rings provide a basis for aligning the records, extending the chronology beyond the lifespan of any individual tree. This procedure requires agreement across multiple features of the sequences; simply matching a single narrow ring would be unreliable. The resulting chronology is valuable because it combines records while retaining information about their relative timing.",
+      "ask": "The word \"chronology\" in the passage is closest in meaning to:",
+      "answer": "Record arranged in time order.",
+      "originalDistractors": [
+        "Average growth rate.",
+        "Physical structure of a trunk.",
+        "Geographical distribution of trees."
+      ],
+      "distractors": [
+        "Average annual growth.",
+        "Record of geographical locations.",
+        "Structure of a woody trunk."
+      ],
+      "why": "A chronology aligns sequences and retains their relative timing, extending the temporal record.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 11,
+      "pos": 42,
+      "title": "Tree rings",
+      "kind": "inference",
+      "source": "In many trees growing in strongly seasonal climates, wood formed during one growing season can be distinguished from wood formed in the next. Variations in cell size and density often produce visible rings in a cross-section of the trunk. A sequence of such rings can offer information about the tree's past growth, but the width of an individual ring rarely identifies a cause by itself.\n\nA year with unusually little rainfall may produce a narrow ring in a tree whose growth is limited by water availability. At another location, however, low temperatures or competition for light may be more important. Researchers select trees with attention to the environmental factor they wish to investigate. They can also compare ring patterns from several trees, reducing the influence of events that affected only one specimen, such as local damage.\n\nSequences from living trees can sometimes be matched with overlapping sequences in older wood. Distinctive patterns of wider and narrower rings provide a basis for aligning the records, extending the chronology beyond the lifespan of any individual tree. This procedure requires agreement across multiple features of the sequences; simply matching a single narrow ring would be unreliable. The resulting chronology is valuable because it combines records while retaining information about their relative timing.",
+      "ask": "What would be a limitation of interpreting a narrow ring as evidence of drought at every location?",
+      "answer": "Different environmental factors can limit growth at different sites.",
+      "originalDistractors": [
+        "Rainfall has no effect on trees in seasonal climates.",
+        "Narrow rings can be identified only in living trees.",
+        "Local damage always produces a wide ring."
+      ],
+      "distractors": [
+        "Rainfall never affects growth because other environmental factors determine the width of every ring.",
+        "Only living trees form narrow rings.",
+        "Damage to an individual tree can be ruled out as a cause when its narrow ring is examined by itself."
+      ],
+      "why": "The passage contrasts water-limited sites with sites where temperature or light may dominate.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 11,
+      "pos": 43,
+      "title": "Tree rings",
+      "kind": "purpose",
+      "source": "In many trees growing in strongly seasonal climates, wood formed during one growing season can be distinguished from wood formed in the next. Variations in cell size and density often produce visible rings in a cross-section of the trunk. A sequence of such rings can offer information about the tree's past growth, but the width of an individual ring rarely identifies a cause by itself.\n\nA year with unusually little rainfall may produce a narrow ring in a tree whose growth is limited by water availability. At another location, however, low temperatures or competition for light may be more important. Researchers select trees with attention to the environmental factor they wish to investigate. They can also compare ring patterns from several trees, reducing the influence of events that affected only one specimen, such as local damage.\n\nSequences from living trees can sometimes be matched with overlapping sequences in older wood. Distinctive patterns of wider and narrower rings provide a basis for aligning the records, extending the chronology beyond the lifespan of any individual tree. This procedure requires agreement across multiple features of the sequences; simply matching a single narrow ring would be unreliable. The resulting chronology is valuable because it combines records while retaining information about their relative timing.",
+      "ask": "Why does the author warn against matching a single narrow ring?",
+      "answer": "To explain why aligning older and newer records requires a pattern of evidence.",
+      "originalDistractors": [
+        "To show that narrow rings cannot occur in more than one tree.",
+        "To discourage researchers from using older wood.",
+        "To argue that tree rings never reveal relative timing."
+      ],
+      "distractors": [
+        "To show why every tree in a region must produce a narrow ring in the same year.",
+        "To discourage the use of older wood.",
+        "To explain why the width of a single ring establishes a chronology without needing agreement across overlapping sequences."
+      ],
+      "why": "A single narrow ring can recur at unrelated times; the text requires agreement across multiple features.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 11,
+      "pos": 44,
+      "title": "Tree rings",
+      "kind": "main",
+      "source": "In many trees growing in strongly seasonal climates, wood formed during one growing season can be distinguished from wood formed in the next. Variations in cell size and density often produce visible rings in a cross-section of the trunk. A sequence of such rings can offer information about the tree's past growth, but the width of an individual ring rarely identifies a cause by itself.\n\nA year with unusually little rainfall may produce a narrow ring in a tree whose growth is limited by water availability. At another location, however, low temperatures or competition for light may be more important. Researchers select trees with attention to the environmental factor they wish to investigate. They can also compare ring patterns from several trees, reducing the influence of events that affected only one specimen, such as local damage.\n\nSequences from living trees can sometimes be matched with overlapping sequences in older wood. Distinctive patterns of wider and narrower rings provide a basis for aligning the records, extending the chronology beyond the lifespan of any individual tree. This procedure requires agreement across multiple features of the sequences; simply matching a single narrow ring would be unreliable. The resulting chronology is valuable because it combines records while retaining information about their relative timing.",
+      "ask": "Which statement best captures the main idea?",
+      "answer": "Tree rings can reveal growth history and extend time records when patterns and environmental context are carefully compared.",
+      "originalDistractors": [
+        "A single narrow tree ring reliably identifies the cause of poor growth.",
+        "Tree-ring records are useful only during the lifetime of a living tree.",
+        "Rainfall is the only environmental influence visible in tree rings."
+      ],
+      "distractors": [
+        "Tree rings can reveal the history of growth, but one ring at any site reliably indicates which environmental factor limited growth.",
+        "Tree-ring records end when a tree dies.",
+        "Comparing wood from different trees is useful only when their ring widths and environmental conditions are identical throughout the record."
+      ],
+      "why": "The passage links environmental interpretation, comparisons among trees and alignment of older records.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 12,
+      "pos": 40,
+      "title": "Refrigeration cycles",
+      "kind": "detail",
+      "source": "A refrigerator moves thermal energy from a cooler interior to a warmer surrounding environment. In a common vapour-compression system, a circulating substance called a refrigerant repeatedly changes pressure and, in parts of the cycle, changes between liquid and vapour. The process requires an energy input because heat would otherwise tend to flow in the opposite direction between these regions.\n\nInside the refrigerated space, low-pressure refrigerant can evaporate while absorbing heat. A compressor then raises the pressure of the resulting vapour, also increasing its temperature. At the condenser, located outside the cooled compartment, the refrigerant can release heat to its surroundings and become liquid. Passing through an expansion device lowers its pressure before it enters the evaporator again. The components work together to maintain different conditions for heat absorption and heat release.\n\nThe heat released outside includes not only energy removed from the refrigerated space but also energy supplied to the system. Consequently, leaving the door of a refrigerator open in a closed room does not provide a net cooling effect for that room. Although cold air may be felt near the opening, heat is being released elsewhere in the same space. The example illustrates why the location of both heat exchange processes matters when evaluating a cooling system.",
+      "ask": "What happens to the refrigerant at the condenser?",
+      "answer": "It releases heat to the surroundings and can become liquid.",
+      "originalDistractors": [
+        "It absorbs heat from the interior and becomes vapour.",
+        "It enters the compressor at a lower pressure than before expansion.",
+        "It stops circulating permanently."
+      ],
+      "distractors": [
+        "It absorbs heat from the cooled space while changing into vapour at a low pressure.",
+        "It stops circulating.",
+        "It enters the evaporator without a reduction in pressure after leaving the compressor."
+      ],
+      "why": "The second paragraph locates heat release and condensation outside the cooled compartment.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 12,
+      "pos": 41,
+      "title": "Refrigeration cycles",
+      "kind": "vocab",
+      "source": "A refrigerator moves thermal energy from a cooler interior to a warmer surrounding environment. In a common vapour-compression system, a circulating substance called a refrigerant repeatedly changes pressure and, in parts of the cycle, changes between liquid and vapour. The process requires an energy input because heat would otherwise tend to flow in the opposite direction between these regions.\n\nInside the refrigerated space, low-pressure refrigerant can evaporate while absorbing heat. A compressor then raises the pressure of the resulting vapour, also increasing its temperature. At the condenser, located outside the cooled compartment, the refrigerant can release heat to its surroundings and become liquid. Passing through an expansion device lowers its pressure before it enters the evaporator again. The components work together to maintain different conditions for heat absorption and heat release.\n\nThe heat released outside includes not only energy removed from the refrigerated space but also energy supplied to the system. Consequently, leaving the door of a refrigerator open in a closed room does not provide a net cooling effect for that room. Although cold air may be felt near the opening, heat is being released elsewhere in the same space. The example illustrates why the location of both heat exchange processes matters when evaluating a cooling system.",
+      "ask": "The word \"net\" in the passage is closest in meaning to:",
+      "answer": "Overall after all contributions are considered.",
+      "originalDistractors": [
+        "Immediate at a particular location.",
+        "Indirectly measured by a separate instrument.",
+        "Maximum under ideal conditions."
+      ],
+      "distractors": [
+        "Immediate at one location.",
+        "Maximum in a particular region.",
+        "Measured before energy input is considered."
+      ],
+      "why": "The final paragraph contrasts local cold air with the overall thermal effect on the entire room.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 12,
+      "pos": 42,
+      "title": "Refrigeration cycles",
+      "kind": "inference",
+      "source": "A refrigerator moves thermal energy from a cooler interior to a warmer surrounding environment. In a common vapour-compression system, a circulating substance called a refrigerant repeatedly changes pressure and, in parts of the cycle, changes between liquid and vapour. The process requires an energy input because heat would otherwise tend to flow in the opposite direction between these regions.\n\nInside the refrigerated space, low-pressure refrigerant can evaporate while absorbing heat. A compressor then raises the pressure of the resulting vapour, also increasing its temperature. At the condenser, located outside the cooled compartment, the refrigerant can release heat to its surroundings and become liquid. Passing through an expansion device lowers its pressure before it enters the evaporator again. The components work together to maintain different conditions for heat absorption and heat release.\n\nThe heat released outside includes not only energy removed from the refrigerated space but also energy supplied to the system. Consequently, leaving the door of a refrigerator open in a closed room does not provide a net cooling effect for that room. Although cold air may be felt near the opening, heat is being released elsewhere in the same space. The example illustrates why the location of both heat exchange processes matters when evaluating a cooling system.",
+      "ask": "If the condenser were placed outdoors while the evaporator remained indoors, what could the system accomplish?",
+      "answer": "It could transfer heat out of the building rather than releasing it back into the same room.",
+      "originalDistractors": [
+        "It could cool the room without receiving energy from outside the cycle.",
+        "It could lower the pressure of the refrigerant without an expansion device.",
+        "It could prevent heat absorption at the evaporator."
+      ],
+      "distractors": [
+        "It could cool the room while releasing all the heat removed from it back into the room.",
+        "It could operate without an energy input.",
+        "It could cool the interior by preventing the refrigerant from absorbing heat at the evaporator."
+      ],
+      "why": "The cycle moves energy from the evaporator to the condenser. Locating the condenser outside the building changes where heat is released, unlike the open refrigerator example.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 12,
+      "pos": 43,
+      "title": "Refrigeration cycles",
+      "kind": "purpose",
+      "source": "A refrigerator moves thermal energy from a cooler interior to a warmer surrounding environment. In a common vapour-compression system, a circulating substance called a refrigerant repeatedly changes pressure and, in parts of the cycle, changes between liquid and vapour. The process requires an energy input because heat would otherwise tend to flow in the opposite direction between these regions.\n\nInside the refrigerated space, low-pressure refrigerant can evaporate while absorbing heat. A compressor then raises the pressure of the resulting vapour, also increasing its temperature. At the condenser, located outside the cooled compartment, the refrigerant can release heat to its surroundings and become liquid. Passing through an expansion device lowers its pressure before it enters the evaporator again. The components work together to maintain different conditions for heat absorption and heat release.\n\nThe heat released outside includes not only energy removed from the refrigerated space but also energy supplied to the system. Consequently, leaving the door of a refrigerator open in a closed room does not provide a net cooling effect for that room. Although cold air may be felt near the opening, heat is being released elsewhere in the same space. The example illustrates why the location of both heat exchange processes matters when evaluating a cooling system.",
+      "ask": "Why does the author discuss leaving the refrigerator door open?",
+      "answer": "To illustrate the difference between local cooling and the energy balance of a whole space.",
+      "originalDistractors": [
+        "To recommend an alternative method of cooling large rooms.",
+        "To explain why an expansion device raises refrigerant pressure.",
+        "To show that an open door prevents the condenser from releasing heat."
+      ],
+      "distractors": [
+        "To recommend leaving the door open when a room is too warm and the compressor is working.",
+        "To explain how the expansion device operates.",
+        "To demonstrate that moving heat out of the refrigerated space removes it from the room even if the condenser remains inside."
+      ],
+      "why": "The example demonstrates that heat exchange locations matter; a cold sensation near the door does not establish room cooling.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 12,
+      "pos": 44,
+      "title": "Refrigeration cycles",
+      "kind": "main",
+      "source": "A refrigerator moves thermal energy from a cooler interior to a warmer surrounding environment. In a common vapour-compression system, a circulating substance called a refrigerant repeatedly changes pressure and, in parts of the cycle, changes between liquid and vapour. The process requires an energy input because heat would otherwise tend to flow in the opposite direction between these regions.\n\nInside the refrigerated space, low-pressure refrigerant can evaporate while absorbing heat. A compressor then raises the pressure of the resulting vapour, also increasing its temperature. At the condenser, located outside the cooled compartment, the refrigerant can release heat to its surroundings and become liquid. Passing through an expansion device lowers its pressure before it enters the evaporator again. The components work together to maintain different conditions for heat absorption and heat release.\n\nThe heat released outside includes not only energy removed from the refrigerated space but also energy supplied to the system. Consequently, leaving the door of a refrigerator open in a closed room does not provide a net cooling effect for that room. Although cold air may be felt near the opening, heat is being released elsewhere in the same space. The example illustrates why the location of both heat exchange processes matters when evaluating a cooling system.",
+      "ask": "What is the main topic of the passage?",
+      "answer": "How a refrigeration cycle transfers heat and why its overall energy balance depends on the location of heat exchange.",
+      "originalDistractors": [
+        "Why refrigerant is consumed whenever a refrigerator operates.",
+        "How a refrigerator creates cold without requiring energy input.",
+        "Why a compressor can replace every other refrigeration component."
+      ],
+      "distractors": [
+        "The passage describes heat exchange in a refrigeration cycle, arguing that local cold air always indicates net cooling of the surrounding space.",
+        "The passage explains why refrigeration consumes refrigerant.",
+        "The location of a refrigerator's components does not matter because the energy absorbed inside is always equal to the energy released outside."
+      ],
+      "why": "The passage describes the linked components and the energy consequences of transferring heat.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 13,
+      "pos": 40,
+      "title": "Population sampling",
+      "kind": "detail",
+      "source": "Researchers studying a large population often collect information from a sample rather than examining every member. A sample can make investigation practical when time and resources are limited. Its value, however, depends on how the sampled individuals were selected as well as how many were included. A large sample obtained from a restricted part of the population may provide a very precise description of that part while failing to describe the population as a whole.\n\nConsider a university that wishes to estimate how much time its students spend studying each week. Interviewing students in a library during the evening may be convenient, but the procedure is more likely to include frequent library users than students who study at home. Increasing the number of interviews at the same location may reduce random variation in the estimate without removing this selection bias.\n\nOne possible approach is to divide the population into meaningful groups and select students randomly within each group. When the group estimates are combined, their relative sizes need to be considered if they were sampled at different rates. Even this design may encounter difficulties if selected individuals decline to participate in systematically different ways. Evaluating a survey therefore requires attention to selection, participation and analysis, not merely the total number of completed interviews.",
+      "ask": "Why might interviewing students in a library lead to selection bias?",
+      "answer": "Frequent library users are more likely to be included than students who study at home.",
+      "originalDistractors": [
+        "Students who use libraries cannot report their study time accurately.",
+        "Evening interviews always produce smaller samples than daytime interviews.",
+        "The university cannot identify any students who visit the library."
+      ],
+      "distractors": [
+        "Library interviews exclude all students who have ever studied at home and therefore contain no variation.",
+        "Library users cannot estimate study time.",
+        "The evening schedule necessarily reduces the number of completed interviews compared with a survey at any other time of day."
+      ],
+      "why": "The second paragraph identifies unequal opportunities for inclusion as the problem, not inaccurate reporting.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 13,
+      "pos": 41,
+      "title": "Population sampling",
+      "kind": "vocab",
+      "source": "Researchers studying a large population often collect information from a sample rather than examining every member. A sample can make investigation practical when time and resources are limited. Its value, however, depends on how the sampled individuals were selected as well as how many were included. A large sample obtained from a restricted part of the population may provide a very precise description of that part while failing to describe the population as a whole.\n\nConsider a university that wishes to estimate how much time its students spend studying each week. Interviewing students in a library during the evening may be convenient, but the procedure is more likely to include frequent library users than students who study at home. Increasing the number of interviews at the same location may reduce random variation in the estimate without removing this selection bias.\n\nOne possible approach is to divide the population into meaningful groups and select students randomly within each group. When the group estimates are combined, their relative sizes need to be considered if they were sampled at different rates. Even this design may encounter difficulties if selected individuals decline to participate in systematically different ways. Evaluating a survey therefore requires attention to selection, participation and analysis, not merely the total number of completed interviews.",
+      "ask": "The word \"restricted\" in the passage is closest in meaning to:",
+      "answer": "Limited in extent.",
+      "originalDistractors": [
+        "Randomly selected.",
+        "Carefully weighted.",
+        "Repeatedly measured."
+      ],
+      "distractors": [
+        "Randomly chosen.",
+        "Repeatedly observed.",
+        "Weighted to reflect population size."
+      ],
+      "why": "The sample is drawn from only a limited part of the population, not necessarily selected at random.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 13,
+      "pos": 42,
+      "title": "Population sampling",
+      "kind": "inference",
+      "source": "Researchers studying a large population often collect information from a sample rather than examining every member. A sample can make investigation practical when time and resources are limited. Its value, however, depends on how the sampled individuals were selected as well as how many were included. A large sample obtained from a restricted part of the population may provide a very precise description of that part while failing to describe the population as a whole.\n\nConsider a university that wishes to estimate how much time its students spend studying each week. Interviewing students in a library during the evening may be convenient, but the procedure is more likely to include frequent library users than students who study at home. Increasing the number of interviews at the same location may reduce random variation in the estimate without removing this selection bias.\n\nOne possible approach is to divide the population into meaningful groups and select students randomly within each group. When the group estimates are combined, their relative sizes need to be considered if they were sampled at different rates. Even this design may encounter difficulties if selected individuals decline to participate in systematically different ways. Evaluating a survey therefore requires attention to selection, participation and analysis, not merely the total number of completed interviews.",
+      "ask": "What is likely if the researchers conduct many more interviews using the same library procedure?",
+      "answer": "The estimate may become more precise without becoming more representative of all students.",
+      "originalDistractors": [
+        "The selection bias must disappear as sample size increases.",
+        "Students who study at home will necessarily be represented in equal proportions.",
+        "Random variation will increase because more individuals are interviewed."
+      ],
+      "distractors": [
+        "The sample would become representative of all students because adding observations eliminates selection bias.",
+        "Random variation would increase.",
+        "Students who study at home would gradually appear in the sample at the same rate as frequent library users."
+      ],
+      "why": "The passage distinguishes lower random variation from unchanged selection bias when the procedure stays the same.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 13,
+      "pos": 43,
+      "title": "Population sampling",
+      "kind": "purpose",
+      "source": "Researchers studying a large population often collect information from a sample rather than examining every member. A sample can make investigation practical when time and resources are limited. Its value, however, depends on how the sampled individuals were selected as well as how many were included. A large sample obtained from a restricted part of the population may provide a very precise description of that part while failing to describe the population as a whole.\n\nConsider a university that wishes to estimate how much time its students spend studying each week. Interviewing students in a library during the evening may be convenient, but the procedure is more likely to include frequent library users than students who study at home. Increasing the number of interviews at the same location may reduce random variation in the estimate without removing this selection bias.\n\nOne possible approach is to divide the population into meaningful groups and select students randomly within each group. When the group estimates are combined, their relative sizes need to be considered if they were sampled at different rates. Even this design may encounter difficulties if selected individuals decline to participate in systematically different ways. Evaluating a survey therefore requires attention to selection, participation and analysis, not merely the total number of completed interviews.",
+      "ask": "Why does the author mention students who decline to participate?",
+      "answer": "To identify a possible source of bias even after a more careful selection procedure.",
+      "originalDistractors": [
+        "To argue that random sampling is never possible.",
+        "To explain why group sizes should always be identical.",
+        "To show that nonparticipants necessarily study fewer hours."
+      ],
+      "distractors": [
+        "To illustrate why random selection ensures that all selected students have identical probabilities of participating.",
+        "To argue that random sampling is impossible.",
+        "To show why the relative sizes of the sampled groups no longer matter when some selected students refuse an interview."
+      ],
+      "why": "The final paragraph notes systematic nonparticipation as a separate issue after selection and weighting.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    },
+    {
+      "form": 13,
+      "pos": 44,
+      "title": "Population sampling",
+      "kind": "main",
+      "source": "Researchers studying a large population often collect information from a sample rather than examining every member. A sample can make investigation practical when time and resources are limited. Its value, however, depends on how the sampled individuals were selected as well as how many were included. A large sample obtained from a restricted part of the population may provide a very precise description of that part while failing to describe the population as a whole.\n\nConsider a university that wishes to estimate how much time its students spend studying each week. Interviewing students in a library during the evening may be convenient, but the procedure is more likely to include frequent library users than students who study at home. Increasing the number of interviews at the same location may reduce random variation in the estimate without removing this selection bias.\n\nOne possible approach is to divide the population into meaningful groups and select students randomly within each group. When the group estimates are combined, their relative sizes need to be considered if they were sampled at different rates. Even this design may encounter difficulties if selected individuals decline to participate in systematically different ways. Evaluating a survey therefore requires attention to selection, participation and analysis, not merely the total number of completed interviews.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "The reliability of a population estimate depends on sampling and participation procedures, not just sample size.",
+      "originalDistractors": [
+        "A large convenience sample is always representative of the population.",
+        "Combining group estimates requires ignoring their relative sizes.",
+        "Surveys should be judged exclusively by the number of completed interviews."
+      ],
+      "distractors": [
+        "Reliable population estimates depend on selecting a large sample, even if it is restricted to one convenient location and participation is uneven.",
+        "Sample size is the sole criterion of quality.",
+        "Dividing a population into groups makes participation irrelevant because the size of each group can be ignored in the analysis."
+      ],
+      "why": "The passage describes selection bias, group sampling, weighting and participation as distinct considerations.",
+      "rationale": "Rewritten alternatives contrast the source-supported answer with plausible but unsupported, reversed or overly broad claims; keep the exact key and source. Review against the passage before activation."
+    }
+  ]
+}

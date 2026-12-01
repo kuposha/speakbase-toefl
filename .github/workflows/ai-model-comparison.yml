@@ -1,0 +1,117 @@
+name: Requalify evidence-based feedback on alternative local models (diagnostic, no deployment)
+on:
+  push:
+    branches: [integration/package42]
+    paths:
+      - '.github/workflows/ai-model-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/integration/package42'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - model: 'qwen2.5:7b-instruct'
+            suite: grammar
+            artifact: qwen2.5-grammar-short
+            cases: 'G-A1-05-E5-correct G-A1-05-E5-alternative G-A1-05-E5-off_topic G-B2-05-W1-error'
+          - model: 'gemma3:4b'
+            suite: grammar
+            artifact: gemma3-grammar-short
+            cases: 'G-A1-05-E5-correct G-A1-05-E5-alternative G-A1-05-E5-off_topic G-B2-05-W1-error'
+          - model: 'qwen2.5:7b-instruct'
+            suite: grammar
+            artifact: qwen2.5-grammar-long
+            cases: 'G-A2-05-W1-correct G-B1-01-W1-alternative G-C1-12-W1-error G-C1-12-W1-nonsense'
+          - model: 'gemma3:4b'
+            suite: grammar
+            artifact: gemma3-grammar-long
+            cases: 'G-A2-05-W1-correct G-B1-01-W1-alternative G-C1-12-W1-error G-C1-12-W1-nonsense'
+          - model: 'qwen2.5:7b-instruct'
+            suite: writing
+            artifact: qwen2.5-writing-email
+            cases: 'W12-email-model W14-email-model W16-email-partial W16-email-offtopic'
+          - model: 'gemma3:4b'
+            suite: writing
+            artifact: gemma3-writing-email
+            cases: 'W12-email-model W14-email-model W16-email-partial W16-email-offtopic'
+          - model: 'qwen2.5:7b-instruct'
+            suite: writing
+            artifact: qwen2.5-writing-discussion
+            cases: 'W03-discussion-model W04-discussion-model W01-discussion-partial W23-discussion-partial'
+          - model: 'gemma3:4b'
+            suite: writing
+            artifact: gemma3-writing-discussion
+            cases: 'W03-discussion-model W04-discussion-model W01-discussion-partial W23-discussion-partial'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check fastapi==0.128.2 requests==2.32.5 pydantic==2.13.5 starlette==0.50.0 python-multipart==0.0.29 uvicorn
+      - name: Start actual model and record exact digest
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          docker pull ollama/ollama:latest
+          docker run -d --name sb-model-compare -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in {1..30}; do curl -fsS http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 2; done
+          docker exec sb-model-compare ollama pull "$MODEL"
+          curl -fsS http://127.0.0.1:11434/api/tags > "$RUNNER_TEMP/model-provenance.json"
+          docker image inspect ollama/ollama:latest --format '{{json .RepoDigests}}' > "$RUNNER_TEMP/runtime-provenance.json"
+      - name: Evaluate exact synthetic cases with original acceptance criteria
+        working-directory: ai-engine
+        env:
+          OLLAMA_MODEL: ${{ matrix.model }}
+          SB_CASES: ${{ matrix.cases }}
+          SB_SUITE: ${{ matrix.suite }}
+        run: |
+          export OLLAMA_URL=http://127.0.0.1:11434
+          export SPEAKBASE_AI_TOKEN="$(openssl rand -hex 32)"
+          echo "::add-mask::$SPEAKBASE_AI_TOKEN"
+          python -m uvicorn app:app --host 127.0.0.1 --port 8765 > "$RUNNER_TEMP/ai-server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS -H "X-Speakbase-Token: $SPEAKBASE_AI_TOKEN" http://127.0.0.1:8765/health >/dev/null && break; sleep 1; done
+          # Each case is isolated: a transport failure cannot hide other outcomes.
+          failed=0
+          for case in $SB_CASES; do
+            python run_acceptance.py --suite "$SB_SUITE" --case-id "$case" --output "$RUNNER_TEMP/$case.jsonl" || failed=1
+          done
+          exit "$failed"
+      - name: Summarize actual result and diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,re
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          for p in sorted(root.glob('[GW]-*.jsonl'))+sorted(root.glob('W[0-9]*.jsonl')):
+              for line in p.read_text(encoding='utf-8').splitlines():
+                  row=json.loads(line)
+                  if row.get('event')=='case':
+                      print({k:row.get(k) for k in ('id','status','httpStatus','seconds','errorType')})
+          log=root/'ai-server.log'
+          if log.exists():
+              for line in log.read_text(encoding='utf-8',errors='replace').splitlines():
+                  if re.fullmatch(r'Structured assessment rejected, attempt [12]/2, reason [a-z_]+|Model transport failed: [A-Za-z]+',line.strip()):
+                      print(line.strip())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            ${{ runner.temp }}/*.jsonl
+            ${{ runner.temp }}/model-provenance.json
+            ${{ runner.temp }}/runtime-provenance.json
+          if-no-files-found: warn
+      - if: always()
+        run: docker rm -f sb-model-compare || true

@@ -1,0 +1,679 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "source-grounded review proposals",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 8,
+      "pos": 45,
+      "title": "Bird song learning",
+      "kind": "detail",
+      "source": "The songs of many bird species develop through a combination of inherited capacities and experience. A young bird may be predisposed to attend to particular sounds, but the detailed structure of its adult song can depend on the individuals it hears. In some species, learning is concentrated in an early period of life, whereas others continue to modify their songs as adults. Consequently, findings from one species cannot automatically be applied to all birds.\n\nResearchers investigating song development sometimes compare recordings of young birds exposed to different models. A bird that hears an adult of its own species may later produce a similar sequence of sounds. Yet memorising a model is not the same as producing it accurately. During practice, the young bird can compare sounds it produces with a stored representation. Studies of birds with impaired hearing help researchers investigate the role of this auditory feedback.\n\nLearning helps explain regional differences in song. Populations of the same species living in separate areas may use distinctive patterns, sometimes described as dialects. If young birds preferentially learn from nearby adults, a pattern can persist across generations without requiring genetic differences. However, the local environment and the movement of individuals between populations can also influence these patterns. Bird song thus provides a way to study how biological capacities interact with social experience.",
+      "ask": "What function may auditory feedback serve during song practice?",
+      "answer": "It allows a young bird to compare its own sounds with a remembered model.",
+      "originalDistractors": [
+        "It determines whether neighbouring populations have identical genes.",
+        "It makes exposure to adult songs unnecessary during development.",
+        "It causes all birds to learn songs only in early life."
+      ],
+      "distractors": [
+        "It enables birds to identify genetic differences between neighbouring populations.",
+        "It allows young birds to develop typical adult songs without hearing them.",
+        "It determines whether song development must end during the first year of life."
+      ],
+      "why": "The second paragraph distinguishes memorising from producing a song and describes comparison during practice.",
+      "evidence": "compare sounds it produces with a stored representation",
+      "rationale": "Feedback compares produced and remembered sounds. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 8,
+      "pos": 46,
+      "title": "Bird song learning",
+      "kind": "vocab",
+      "source": "The songs of many bird species develop through a combination of inherited capacities and experience. A young bird may be predisposed to attend to particular sounds, but the detailed structure of its adult song can depend on the individuals it hears. In some species, learning is concentrated in an early period of life, whereas others continue to modify their songs as adults. Consequently, findings from one species cannot automatically be applied to all birds.\n\nResearchers investigating song development sometimes compare recordings of young birds exposed to different models. A bird that hears an adult of its own species may later produce a similar sequence of sounds. Yet memorising a model is not the same as producing it accurately. During practice, the young bird can compare sounds it produces with a stored representation. Studies of birds with impaired hearing help researchers investigate the role of this auditory feedback.\n\nLearning helps explain regional differences in song. Populations of the same species living in separate areas may use distinctive patterns, sometimes described as dialects. If young birds preferentially learn from nearby adults, a pattern can persist across generations without requiring genetic differences. However, the local environment and the movement of individuals between populations can also influence these patterns. Bird song thus provides a way to study how biological capacities interact with social experience.",
+      "ask": "The word \"predisposed\" in the passage is closest in meaning to:",
+      "answer": "Naturally inclined.",
+      "originalDistractors": [
+        "Deliberately trained.",
+        "Physically prevented.",
+        "Recently introduced."
+      ],
+      "distractors": [
+        "Trained intentionally.",
+        "Unable physically.",
+        "Exposed recently."
+      ],
+      "why": "The first paragraph describes an inherited tendency to attend to certain sounds before experience shapes the song.",
+      "evidence": "A young bird may be predisposed to attend to particular sounds",
+      "rationale": "Naturally inclined. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 8,
+      "pos": 47,
+      "title": "Bird song learning",
+      "kind": "inference",
+      "source": "The songs of many bird species develop through a combination of inherited capacities and experience. A young bird may be predisposed to attend to particular sounds, but the detailed structure of its adult song can depend on the individuals it hears. In some species, learning is concentrated in an early period of life, whereas others continue to modify their songs as adults. Consequently, findings from one species cannot automatically be applied to all birds.\n\nResearchers investigating song development sometimes compare recordings of young birds exposed to different models. A bird that hears an adult of its own species may later produce a similar sequence of sounds. Yet memorising a model is not the same as producing it accurately. During practice, the young bird can compare sounds it produces with a stored representation. Studies of birds with impaired hearing help researchers investigate the role of this auditory feedback.\n\nLearning helps explain regional differences in song. Populations of the same species living in separate areas may use distinctive patterns, sometimes described as dialects. If young birds preferentially learn from nearby adults, a pattern can persist across generations without requiring genetic differences. However, the local environment and the movement of individuals between populations can also influence these patterns. Bird song thus provides a way to study how biological capacities interact with social experience.",
+      "ask": "What could allow a local song pattern to persist without genetic differences between populations?",
+      "answer": "Young birds copying songs from adults in their local area.",
+      "originalDistractors": [
+        "All birds hearing exactly the same song regardless of location.",
+        "Adults becoming incapable of producing any learned sounds.",
+        "Young birds inheriting the exact sequence of notes from their parents."
+      ],
+      "distractors": [
+        "Young birds hear the same song models in all geographical regions.",
+        "Adult birds stop reproducing the sounds that they learned during their youth.",
+        "The sequence of notes is transmitted unchanged through genes from parent to offspring."
+      ],
+      "why": "The final paragraph explains how local social transmission can maintain a dialect over generations.",
+      "evidence": "young birds preferentially learn from nearby adults",
+      "rationale": "Local imitation across generations. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 8,
+      "pos": 48,
+      "title": "Bird song learning",
+      "kind": "purpose",
+      "source": "The songs of many bird species develop through a combination of inherited capacities and experience. A young bird may be predisposed to attend to particular sounds, but the detailed structure of its adult song can depend on the individuals it hears. In some species, learning is concentrated in an early period of life, whereas others continue to modify their songs as adults. Consequently, findings from one species cannot automatically be applied to all birds.\n\nResearchers investigating song development sometimes compare recordings of young birds exposed to different models. A bird that hears an adult of its own species may later produce a similar sequence of sounds. Yet memorising a model is not the same as producing it accurately. During practice, the young bird can compare sounds it produces with a stored representation. Studies of birds with impaired hearing help researchers investigate the role of this auditory feedback.\n\nLearning helps explain regional differences in song. Populations of the same species living in separate areas may use distinctive patterns, sometimes described as dialects. If young birds preferentially learn from nearby adults, a pattern can persist across generations without requiring genetic differences. However, the local environment and the movement of individuals between populations can also influence these patterns. Bird song thus provides a way to study how biological capacities interact with social experience.",
+      "ask": "Why does the author contrast species that learn early with species that continue learning as adults?",
+      "answer": "To show why the timing of song learning cannot be generalised across all birds.",
+      "originalDistractors": [
+        "To establish that adult learning produces more complex songs.",
+        "To demonstrate that inherited capacities play no part in song learning.",
+        "To explain why dialects appear only in birds that learn as adults."
+      ],
+      "distractors": [
+        "To demonstrate that songs learned during adulthood tend to have greater complexity.",
+        "To show that the development of song does not involve inherited characteristics.",
+        "To explain why dialects cannot develop in species that learn during their early years."
+      ],
+      "why": "The comparison introduces variation among species and limits the scope of general conclusions.",
+      "evidence": "whereas others continue to modify their songs as adults",
+      "rationale": "Learning periods differ by species. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 8,
+      "pos": 49,
+      "title": "Bird song learning",
+      "kind": "main",
+      "source": "The songs of many bird species develop through a combination of inherited capacities and experience. A young bird may be predisposed to attend to particular sounds, but the detailed structure of its adult song can depend on the individuals it hears. In some species, learning is concentrated in an early period of life, whereas others continue to modify their songs as adults. Consequently, findings from one species cannot automatically be applied to all birds.\n\nResearchers investigating song development sometimes compare recordings of young birds exposed to different models. A bird that hears an adult of its own species may later produce a similar sequence of sounds. Yet memorising a model is not the same as producing it accurately. During practice, the young bird can compare sounds it produces with a stored representation. Studies of birds with impaired hearing help researchers investigate the role of this auditory feedback.\n\nLearning helps explain regional differences in song. Populations of the same species living in separate areas may use distinctive patterns, sometimes described as dialects. If young birds preferentially learn from nearby adults, a pattern can persist across generations without requiring genetic differences. However, the local environment and the movement of individuals between populations can also influence these patterns. Bird song thus provides a way to study how biological capacities interact with social experience.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Bird song development reflects inherited capacities, experience and feedback, which can also produce local traditions.",
+      "originalDistractors": [
+        "The detailed songs of birds are inherited in the same form throughout a species.",
+        "Regional differences in song can be explained entirely by environmental noise.",
+        "Birds learn songs by memorising adult models without practising their own sounds."
+      ],
+      "distractors": [
+        "The structure of adult songs is inherited without significant variation among individuals of a species.",
+        "Differences between regional dialects are primarily determined by the sounds of the surrounding environment.",
+        "The development of bird song is a process of memorising sounds rather than practising their production."
+      ],
+      "why": "The three paragraphs explain learning capacities, practice and the social transmission of song patterns.",
+      "evidence": "how biological capacities interact with social experience",
+      "rationale": "Inheritance, learning, feedback and regional patterns. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 9,
+      "pos": 45,
+      "title": "Recycling materials",
+      "kind": "detail",
+      "source": "Recycling begins with the collection of materials that can be used again, but collection alone does not ensure that a useful product will result. Different substances require different processing conditions. Mixing materials that are incompatible can reduce the quality of the recovered product, so sorting is an essential stage. The degree of separation needed depends partly on how the recovered material will be used.\n\nConsider plastic packaging. Several types of plastic may look similar even though they have different melting properties and chemical structures. When an unsuitable plastic enters a batch intended for a particular recycling process, the resulting material may have irregular properties. Sorting systems therefore use information about appearance, markings or responses to light. Additional cleaning may be necessary to remove residues such as food or adhesives. Each operation requires resources and introduces practical limits to what can be recovered economically.\n\nMaterial quality affects the number of possible recycling cycles. Paper fibres, for instance, can become shorter during repeated processing, reducing their suitability for certain products. Manufacturers may mix recovered fibres with new ones or use them for products with different strength requirements. Recycling decisions consequently involve both the supply of discarded material and the demand for particular grades of recovered material. Designing products with fewer incompatible components can make the later separation and recovery stages more effective.",
+      "ask": "Why may similar-looking plastic packages require separate processing?",
+      "answer": "Their melting properties and chemical structures can differ.",
+      "originalDistractors": [
+        "Their labels always indicate the same processing requirements.",
+        "Their appearance determines the strength of the final paper product.",
+        "They absorb identical amounts of light during sorting."
+      ],
+      "distractors": [
+        "Their markings show that they require identical processing temperatures.",
+        "The appearance of the packaging establishes the strength of the resulting recycled paper.",
+        "Similar-looking plastics react to light in precisely the same way during automated sorting."
+      ],
+      "why": "The second paragraph explains why appearance alone may hide differences relevant to plastic processing.",
+      "evidence": "different melting properties and chemical structures",
+      "rationale": "Appearance can hide material differences. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 9,
+      "pos": 46,
+      "title": "Recycling materials",
+      "kind": "vocab",
+      "source": "Recycling begins with the collection of materials that can be used again, but collection alone does not ensure that a useful product will result. Different substances require different processing conditions. Mixing materials that are incompatible can reduce the quality of the recovered product, so sorting is an essential stage. The degree of separation needed depends partly on how the recovered material will be used.\n\nConsider plastic packaging. Several types of plastic may look similar even though they have different melting properties and chemical structures. When an unsuitable plastic enters a batch intended for a particular recycling process, the resulting material may have irregular properties. Sorting systems therefore use information about appearance, markings or responses to light. Additional cleaning may be necessary to remove residues such as food or adhesives. Each operation requires resources and introduces practical limits to what can be recovered economically.\n\nMaterial quality affects the number of possible recycling cycles. Paper fibres, for instance, can become shorter during repeated processing, reducing their suitability for certain products. Manufacturers may mix recovered fibres with new ones or use them for products with different strength requirements. Recycling decisions consequently involve both the supply of discarded material and the demand for particular grades of recovered material. Designing products with fewer incompatible components can make the later separation and recovery stages more effective.",
+      "ask": "The word \"residues\" in the passage is closest in meaning to:",
+      "answer": "Substances left behind.",
+      "originalDistractors": [
+        "Materials newly produced.",
+        "Instructions for processing.",
+        "Measurements of quality."
+      ],
+      "distractors": [
+        "Recently manufactured substances.",
+        "Procedural directions.",
+        "Quality indicators."
+      ],
+      "why": "Food and adhesives are examples of substances remaining on packaging that may need removal.",
+      "evidence": "residues such as food or adhesives",
+      "rationale": "Leftover substances. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 9,
+      "pos": 47,
+      "title": "Recycling materials",
+      "kind": "inference",
+      "source": "Recycling begins with the collection of materials that can be used again, but collection alone does not ensure that a useful product will result. Different substances require different processing conditions. Mixing materials that are incompatible can reduce the quality of the recovered product, so sorting is an essential stage. The degree of separation needed depends partly on how the recovered material will be used.\n\nConsider plastic packaging. Several types of plastic may look similar even though they have different melting properties and chemical structures. When an unsuitable plastic enters a batch intended for a particular recycling process, the resulting material may have irregular properties. Sorting systems therefore use information about appearance, markings or responses to light. Additional cleaning may be necessary to remove residues such as food or adhesives. Each operation requires resources and introduces practical limits to what can be recovered economically.\n\nMaterial quality affects the number of possible recycling cycles. Paper fibres, for instance, can become shorter during repeated processing, reducing their suitability for certain products. Manufacturers may mix recovered fibres with new ones or use them for products with different strength requirements. Recycling decisions consequently involve both the supply of discarded material and the demand for particular grades of recovered material. Designing products with fewer incompatible components can make the later separation and recovery stages more effective.",
+      "ask": "Why might a manufacturer add new paper fibres to recovered ones?",
+      "answer": "To help achieve strength requirements that shortened recovered fibres may not meet alone.",
+      "originalDistractors": [
+        "To ensure that recovered fibres can no longer be separated from plastics.",
+        "To remove the need for any sorting before paper recycling.",
+        "To make the recycled paper fibres shorter in every production cycle."
+      ],
+      "distractors": [
+        "To make the paper fibres easier to combine with incompatible plastic materials.",
+        "To allow the manufacturer to process the recovered fibres without separating unsuitable materials.",
+        "To ensure that each additional processing cycle reduces the length of the recovered fibres."
+      ],
+      "why": "The final paragraph links shortened fibres with reduced suitability for some products and describes mixing with new fibres.",
+      "evidence": "Paper fibres, for instance, can become shorter during repeated processing",
+      "rationale": "Shortened fibres may not provide enough strength. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 9,
+      "pos": 48,
+      "title": "Recycling materials",
+      "kind": "purpose",
+      "source": "Recycling begins with the collection of materials that can be used again, but collection alone does not ensure that a useful product will result. Different substances require different processing conditions. Mixing materials that are incompatible can reduce the quality of the recovered product, so sorting is an essential stage. The degree of separation needed depends partly on how the recovered material will be used.\n\nConsider plastic packaging. Several types of plastic may look similar even though they have different melting properties and chemical structures. When an unsuitable plastic enters a batch intended for a particular recycling process, the resulting material may have irregular properties. Sorting systems therefore use information about appearance, markings or responses to light. Additional cleaning may be necessary to remove residues such as food or adhesives. Each operation requires resources and introduces practical limits to what can be recovered economically.\n\nMaterial quality affects the number of possible recycling cycles. Paper fibres, for instance, can become shorter during repeated processing, reducing their suitability for certain products. Manufacturers may mix recovered fibres with new ones or use them for products with different strength requirements. Recycling decisions consequently involve both the supply of discarded material and the demand for particular grades of recovered material. Designing products with fewer incompatible components can make the later separation and recovery stages more effective.",
+      "ask": "Why does the author discuss paper fibres after describing plastic packaging?",
+      "answer": "To introduce a different limitation: material properties can change through repeated recycling.",
+      "originalDistractors": [
+        "To argue that plastic sorting methods should be used for every paper product.",
+        "To explain why paper and plastic must be processed at the same temperature.",
+        "To show that recovered paper is always less economical than recovered plastic."
+      ],
+      "distractors": [
+        "To suggest that the techniques used to sort plastics also determine the strength of paper fibres.",
+        "To show why the chemical and thermal properties of paper and plastic require identical treatment.",
+        "To establish that recycling plastic is more economical than recycling paper."
+      ],
+      "why": "The paper example adds a limitation arising from repeated processing rather than initial mixing of incompatible materials.",
+      "evidence": "Material quality affects the number of possible recycling cycles.",
+      "rationale": "Additional limitation: quality changes. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 9,
+      "pos": 49,
+      "title": "Recycling materials",
+      "kind": "main",
+      "source": "Recycling begins with the collection of materials that can be used again, but collection alone does not ensure that a useful product will result. Different substances require different processing conditions. Mixing materials that are incompatible can reduce the quality of the recovered product, so sorting is an essential stage. The degree of separation needed depends partly on how the recovered material will be used.\n\nConsider plastic packaging. Several types of plastic may look similar even though they have different melting properties and chemical structures. When an unsuitable plastic enters a batch intended for a particular recycling process, the resulting material may have irregular properties. Sorting systems therefore use information about appearance, markings or responses to light. Additional cleaning may be necessary to remove residues such as food or adhesives. Each operation requires resources and introduces practical limits to what can be recovered economically.\n\nMaterial quality affects the number of possible recycling cycles. Paper fibres, for instance, can become shorter during repeated processing, reducing their suitability for certain products. Manufacturers may mix recovered fibres with new ones or use them for products with different strength requirements. Recycling decisions consequently involve both the supply of discarded material and the demand for particular grades of recovered material. Designing products with fewer incompatible components can make the later separation and recovery stages more effective.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Successful recycling depends on sorting, processing, material quality and designing products for recovery.",
+      "originalDistractors": [
+        "Collecting discarded material is sufficient to ensure that it can be recycled into any product.",
+        "Sorting should focus primarily on the visible colour of discarded objects.",
+        "Recycling becomes effective only when recovered materials replace all new materials."
+      ],
+      "distractors": [
+        "Collecting a sufficiently large quantity of discarded material guarantees that a suitable recovered product can be manufactured.",
+        "The colour of discarded products is the main property that determines whether they can be recycled together.",
+        "The value of recycling depends on whether every recovered product can be manufactured without adding new material."
+      ],
+      "why": "The passage connects the stages of recycling with constraints on quality and the potential contribution of product design.",
+      "evidence": "Designing products with fewer incompatible components",
+      "rationale": "Collection, sorting, processing, quality and design. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 10,
+      "pos": 45,
+      "title": "Mountain climates",
+      "kind": "detail",
+      "source": "Climatic conditions can change over short horizontal distances in mountainous regions. As air rises over a mountain, it usually expands because atmospheric pressure decreases with altitude. Expansion tends to cool the air, and sufficient cooling can cause water vapour to condense. This process helps explain why slopes facing moist incoming winds often receive considerable precipitation. The amount, however, depends on the moisture available and the direction of air movement.\n\nOn the opposite side of a mountain range, descending air tends to become warmer as it is compressed. If much of its moisture was lost on the windward slope, the descending air may create comparatively dry conditions. This contrast is called a rain shadow. The pattern does not imply that one side of every mountain is always wet and the other always dry, because wind direction and weather systems change over time.\n\nLocal conditions add variation. Slopes receiving direct sunlight may become warmer than shaded slopes at the same altitude. Cold air can also accumulate in sheltered valleys at night, sometimes making valley floors colder than nearby slopes. A weather station at one elevation therefore may not represent the conditions experienced across an entire mountainside. Researchers studying vegetation or water supplies need observations that account for elevation, exposure and local topography rather than relying on altitude alone.",
+      "ask": "Why can a sheltered valley floor be colder than nearby slopes at night?",
+      "answer": "Cold air can accumulate in the valley.",
+      "originalDistractors": [
+        "Atmospheric pressure always decreases toward the valley floor.",
+        "The valley necessarily receives more direct sunlight than the slopes.",
+        "Air expands as it descends into the valley."
+      ],
+      "distractors": [
+        "Atmospheric pressure decreases as air moves from the slopes toward the valley floor.",
+        "Valleys invariably receive more solar radiation than the surrounding slopes.",
+        "Descending air cools because it expands as it moves into the valley."
+      ],
+      "why": "The final paragraph specifically identifies the accumulation of cold air in sheltered valleys.",
+      "evidence": "Cold air can also accumulate in sheltered valleys at night",
+      "rationale": "Cold air accumulation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 10,
+      "pos": 46,
+      "title": "Mountain climates",
+      "kind": "vocab",
+      "source": "Climatic conditions can change over short horizontal distances in mountainous regions. As air rises over a mountain, it usually expands because atmospheric pressure decreases with altitude. Expansion tends to cool the air, and sufficient cooling can cause water vapour to condense. This process helps explain why slopes facing moist incoming winds often receive considerable precipitation. The amount, however, depends on the moisture available and the direction of air movement.\n\nOn the opposite side of a mountain range, descending air tends to become warmer as it is compressed. If much of its moisture was lost on the windward slope, the descending air may create comparatively dry conditions. This contrast is called a rain shadow. The pattern does not imply that one side of every mountain is always wet and the other always dry, because wind direction and weather systems change over time.\n\nLocal conditions add variation. Slopes receiving direct sunlight may become warmer than shaded slopes at the same altitude. Cold air can also accumulate in sheltered valleys at night, sometimes making valley floors colder than nearby slopes. A weather station at one elevation therefore may not represent the conditions experienced across an entire mountainside. Researchers studying vegetation or water supplies need observations that account for elevation, exposure and local topography rather than relying on altitude alone.",
+      "ask": "The word \"comparatively\" in the passage is closest in meaning to:",
+      "answer": "Relatively.",
+      "originalDistractors": [
+        "Permanently.",
+        "Unexpectedly.",
+        "Uniformly."
+      ],
+      "distractors": [
+        "For an indefinite period.",
+        "Without warning.",
+        "To an equal degree."
+      ],
+      "why": "The descending air may produce conditions that are dry relative to the wetter windward slope.",
+      "evidence": "comparatively dry conditions",
+      "rationale": "Relative dryness. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 10,
+      "pos": 47,
+      "title": "Mountain climates",
+      "kind": "inference",
+      "source": "Climatic conditions can change over short horizontal distances in mountainous regions. As air rises over a mountain, it usually expands because atmospheric pressure decreases with altitude. Expansion tends to cool the air, and sufficient cooling can cause water vapour to condense. This process helps explain why slopes facing moist incoming winds often receive considerable precipitation. The amount, however, depends on the moisture available and the direction of air movement.\n\nOn the opposite side of a mountain range, descending air tends to become warmer as it is compressed. If much of its moisture was lost on the windward slope, the descending air may create comparatively dry conditions. This contrast is called a rain shadow. The pattern does not imply that one side of every mountain is always wet and the other always dry, because wind direction and weather systems change over time.\n\nLocal conditions add variation. Slopes receiving direct sunlight may become warmer than shaded slopes at the same altitude. Cold air can also accumulate in sheltered valleys at night, sometimes making valley floors colder than nearby slopes. A weather station at one elevation therefore may not represent the conditions experienced across an entire mountainside. Researchers studying vegetation or water supplies need observations that account for elevation, exposure and local topography rather than relying on altitude alone.",
+      "ask": "Why might two weather stations at the same altitude report different temperatures?",
+      "answer": "Their slopes may receive different amounts of direct sunlight.",
+      "originalDistractors": [
+        "Atmospheric pressure determines temperature without any influence from surroundings.",
+        "Stations at the same altitude must experience identical local weather.",
+        "The amount of solar radiation is unrelated to slope exposure."
+      ],
+      "distractors": [
+        "Temperature at a particular atmospheric pressure is unaffected by local terrain.",
+        "Weather observations made at equal elevations represent identical conditions.",
+        "The orientation of a slope does not influence the amount of sunlight that reaches it."
+      ],
+      "why": "The passage explains that differences in exposure to direct sunlight can affect temperature even at the same altitude.",
+      "evidence": "Slopes receiving direct sunlight may become warmer than shaded slopes at the same altitude",
+      "rationale": "Sun exposure differs. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 10,
+      "pos": 48,
+      "title": "Mountain climates",
+      "kind": "purpose",
+      "source": "Climatic conditions can change over short horizontal distances in mountainous regions. As air rises over a mountain, it usually expands because atmospheric pressure decreases with altitude. Expansion tends to cool the air, and sufficient cooling can cause water vapour to condense. This process helps explain why slopes facing moist incoming winds often receive considerable precipitation. The amount, however, depends on the moisture available and the direction of air movement.\n\nOn the opposite side of a mountain range, descending air tends to become warmer as it is compressed. If much of its moisture was lost on the windward slope, the descending air may create comparatively dry conditions. This contrast is called a rain shadow. The pattern does not imply that one side of every mountain is always wet and the other always dry, because wind direction and weather systems change over time.\n\nLocal conditions add variation. Slopes receiving direct sunlight may become warmer than shaded slopes at the same altitude. Cold air can also accumulate in sheltered valleys at night, sometimes making valley floors colder than nearby slopes. A weather station at one elevation therefore may not represent the conditions experienced across an entire mountainside. Researchers studying vegetation or water supplies need observations that account for elevation, exposure and local topography rather than relying on altitude alone.",
+      "ask": "Why does the author qualify the explanation of rain shadows by mentioning changing winds?",
+      "answer": "To clarify that the contrast between slopes is not constant under all weather conditions.",
+      "originalDistractors": [
+        "To suggest that the rain shadow process occurs only in valleys.",
+        "To reject the influence of moisture loss on the windward slope.",
+        "To explain why atmospheric pressure does not change with altitude."
+      ],
+      "distractors": [
+        "To explain why rain shadows develop only at the lowest elevations of a mountain range.",
+        "To show that descending air becomes dry even when it has not lost moisture while rising.",
+        "To establish that the pressure of the air remains constant as it crosses mountains."
+      ],
+      "why": "The qualification prevents readers from treating a common mountain climate pattern as an absolute rule.",
+      "evidence": "wind direction and weather systems change over time",
+      "rationale": "Contrast can vary with conditions. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 10,
+      "pos": 49,
+      "title": "Mountain climates",
+      "kind": "main",
+      "source": "Climatic conditions can change over short horizontal distances in mountainous regions. As air rises over a mountain, it usually expands because atmospheric pressure decreases with altitude. Expansion tends to cool the air, and sufficient cooling can cause water vapour to condense. This process helps explain why slopes facing moist incoming winds often receive considerable precipitation. The amount, however, depends on the moisture available and the direction of air movement.\n\nOn the opposite side of a mountain range, descending air tends to become warmer as it is compressed. If much of its moisture was lost on the windward slope, the descending air may create comparatively dry conditions. This contrast is called a rain shadow. The pattern does not imply that one side of every mountain is always wet and the other always dry, because wind direction and weather systems change over time.\n\nLocal conditions add variation. Slopes receiving direct sunlight may become warmer than shaded slopes at the same altitude. Cold air can also accumulate in sheltered valleys at night, sometimes making valley floors colder than nearby slopes. A weather station at one elevation therefore may not represent the conditions experienced across an entire mountainside. Researchers studying vegetation or water supplies need observations that account for elevation, exposure and local topography rather than relying on altitude alone.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Mountain climates reflect the movement of air, moisture and local terrain, so altitude alone cannot explain their variation.",
+      "originalDistractors": [
+        "Precipitation in mountains is determined entirely by the height of the highest peak.",
+        "Mountain valleys are always warmer than slopes because they are at lower elevations.",
+        "Rain shadows are produced mainly by variations in the amount of sunlight reaching slopes."
+      ],
+      "distractors": [
+        "The maximum elevation of a mountain range provides sufficient information to predict the distribution of precipitation.",
+        "Lower areas consistently experience higher temperatures than nearby slopes at night.",
+        "The difference in precipitation between slopes is explained primarily by their exposure to direct sunlight."
+      ],
+      "why": "The passage discusses rising and descending air as well as local exposure and valley conditions.",
+      "evidence": "account for elevation, exposure and local topography rather than relying on altitude alone",
+      "rationale": "Airflow, moisture, local factors. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 11,
+      "pos": 45,
+      "title": "Textile weaving",
+      "kind": "detail",
+      "source": "Woven cloth is formed by interlacing two sets of threads. The warp threads extend along the length of the fabric and are held under tension on a loom. The weft passes across the warp, creating a structure that can remain together without an adhesive. Changing the order in which the threads cross affects both the surface appearance and the mechanical behaviour of the fabric.\n\nIn a plain weave, each weft thread passes alternately over and under successive warp threads. This arrangement produces frequent points of intersection, which help restrict the movement of threads. A twill weave follows a different crossing pattern that creates diagonal lines. The fewer intersections in some twill structures can allow the threads to move more easily, but the overall properties still depend on the yarn and its density. Two fabrics made with the same weave can therefore behave differently.\n\nArchaeologists studying preserved textiles can identify crossing patterns by examining small areas under magnification. This information may reveal how a fabric was produced, even when its original colour or complete shape has been lost. Nevertheless, identifying a weaving pattern does not necessarily reveal the fabric's intended use. Additional evidence may include signs of wear or the location where the cloth was found. Structure is only one part of a broader interpretation.",
+      "ask": "What is a feature of plain weave described in the passage?",
+      "answer": "Frequent intersections restrict movement between individual threads.",
+      "originalDistractors": [
+        "The weft runs along the length without crossing the warp.",
+        "Diagonal lines are created by every change in yarn density.",
+        "The threads must be held together by an adhesive."
+      ],
+      "distractors": [
+        "Weft threads extend parallel to the warp without interlacing.",
+        "Changes in thread density create the diagonal pattern of plain weave.",
+        "An adhesive is needed to prevent the intersecting threads from separating."
+      ],
+      "why": "The second paragraph describes alternating crossings and their effect on the movement of threads.",
+      "evidence": "frequent points of intersection, which help restrict the movement of threads",
+      "rationale": "Plain weave frequent intersections. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 11,
+      "pos": 46,
+      "title": "Textile weaving",
+      "kind": "vocab",
+      "source": "Woven cloth is formed by interlacing two sets of threads. The warp threads extend along the length of the fabric and are held under tension on a loom. The weft passes across the warp, creating a structure that can remain together without an adhesive. Changing the order in which the threads cross affects both the surface appearance and the mechanical behaviour of the fabric.\n\nIn a plain weave, each weft thread passes alternately over and under successive warp threads. This arrangement produces frequent points of intersection, which help restrict the movement of threads. A twill weave follows a different crossing pattern that creates diagonal lines. The fewer intersections in some twill structures can allow the threads to move more easily, but the overall properties still depend on the yarn and its density. Two fabrics made with the same weave can therefore behave differently.\n\nArchaeologists studying preserved textiles can identify crossing patterns by examining small areas under magnification. This information may reveal how a fabric was produced, even when its original colour or complete shape has been lost. Nevertheless, identifying a weaving pattern does not necessarily reveal the fabric's intended use. Additional evidence may include signs of wear or the location where the cloth was found. Structure is only one part of a broader interpretation.",
+      "ask": "The word \"successive\" in the passage is closest in meaning to:",
+      "answer": "Following one another.",
+      "originalDistractors": [
+        "Equally coloured.",
+        "Widely separated.",
+        "Recently repaired."
+      ],
+      "distractors": [
+        "Of identical colour.",
+        "At distant positions.",
+        "Recently replaced."
+      ],
+      "why": "A weft thread alternates over and under consecutive warp threads, which follow one another across the fabric.",
+      "evidence": "over and under successive warp threads",
+      "rationale": "One after another. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 11,
+      "pos": 47,
+      "title": "Textile weaving",
+      "kind": "inference",
+      "source": "Woven cloth is formed by interlacing two sets of threads. The warp threads extend along the length of the fabric and are held under tension on a loom. The weft passes across the warp, creating a structure that can remain together without an adhesive. Changing the order in which the threads cross affects both the surface appearance and the mechanical behaviour of the fabric.\n\nIn a plain weave, each weft thread passes alternately over and under successive warp threads. This arrangement produces frequent points of intersection, which help restrict the movement of threads. A twill weave follows a different crossing pattern that creates diagonal lines. The fewer intersections in some twill structures can allow the threads to move more easily, but the overall properties still depend on the yarn and its density. Two fabrics made with the same weave can therefore behave differently.\n\nArchaeologists studying preserved textiles can identify crossing patterns by examining small areas under magnification. This information may reveal how a fabric was produced, even when its original colour or complete shape has been lost. Nevertheless, identifying a weaving pattern does not necessarily reveal the fabric's intended use. Additional evidence may include signs of wear or the location where the cloth was found. Structure is only one part of a broader interpretation.",
+      "ask": "Why might two fabrics with the same crossing pattern have different flexibility?",
+      "answer": "Their yarn characteristics or thread densities may differ.",
+      "originalDistractors": [
+        "The crossing pattern always determines the entire fabric's properties.",
+        "The loom changes every warp thread into a weft thread.",
+        "Their original colours must be completely different."
+      ],
+      "distractors": [
+        "The same crossing pattern determines all mechanical properties irrespective of the yarn used.",
+        "Warp threads become weft threads when the density of the fabric changes.",
+        "Differences in the original colour of a fabric determine how readily its threads can move."
+      ],
+      "why": "The second paragraph states that yarn and density also affect mechanical behaviour, so the weave alone is insufficient.",
+      "evidence": "the overall properties still depend on the yarn and its density",
+      "rationale": "Yarn and density influence flexibility. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 11,
+      "pos": 48,
+      "title": "Textile weaving",
+      "kind": "purpose",
+      "source": "Woven cloth is formed by interlacing two sets of threads. The warp threads extend along the length of the fabric and are held under tension on a loom. The weft passes across the warp, creating a structure that can remain together without an adhesive. Changing the order in which the threads cross affects both the surface appearance and the mechanical behaviour of the fabric.\n\nIn a plain weave, each weft thread passes alternately over and under successive warp threads. This arrangement produces frequent points of intersection, which help restrict the movement of threads. A twill weave follows a different crossing pattern that creates diagonal lines. The fewer intersections in some twill structures can allow the threads to move more easily, but the overall properties still depend on the yarn and its density. Two fabrics made with the same weave can therefore behave differently.\n\nArchaeologists studying preserved textiles can identify crossing patterns by examining small areas under magnification. This information may reveal how a fabric was produced, even when its original colour or complete shape has been lost. Nevertheless, identifying a weaving pattern does not necessarily reveal the fabric's intended use. Additional evidence may include signs of wear or the location where the cloth was found. Structure is only one part of a broader interpretation.",
+      "ask": "Why does the author mention signs of wear and the location of an archaeological find?",
+      "answer": "To identify additional evidence that may help determine how a textile was used.",
+      "originalDistractors": [
+        "To show why magnification cannot reveal any weaving patterns.",
+        "To explain how the diagonal lines of twill are created.",
+        "To demonstrate that all preserved textiles were made for the same purpose."
+      ],
+      "distractors": [
+        "To show that examining a small fragment cannot identify the order in which the threads cross.",
+        "To explain why the crossing pattern of a twill weave creates diagonal lines on its surface.",
+        "To establish that textiles with different weaving patterns were nevertheless produced for identical purposes."
+      ],
+      "why": "The final paragraph presents these clues as complements to the structural evidence of thread crossings.",
+      "evidence": "Additional evidence may include signs of wear or the location where the cloth was found.",
+      "rationale": "Evidence beyond weave helps interpret use. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 11,
+      "pos": 49,
+      "title": "Textile weaving",
+      "kind": "main",
+      "source": "Woven cloth is formed by interlacing two sets of threads. The warp threads extend along the length of the fabric and are held under tension on a loom. The weft passes across the warp, creating a structure that can remain together without an adhesive. Changing the order in which the threads cross affects both the surface appearance and the mechanical behaviour of the fabric.\n\nIn a plain weave, each weft thread passes alternately over and under successive warp threads. This arrangement produces frequent points of intersection, which help restrict the movement of threads. A twill weave follows a different crossing pattern that creates diagonal lines. The fewer intersections in some twill structures can allow the threads to move more easily, but the overall properties still depend on the yarn and its density. Two fabrics made with the same weave can therefore behave differently.\n\nArchaeologists studying preserved textiles can identify crossing patterns by examining small areas under magnification. This information may reveal how a fabric was produced, even when its original colour or complete shape has been lost. Nevertheless, identifying a weaving pattern does not necessarily reveal the fabric's intended use. Additional evidence may include signs of wear or the location where the cloth was found. Structure is only one part of a broader interpretation.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Weaving patterns influence fabric properties and provide evidence about production, but other information is needed for full interpretation.",
+      "originalDistractors": [
+        "The two main sets of threads in cloth have identical functions during weaving.",
+        "The intended use of an ancient textile can always be determined from its crossing pattern.",
+        "Fabric flexibility depends entirely on the number of threads crossing the loom."
+      ],
+      "distractors": [
+        "The warp and the weft perform interchangeable roles throughout the process of weaving.",
+        "A textile's original purpose can be identified reliably as soon as its crossing pattern has been established.",
+        "The flexibility of a woven fabric depends on the number of warp threads rather than other properties of its yarn."
+      ],
+      "why": "The passage describes weaving structure, the factors affecting fabric behaviour and the limits of archaeological interpretation.",
+      "evidence": "Structure is only one part of a broader interpretation.",
+      "rationale": "Structure affects properties and production; context matters. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 12,
+      "pos": 45,
+      "title": "Erosion and soil",
+      "kind": "detail",
+      "source": "Soil erosion occurs when particles are detached and transported by water, wind. Human activities can accelerate this natural process. Removing vegetation, for example, exposes the soil to the impact of falling rain and may reduce the ability of roots to hold particles together. The resulting loss of surface soil can be particularly important because this layer often contains organic matter and nutrients.\n\nWater erosion depends partly on the way rainfall moves across the ground. If water enters the soil readily, less may remain on the surface to carry particles away. Compacted soil, by contrast, often has fewer large connected spaces through which water can enter. On a slope, runoff can gather into small channels that carry more sediment than widely dispersed flow. The length and steepness of the slope therefore influence erosion alongside rainfall intensity and soil properties.\n\nLand managers use methods to interrupt these processes. Leaving plant residues on the surface can reduce raindrop impact. Planting strips of vegetation across a slope can slow runoff and trap some sediment before it leaves a field. Neither method is equally effective in every setting. A practice that works on a gently sloping field may be insufficient on a steep slope exposed to intense rainfall. Effective erosion control requires understanding which processes dominate at a particular site and selecting measures accordingly.",
+      "ask": "How can compacted soil contribute to water erosion?",
+      "answer": "It can reduce water infiltration, leaving more water to flow across the surface.",
+      "originalDistractors": [
+        "It increases the organic matter in every layer of the soil.",
+        "It prevents runoff from collecting into small channels.",
+        "It makes rainfall less intense on steep slopes."
+      ],
+      "distractors": [
+        "Compaction causes organic matter to accumulate at every depth in the soil.",
+        "Compacted soil prevents surface runoff gathering into concentrated channels.",
+        "The density of the ground determines how intensely rain falls on a hillside."
+      ],
+      "why": "The second paragraph explains that compaction reduces spaces for infiltration, potentially increasing surface runoff.",
+      "evidence": "often has fewer large connected spaces through which water can enter",
+      "rationale": "Compaction reduces infiltration. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 12,
+      "pos": 46,
+      "title": "Erosion and soil",
+      "kind": "vocab",
+      "source": "Soil erosion occurs when particles are detached and transported by water, wind. Human activities can accelerate this natural process. Removing vegetation, for example, exposes the soil to the impact of falling rain and may reduce the ability of roots to hold particles together. The resulting loss of surface soil can be particularly important because this layer often contains organic matter and nutrients.\n\nWater erosion depends partly on the way rainfall moves across the ground. If water enters the soil readily, less may remain on the surface to carry particles away. Compacted soil, by contrast, often has fewer large connected spaces through which water can enter. On a slope, runoff can gather into small channels that carry more sediment than widely dispersed flow. The length and steepness of the slope therefore influence erosion alongside rainfall intensity and soil properties.\n\nLand managers use methods to interrupt these processes. Leaving plant residues on the surface can reduce raindrop impact. Planting strips of vegetation across a slope can slow runoff and trap some sediment before it leaves a field. Neither method is equally effective in every setting. A practice that works on a gently sloping field may be insufficient on a steep slope exposed to intense rainfall. Effective erosion control requires understanding which processes dominate at a particular site and selecting measures accordingly.",
+      "ask": "The word \"dispersed\" in the passage is closest in meaning to:",
+      "answer": "Spread out.",
+      "originalDistractors": [
+        "Heavily contaminated.",
+        "Rapidly absorbed.",
+        "Repeatedly measured."
+      ],
+      "distractors": [
+        "Containing large amounts of sediment.",
+        "Taken up quickly.",
+        "Recorded several times."
+      ],
+      "why": "The text contrasts widely spread flow with runoff gathered into concentrated channels.",
+      "evidence": "widely dispersed flow",
+      "rationale": "Spread out. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 12,
+      "pos": 47,
+      "title": "Erosion and soil",
+      "kind": "inference",
+      "source": "Soil erosion occurs when particles are detached and transported by water, wind. Human activities can accelerate this natural process. Removing vegetation, for example, exposes the soil to the impact of falling rain and may reduce the ability of roots to hold particles together. The resulting loss of surface soil can be particularly important because this layer often contains organic matter and nutrients.\n\nWater erosion depends partly on the way rainfall moves across the ground. If water enters the soil readily, less may remain on the surface to carry particles away. Compacted soil, by contrast, often has fewer large connected spaces through which water can enter. On a slope, runoff can gather into small channels that carry more sediment than widely dispersed flow. The length and steepness of the slope therefore influence erosion alongside rainfall intensity and soil properties.\n\nLand managers use methods to interrupt these processes. Leaving plant residues on the surface can reduce raindrop impact. Planting strips of vegetation across a slope can slow runoff and trap some sediment before it leaves a field. Neither method is equally effective in every setting. A practice that works on a gently sloping field may be insufficient on a steep slope exposed to intense rainfall. Effective erosion control requires understanding which processes dominate at a particular site and selecting measures accordingly.",
+      "ask": "Why might removing vegetation be especially damaging on a steep field during heavy rain?",
+      "answer": "It removes protection from raindrop impact and root support where runoff may already be strong.",
+      "originalDistractors": [
+        "It causes the field to become flatter and rainfall to last longer.",
+        "It prevents all water from flowing downslope through small channels.",
+        "It increases the soil's nutrient content so that more particles become available."
+      ],
+      "distractors": [
+        "Removing plants reduces the steepness of the land and extends the time during which rain falls.",
+        "The loss of vegetation prevents rainwater from gathering into channels as it moves downhill.",
+        "The removal of plants increases the concentration of nutrients available for transport in runoff."
+      ],
+      "why": "The opening and second paragraphs link exposed soil and reduced root support with the effects of slope and rainfall.",
+      "evidence": "Removing vegetation, for example, exposes the soil to the impact of falling rain and may reduce the ability of roots to hold particles together.",
+      "rationale": "Loses protection on high runoff terrain. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 12,
+      "pos": 48,
+      "title": "Erosion and soil",
+      "kind": "purpose",
+      "source": "Soil erosion occurs when particles are detached and transported by water, wind. Human activities can accelerate this natural process. Removing vegetation, for example, exposes the soil to the impact of falling rain and may reduce the ability of roots to hold particles together. The resulting loss of surface soil can be particularly important because this layer often contains organic matter and nutrients.\n\nWater erosion depends partly on the way rainfall moves across the ground. If water enters the soil readily, less may remain on the surface to carry particles away. Compacted soil, by contrast, often has fewer large connected spaces through which water can enter. On a slope, runoff can gather into small channels that carry more sediment than widely dispersed flow. The length and steepness of the slope therefore influence erosion alongside rainfall intensity and soil properties.\n\nLand managers use methods to interrupt these processes. Leaving plant residues on the surface can reduce raindrop impact. Planting strips of vegetation across a slope can slow runoff and trap some sediment before it leaves a field. Neither method is equally effective in every setting. A practice that works on a gently sloping field may be insufficient on a steep slope exposed to intense rainfall. Effective erosion control requires understanding which processes dominate at a particular site and selecting measures accordingly.",
+      "ask": "Why does the author contrast a gently sloping field with a steep field?",
+      "answer": "To illustrate why the effectiveness of an erosion-control practice depends on local conditions.",
+      "originalDistractors": [
+        "To show that erosion occurs only on steep land.",
+        "To identify which soil nutrients are removed first by rainfall.",
+        "To demonstrate that vegetation strips increase runoff on all slopes."
+      ],
+      "distractors": [
+        "To explain why the transport of particles is confined to land with steep slopes.",
+        "To identify the nutrients in surface soil that are transported at the beginning of a storm.",
+        "To demonstrate that strips of plants make runoff more concentrated regardless of the terrain."
+      ],
+      "why": "The comparison clarifies that a successful measure in one setting may be inadequate in a more demanding setting.",
+      "evidence": "may be insufficient on a steep slope exposed to intense rainfall",
+      "rationale": "Control depends on local conditions. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 12,
+      "pos": 49,
+      "title": "Erosion and soil",
+      "kind": "main",
+      "source": "Soil erosion occurs when particles are detached and transported by water, wind. Human activities can accelerate this natural process. Removing vegetation, for example, exposes the soil to the impact of falling rain and may reduce the ability of roots to hold particles together. The resulting loss of surface soil can be particularly important because this layer often contains organic matter and nutrients.\n\nWater erosion depends partly on the way rainfall moves across the ground. If water enters the soil readily, less may remain on the surface to carry particles away. Compacted soil, by contrast, often has fewer large connected spaces through which water can enter. On a slope, runoff can gather into small channels that carry more sediment than widely dispersed flow. The length and steepness of the slope therefore influence erosion alongside rainfall intensity and soil properties.\n\nLand managers use methods to interrupt these processes. Leaving plant residues on the surface can reduce raindrop impact. Planting strips of vegetation across a slope can slow runoff and trap some sediment before it leaves a field. Neither method is equally effective in every setting. A practice that works on a gently sloping field may be insufficient on a steep slope exposed to intense rainfall. Effective erosion control requires understanding which processes dominate at a particular site and selecting measures accordingly.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Soil erosion depends on interacting physical conditions and land use, and control measures should address the processes at each site.",
+      "originalDistractors": [
+        "Water erosion can be eliminated completely by leaving plant residues on any field.",
+        "The most important effect of erosion is that it makes soils more compact.",
+        "All land managers should use the same vegetation pattern regardless of terrain."
+      ],
+      "distractors": [
+        "Plant residues can prevent all soil loss regardless of the amount of rain that reaches a field.",
+        "Soil erosion is important mainly because it increases the density of the remaining soil.",
+        "The same arrangement of vegetation will reduce runoff effectively on land with any slope or soil type."
+      ],
+      "why": "The passage explains how particles detach and move and why site-specific measures are necessary.",
+      "evidence": "understanding which processes dominate at a particular site and selecting measures accordingly",
+      "rationale": "Physical conditions and site-specific methods. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 13,
+      "pos": 45,
+      "title": "Museum object provenance",
+      "kind": "detail",
+      "source": "A museum object's provenance is its documented history of ownership and movement. For some objects, records extend throughout their existence. For others, surviving documents describe only a few stages of that history. Establishing provenance matters because an object can carry information about past societies, collecting practices and the circumstances under which it changed hands. Its history may also raise legal or ethical questions about ownership.\n\nResearchers use evidence from several sources. An old photograph might show an object in a particular collection, while an inventory might record when it was acquired. Marks on the object can sometimes link it to a maker or earlier owner. Such evidence has limitations: a description in an inventory may be too general to distinguish between similar objects, and a photograph may not have a reliable date. Independent sources that point to the same conclusion can strengthen an interpretation.\n\nGaps in provenance should be clearly distinguished from documented facts. A museum may know that an object was sold in one year but have no information about the decades before that sale. Publishing what is known, together with the limits of the available evidence, allows other researchers and communities to contribute information. A provenance record is thus not necessarily a finished account. It can change as new evidence becomes available and earlier interpretations are reconsidered.",
+      "ask": "What limitation of an old inventory is mentioned?",
+      "answer": "Its descriptions may not distinguish between similar objects.",
+      "originalDistractors": [
+        "Its entries always lack the dates of acquisition.",
+        "It cannot provide information about ownership under any circumstances.",
+        "It records only objects currently held by a museum."
+      ],
+      "distractors": [
+        "Inventories do not provide dates on which items were acquired.",
+        "An inventory cannot be used to investigate the history of ownership.",
+        "Inventories contain information only about objects that have never left the museum."
+      ],
+      "why": "The second paragraph explicitly notes that a description may be too general to identify a specific object.",
+      "evidence": "a description in an inventory may be too general to distinguish between similar objects",
+      "rationale": "Inventory ambiguity. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 13,
+      "pos": 46,
+      "title": "Museum object provenance",
+      "kind": "vocab",
+      "source": "A museum object's provenance is its documented history of ownership and movement. For some objects, records extend throughout their existence. For others, surviving documents describe only a few stages of that history. Establishing provenance matters because an object can carry information about past societies, collecting practices and the circumstances under which it changed hands. Its history may also raise legal or ethical questions about ownership.\n\nResearchers use evidence from several sources. An old photograph might show an object in a particular collection, while an inventory might record when it was acquired. Marks on the object can sometimes link it to a maker or earlier owner. Such evidence has limitations: a description in an inventory may be too general to distinguish between similar objects, and a photograph may not have a reliable date. Independent sources that point to the same conclusion can strengthen an interpretation.\n\nGaps in provenance should be clearly distinguished from documented facts. A museum may know that an object was sold in one year but have no information about the decades before that sale. Publishing what is known, together with the limits of the available evidence, allows other researchers and communities to contribute information. A provenance record is thus not necessarily a finished account. It can change as new evidence becomes available and earlier interpretations are reconsidered.",
+      "ask": "The word \"strengthen\" in the passage is closest in meaning to:",
+      "answer": "Make more convincing.",
+      "originalDistractors": [
+        "Make more complicated.",
+        "Make less specific.",
+        "Make publicly available."
+      ],
+      "distractors": [
+        "Make more complex.",
+        "Make less precise.",
+        "Make publicly accessible."
+      ],
+      "why": "Agreement between independent sources can make an interpretation better supported by evidence.",
+      "evidence": "Independent sources that point to the same conclusion can strengthen an interpretation.",
+      "rationale": "Make more convincing. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 13,
+      "pos": 47,
+      "title": "Museum object provenance",
+      "kind": "inference",
+      "source": "A museum object's provenance is its documented history of ownership and movement. For some objects, records extend throughout their existence. For others, surviving documents describe only a few stages of that history. Establishing provenance matters because an object can carry information about past societies, collecting practices and the circumstances under which it changed hands. Its history may also raise legal or ethical questions about ownership.\n\nResearchers use evidence from several sources. An old photograph might show an object in a particular collection, while an inventory might record when it was acquired. Marks on the object can sometimes link it to a maker or earlier owner. Such evidence has limitations: a description in an inventory may be too general to distinguish between similar objects, and a photograph may not have a reliable date. Independent sources that point to the same conclusion can strengthen an interpretation.\n\nGaps in provenance should be clearly distinguished from documented facts. A museum may know that an object was sold in one year but have no information about the decades before that sale. Publishing what is known, together with the limits of the available evidence, allows other researchers and communities to contribute information. A provenance record is thus not necessarily a finished account. It can change as new evidence becomes available and earlier interpretations are reconsidered.",
+      "ask": "Why might a museum publish gaps in an object's ownership history?",
+      "answer": "Other people may possess evidence that helps fill those gaps.",
+      "originalDistractors": [
+        "Publishing gaps proves that the object never had an earlier owner.",
+        "An incomplete record cannot be revised once made public.",
+        "Researchers need gaps in records to avoid comparing evidence from different sources."
+      ],
+      "distractors": [
+        "To demonstrate that an object had no previous owners during undocumented periods.",
+        "To establish a final record that cannot be changed by subsequent discoveries.",
+        "To allow researchers to reconstruct ownership without comparing independent sources of evidence."
+      ],
+      "why": "The final paragraph states that publishing the limits of knowledge enables researchers and communities to contribute information.",
+      "evidence": "allows other researchers and communities to contribute information",
+      "rationale": "Public gaps invite evidence. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 13,
+      "pos": 48,
+      "title": "Museum object provenance",
+      "kind": "purpose",
+      "source": "A museum object's provenance is its documented history of ownership and movement. For some objects, records extend throughout their existence. For others, surviving documents describe only a few stages of that history. Establishing provenance matters because an object can carry information about past societies, collecting practices and the circumstances under which it changed hands. Its history may also raise legal or ethical questions about ownership.\n\nResearchers use evidence from several sources. An old photograph might show an object in a particular collection, while an inventory might record when it was acquired. Marks on the object can sometimes link it to a maker or earlier owner. Such evidence has limitations: a description in an inventory may be too general to distinguish between similar objects, and a photograph may not have a reliable date. Independent sources that point to the same conclusion can strengthen an interpretation.\n\nGaps in provenance should be clearly distinguished from documented facts. A museum may know that an object was sold in one year but have no information about the decades before that sale. Publishing what is known, together with the limits of the available evidence, allows other researchers and communities to contribute information. A provenance record is thus not necessarily a finished account. It can change as new evidence becomes available and earlier interpretations are reconsidered.",
+      "ask": "Why does the author mention a known sale with uncertain preceding decades?",
+      "answer": "To illustrate the distinction between an established event and missing historical evidence.",
+      "originalDistractors": [
+        "To show that sales records are less useful than marks left by a maker.",
+        "To explain why a sale date establishes the exact age of an object.",
+        "To argue that museums should never exhibit objects sold in the past."
+      ],
+      "distractors": [
+        "To establish that identifying marks on an object provide stronger evidence than any record of a sale.",
+        "To explain how the date of a sale determines the period in which the object was manufactured.",
+        "To demonstrate why a museum should avoid displaying objects that were acquired through earlier sales."
+      ],
+      "why": "The example contrasts the documented sale with an interval about which reliable information is lacking.",
+      "evidence": "know that an object was sold in one year but have no information about the decades before that sale",
+      "rationale": "Separates known facts from missing evidence. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 13,
+      "pos": 49,
+      "title": "Museum object provenance",
+      "kind": "main",
+      "source": "A museum object's provenance is its documented history of ownership and movement. For some objects, records extend throughout their existence. For others, surviving documents describe only a few stages of that history. Establishing provenance matters because an object can carry information about past societies, collecting practices and the circumstances under which it changed hands. Its history may also raise legal or ethical questions about ownership.\n\nResearchers use evidence from several sources. An old photograph might show an object in a particular collection, while an inventory might record when it was acquired. Marks on the object can sometimes link it to a maker or earlier owner. Such evidence has limitations: a description in an inventory may be too general to distinguish between similar objects, and a photograph may not have a reliable date. Independent sources that point to the same conclusion can strengthen an interpretation.\n\nGaps in provenance should be clearly distinguished from documented facts. A museum may know that an object was sold in one year but have no information about the decades before that sale. Publishing what is known, together with the limits of the available evidence, allows other researchers and communities to contribute information. A provenance record is thus not necessarily a finished account. It can change as new evidence becomes available and earlier interpretations are reconsidered.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Provenance research reconstructs object histories from multiple sources while acknowledging uncertainty and allowing revision.",
+      "originalDistractors": [
+        "A museum can establish an object's full ownership history from a single dated photograph.",
+        "Provenance records are valuable only when they cover every year since an object was created.",
+        "The main aim of provenance research is to establish the manufacturing method of an object."
+      ],
+      "distractors": [
+        "A reliable photograph is sufficient to identify all the owners an object has had since its manufacture.",
+        "A history of ownership is useful only if it includes documented information from every period of the object's existence.",
+        "The purpose of provenance research is primarily to identify the techniques that an object's maker used."
+      ],
+      "why": "The passage describes the significance of provenance, the strengths and limits of evidence, and the need for transparent ongoing research.",
+      "evidence": "It can change as new evidence becomes available and earlier interpretations are reconsidered.",
+      "rationale": "Multiple sources, uncertainty and revision. Proposed alternatives remain subject to independent review."
+    }
+  ],
+  "sourceReviewFlags": [
+    {
+      "form": 12,
+      "title": "Erosion and soil",
+      "excerpt": "transported by water, wind.",
+      "issue": "Missing coordinating conjunction; proposed source edit is 'transported by water or wind.'",
+      "sourceChangeRequired": true,
+      "accepted": false
+    }
+  ]
+}

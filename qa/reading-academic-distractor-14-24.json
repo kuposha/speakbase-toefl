@@ -1,0 +1,1219 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "source-grounded review proposals",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 14,
+      "pos": 40,
+      "title": "Paper conservation",
+      "kind": "detail",
+      "source": "Paper deteriorates through several processes that may act at the same time. Some sheets contain acidic compounds that gradually weaken the fibres holding them together. Others become brittle after exposure to strong light or are damaged by repeated handling. Conservators therefore examine an individual object before deciding how to preserve it. A nineteenth century newspaper and a recently printed photograph may require very different treatment even though both are stored on paper.\n\nStorage conditions offer an opportunity to slow deterioration without directly altering an object. Stable, moderate humidity reduces the repeated expansion and contraction of fibres that can occur as moisture changes. Limiting light exposure helps prevent damage to sensitive colours. Suitable boxes can protect fragile sheets from dust and provide support when a collection is moved. Such measures cannot make damaged paper new again, but they may reduce the need for more invasive work.\n\nWhen direct treatment is necessary, conservators balance the expected benefit against the risk of changing evidence contained in the object. Removing a stain, for example, might also disturb ink or eliminate traces of earlier use. Recording the original condition and documenting each treatment help future researchers interpret the material. The goal is not always to improve appearance; it is to preserve both the object and the information it contains.",
+      "ask": "What is one benefit of maintaining stable humidity around a paper collection?",
+      "answer": "It reduces repeated changes in the dimensions of paper fibres.",
+      "originalDistractors": [
+        "It removes all acidic compounds already present in the paper.",
+        "It restores colours that have faded under strong light.",
+        "It makes the paper resistant to every kind of handling damage."
+      ],
+      "distractors": [
+        "It slows the loss of colour caused by strong light.",
+        "It reduces the acidity of compounds within the fibres.",
+        "It increases the resistance of sheets to repeated handling."
+      ],
+      "why": "The second paragraph links stable humidity with reduced expansion and contraction rather than reversal of existing damage.",
+      "evidence": "Stable, moderate humidity reduces the repeated expansion and contraction of fibres",
+      "rationale": "Humidity reduces mechanical cycling. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 14,
+      "pos": 41,
+      "title": "Paper conservation",
+      "kind": "vocab",
+      "source": "Paper deteriorates through several processes that may act at the same time. Some sheets contain acidic compounds that gradually weaken the fibres holding them together. Others become brittle after exposure to strong light or are damaged by repeated handling. Conservators therefore examine an individual object before deciding how to preserve it. A nineteenth century newspaper and a recently printed photograph may require very different treatment even though both are stored on paper.\n\nStorage conditions offer an opportunity to slow deterioration without directly altering an object. Stable, moderate humidity reduces the repeated expansion and contraction of fibres that can occur as moisture changes. Limiting light exposure helps prevent damage to sensitive colours. Suitable boxes can protect fragile sheets from dust and provide support when a collection is moved. Such measures cannot make damaged paper new again, but they may reduce the need for more invasive work.\n\nWhen direct treatment is necessary, conservators balance the expected benefit against the risk of changing evidence contained in the object. Removing a stain, for example, might also disturb ink or eliminate traces of earlier use. Recording the original condition and documenting each treatment help future researchers interpret the material. The goal is not always to improve appearance; it is to preserve both the object and the information it contains.",
+      "ask": "The word \"invasive\" in the passage is closest in meaning to:",
+      "answer": "Involving direct intervention.",
+      "originalDistractors": [
+        "Relatively inexpensive.",
+        "Performed at regular intervals.",
+        "Difficult to document."
+      ],
+      "distractors": [
+        "Involving regular monitoring.",
+        "Involving gradual deterioration.",
+        "Involving controlled storage."
+      ],
+      "why": "The paragraph contrasts protective storage with work that intervenes more directly in the object itself.",
+      "evidence": "reduce the need for more invasive work",
+      "rationale": "Preventive measures contrast with direct treatment. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 14,
+      "pos": 42,
+      "title": "Paper conservation",
+      "kind": "inference",
+      "source": "Paper deteriorates through several processes that may act at the same time. Some sheets contain acidic compounds that gradually weaken the fibres holding them together. Others become brittle after exposure to strong light or are damaged by repeated handling. Conservators therefore examine an individual object before deciding how to preserve it. A nineteenth century newspaper and a recently printed photograph may require very different treatment even though both are stored on paper.\n\nStorage conditions offer an opportunity to slow deterioration without directly altering an object. Stable, moderate humidity reduces the repeated expansion and contraction of fibres that can occur as moisture changes. Limiting light exposure helps prevent damage to sensitive colours. Suitable boxes can protect fragile sheets from dust and provide support when a collection is moved. Such measures cannot make damaged paper new again, but they may reduce the need for more invasive work.\n\nWhen direct treatment is necessary, conservators balance the expected benefit against the risk of changing evidence contained in the object. Removing a stain, for example, might also disturb ink or eliminate traces of earlier use. Recording the original condition and documenting each treatment help future researchers interpret the material. The goal is not always to improve appearance; it is to preserve both the object and the information it contains.",
+      "ask": "Why might a conservator decide to leave a visible stain on a document?",
+      "answer": "Removing it could damage ink or erase historically useful evidence.",
+      "originalDistractors": [
+        "A stain necessarily protects the document from light.",
+        "The existence of a stain makes documentation unnecessary.",
+        "Stained sheets cannot be kept in protective boxes."
+      ],
+      "distractors": [
+        "The stain indicates that the paper requires a lower storage temperature.",
+        "Removing it could increase the light reaching other documents.",
+        "The stain makes the sheet unsuitable for further examination."
+      ],
+      "why": "The final paragraph explicitly describes the risk of removing traces or disturbing ink during treatment.",
+      "evidence": "Removing a stain, for example, might also disturb ink or eliminate traces of earlier use",
+      "rationale": "Stain removal can destroy material or historical evidence. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 14,
+      "pos": 43,
+      "title": "Paper conservation",
+      "kind": "purpose",
+      "source": "Paper deteriorates through several processes that may act at the same time. Some sheets contain acidic compounds that gradually weaken the fibres holding them together. Others become brittle after exposure to strong light or are damaged by repeated handling. Conservators therefore examine an individual object before deciding how to preserve it. A nineteenth century newspaper and a recently printed photograph may require very different treatment even though both are stored on paper.\n\nStorage conditions offer an opportunity to slow deterioration without directly altering an object. Stable, moderate humidity reduces the repeated expansion and contraction of fibres that can occur as moisture changes. Limiting light exposure helps prevent damage to sensitive colours. Suitable boxes can protect fragile sheets from dust and provide support when a collection is moved. Such measures cannot make damaged paper new again, but they may reduce the need for more invasive work.\n\nWhen direct treatment is necessary, conservators balance the expected benefit against the risk of changing evidence contained in the object. Removing a stain, for example, might also disturb ink or eliminate traces of earlier use. Recording the original condition and documenting each treatment help future researchers interpret the material. The goal is not always to improve appearance; it is to preserve both the object and the information it contains.",
+      "ask": "Why does the author compare a nineteenth century newspaper with a recent photograph?",
+      "answer": "To illustrate that objects made from paper do not all need the same treatment.",
+      "originalDistractors": [
+        "To establish that photographs always deteriorate faster than newspapers.",
+        "To argue that newspaper collections deserve more funding than photographs.",
+        "To show that old paper cannot be preserved under controlled conditions."
+      ],
+      "distractors": [
+        "To compare how frequently newspapers and photographs are handled.",
+        "To explain how the age of an object determines its storage box.",
+        "To describe how the printing process has changed over time."
+      ],
+      "why": "The comparison supports the need to examine each individual object before choosing a preservation strategy.",
+      "evidence": "may require very different treatment even though both are stored on paper",
+      "rationale": "Same substrate does not imply same treatment. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 14,
+      "pos": 44,
+      "title": "Paper conservation",
+      "kind": "main",
+      "source": "Paper deteriorates through several processes that may act at the same time. Some sheets contain acidic compounds that gradually weaken the fibres holding them together. Others become brittle after exposure to strong light or are damaged by repeated handling. Conservators therefore examine an individual object before deciding how to preserve it. A nineteenth century newspaper and a recently printed photograph may require very different treatment even though both are stored on paper.\n\nStorage conditions offer an opportunity to slow deterioration without directly altering an object. Stable, moderate humidity reduces the repeated expansion and contraction of fibres that can occur as moisture changes. Limiting light exposure helps prevent damage to sensitive colours. Suitable boxes can protect fragile sheets from dust and provide support when a collection is moved. Such measures cannot make damaged paper new again, but they may reduce the need for more invasive work.\n\nWhen direct treatment is necessary, conservators balance the expected benefit against the risk of changing evidence contained in the object. Removing a stain, for example, might also disturb ink or eliminate traces of earlier use. Recording the original condition and documenting each treatment help future researchers interpret the material. The goal is not always to improve appearance; it is to preserve both the object and the information it contains.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Paper conservation balances slowing physical deterioration with preserving the information an object carries.",
+      "originalDistractors": [
+        "The main goal of conservation is to make documents look as clean as possible.",
+        "Protective storage eliminates the need to examine individual materials.",
+        "Direct chemical treatment is preferable to controlling environmental conditions."
+      ],
+      "distractors": [
+        "Conservators can select treatment mainly by examining the age and appearance of documents.",
+        "Managing storage conditions is sufficient to reverse most damage to paper collections.",
+        "Conservation requires removing physical traces of earlier use before documenting an object."
+      ],
+      "why": "The passage addresses deterioration, preventive storage and the risks of treatment in relation to historical evidence.",
+      "evidence": "preserve both the object and the information it contains",
+      "rationale": "Synthesis of preventive storage and treatment trade-offs. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 15,
+      "pos": 40,
+      "title": "Animal communication",
+      "kind": "detail",
+      "source": "Animals can transmit information through sounds, movements, chemical substances and other signals. The effectiveness of a signal depends partly on the environment in which it travels. A sound that reaches a distant listener in open country may be difficult to detect in dense vegetation, while a visual display may be ineffective in darkness. Studying communication therefore involves more than describing the behaviour of the animal producing the signal.\n\nResearchers sometimes investigate the meaning of a signal by playing a recorded call to an animal and observing its response. To determine whether the response depends on a particular feature of the call, they may compare the original recording with a carefully modified version. Ideally, the two recordings differ only in the feature being tested. If other properties such as volume also change, it becomes harder to determine which difference produced the response.\n\nThe behaviour of the receiver can provide evidence of the information conveyed, but interpretation requires caution. An animal that approaches a sound may be attracted by a potential mate, searching for a rival or responding to something unfamiliar. Observations from several situations help scientists distinguish these possibilities. Communication studies are thus most informative when they consider the signal, the surroundings, and the behaviour of both sender and receiver.",
+      "ask": "Why should researchers avoid changing the volume when modifying another feature of a recorded call?",
+      "answer": "A change in volume could itself account for the receiver's response.",
+      "originalDistractors": [
+        "The receiver can detect calls only at the original volume.",
+        "Recordings with different volumes necessarily contain different species.",
+        "A recording must be loud enough to travel through dense vegetation in every test."
+      ],
+      "distractors": [
+        "The volume determines how accurately a recording represents the species' typical call.",
+        "Changing volume makes it difficult to reproduce the recording using the same equipment.",
+        "The original volume determines which environments the researchers can study."
+      ],
+      "why": "The second paragraph explains that changing more than one variable makes the cause of the response difficult to identify.",
+      "evidence": "If other properties such as volume also change, it becomes harder to determine which difference produced the response",
+      "rationale": "Control volume to isolate the feature. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 15,
+      "pos": 41,
+      "title": "Animal communication",
+      "kind": "vocab",
+      "source": "Animals can transmit information through sounds, movements, chemical substances and other signals. The effectiveness of a signal depends partly on the environment in which it travels. A sound that reaches a distant listener in open country may be difficult to detect in dense vegetation, while a visual display may be ineffective in darkness. Studying communication therefore involves more than describing the behaviour of the animal producing the signal.\n\nResearchers sometimes investigate the meaning of a signal by playing a recorded call to an animal and observing its response. To determine whether the response depends on a particular feature of the call, they may compare the original recording with a carefully modified version. Ideally, the two recordings differ only in the feature being tested. If other properties such as volume also change, it becomes harder to determine which difference produced the response.\n\nThe behaviour of the receiver can provide evidence of the information conveyed, but interpretation requires caution. An animal that approaches a sound may be attracted by a potential mate, searching for a rival or responding to something unfamiliar. Observations from several situations help scientists distinguish these possibilities. Communication studies are thus most informative when they consider the signal, the surroundings, and the behaviour of both sender and receiver.",
+      "ask": "The word \"conveyed\" in the passage is closest in meaning to:",
+      "answer": "Communicated.",
+      "originalDistractors": [
+        "Concealed.",
+        "Repeated.",
+        "Measured."
+      ],
+      "distractors": [
+        "Recorded.",
+        "Detected.",
+        "Stored."
+      ],
+      "why": "The final paragraph concerns the information communicated to the receiving animal by a signal.",
+      "evidence": "information conveyed",
+      "rationale": "Information communicated. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 15,
+      "pos": 42,
+      "title": "Animal communication",
+      "kind": "inference",
+      "source": "Animals can transmit information through sounds, movements, chemical substances and other signals. The effectiveness of a signal depends partly on the environment in which it travels. A sound that reaches a distant listener in open country may be difficult to detect in dense vegetation, while a visual display may be ineffective in darkness. Studying communication therefore involves more than describing the behaviour of the animal producing the signal.\n\nResearchers sometimes investigate the meaning of a signal by playing a recorded call to an animal and observing its response. To determine whether the response depends on a particular feature of the call, they may compare the original recording with a carefully modified version. Ideally, the two recordings differ only in the feature being tested. If other properties such as volume also change, it becomes harder to determine which difference produced the response.\n\nThe behaviour of the receiver can provide evidence of the information conveyed, but interpretation requires caution. An animal that approaches a sound may be attracted by a potential mate, searching for a rival or responding to something unfamiliar. Observations from several situations help scientists distinguish these possibilities. Communication studies are thus most informative when they consider the signal, the surroundings, and the behaviour of both sender and receiver.",
+      "ask": "What should researchers conclude if an animal approaches a recorded call in one experiment?",
+      "answer": "More evidence may be needed to distinguish attraction from other motivations.",
+      "originalDistractors": [
+        "The call has been demonstrated to attract a potential mate.",
+        "The animal must have identified a rival of its own species.",
+        "The call conveys no information in a natural environment."
+      ],
+      "distractors": [
+        "The animal's response indicates that the call is louder than the original signal.",
+        "The recording establishes that the animal recognises the caller as a mate.",
+        "The result demonstrates that the call is more effective than a visual signal."
+      ],
+      "why": "Approach behaviour has multiple possible interpretations, so a single response cannot establish which one is correct.",
+      "evidence": "An animal that approaches a sound may be attracted by a potential mate, searching for a rival or responding to something unfamiliar",
+      "rationale": "Approach has multiple interpretations. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 15,
+      "pos": 43,
+      "title": "Animal communication",
+      "kind": "purpose",
+      "source": "Animals can transmit information through sounds, movements, chemical substances and other signals. The effectiveness of a signal depends partly on the environment in which it travels. A sound that reaches a distant listener in open country may be difficult to detect in dense vegetation, while a visual display may be ineffective in darkness. Studying communication therefore involves more than describing the behaviour of the animal producing the signal.\n\nResearchers sometimes investigate the meaning of a signal by playing a recorded call to an animal and observing its response. To determine whether the response depends on a particular feature of the call, they may compare the original recording with a carefully modified version. Ideally, the two recordings differ only in the feature being tested. If other properties such as volume also change, it becomes harder to determine which difference produced the response.\n\nThe behaviour of the receiver can provide evidence of the information conveyed, but interpretation requires caution. An animal that approaches a sound may be attracted by a potential mate, searching for a rival or responding to something unfamiliar. Observations from several situations help scientists distinguish these possibilities. Communication studies are thus most informative when they consider the signal, the surroundings, and the behaviour of both sender and receiver.",
+      "ask": "Why does the author mention dense vegetation and darkness?",
+      "answer": "To illustrate how environmental conditions influence the effectiveness of different signals.",
+      "originalDistractors": [
+        "To establish that animals in forests rely exclusively on chemical communication.",
+        "To explain why modifying recorded calls is impossible in the field.",
+        "To argue that visual signals are more informative than acoustic signals."
+      ],
+      "distractors": [
+        "To identify two settings in which recorded calls are especially easy to test.",
+        "To contrast the responses of animals that communicate using the same signal.",
+        "To explain why the distance between researchers and animals must remain constant."
+      ],
+      "why": "The examples demonstrate that the same signalling method can be more or less useful depending on the surroundings.",
+      "evidence": "A sound that reaches a distant listener in open country may be difficult to detect in dense vegetation, while a visual display may be ineffective in darkness",
+      "rationale": "Environmental conditions change transmission. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 15,
+      "pos": 44,
+      "title": "Animal communication",
+      "kind": "main",
+      "source": "Animals can transmit information through sounds, movements, chemical substances and other signals. The effectiveness of a signal depends partly on the environment in which it travels. A sound that reaches a distant listener in open country may be difficult to detect in dense vegetation, while a visual display may be ineffective in darkness. Studying communication therefore involves more than describing the behaviour of the animal producing the signal.\n\nResearchers sometimes investigate the meaning of a signal by playing a recorded call to an animal and observing its response. To determine whether the response depends on a particular feature of the call, they may compare the original recording with a carefully modified version. Ideally, the two recordings differ only in the feature being tested. If other properties such as volume also change, it becomes harder to determine which difference produced the response.\n\nThe behaviour of the receiver can provide evidence of the information conveyed, but interpretation requires caution. An animal that approaches a sound may be attracted by a potential mate, searching for a rival or responding to something unfamiliar. Observations from several situations help scientists distinguish these possibilities. Communication studies are thus most informative when they consider the signal, the surroundings, and the behaviour of both sender and receiver.",
+      "ask": "What is the passage mainly about?",
+      "answer": "How scientists investigate animal communication while accounting for transmission conditions and ambiguous responses.",
+      "originalDistractors": [
+        "Why animal calls are easier to study than visual displays.",
+        "How recorded signals can replace field observations of animal behaviour.",
+        "Why the behaviour of a sender alone reveals the meaning of its signals."
+      ],
+      "distractors": [
+        "Researchers can determine a signal's meaning primarily by measuring how far it travels.",
+        "Playback experiments establish the meaning of signals without considering natural settings.",
+        "The study of animal communication focuses on identifying which species produce similar signals."
+      ],
+      "why": "The passage connects environmental effects, controlled experiments and careful interpretation of receiver behaviour.",
+      "evidence": "consider the signal, the surroundings, and the behaviour of both sender and receiver",
+      "rationale": "Integrate environment, experimental design and receiver response. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 16,
+      "pos": 40,
+      "title": "Composting heat",
+      "kind": "detail",
+      "source": "A pile of compost can become surprisingly warm as microorganisms break down organic material. The organisms obtain energy from substances in the waste, and some of that energy is released as heat. In a sufficiently large pile, heat may accumulate faster than it escapes into the surrounding air. A very small pile made from similar material may remain cooler simply because it loses heat more readily relative to its volume.\n\nThe organisms responsible for aerobic composting require oxygen as well as suitable moisture. When the material becomes densely packed, air cannot move easily through the spaces between particles. Water may also fill those spaces if the pile is excessively wet. Mixing the material or adding coarse plant waste can improve airflow. However, turning a pile also releases some stored heat, so a temporary temperature drop after mixing does not necessarily mean decomposition has slowed permanently.\n\nTemperature is one useful indication of activity, but it does not provide a complete assessment of compost quality. A pile may cool because readily decomposable material has been consumed, because the supply of oxygen is limited, or because moisture is insufficient. Examining the material and considering its recent management helps distinguish these causes. Operators use temperature alongside other observations when deciding whether to aerate a pile, adjust its moisture or allow it to mature.",
+      "ask": "Why can a large compost pile remain warmer than a small one made from similar material?",
+      "answer": "It can retain more of the heat generated relative to the heat it loses.",
+      "originalDistractors": [
+        "Its microorganisms obtain energy without breaking down waste.",
+        "Its centre necessarily receives more oxygen than the centre of a small pile.",
+        "Its particles contain less water regardless of the initial mixture."
+      ],
+      "distractors": [
+        "Larger piles use less energy to break down an equivalent amount of organic material.",
+        "The increase in pile size makes oxygen more evenly available throughout the waste.",
+        "The volume of material determines how much moisture microorganisms require."
+      ],
+      "why": "The opening paragraph explains the difference through heat accumulation and loss rather than assuming different microorganisms.",
+      "evidence": "heat may accumulate faster than it escapes into the surrounding air",
+      "rationale": "Relative heat retention explains size effect. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 16,
+      "pos": 41,
+      "title": "Composting heat",
+      "kind": "vocab",
+      "source": "A pile of compost can become surprisingly warm as microorganisms break down organic material. The organisms obtain energy from substances in the waste, and some of that energy is released as heat. In a sufficiently large pile, heat may accumulate faster than it escapes into the surrounding air. A very small pile made from similar material may remain cooler simply because it loses heat more readily relative to its volume.\n\nThe organisms responsible for aerobic composting require oxygen as well as suitable moisture. When the material becomes densely packed, air cannot move easily through the spaces between particles. Water may also fill those spaces if the pile is excessively wet. Mixing the material or adding coarse plant waste can improve airflow. However, turning a pile also releases some stored heat, so a temporary temperature drop after mixing does not necessarily mean decomposition has slowed permanently.\n\nTemperature is one useful indication of activity, but it does not provide a complete assessment of compost quality. A pile may cool because readily decomposable material has been consumed, because the supply of oxygen is limited, or because moisture is insufficient. Examining the material and considering its recent management helps distinguish these causes. Operators use temperature alongside other observations when deciding whether to aerate a pile, adjust its moisture or allow it to mature.",
+      "ask": "The word \"coarse\" in the passage is closest in meaning to:",
+      "answer": "Consisting of relatively large pieces.",
+      "originalDistractors": [
+        "Free from organic material.",
+        "Highly soluble in water.",
+        "Already completely decomposed."
+      ],
+      "distractors": [
+        "Containing little moisture.",
+        "Formed from fine particles.",
+        "Rich in nutrients."
+      ],
+      "why": "Coarse plant waste creates spaces through which air can circulate, unlike densely packed material.",
+      "evidence": "adding coarse plant waste can improve airflow",
+      "rationale": "Coarse material provides larger spaces. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 16,
+      "pos": 42,
+      "title": "Composting heat",
+      "kind": "inference",
+      "source": "A pile of compost can become surprisingly warm as microorganisms break down organic material. The organisms obtain energy from substances in the waste, and some of that energy is released as heat. In a sufficiently large pile, heat may accumulate faster than it escapes into the surrounding air. A very small pile made from similar material may remain cooler simply because it loses heat more readily relative to its volume.\n\nThe organisms responsible for aerobic composting require oxygen as well as suitable moisture. When the material becomes densely packed, air cannot move easily through the spaces between particles. Water may also fill those spaces if the pile is excessively wet. Mixing the material or adding coarse plant waste can improve airflow. However, turning a pile also releases some stored heat, so a temporary temperature drop after mixing does not necessarily mean decomposition has slowed permanently.\n\nTemperature is one useful indication of activity, but it does not provide a complete assessment of compost quality. A pile may cool because readily decomposable material has been consumed, because the supply of oxygen is limited, or because moisture is insufficient. Examining the material and considering its recent management helps distinguish these causes. Operators use temperature alongside other observations when deciding whether to aerate a pile, adjust its moisture or allow it to mature.",
+      "ask": "What might explain a temporary drop in temperature immediately after a compost pile is turned?",
+      "answer": "Mixing has allowed some accumulated heat to escape.",
+      "originalDistractors": [
+        "All microorganisms in the material have permanently stopped working.",
+        "The process has necessarily consumed all available organic matter.",
+        "The oxygen content has been reduced below its former level."
+      ],
+      "distractors": [
+        "The material has become mature enough to stop generating heat.",
+        "Mixing has temporarily reduced the space through which air can move.",
+        "The pile has consumed the remaining organic waste during the turning process."
+      ],
+      "why": "Turning can increase airflow while releasing heat, so temperature need not immediately reflect the longer term rate of decomposition.",
+      "evidence": "turning a pile also releases some stored heat",
+      "rationale": "Mixing releases heat. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 16,
+      "pos": 43,
+      "title": "Composting heat",
+      "kind": "purpose",
+      "source": "A pile of compost can become surprisingly warm as microorganisms break down organic material. The organisms obtain energy from substances in the waste, and some of that energy is released as heat. In a sufficiently large pile, heat may accumulate faster than it escapes into the surrounding air. A very small pile made from similar material may remain cooler simply because it loses heat more readily relative to its volume.\n\nThe organisms responsible for aerobic composting require oxygen as well as suitable moisture. When the material becomes densely packed, air cannot move easily through the spaces between particles. Water may also fill those spaces if the pile is excessively wet. Mixing the material or adding coarse plant waste can improve airflow. However, turning a pile also releases some stored heat, so a temporary temperature drop after mixing does not necessarily mean decomposition has slowed permanently.\n\nTemperature is one useful indication of activity, but it does not provide a complete assessment of compost quality. A pile may cool because readily decomposable material has been consumed, because the supply of oxygen is limited, or because moisture is insufficient. Examining the material and considering its recent management helps distinguish these causes. Operators use temperature alongside other observations when deciding whether to aerate a pile, adjust its moisture or allow it to mature.",
+      "ask": "Why does the author list several reasons for a pile to cool in the final paragraph?",
+      "answer": "To show that temperature alone cannot identify the cause of a change.",
+      "originalDistractors": [
+        "To demonstrate that low temperature always indicates mature compost.",
+        "To establish that moisture is more important than oxygen in every pile.",
+        "To explain why compost operators should avoid measuring temperature."
+      ],
+      "distractors": [
+        "To compare the effects of three alternative methods for maintaining airflow.",
+        "To describe the typical stages through which every compost pile passes.",
+        "To explain why the same amount of waste always produces a similar temperature."
+      ],
+      "why": "The different causes illustrate why observations of material and management are needed in addition to a temperature reading.",
+      "evidence": "A pile may cool because readily decomposable material has been consumed, because the supply of oxygen is limited, or because moisture is insufficient",
+      "rationale": "Multiple explanations prevent single-variable diagnosis. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 16,
+      "pos": 44,
+      "title": "Composting heat",
+      "kind": "main",
+      "source": "A pile of compost can become surprisingly warm as microorganisms break down organic material. The organisms obtain energy from substances in the waste, and some of that energy is released as heat. In a sufficiently large pile, heat may accumulate faster than it escapes into the surrounding air. A very small pile made from similar material may remain cooler simply because it loses heat more readily relative to its volume.\n\nThe organisms responsible for aerobic composting require oxygen as well as suitable moisture. When the material becomes densely packed, air cannot move easily through the spaces between particles. Water may also fill those spaces if the pile is excessively wet. Mixing the material or adding coarse plant waste can improve airflow. However, turning a pile also releases some stored heat, so a temporary temperature drop after mixing does not necessarily mean decomposition has slowed permanently.\n\nTemperature is one useful indication of activity, but it does not provide a complete assessment of compost quality. A pile may cool because readily decomposable material has been consumed, because the supply of oxygen is limited, or because moisture is insufficient. Examining the material and considering its recent management helps distinguish these causes. Operators use temperature alongside other observations when deciding whether to aerate a pile, adjust its moisture or allow it to mature.",
+      "ask": "Which statement best expresses the passage's main idea?",
+      "answer": "Compost heat reflects both biological activity and physical conditions, so it must be interpreted with other information.",
+      "originalDistractors": [
+        "The hottest compost pile always contains the highest quality finished material.",
+        "Turning compost is harmful because it immediately reduces temperature.",
+        "Pile size is the sole factor that determines the success of composting."
+      ],
+      "distractors": [
+        "Composting is most effective when material is turned whenever the temperature rises.",
+        "Microbial activity can be evaluated directly by comparing the temperatures of piles of different sizes.",
+        "The amount of organic material is the main indicator of how well a compost pile is developing."
+      ],
+      "why": "The passage discusses heat production and retention, oxygen and moisture, and the limits of temperature as a diagnostic measure.",
+      "evidence": "Operators use temperature alongside other observations",
+      "rationale": "Temperature is informative but incomplete. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 17,
+      "pos": 40,
+      "title": "Cartographic projections",
+      "kind": "detail",
+      "source": "A map of the entire Earth cannot preserve every geometric property of its curved surface on a flat sheet. Cartographers must therefore choose which features matter most for the intended purpose of the map. Some projections maintain relative areas, allowing the sizes of different regions to be compared. Others preserve local angles, which can be useful for particular types of navigation. The advantages of one projection generally come with distortions in other properties.\n\nA world map designed to compare the area of agricultural land in different countries might give priority to accurate relative sizes. A projection that enlarges high latitude regions could produce a misleading visual comparison even if the country boundaries are drawn correctly. By contrast, a map used to determine a local direction may need to preserve the angle between two nearby lines rather than the relative area of distant countries.\n\nThe scale of a map also matters. Over a small region, the curvature of the Earth has a limited effect on many everyday measurements. A projection carefully chosen for that region may provide very little distortion within it, although the same projection would be unsuitable for showing the entire planet. For this reason, cartographers evaluate both geographic extent and intended use before selecting a projection. No single map is ideal for all purposes.",
+      "ask": "Which property should a world map prioritise when comparing the sizes of agricultural regions?",
+      "answer": "Accurate relative areas.",
+      "originalDistractors": [
+        "Identical distances between every pair of cities.",
+        "Preservation of all local angles at the expense of area.",
+        "A uniform northward orientation for every road."
+      ],
+      "distractors": [
+        "Consistent local angles.",
+        "Equal distances from the centre.",
+        "Accurate road directions."
+      ],
+      "why": "The second paragraph explicitly identifies relative sizes as the property relevant to an area comparison.",
+      "evidence": "give priority to accurate relative sizes",
+      "rationale": "Area comparison requires relative areas. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 17,
+      "pos": 41,
+      "title": "Cartographic projections",
+      "kind": "vocab",
+      "source": "A map of the entire Earth cannot preserve every geometric property of its curved surface on a flat sheet. Cartographers must therefore choose which features matter most for the intended purpose of the map. Some projections maintain relative areas, allowing the sizes of different regions to be compared. Others preserve local angles, which can be useful for particular types of navigation. The advantages of one projection generally come with distortions in other properties.\n\nA world map designed to compare the area of agricultural land in different countries might give priority to accurate relative sizes. A projection that enlarges high latitude regions could produce a misleading visual comparison even if the country boundaries are drawn correctly. By contrast, a map used to determine a local direction may need to preserve the angle between two nearby lines rather than the relative area of distant countries.\n\nThe scale of a map also matters. Over a small region, the curvature of the Earth has a limited effect on many everyday measurements. A projection carefully chosen for that region may provide very little distortion within it, although the same projection would be unsuitable for showing the entire planet. For this reason, cartographers evaluate both geographic extent and intended use before selecting a projection. No single map is ideal for all purposes.",
+      "ask": "The word \"extent\" in the passage is closest in meaning to:",
+      "answer": "Size of the area covered.",
+      "originalDistractors": [
+        "Accuracy of the measurements.",
+        "Direction of a line.",
+        "Age of the map."
+      ],
+      "distractors": [
+        "Map orientation.",
+        "Area distortion.",
+        "Measurement precision."
+      ],
+      "why": "Geographic extent refers to how much of the Earth's surface the map represents, as the small region example illustrates.",
+      "evidence": "evaluate both geographic extent and intended use",
+      "rationale": "Extent is coverage. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 17,
+      "pos": 42,
+      "title": "Cartographic projections",
+      "kind": "inference",
+      "source": "A map of the entire Earth cannot preserve every geometric property of its curved surface on a flat sheet. Cartographers must therefore choose which features matter most for the intended purpose of the map. Some projections maintain relative areas, allowing the sizes of different regions to be compared. Others preserve local angles, which can be useful for particular types of navigation. The advantages of one projection generally come with distortions in other properties.\n\nA world map designed to compare the area of agricultural land in different countries might give priority to accurate relative sizes. A projection that enlarges high latitude regions could produce a misleading visual comparison even if the country boundaries are drawn correctly. By contrast, a map used to determine a local direction may need to preserve the angle between two nearby lines rather than the relative area of distant countries.\n\nThe scale of a map also matters. Over a small region, the curvature of the Earth has a limited effect on many everyday measurements. A projection carefully chosen for that region may provide very little distortion within it, although the same projection would be unsuitable for showing the entire planet. For this reason, cartographers evaluate both geographic extent and intended use before selecting a projection. No single map is ideal for all purposes.",
+      "ask": "Why might a projection used successfully for a city map be inappropriate for a world map?",
+      "answer": "Distortions that are negligible locally may become significant over a much larger region.",
+      "originalDistractors": [
+        "City maps do not contain any information about angles.",
+        "A world map cannot show boundaries between regions.",
+        "A projection automatically preserves area when the region becomes larger."
+      ],
+      "distractors": [
+        "The projection may preserve the wrong geometric property even within the city.",
+        "A world map requires detailed local road directions that city maps omit.",
+        "The projection may use a scale that prevents any comparison of nearby distances."
+      ],
+      "why": "The last paragraph explains that small geographic regions can have little distortion even when a projection is unsuitable at global scale.",
+      "evidence": "A projection carefully chosen for that region may provide very little distortion within it, although the same projection would be unsuitable for showing the entire planet",
+      "rationale": "Local accuracy does not extend globally. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 17,
+      "pos": 43,
+      "title": "Cartographic projections",
+      "kind": "purpose",
+      "source": "A map of the entire Earth cannot preserve every geometric property of its curved surface on a flat sheet. Cartographers must therefore choose which features matter most for the intended purpose of the map. Some projections maintain relative areas, allowing the sizes of different regions to be compared. Others preserve local angles, which can be useful for particular types of navigation. The advantages of one projection generally come with distortions in other properties.\n\nA world map designed to compare the area of agricultural land in different countries might give priority to accurate relative sizes. A projection that enlarges high latitude regions could produce a misleading visual comparison even if the country boundaries are drawn correctly. By contrast, a map used to determine a local direction may need to preserve the angle between two nearby lines rather than the relative area of distant countries.\n\nThe scale of a map also matters. Over a small region, the curvature of the Earth has a limited effect on many everyday measurements. A projection carefully chosen for that region may provide very little distortion within it, although the same projection would be unsuitable for showing the entire planet. For this reason, cartographers evaluate both geographic extent and intended use before selecting a projection. No single map is ideal for all purposes.",
+      "ask": "Why does the author contrast agricultural land comparisons with determining local direction?",
+      "answer": "To demonstrate that different tasks require different geometric properties to be preserved.",
+      "originalDistractors": [
+        "To argue that agricultural maps should never include directions.",
+        "To show that accurate country boundaries guarantee accurate area measurements.",
+        "To explain why navigation requires maps covering the whole planet."
+      ],
+      "distractors": [
+        "To compare the geographic scale normally used in agriculture and navigation.",
+        "To explain why the boundaries of countries are easier to draw than roads.",
+        "To show that a map's physical size determines how accurately directions can be measured."
+      ],
+      "why": "The two examples link projection choice to the particular information the map user needs.",
+      "evidence": "rather than the relative area of distant countries",
+      "rationale": "Different tasks prioritize different properties. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 17,
+      "pos": 44,
+      "title": "Cartographic projections",
+      "kind": "main",
+      "source": "A map of the entire Earth cannot preserve every geometric property of its curved surface on a flat sheet. Cartographers must therefore choose which features matter most for the intended purpose of the map. Some projections maintain relative areas, allowing the sizes of different regions to be compared. Others preserve local angles, which can be useful for particular types of navigation. The advantages of one projection generally come with distortions in other properties.\n\nA world map designed to compare the area of agricultural land in different countries might give priority to accurate relative sizes. A projection that enlarges high latitude regions could produce a misleading visual comparison even if the country boundaries are drawn correctly. By contrast, a map used to determine a local direction may need to preserve the angle between two nearby lines rather than the relative area of distant countries.\n\nThe scale of a map also matters. Over a small region, the curvature of the Earth has a limited effect on many everyday measurements. A projection carefully chosen for that region may provide very little distortion within it, although the same projection would be unsuitable for showing the entire planet. For this reason, cartographers evaluate both geographic extent and intended use before selecting a projection. No single map is ideal for all purposes.",
+      "ask": "What is the main idea of the passage?",
+      "answer": "Choosing a map projection requires balancing geometric distortions against the map's purpose and geographic coverage.",
+      "originalDistractors": [
+        "All accurate maps must preserve areas and angles equally well.",
+        "Local maps are generally more difficult to produce than world maps.",
+        "Cartographers should choose projections based solely on the shape of country boundaries."
+      ],
+      "distractors": [
+        "Map projections differ primarily in how they represent boundaries between countries.",
+        "Choosing the correct scale removes the need to consider distortions in map projections.",
+        "Local navigation and worldwide area comparison require the same geometric properties."
+      ],
+      "why": "The passage explains projection trade-offs and how scale and intended use guide a choice.",
+      "evidence": "cartographers evaluate both geographic extent and intended use before selecting a projection",
+      "rationale": "Main idea connects trade-offs, scale, purpose. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 18,
+      "pos": 40,
+      "title": "Light and photosynthesis",
+      "kind": "detail",
+      "source": "Plants use light energy to support photosynthesis, the process through which they produce sugars from carbon dioxide and water. Increasing the amount of light reaching a leaf can increase the rate of photosynthesis, but this relationship does not continue indefinitely. At some point another resource or process becomes limiting. For example, if the supply of carbon dioxide is inadequate, additional light may have little effect on sugar production.\n\nLeaves growing in different parts of a plant can experience very different light conditions. Those in the shade may develop characteristics that allow them to function effectively at lower light levels. Leaves exposed to intense sunlight may instead have features that help them use or tolerate higher levels of illumination. As a result, measuring only one leaf near the top of a plant may give a misleading impression of how the entire plant responds to changes in light.\n\nScientists studying these responses often control temperature and carbon dioxide concentration while gradually changing the light received by a leaf. They can then compare the shape of the resulting response curves for plants grown under different conditions. A curve that becomes nearly horizontal at high illumination suggests that further increases in light are no longer producing comparable gains. Such measurements help distinguish light limitation from other constraints on photosynthesis.",
+      "ask": "Why might additional light have little effect on sugar production?",
+      "answer": "Another resource, such as carbon dioxide, may be limiting the process.",
+      "originalDistractors": [
+        "The leaf may have received enough water to prevent photosynthesis.",
+        "Sugar production necessarily stops when light levels become high.",
+        "Light energy is used only by leaves growing in the shade."
+      ],
+      "distractors": [
+        "The leaf may have adapted to produce less sugar whenever illumination increases.",
+        "The rate may depend entirely on the total area of the leaf receiving light.",
+        "Additional light may prevent carbon dioxide from reaching shaded leaves."
+      ],
+      "why": "The opening paragraph describes how a different limiting resource can reduce the benefit of additional light.",
+      "evidence": "if the supply of carbon dioxide is inadequate, additional light may have little effect on sugar production",
+      "rationale": "Another resource may limit rate. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 18,
+      "pos": 41,
+      "title": "Light and photosynthesis",
+      "kind": "vocab",
+      "source": "Plants use light energy to support photosynthesis, the process through which they produce sugars from carbon dioxide and water. Increasing the amount of light reaching a leaf can increase the rate of photosynthesis, but this relationship does not continue indefinitely. At some point another resource or process becomes limiting. For example, if the supply of carbon dioxide is inadequate, additional light may have little effect on sugar production.\n\nLeaves growing in different parts of a plant can experience very different light conditions. Those in the shade may develop characteristics that allow them to function effectively at lower light levels. Leaves exposed to intense sunlight may instead have features that help them use or tolerate higher levels of illumination. As a result, measuring only one leaf near the top of a plant may give a misleading impression of how the entire plant responds to changes in light.\n\nScientists studying these responses often control temperature and carbon dioxide concentration while gradually changing the light received by a leaf. They can then compare the shape of the resulting response curves for plants grown under different conditions. A curve that becomes nearly horizontal at high illumination suggests that further increases in light are no longer producing comparable gains. Such measurements help distinguish light limitation from other constraints on photosynthesis.",
+      "ask": "The word \"inadequate\" in the passage is closest in meaning to:",
+      "answer": "Insufficient.",
+      "originalDistractors": [
+        "Unchanged.",
+        "Unexpected.",
+        "Unevenly distributed."
+      ],
+      "distractors": [
+        "Variable.",
+        "Excessive.",
+        "Unmeasured."
+      ],
+      "why": "An inadequate supply of carbon dioxide means there is not enough to support a further increase in photosynthesis.",
+      "evidence": "if the supply of carbon dioxide is inadequate",
+      "rationale": "Insufficient supply. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 18,
+      "pos": 42,
+      "title": "Light and photosynthesis",
+      "kind": "inference",
+      "source": "Plants use light energy to support photosynthesis, the process through which they produce sugars from carbon dioxide and water. Increasing the amount of light reaching a leaf can increase the rate of photosynthesis, but this relationship does not continue indefinitely. At some point another resource or process becomes limiting. For example, if the supply of carbon dioxide is inadequate, additional light may have little effect on sugar production.\n\nLeaves growing in different parts of a plant can experience very different light conditions. Those in the shade may develop characteristics that allow them to function effectively at lower light levels. Leaves exposed to intense sunlight may instead have features that help them use or tolerate higher levels of illumination. As a result, measuring only one leaf near the top of a plant may give a misleading impression of how the entire plant responds to changes in light.\n\nScientists studying these responses often control temperature and carbon dioxide concentration while gradually changing the light received by a leaf. They can then compare the shape of the resulting response curves for plants grown under different conditions. A curve that becomes nearly horizontal at high illumination suggests that further increases in light are no longer producing comparable gains. Such measurements help distinguish light limitation from other constraints on photosynthesis.",
+      "ask": "What might happen if researchers used only a highly illuminated upper leaf to estimate the behaviour of a whole plant?",
+      "answer": "They might overlook the different responses of leaves that develop in shade.",
+      "originalDistractors": [
+        "They would automatically measure the average response of all leaves.",
+        "They could determine carbon dioxide levels without another measurement.",
+        "They would establish the maximum photosynthetic rate of every species."
+      ],
+      "distractors": [
+        "They might underestimate the amount of light reaching the upper leaves.",
+        "They might conclude that all leaves experience identical temperatures.",
+        "They might measure the carbon dioxide supply rather than the rate of sugar production."
+      ],
+      "why": "The middle paragraph explains that leaves in different locations can develop different light responses.",
+      "evidence": "measuring only one leaf near the top of a plant may give a misleading impression",
+      "rationale": "Shade leaves differ. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 18,
+      "pos": 43,
+      "title": "Light and photosynthesis",
+      "kind": "purpose",
+      "source": "Plants use light energy to support photosynthesis, the process through which they produce sugars from carbon dioxide and water. Increasing the amount of light reaching a leaf can increase the rate of photosynthesis, but this relationship does not continue indefinitely. At some point another resource or process becomes limiting. For example, if the supply of carbon dioxide is inadequate, additional light may have little effect on sugar production.\n\nLeaves growing in different parts of a plant can experience very different light conditions. Those in the shade may develop characteristics that allow them to function effectively at lower light levels. Leaves exposed to intense sunlight may instead have features that help them use or tolerate higher levels of illumination. As a result, measuring only one leaf near the top of a plant may give a misleading impression of how the entire plant responds to changes in light.\n\nScientists studying these responses often control temperature and carbon dioxide concentration while gradually changing the light received by a leaf. They can then compare the shape of the resulting response curves for plants grown under different conditions. A curve that becomes nearly horizontal at high illumination suggests that further increases in light are no longer producing comparable gains. Such measurements help distinguish light limitation from other constraints on photosynthesis.",
+      "ask": "Why does the author mention controlling temperature and carbon dioxide during an experiment?",
+      "answer": "To explain how scientists can examine the effect of light without simultaneously changing other relevant conditions.",
+      "originalDistractors": [
+        "To demonstrate that light cannot affect photosynthesis unless temperature also changes.",
+        "To establish that carbon dioxide can be measured by counting leaves.",
+        "To show that all plants need identical conditions to develop."
+      ],
+      "distractors": [
+        "To establish which environmental factor changes most rapidly in natural conditions.",
+        "To compare the amount of sunlight reaching plants at different heights.",
+        "To demonstrate how temperature and carbon dioxide vary when leaf size changes."
+      ],
+      "why": "Keeping those variables stable allows the light response to be interpreted more directly.",
+      "evidence": "control temperature and carbon dioxide concentration while gradually changing the light received by a leaf",
+      "rationale": "Isolate light as variable. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 18,
+      "pos": 44,
+      "title": "Light and photosynthesis",
+      "kind": "main",
+      "source": "Plants use light energy to support photosynthesis, the process through which they produce sugars from carbon dioxide and water. Increasing the amount of light reaching a leaf can increase the rate of photosynthesis, but this relationship does not continue indefinitely. At some point another resource or process becomes limiting. For example, if the supply of carbon dioxide is inadequate, additional light may have little effect on sugar production.\n\nLeaves growing in different parts of a plant can experience very different light conditions. Those in the shade may develop characteristics that allow them to function effectively at lower light levels. Leaves exposed to intense sunlight may instead have features that help them use or tolerate higher levels of illumination. As a result, measuring only one leaf near the top of a plant may give a misleading impression of how the entire plant responds to changes in light.\n\nScientists studying these responses often control temperature and carbon dioxide concentration while gradually changing the light received by a leaf. They can then compare the shape of the resulting response curves for plants grown under different conditions. A curve that becomes nearly horizontal at high illumination suggests that further increases in light are no longer producing comparable gains. Such measurements help distinguish light limitation from other constraints on photosynthesis.",
+      "ask": "Which statement best captures the passage's main idea?",
+      "answer": "The effect of light on photosynthesis depends on other limiting factors and the conditions under which leaves develop.",
+      "originalDistractors": [
+        "Increasing illumination always causes a proportional increase in sugar production.",
+        "Shaded leaves provide a more accurate measure of photosynthesis than exposed leaves in every situation.",
+        "The primary goal of photosynthesis experiments is to identify the tallest leaves."
+      ],
+      "distractors": [
+        "Photosynthesis experiments mainly compare how much light different plants receive.",
+        "Plants adapt to changes in illumination by maintaining the same rate of sugar production.",
+        "The responses of individual leaves can be predicted from their position alone."
+      ],
+      "why": "The text connects the limits of light response, differences between leaves and controlled measurements.",
+      "evidence": "distinguish light limitation from other constraints on photosynthesis",
+      "rationale": "Limits and within-plant differences. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 19,
+      "pos": 40,
+      "title": "Oral histories",
+      "kind": "detail",
+      "source": "Historians sometimes interview people whose experiences are poorly represented in written records. These interviews can reveal details of everyday life that official documents were never intended to preserve. A record of factory production, for instance, may show how many goods were made without describing how workers learnt their tasks or organised their breaks. Oral histories can add these perspectives to a study of the workplace.\n\nAn interview, however, is not a recording made at the time of the events it describes. Memories may change as people hear other accounts or interpret earlier experiences in light of subsequent events. The questions asked by an interviewer can also influence which details are discussed. For these reasons, historians often preserve information about the circumstances of the interview, including its date and the questions that guided it.\n\nDifferences between interviews and written evidence do not always mean that one source should be discarded. If two former workers describe the same change in factory rules differently, their accounts may reveal how the change affected people in different positions. Researchers can compare their claims with documents while also examining the significance of the differing perspectives. The value of oral history lies both in its evidence about past events and in its evidence about how people remember those events.",
+      "ask": "What information might oral histories add to a factory production record?",
+      "answer": "Descriptions of workers' daily experiences and routines.",
+      "originalDistractors": [
+        "A complete list of all goods produced in every year.",
+        "A more precise calculation of the factory's annual revenue.",
+        "A record of events unaffected by later memories."
+      ],
+      "distractors": [
+        "More complete measurements of the quantity of goods produced.",
+        "Details about the dates when production figures were entered into records.",
+        "Evidence about the accuracy of the factory's official revenue calculations."
+      ],
+      "why": "The opening paragraph contrasts production figures with workers' experiences, including learning tasks and taking breaks.",
+      "evidence": "without describing how workers learnt their tasks or organised their breaks",
+      "rationale": "Interviews reveal daily experience. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 19,
+      "pos": 41,
+      "title": "Oral histories",
+      "kind": "vocab",
+      "source": "Historians sometimes interview people whose experiences are poorly represented in written records. These interviews can reveal details of everyday life that official documents were never intended to preserve. A record of factory production, for instance, may show how many goods were made without describing how workers learnt their tasks or organised their breaks. Oral histories can add these perspectives to a study of the workplace.\n\nAn interview, however, is not a recording made at the time of the events it describes. Memories may change as people hear other accounts or interpret earlier experiences in light of subsequent events. The questions asked by an interviewer can also influence which details are discussed. For these reasons, historians often preserve information about the circumstances of the interview, including its date and the questions that guided it.\n\nDifferences between interviews and written evidence do not always mean that one source should be discarded. If two former workers describe the same change in factory rules differently, their accounts may reveal how the change affected people in different positions. Researchers can compare their claims with documents while also examining the significance of the differing perspectives. The value of oral history lies both in its evidence about past events and in its evidence about how people remember those events.",
+      "ask": "The word \"subsequent\" in the passage is closest in meaning to:",
+      "answer": "Later.",
+      "originalDistractors": [
+        "Unrelated.",
+        "Unrecorded.",
+        "Frequent."
+      ],
+      "distractors": [
+        "Earlier.",
+        "Repeated.",
+        "Uncertain."
+      ],
+      "why": "The second paragraph explains that events occurring later may influence how earlier experiences are remembered.",
+      "evidence": "interpret earlier experiences in light of subsequent events",
+      "rationale": "Subsequent means later. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 19,
+      "pos": 42,
+      "title": "Oral histories",
+      "kind": "inference",
+      "source": "Historians sometimes interview people whose experiences are poorly represented in written records. These interviews can reveal details of everyday life that official documents were never intended to preserve. A record of factory production, for instance, may show how many goods were made without describing how workers learnt their tasks or organised their breaks. Oral histories can add these perspectives to a study of the workplace.\n\nAn interview, however, is not a recording made at the time of the events it describes. Memories may change as people hear other accounts or interpret earlier experiences in light of subsequent events. The questions asked by an interviewer can also influence which details are discussed. For these reasons, historians often preserve information about the circumstances of the interview, including its date and the questions that guided it.\n\nDifferences between interviews and written evidence do not always mean that one source should be discarded. If two former workers describe the same change in factory rules differently, their accounts may reveal how the change affected people in different positions. Researchers can compare their claims with documents while also examining the significance of the differing perspectives. The value of oral history lies both in its evidence about past events and in its evidence about how people remember those events.",
+      "ask": "Why might historians preserve the questions asked during an interview?",
+      "answer": "They help researchers understand why certain subjects were discussed.",
+      "originalDistractors": [
+        "They allow historians to determine that every remembered detail is accurate.",
+        "They eliminate the need to examine the interviewee's answers.",
+        "They prove that the interviewer experienced the events personally."
+      ],
+      "distractors": [
+        "They provide a way to calculate how long each remembered event lasted.",
+        "They enable researchers to identify which statements were taken from written records.",
+        "They help establish whether the factory rules changed before the interview took place."
+      ],
+      "why": "The second paragraph notes that questions can shape the details discussed, so recording them provides useful context.",
+      "evidence": "The questions asked by an interviewer can also influence which details are discussed",
+      "rationale": "Question context explains selection of detail. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 19,
+      "pos": 43,
+      "title": "Oral histories",
+      "kind": "purpose",
+      "source": "Historians sometimes interview people whose experiences are poorly represented in written records. These interviews can reveal details of everyday life that official documents were never intended to preserve. A record of factory production, for instance, may show how many goods were made without describing how workers learnt their tasks or organised their breaks. Oral histories can add these perspectives to a study of the workplace.\n\nAn interview, however, is not a recording made at the time of the events it describes. Memories may change as people hear other accounts or interpret earlier experiences in light of subsequent events. The questions asked by an interviewer can also influence which details are discussed. For these reasons, historians often preserve information about the circumstances of the interview, including its date and the questions that guided it.\n\nDifferences between interviews and written evidence do not always mean that one source should be discarded. If two former workers describe the same change in factory rules differently, their accounts may reveal how the change affected people in different positions. Researchers can compare their claims with documents while also examining the significance of the differing perspectives. The value of oral history lies both in its evidence about past events and in its evidence about how people remember those events.",
+      "ask": "Why does the author describe two workers who remember a change in rules differently?",
+      "answer": "To illustrate how disagreements can reveal differences in people's experiences.",
+      "originalDistractors": [
+        "To establish that factory records are more reliable than interviews.",
+        "To show that workers in different positions never remember the same event.",
+        "To recommend interviewing only people who agree with one another."
+      ],
+      "distractors": [
+        "To explain how historians select the more accurate memory of a shared event.",
+        "To show how official documents can resolve all differences between personal accounts.",
+        "To illustrate why workers' recollections tend to become more similar over time."
+      ],
+      "why": "The example shows that conflicting perspectives may be informative rather than simply a reason to reject a source.",
+      "evidence": "their accounts may reveal how the change affected people in different positions",
+      "rationale": "Different perspectives reveal different effects. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 19,
+      "pos": 44,
+      "title": "Oral histories",
+      "kind": "main",
+      "source": "Historians sometimes interview people whose experiences are poorly represented in written records. These interviews can reveal details of everyday life that official documents were never intended to preserve. A record of factory production, for instance, may show how many goods were made without describing how workers learnt their tasks or organised their breaks. Oral histories can add these perspectives to a study of the workplace.\n\nAn interview, however, is not a recording made at the time of the events it describes. Memories may change as people hear other accounts or interpret earlier experiences in light of subsequent events. The questions asked by an interviewer can also influence which details are discussed. For these reasons, historians often preserve information about the circumstances of the interview, including its date and the questions that guided it.\n\nDifferences between interviews and written evidence do not always mean that one source should be discarded. If two former workers describe the same change in factory rules differently, their accounts may reveal how the change affected people in different positions. Researchers can compare their claims with documents while also examining the significance of the differing perspectives. The value of oral history lies both in its evidence about past events and in its evidence about how people remember those events.",
+      "ask": "What is the central idea of the passage?",
+      "answer": "Oral histories offer distinctive evidence about experience and memory when interpreted alongside other sources and interview context.",
+      "originalDistractors": [
+        "Oral histories should replace written documents whenever the sources disagree.",
+        "Interviews are valuable only when conducted immediately after an event.",
+        "The main goal of interviewing is to verify numerical data from official records."
+      ],
+      "distractors": [
+        "Interviews are mainly useful for recovering details that can be checked against production figures.",
+        "The reliability of oral evidence depends primarily on how closely interviews agree with each other.",
+        "Historians should use interview questions to remove the influence of later experiences on memory."
+      ],
+      "why": "The passage identifies the strengths and limits of interviews and describes how historians interpret them.",
+      "evidence": "its evidence about past events and in its evidence about how people remember those events",
+      "rationale": "Both memory and events require contextual interpretation. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 20,
+      "pos": 40,
+      "title": "Habitat corridors",
+      "kind": "detail",
+      "source": "When natural habitat is divided by roads, farms or buildings, populations of some species may become separated into small patches. A strip of suitable vegetation between two patches can provide a route for individuals to move from one to the other. Such a habitat corridor may allow animals to find mates or new feeding areas. Movement between otherwise isolated populations can also help maintain genetic diversity.\n\nNot every strip of land provides an effective corridor for every species. An animal accustomed to dense forest may avoid a narrow strip where most of the vegetation is exposed to wind and sunlight. A species able to cross open ground may use a much wider range of routes. The suitability of a corridor therefore depends on its physical features and on the behaviour of the organisms it is intended to help.\n\nResearchers can evaluate a corridor by monitoring movement before and after it is established. They may use cameras or tracking devices to determine whether individuals travel between the connected patches. Finding an animal within the corridor is useful evidence of its presence, but does not by itself show that the animal completed the journey. Longer studies may examine reproduction or genetic relationships between populations. The effectiveness of a corridor depends on the kind of connection it actually provides.",
+      "ask": "How can movement between isolated populations help a species?",
+      "answer": "It can help maintain genetic diversity by connecting populations.",
+      "originalDistractors": [
+        "It ensures that all individuals use the same feeding areas.",
+        "It prevents exposure to wind in every part of the habitat.",
+        "It removes the need for suitable habitat at either end of a corridor."
+      ],
+      "distractors": [
+        "It enables researchers to measure the total number of species occupying each habitat.",
+        "It increases the amount of vegetation available within each existing patch.",
+        "It makes separate populations less dependent on the physical features of their habitat."
+      ],
+      "why": "The first paragraph describes genetic diversity as one potential benefit of movement between isolated populations.",
+      "evidence": "Movement between otherwise isolated populations can also help maintain genetic diversity",
+      "rationale": "Connection supports gene flow. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 20,
+      "pos": 41,
+      "title": "Habitat corridors",
+      "kind": "vocab",
+      "source": "When natural habitat is divided by roads, farms or buildings, populations of some species may become separated into small patches. A strip of suitable vegetation between two patches can provide a route for individuals to move from one to the other. Such a habitat corridor may allow animals to find mates or new feeding areas. Movement between otherwise isolated populations can also help maintain genetic diversity.\n\nNot every strip of land provides an effective corridor for every species. An animal accustomed to dense forest may avoid a narrow strip where most of the vegetation is exposed to wind and sunlight. A species able to cross open ground may use a much wider range of routes. The suitability of a corridor therefore depends on its physical features and on the behaviour of the organisms it is intended to help.\n\nResearchers can evaluate a corridor by monitoring movement before and after it is established. They may use cameras or tracking devices to determine whether individuals travel between the connected patches. Finding an animal within the corridor is useful evidence of its presence, but does not by itself show that the animal completed the journey. Longer studies may examine reproduction or genetic relationships between populations. The effectiveness of a corridor depends on the kind of connection it actually provides.",
+      "ask": "The word \"isolated\" in the passage is closest in meaning to:",
+      "answer": "Separated.",
+      "originalDistractors": [
+        "Protected.",
+        "Abundant.",
+        "Identical."
+      ],
+      "distractors": [
+        "Rare.",
+        "Mobile.",
+        "Established."
+      ],
+      "why": "The populations are isolated because habitat fragmentation separates them into different patches.",
+      "evidence": "otherwise isolated populations",
+      "rationale": "Separated populations. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 20,
+      "pos": 42,
+      "title": "Habitat corridors",
+      "kind": "inference",
+      "source": "When natural habitat is divided by roads, farms or buildings, populations of some species may become separated into small patches. A strip of suitable vegetation between two patches can provide a route for individuals to move from one to the other. Such a habitat corridor may allow animals to find mates or new feeding areas. Movement between otherwise isolated populations can also help maintain genetic diversity.\n\nNot every strip of land provides an effective corridor for every species. An animal accustomed to dense forest may avoid a narrow strip where most of the vegetation is exposed to wind and sunlight. A species able to cross open ground may use a much wider range of routes. The suitability of a corridor therefore depends on its physical features and on the behaviour of the organisms it is intended to help.\n\nResearchers can evaluate a corridor by monitoring movement before and after it is established. They may use cameras or tracking devices to determine whether individuals travel between the connected patches. Finding an animal within the corridor is useful evidence of its presence, but does not by itself show that the animal completed the journey. Longer studies may examine reproduction or genetic relationships between populations. The effectiveness of a corridor depends on the kind of connection it actually provides.",
+      "ask": "What would be a limitation of a study using only a single camera inside a corridor?",
+      "answer": "It might detect animals without establishing that they travelled between both patches.",
+      "originalDistractors": [
+        "It could never identify whether any animal entered the corridor.",
+        "It would establish genetic relationships more precisely than a genetic study.",
+        "It would guarantee that the corridor was used equally by different species."
+      ],
+      "distractors": [
+        "It might identify animals travelling between patches without detecting their presence inside the corridor.",
+        "It might record movement but fail to establish how vegetation changed before the corridor was created.",
+        "It might show how often animals use both patches but fail to measure their population sizes."
+      ],
+      "why": "Presence inside a corridor is not sufficient evidence that the full journey between patches occurred.",
+      "evidence": "does not by itself show that the animal completed the journey",
+      "rationale": "Presence does not prove traversal. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 20,
+      "pos": 43,
+      "title": "Habitat corridors",
+      "kind": "purpose",
+      "source": "When natural habitat is divided by roads, farms or buildings, populations of some species may become separated into small patches. A strip of suitable vegetation between two patches can provide a route for individuals to move from one to the other. Such a habitat corridor may allow animals to find mates or new feeding areas. Movement between otherwise isolated populations can also help maintain genetic diversity.\n\nNot every strip of land provides an effective corridor for every species. An animal accustomed to dense forest may avoid a narrow strip where most of the vegetation is exposed to wind and sunlight. A species able to cross open ground may use a much wider range of routes. The suitability of a corridor therefore depends on its physical features and on the behaviour of the organisms it is intended to help.\n\nResearchers can evaluate a corridor by monitoring movement before and after it is established. They may use cameras or tracking devices to determine whether individuals travel between the connected patches. Finding an animal within the corridor is useful evidence of its presence, but does not by itself show that the animal completed the journey. Longer studies may examine reproduction or genetic relationships between populations. The effectiveness of a corridor depends on the kind of connection it actually provides.",
+      "ask": "Why does the author contrast forest animals with species able to cross open ground?",
+      "answer": "To illustrate why the same corridor design may suit some species better than others.",
+      "originalDistractors": [
+        "To establish that forest species are always more endangered.",
+        "To explain why every corridor should consist entirely of open ground.",
+        "To argue that movement should be studied only in dense forest."
+      ],
+      "distractors": [
+        "To compare how researchers track animals in two different habitats.",
+        "To show how the size of a population determines the width of a corridor.",
+        "To explain why animals change their behaviour after travelling between patches."
+      ],
+      "why": "The contrast illustrates that species' behaviour affects the conditions under which they use a route.",
+      "evidence": "A species able to cross open ground may use a much wider range of routes",
+      "rationale": "Species needs differ. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 20,
+      "pos": 44,
+      "title": "Habitat corridors",
+      "kind": "main",
+      "source": "When natural habitat is divided by roads, farms or buildings, populations of some species may become separated into small patches. A strip of suitable vegetation between two patches can provide a route for individuals to move from one to the other. Such a habitat corridor may allow animals to find mates or new feeding areas. Movement between otherwise isolated populations can also help maintain genetic diversity.\n\nNot every strip of land provides an effective corridor for every species. An animal accustomed to dense forest may avoid a narrow strip where most of the vegetation is exposed to wind and sunlight. A species able to cross open ground may use a much wider range of routes. The suitability of a corridor therefore depends on its physical features and on the behaviour of the organisms it is intended to help.\n\nResearchers can evaluate a corridor by monitoring movement before and after it is established. They may use cameras or tracking devices to determine whether individuals travel between the connected patches. Finding an animal within the corridor is useful evidence of its presence, but does not by itself show that the animal completed the journey. Longer studies may examine reproduction or genetic relationships between populations. The effectiveness of a corridor depends on the kind of connection it actually provides.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Habitat corridors can improve connections, but their suitability and effectiveness depend on species and evidence of actual movement.",
+      "originalDistractors": [
+        "All strips of vegetation provide equally effective links between animal populations.",
+        "The presence of an animal in a corridor demonstrates successful reproduction in both patches.",
+        "The main aim of corridors is to increase the total area of open ground."
+      ],
+      "distractors": [
+        "Habitat corridors are primarily designed to give individual animals additional feeding areas.",
+        "Corridor effectiveness can be established by monitoring the number of animals present inside it.",
+        "The physical distance between patches determines how useful a corridor will be for a species."
+      ],
+      "why": "The passage describes potential benefits, species-specific requirements and methods for assessing connections.",
+      "evidence": "The effectiveness of a corridor depends on the kind of connection it actually provides",
+      "rationale": "Benefits require suitable design and evidence. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 21,
+      "pos": 40,
+      "title": "Ceramic materials",
+      "kind": "detail",
+      "source": "Many ceramic objects begin as mixtures containing clay minerals and other substances. Adding water allows some of these mixtures to be shaped, while drying removes much of that water. The object is then heated in a kiln. During firing, changes in the material can create a strong structure that is no longer easily reshaped by adding water. The properties of the finished object depend on both the original mixture and the conditions during firing.\n\nAt sufficiently high temperatures, some components may form a liquid phase that fills spaces between solid particles. As the object cools, this material can become a glassy phase that helps reduce the number of open pores. However, complete elimination of pores is not always desirable. A vessel designed to allow gradual evaporation through its walls has different requirements from a container intended to hold water without leakage.\n\nThe rate of heating and cooling also matters. If different regions of an object change temperature at different rates, they may expand or contract unevenly. This can create stresses large enough to cause cracks. A thick object may require slower temperature changes than a thin object made from the same mixture. Ceramic production therefore involves controlling a sequence of processes rather than choosing a single firing temperature that is suitable for every object.",
+      "ask": "How can a liquid phase formed during firing affect a ceramic object after cooling?",
+      "answer": "It can form a glassy phase that reduces the number of open pores.",
+      "originalDistractors": [
+        "It makes the object permanently flexible when immersed in water.",
+        "It prevents temperature differences from developing throughout the object.",
+        "It increases the amount of water present in the original mixture."
+      ],
+      "distractors": [
+        "It may increase the amount of water the object contains after cooling.",
+        "It can increase the number of spaces between particles as the material hardens.",
+        "It helps the object retain the flexibility it had before firing."
+      ],
+      "why": "The second paragraph explains that the liquid phase can fill spaces and become glassy as the object cools.",
+      "evidence": "this material can become a glassy phase that helps reduce the number of open pores",
+      "rationale": "Liquid phase fills spaces and becomes glassy. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 21,
+      "pos": 41,
+      "title": "Ceramic materials",
+      "kind": "vocab",
+      "source": "Many ceramic objects begin as mixtures containing clay minerals and other substances. Adding water allows some of these mixtures to be shaped, while drying removes much of that water. The object is then heated in a kiln. During firing, changes in the material can create a strong structure that is no longer easily reshaped by adding water. The properties of the finished object depend on both the original mixture and the conditions during firing.\n\nAt sufficiently high temperatures, some components may form a liquid phase that fills spaces between solid particles. As the object cools, this material can become a glassy phase that helps reduce the number of open pores. However, complete elimination of pores is not always desirable. A vessel designed to allow gradual evaporation through its walls has different requirements from a container intended to hold water without leakage.\n\nThe rate of heating and cooling also matters. If different regions of an object change temperature at different rates, they may expand or contract unevenly. This can create stresses large enough to cause cracks. A thick object may require slower temperature changes than a thin object made from the same mixture. Ceramic production therefore involves controlling a sequence of processes rather than choosing a single firing temperature that is suitable for every object.",
+      "ask": "The word \"elimination\" in the passage is closest in meaning to:",
+      "answer": "Removal.",
+      "originalDistractors": [
+        "Measurement.",
+        "Expansion.",
+        "Distribution."
+      ],
+      "distractors": [
+        "Formation.",
+        "Reduction in size.",
+        "Measurement."
+      ],
+      "why": "Eliminating pores means removing them from the structure, which may be undesirable for a vessel designed for evaporation.",
+      "evidence": "complete elimination of pores is not always desirable",
+      "rationale": "Elimination means removal. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 21,
+      "pos": 42,
+      "title": "Ceramic materials",
+      "kind": "inference",
+      "source": "Many ceramic objects begin as mixtures containing clay minerals and other substances. Adding water allows some of these mixtures to be shaped, while drying removes much of that water. The object is then heated in a kiln. During firing, changes in the material can create a strong structure that is no longer easily reshaped by adding water. The properties of the finished object depend on both the original mixture and the conditions during firing.\n\nAt sufficiently high temperatures, some components may form a liquid phase that fills spaces between solid particles. As the object cools, this material can become a glassy phase that helps reduce the number of open pores. However, complete elimination of pores is not always desirable. A vessel designed to allow gradual evaporation through its walls has different requirements from a container intended to hold water without leakage.\n\nThe rate of heating and cooling also matters. If different regions of an object change temperature at different rates, they may expand or contract unevenly. This can create stresses large enough to cause cracks. A thick object may require slower temperature changes than a thin object made from the same mixture. Ceramic production therefore involves controlling a sequence of processes rather than choosing a single firing temperature that is suitable for every object.",
+      "ask": "Why might two objects made from the same mixture require different cooling schedules?",
+      "answer": "Differences in thickness may affect how unevenly temperatures change within them.",
+      "originalDistractors": [
+        "The mixture necessarily becomes a different mineral before either object enters the kiln.",
+        "Thin objects must always contain more open pores than thick ones.",
+        "Different cooling schedules can make any ceramic object soluble in water."
+      ],
+      "distractors": [
+        "The two objects may need different original mixtures to retain the same shape.",
+        "The cooling temperature determines how much water must be added during shaping.",
+        "The thicker object may need more pores to allow the glassy phase to form."
+      ],
+      "why": "The last paragraph connects thickness, temperature differences and the risk of cracking during cooling.",
+      "evidence": "A thick object may require slower temperature changes than a thin object made from the same mixture",
+      "rationale": "Thickness changes internal thermal gradients. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 21,
+      "pos": 43,
+      "title": "Ceramic materials",
+      "kind": "purpose",
+      "source": "Many ceramic objects begin as mixtures containing clay minerals and other substances. Adding water allows some of these mixtures to be shaped, while drying removes much of that water. The object is then heated in a kiln. During firing, changes in the material can create a strong structure that is no longer easily reshaped by adding water. The properties of the finished object depend on both the original mixture and the conditions during firing.\n\nAt sufficiently high temperatures, some components may form a liquid phase that fills spaces between solid particles. As the object cools, this material can become a glassy phase that helps reduce the number of open pores. However, complete elimination of pores is not always desirable. A vessel designed to allow gradual evaporation through its walls has different requirements from a container intended to hold water without leakage.\n\nThe rate of heating and cooling also matters. If different regions of an object change temperature at different rates, they may expand or contract unevenly. This can create stresses large enough to cause cracks. A thick object may require slower temperature changes than a thin object made from the same mixture. Ceramic production therefore involves controlling a sequence of processes rather than choosing a single firing temperature that is suitable for every object.",
+      "ask": "Why does the author compare two vessels with different water requirements?",
+      "answer": "To show that the desirable properties of ceramics depend on their intended use.",
+      "originalDistractors": [
+        "To prove that all ceramic vessels must be completely impermeable.",
+        "To explain why clay must always be shaped without adding water.",
+        "To show that evaporation prevents ceramics from becoming brittle during firing."
+      ],
+      "distractors": [
+        "To demonstrate how the amount of water used in shaping controls the size of a vessel.",
+        "To compare the cooling rates needed by vessels of different dimensions.",
+        "To explain why open pores are most likely to form near the surface of an object."
+      ],
+      "why": "The comparison illustrates why reducing porosity is useful for some objects but not for others.",
+      "evidence": "different requirements from a container intended to hold water without leakage",
+      "rationale": "Properties depend on use. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 21,
+      "pos": 44,
+      "title": "Ceramic materials",
+      "kind": "main",
+      "source": "Many ceramic objects begin as mixtures containing clay minerals and other substances. Adding water allows some of these mixtures to be shaped, while drying removes much of that water. The object is then heated in a kiln. During firing, changes in the material can create a strong structure that is no longer easily reshaped by adding water. The properties of the finished object depend on both the original mixture and the conditions during firing.\n\nAt sufficiently high temperatures, some components may form a liquid phase that fills spaces between solid particles. As the object cools, this material can become a glassy phase that helps reduce the number of open pores. However, complete elimination of pores is not always desirable. A vessel designed to allow gradual evaporation through its walls has different requirements from a container intended to hold water without leakage.\n\nThe rate of heating and cooling also matters. If different regions of an object change temperature at different rates, they may expand or contract unevenly. This can create stresses large enough to cause cracks. A thick object may require slower temperature changes than a thin object made from the same mixture. Ceramic production therefore involves controlling a sequence of processes rather than choosing a single firing temperature that is suitable for every object.",
+      "ask": "What is the main idea of the passage?",
+      "answer": "The properties of ceramics result from material choices and controlled processing tailored to their intended use.",
+      "originalDistractors": [
+        "The strength of any ceramic depends solely on the maximum temperature reached.",
+        "Water added during shaping remains in the ceramic throughout firing.",
+        "Removing all pores is the primary purpose of every ceramic production process."
+      ],
+      "distractors": [
+        "The most important stage of ceramic production is drying the original mixture.",
+        "A ceramic's resistance to leakage depends mainly on the thickness of its walls.",
+        "The properties of ceramics are established primarily when clay is first shaped."
+      ],
+      "why": "All three paragraphs describe how composition, firing, cooling and intended function shape the finished object.",
+      "evidence": "controlling a sequence of processes rather than choosing a single firing temperature",
+      "rationale": "Composition, process and intended function. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 22,
+      "pos": 40,
+      "title": "Scientific models",
+      "kind": "detail",
+      "source": "Scientists construct models to represent selected features of systems that may be too complex to study directly. A model can take the form of a physical object, a diagram or a set of mathematical relationships. It need not include every feature of the system to be useful. For instance, a model of traffic moving through a road junction might describe the arrival and departure of vehicles without representing the colour or manufacturer of each car.\n\nThe choice of features depends on the question being investigated. If researchers want to estimate average waiting times, they may need information about the timing of traffic signals and the rate at which vehicles arrive. If they wish to study the effects of unusually long vehicles on congestion, vehicle length may become important. A simplification appropriate for the first question may therefore be inadequate for the second.\n\nModels are often evaluated by comparing their results with independent observations. A model that matches the data used to construct it may not make accurate predictions under new conditions. Researchers can investigate this limitation by testing it against observations that were not used during its development. Disagreement can suggest that a relationship needs to be revised or that an important feature has been omitted. Models are tools for investigation, not exact substitutes for the systems they represent.",
+      "ask": "Why may a traffic model omit the colour of individual cars?",
+      "answer": "The colour may be irrelevant to the behaviour the model is intended to explain.",
+      "originalDistractors": [
+        "The colour cannot be observed in real traffic conditions.",
+        "Every car must have an identical colour for a model to work.",
+        "Vehicle colour is always included implicitly in the timing of signals."
+      ],
+      "distractors": [
+        "The model can use the average colour of all vehicles instead of individual colours.",
+        "Car colour is relevant only when observations are used to evaluate a model.",
+        "The model must omit visible properties to represent traffic accurately."
+      ],
+      "why": "The first paragraph illustrates selective representation using features that are unlikely to affect the basic movement of vehicles.",
+      "evidence": "without representing the colour or manufacturer of each car",
+      "rationale": "Unnecessary feature for target behavior. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 22,
+      "pos": 41,
+      "title": "Scientific models",
+      "kind": "vocab",
+      "source": "Scientists construct models to represent selected features of systems that may be too complex to study directly. A model can take the form of a physical object, a diagram or a set of mathematical relationships. It need not include every feature of the system to be useful. For instance, a model of traffic moving through a road junction might describe the arrival and departure of vehicles without representing the colour or manufacturer of each car.\n\nThe choice of features depends on the question being investigated. If researchers want to estimate average waiting times, they may need information about the timing of traffic signals and the rate at which vehicles arrive. If they wish to study the effects of unusually long vehicles on congestion, vehicle length may become important. A simplification appropriate for the first question may therefore be inadequate for the second.\n\nModels are often evaluated by comparing their results with independent observations. A model that matches the data used to construct it may not make accurate predictions under new conditions. Researchers can investigate this limitation by testing it against observations that were not used during its development. Disagreement can suggest that a relationship needs to be revised or that an important feature has been omitted. Models are tools for investigation, not exact substitutes for the systems they represent.",
+      "ask": "The word \"omitted\" in the passage is closest in meaning to:",
+      "answer": "Left out.",
+      "originalDistractors": [
+        "Repeated.",
+        "Verified.",
+        "Exaggerated."
+      ],
+      "distractors": [
+        "Revised.",
+        "Added.",
+        "Observed."
+      ],
+      "why": "The final paragraph suggests that a relevant feature may have been left out of the model.",
+      "evidence": "an important feature has been omitted",
+      "rationale": "Left out. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 22,
+      "pos": 42,
+      "title": "Scientific models",
+      "kind": "inference",
+      "source": "Scientists construct models to represent selected features of systems that may be too complex to study directly. A model can take the form of a physical object, a diagram or a set of mathematical relationships. It need not include every feature of the system to be useful. For instance, a model of traffic moving through a road junction might describe the arrival and departure of vehicles without representing the colour or manufacturer of each car.\n\nThe choice of features depends on the question being investigated. If researchers want to estimate average waiting times, they may need information about the timing of traffic signals and the rate at which vehicles arrive. If they wish to study the effects of unusually long vehicles on congestion, vehicle length may become important. A simplification appropriate for the first question may therefore be inadequate for the second.\n\nModels are often evaluated by comparing their results with independent observations. A model that matches the data used to construct it may not make accurate predictions under new conditions. Researchers can investigate this limitation by testing it against observations that were not used during its development. Disagreement can suggest that a relationship needs to be revised or that an important feature has been omitted. Models are tools for investigation, not exact substitutes for the systems they represent.",
+      "ask": "What is a reason to test a model on observations not used to develop it?",
+      "answer": "To examine whether the model can make useful predictions beyond the data it was built from.",
+      "originalDistractors": [
+        "To ensure that its original observations are no longer available.",
+        "To make disagreement between model and reality mathematically impossible.",
+        "To demonstrate that every detail of the real system is included."
+      ],
+      "distractors": [
+        "To determine how closely the model matches the observations used during its construction.",
+        "To identify which observations were most difficult to collect during model development.",
+        "To establish whether the original data represented every detail of the system."
+      ],
+      "why": "The final paragraph contrasts fitting development data with predicting independent observations.",
+      "evidence": "may not make accurate predictions under new conditions",
+      "rationale": "Independent data tests generalization. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 22,
+      "pos": 43,
+      "title": "Scientific models",
+      "kind": "purpose",
+      "source": "Scientists construct models to represent selected features of systems that may be too complex to study directly. A model can take the form of a physical object, a diagram or a set of mathematical relationships. It need not include every feature of the system to be useful. For instance, a model of traffic moving through a road junction might describe the arrival and departure of vehicles without representing the colour or manufacturer of each car.\n\nThe choice of features depends on the question being investigated. If researchers want to estimate average waiting times, they may need information about the timing of traffic signals and the rate at which vehicles arrive. If they wish to study the effects of unusually long vehicles on congestion, vehicle length may become important. A simplification appropriate for the first question may therefore be inadequate for the second.\n\nModels are often evaluated by comparing their results with independent observations. A model that matches the data used to construct it may not make accurate predictions under new conditions. Researchers can investigate this limitation by testing it against observations that were not used during its development. Disagreement can suggest that a relationship needs to be revised or that an important feature has been omitted. Models are tools for investigation, not exact substitutes for the systems they represent.",
+      "ask": "Why does the author describe two different questions about road traffic?",
+      "answer": "To show that the necessary level of detail changes with the purpose of the model.",
+      "originalDistractors": [
+        "To explain why vehicle length has no effect on congestion.",
+        "To argue that traffic signals are irrelevant to waiting times.",
+        "To suggest that physical models are unsuitable for investigating traffic."
+      ],
+      "distractors": [
+        "To compare the accuracy of two existing models of the same junction.",
+        "To identify the most frequent source of error when predicting vehicle arrival times.",
+        "To explain why traffic models should represent vehicle manufacturers rather than vehicle dimensions."
+      ],
+      "why": "The examples demonstrate that different questions require different choices about what a model represents.",
+      "evidence": "A simplification appropriate for the first question may therefore be inadequate for the second",
+      "rationale": "Feature choice depends on question. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 22,
+      "pos": 44,
+      "title": "Scientific models",
+      "kind": "main",
+      "source": "Scientists construct models to represent selected features of systems that may be too complex to study directly. A model can take the form of a physical object, a diagram or a set of mathematical relationships. It need not include every feature of the system to be useful. For instance, a model of traffic moving through a road junction might describe the arrival and departure of vehicles without representing the colour or manufacturer of each car.\n\nThe choice of features depends on the question being investigated. If researchers want to estimate average waiting times, they may need information about the timing of traffic signals and the rate at which vehicles arrive. If they wish to study the effects of unusually long vehicles on congestion, vehicle length may become important. A simplification appropriate for the first question may therefore be inadequate for the second.\n\nModels are often evaluated by comparing their results with independent observations. A model that matches the data used to construct it may not make accurate predictions under new conditions. Researchers can investigate this limitation by testing it against observations that were not used during its development. Disagreement can suggest that a relationship needs to be revised or that an important feature has been omitted. Models are tools for investigation, not exact substitutes for the systems they represent.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Scientific models simplify reality for particular purposes and must be evaluated against observations.",
+      "originalDistractors": [
+        "The most useful scientific model contains every observable feature of its system.",
+        "Matching original data guarantees that a model will predict new conditions accurately.",
+        "Scientific models are useful only when their predictions agree with every observation."
+      ],
+      "distractors": [
+        "A model's usefulness is determined mainly by its accuracy on the observations used to create it.",
+        "Traffic models provide a general template that scientists can apply unchanged to other systems.",
+        "A useful model should retain the same features whenever researchers study the same physical system."
+      ],
+      "why": "The passage explains deliberate simplification, the dependence on research questions and the need for evaluation.",
+      "evidence": "Models are tools for investigation, not exact substitutes for the systems they represent",
+      "rationale": "Purpose-specific simplification and validation. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 23,
+      "pos": 40,
+      "title": "Lake oxygen",
+      "kind": "detail",
+      "source": "The amount of dissolved oxygen in a lake depends on physical and biological processes. Oxygen enters surface water through exchange with the atmosphere and can also be produced by photosynthetic organisms when sufficient light is available. It is consumed by organisms that respire, including microorganisms that decompose organic matter. Oxygen concentrations therefore vary with depth, temperature and biological activity rather than remaining uniform throughout a lake.\n\nIn some lakes, warm surface water becomes separated from colder deep water during summer. The difference in density limits mixing between the layers. Although the surface may receive oxygen from the atmosphere, the deep water receives relatively little through mixing during this period. If microorganisms continue to consume oxygen while decomposing organic matter at depth, the concentration there can gradually decline.\n\nThe situation can change when surface water cools and winds help mix the layers. Water from near the surface may then carry oxygen into deeper regions. The timing and extent of mixing differ among lakes, depending on their depth and local climate. A single measurement taken near the surface during summer may thus reveal little about the conditions experienced by organisms near the bottom. Monitoring several depths and seasons provides a more complete understanding of oxygen availability and helps explain why different parts of a lake support different communities.",
+      "ask": "Why may oxygen concentrations decline in deep water during summer?",
+      "answer": "Oxygen consumption continues while mixing with oxygenated surface water is limited.",
+      "originalDistractors": [
+        "Deep water necessarily receives more sunlight than surface water.",
+        "Microorganisms stop decomposing organic matter when water is cold.",
+        "The atmosphere directly removes oxygen from the bottom of every lake."
+      ],
+      "distractors": [
+        "Warm surface water increases the oxygen consumption of organisms in every part of the lake.",
+        "The difference in density prevents oxygen-producing organisms from living near the surface.",
+        "Water near the bottom loses oxygen through direct exchange with the atmosphere."
+      ],
+      "why": "The second paragraph links restricted mixing with continuing oxygen consumption by decomposers.",
+      "evidence": "the deep water receives relatively little through mixing during this period",
+      "rationale": "Limited resupply while consumption continues. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 23,
+      "pos": 41,
+      "title": "Lake oxygen",
+      "kind": "vocab",
+      "source": "The amount of dissolved oxygen in a lake depends on physical and biological processes. Oxygen enters surface water through exchange with the atmosphere and can also be produced by photosynthetic organisms when sufficient light is available. It is consumed by organisms that respire, including microorganisms that decompose organic matter. Oxygen concentrations therefore vary with depth, temperature and biological activity rather than remaining uniform throughout a lake.\n\nIn some lakes, warm surface water becomes separated from colder deep water during summer. The difference in density limits mixing between the layers. Although the surface may receive oxygen from the atmosphere, the deep water receives relatively little through mixing during this period. If microorganisms continue to consume oxygen while decomposing organic matter at depth, the concentration there can gradually decline.\n\nThe situation can change when surface water cools and winds help mix the layers. Water from near the surface may then carry oxygen into deeper regions. The timing and extent of mixing differ among lakes, depending on their depth and local climate. A single measurement taken near the surface during summer may thus reveal little about the conditions experienced by organisms near the bottom. Monitoring several depths and seasons provides a more complete understanding of oxygen availability and helps explain why different parts of a lake support different communities.",
+      "ask": "The word \"uniform\" in the passage is closest in meaning to:",
+      "answer": "The same throughout.",
+      "originalDistractors": [
+        "Increasing steadily.",
+        "Difficult to measure.",
+        "Limited to the surface."
+      ],
+      "distractors": [
+        "Changing gradually.",
+        "Present in large amounts.",
+        "Confined to one region."
+      ],
+      "why": "The first paragraph contrasts variation in concentration with the idea of oxygen levels being the same everywhere in the lake.",
+      "evidence": "rather than remaining uniform throughout a lake",
+      "rationale": "Uniform means consistent throughout. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 23,
+      "pos": 42,
+      "title": "Lake oxygen",
+      "kind": "inference",
+      "source": "The amount of dissolved oxygen in a lake depends on physical and biological processes. Oxygen enters surface water through exchange with the atmosphere and can also be produced by photosynthetic organisms when sufficient light is available. It is consumed by organisms that respire, including microorganisms that decompose organic matter. Oxygen concentrations therefore vary with depth, temperature and biological activity rather than remaining uniform throughout a lake.\n\nIn some lakes, warm surface water becomes separated from colder deep water during summer. The difference in density limits mixing between the layers. Although the surface may receive oxygen from the atmosphere, the deep water receives relatively little through mixing during this period. If microorganisms continue to consume oxygen while decomposing organic matter at depth, the concentration there can gradually decline.\n\nThe situation can change when surface water cools and winds help mix the layers. Water from near the surface may then carry oxygen into deeper regions. The timing and extent of mixing differ among lakes, depending on their depth and local climate. A single measurement taken near the surface during summer may thus reveal little about the conditions experienced by organisms near the bottom. Monitoring several depths and seasons provides a more complete understanding of oxygen availability and helps explain why different parts of a lake support different communities.",
+      "ask": "Why could a summer surface measurement overestimate the oxygen available to organisms near the bottom?",
+      "answer": "Surface water can receive oxygen while the deep layer remains separated and loses oxygen.",
+      "originalDistractors": [
+        "The measurement necessarily damages organisms in deep water.",
+        "Oxygen concentrations near the surface cannot be influenced by biological activity.",
+        "The temperature of a lake is always identical at every depth in summer."
+      ],
+      "distractors": [
+        "The measurement might include oxygen produced by deep-water organisms without detecting surface oxygen.",
+        "Surface temperature may cause measuring instruments to record the same value at every depth.",
+        "The measurement could reflect oxygen carried from deeper water by frequent summer mixing."
+      ],
+      "why": "The surface and deep layers may experience different oxygen inputs and losses, so surface data need not represent the bottom.",
+      "evidence": "the surface may receive oxygen from the atmosphere",
+      "rationale": "Surface and bottom have different inputs. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 23,
+      "pos": 43,
+      "title": "Lake oxygen",
+      "kind": "purpose",
+      "source": "The amount of dissolved oxygen in a lake depends on physical and biological processes. Oxygen enters surface water through exchange with the atmosphere and can also be produced by photosynthetic organisms when sufficient light is available. It is consumed by organisms that respire, including microorganisms that decompose organic matter. Oxygen concentrations therefore vary with depth, temperature and biological activity rather than remaining uniform throughout a lake.\n\nIn some lakes, warm surface water becomes separated from colder deep water during summer. The difference in density limits mixing between the layers. Although the surface may receive oxygen from the atmosphere, the deep water receives relatively little through mixing during this period. If microorganisms continue to consume oxygen while decomposing organic matter at depth, the concentration there can gradually decline.\n\nThe situation can change when surface water cools and winds help mix the layers. Water from near the surface may then carry oxygen into deeper regions. The timing and extent of mixing differ among lakes, depending on their depth and local climate. A single measurement taken near the surface during summer may thus reveal little about the conditions experienced by organisms near the bottom. Monitoring several depths and seasons provides a more complete understanding of oxygen availability and helps explain why different parts of a lake support different communities.",
+      "ask": "Why does the author describe cooling and wind in the last paragraph?",
+      "answer": "To explain how seasonal mixing can replenish oxygen in deeper water.",
+      "originalDistractors": [
+        "To show that lake organisms obtain oxygen exclusively from wind.",
+        "To establish that decomposition occurs only in cold seasons.",
+        "To argue that water density has no effect on mixing."
+      ],
+      "distractors": [
+        "To compare how surface and bottom organisms use oxygen at different temperatures.",
+        "To demonstrate why oxygen exchange with the atmosphere is greatest in summer.",
+        "To describe how wind affects the rate of photosynthesis in deep water."
+      ],
+      "why": "Cooling and wind may allow the formerly separated layers to mix, carrying oxygen deeper.",
+      "evidence": "Water from near the surface may then carry oxygen into deeper regions",
+      "rationale": "Cooling and wind restore mixing. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 23,
+      "pos": 44,
+      "title": "Lake oxygen",
+      "kind": "main",
+      "source": "The amount of dissolved oxygen in a lake depends on physical and biological processes. Oxygen enters surface water through exchange with the atmosphere and can also be produced by photosynthetic organisms when sufficient light is available. It is consumed by organisms that respire, including microorganisms that decompose organic matter. Oxygen concentrations therefore vary with depth, temperature and biological activity rather than remaining uniform throughout a lake.\n\nIn some lakes, warm surface water becomes separated from colder deep water during summer. The difference in density limits mixing between the layers. Although the surface may receive oxygen from the atmosphere, the deep water receives relatively little through mixing during this period. If microorganisms continue to consume oxygen while decomposing organic matter at depth, the concentration there can gradually decline.\n\nThe situation can change when surface water cools and winds help mix the layers. Water from near the surface may then carry oxygen into deeper regions. The timing and extent of mixing differ among lakes, depending on their depth and local climate. A single measurement taken near the surface during summer may thus reveal little about the conditions experienced by organisms near the bottom. Monitoring several depths and seasons provides a more complete understanding of oxygen availability and helps explain why different parts of a lake support different communities.",
+      "ask": "What is the passage mainly about?",
+      "answer": "How biological activity and seasonal water mixing influence the distribution of oxygen in lakes.",
+      "originalDistractors": [
+        "Why lake surface measurements are always more reliable than deep measurements.",
+        "How deep water prevents all exchange of oxygen with the atmosphere.",
+        "Why all lakes experience identical seasonal patterns of oxygen availability."
+      ],
+      "distractors": [
+        "The oxygen content of lakes is best explained by differences in biological activity at the surface.",
+        "The depth of a lake determines its oxygen levels independently of seasonal conditions.",
+        "The main purpose of oxygen monitoring is to predict the temperature of water in each layer."
+      ],
+      "why": "The passage discusses oxygen sources and consumption, summer layering and subsequent mixing.",
+      "evidence": "Monitoring several depths and seasons provides a more complete understanding",
+      "rationale": "Distribution reflects inputs, consumption and mixing. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 24,
+      "pos": 40,
+      "title": "Library classification",
+      "kind": "detail",
+      "source": "Libraries organise materials so that readers can find works on related subjects. In a physical library, a classification system often assigns each item a location within a sequence of shelves. The system can be particularly useful when readers wish to explore a subject without knowing the title of a specific book. They may encounter related works by browsing near a book that interests them.\n\nAssigning a single physical location can be difficult when a book addresses several subjects. A study of the environmental effects of road construction might interest readers of engineering, ecology and public policy. Placing it in one section makes it less visible to readers browsing the other sections. Catalogue records can help address this limitation by attaching several subject terms to the same item, allowing different searches to lead to the same location.\n\nClassification systems must also be maintained as knowledge and terminology change. A term widely used when a collection was established may no longer be familiar to contemporary readers. Changing the term everywhere however, may make older references difficult to interpret. Libraries can preserve links between earlier and newer terminology so that searches using either expression remain useful. Organising a collection thus involves both arranging physical materials and maintaining intellectual connections among them, with the aim of supporting different ways of searching for information.",
+      "ask": "How can a catalogue help readers find a book that covers several subjects?",
+      "answer": "It can associate multiple subject terms with the same item.",
+      "originalDistractors": [
+        "It can place a single physical copy on several shelves at once.",
+        "It can remove the need to record the book's location.",
+        "It can ensure that every reader searches using the same subject term."
+      ],
+      "distractors": [
+        "It can assign a separate physical shelf location to each subject addressed by the book.",
+        "It can identify the single subject term readers are most likely to use.",
+        "It can arrange related books according to how often readers search for them."
+      ],
+      "why": "The second paragraph explains that different catalogue searches can lead to the same physical location through multiple subject terms.",
+      "evidence": "attaching several subject terms to the same item",
+      "rationale": "Catalogue allows multiple routes to one location. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 24,
+      "pos": 41,
+      "title": "Library classification",
+      "kind": "vocab",
+      "source": "Libraries organise materials so that readers can find works on related subjects. In a physical library, a classification system often assigns each item a location within a sequence of shelves. The system can be particularly useful when readers wish to explore a subject without knowing the title of a specific book. They may encounter related works by browsing near a book that interests them.\n\nAssigning a single physical location can be difficult when a book addresses several subjects. A study of the environmental effects of road construction might interest readers of engineering, ecology and public policy. Placing it in one section makes it less visible to readers browsing the other sections. Catalogue records can help address this limitation by attaching several subject terms to the same item, allowing different searches to lead to the same location.\n\nClassification systems must also be maintained as knowledge and terminology change. A term widely used when a collection was established may no longer be familiar to contemporary readers. Changing the term everywhere however, may make older references difficult to interpret. Libraries can preserve links between earlier and newer terminology so that searches using either expression remain useful. Organising a collection thus involves both arranging physical materials and maintaining intellectual connections among them, with the aim of supporting different ways of searching for information.",
+      "ask": "The word \"contemporary\" in the passage is closest in meaning to:",
+      "answer": "Present-day.",
+      "originalDistractors": [
+        "Specialist.",
+        "Occasional.",
+        "Experienced."
+      ],
+      "distractors": [
+        "Regular.",
+        "Academic.",
+        "Experienced."
+      ],
+      "why": "Contemporary readers are contrasted with the period when the collection was originally established.",
+      "evidence": "no longer be familiar to contemporary readers",
+      "rationale": "Present-day readers. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 24,
+      "pos": 42,
+      "title": "Library classification",
+      "kind": "inference",
+      "source": "Libraries organise materials so that readers can find works on related subjects. In a physical library, a classification system often assigns each item a location within a sequence of shelves. The system can be particularly useful when readers wish to explore a subject without knowing the title of a specific book. They may encounter related works by browsing near a book that interests them.\n\nAssigning a single physical location can be difficult when a book addresses several subjects. A study of the environmental effects of road construction might interest readers of engineering, ecology and public policy. Placing it in one section makes it less visible to readers browsing the other sections. Catalogue records can help address this limitation by attaching several subject terms to the same item, allowing different searches to lead to the same location.\n\nClassification systems must also be maintained as knowledge and terminology change. A term widely used when a collection was established may no longer be familiar to contemporary readers. Changing the term everywhere however, may make older references difficult to interpret. Libraries can preserve links between earlier and newer terminology so that searches using either expression remain useful. Organising a collection thus involves both arranging physical materials and maintaining intellectual connections among them, with the aim of supporting different ways of searching for information.",
+      "ask": "What problem could arise if a library replaced an old subject term without keeping a link to it?",
+      "answer": "Readers using terminology found in older references might have difficulty locating relevant works.",
+      "originalDistractors": [
+        "The physical copies would necessarily be moved outside the library.",
+        "Readers could no longer search by any author's name.",
+        "Books covering several subjects would become impossible to catalogue."
+      ],
+      "distractors": [
+        "Readers might encounter several physical copies with different shelf locations.",
+        "Readers might be unable to distinguish books on closely related subjects.",
+        "Readers might find new terms only by browsing books in the same section."
+      ],
+      "why": "The final paragraph identifies links between old and new terms as a way to support searches using either expression.",
+      "evidence": "preserve links between earlier and newer terminology",
+      "rationale": "Old references need searchable links. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 24,
+      "pos": 43,
+      "title": "Library classification",
+      "kind": "purpose",
+      "source": "Libraries organise materials so that readers can find works on related subjects. In a physical library, a classification system often assigns each item a location within a sequence of shelves. The system can be particularly useful when readers wish to explore a subject without knowing the title of a specific book. They may encounter related works by browsing near a book that interests them.\n\nAssigning a single physical location can be difficult when a book addresses several subjects. A study of the environmental effects of road construction might interest readers of engineering, ecology and public policy. Placing it in one section makes it less visible to readers browsing the other sections. Catalogue records can help address this limitation by attaching several subject terms to the same item, allowing different searches to lead to the same location.\n\nClassification systems must also be maintained as knowledge and terminology change. A term widely used when a collection was established may no longer be familiar to contemporary readers. Changing the term everywhere however, may make older references difficult to interpret. Libraries can preserve links between earlier and newer terminology so that searches using either expression remain useful. Organising a collection thus involves both arranging physical materials and maintaining intellectual connections among them, with the aim of supporting different ways of searching for information.",
+      "ask": "Why does the author mention a study of the environmental effects of road construction?",
+      "answer": "To illustrate a work that is relevant to several fields but has only one physical shelf location.",
+      "originalDistractors": [
+        "To demonstrate that engineering books are usually classified incorrectly.",
+        "To explain why environmental studies should not be included in a general library.",
+        "To show that subject terms can be assigned only to books about roads."
+      ],
+      "distractors": [
+        "To identify a subject area for which classification terminology changes particularly often.",
+        "To compare the way engineering and ecology books are physically arranged.",
+        "To show why the catalogue needs to record a book's publication date."
+      ],
+      "why": "The example introduces a practical limitation of physical classification for interdisciplinary works.",
+      "evidence": "Placing it in one section makes it less visible to readers browsing the other sections",
+      "rationale": "Interdisciplinary book has single physical location. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    },
+    {
+      "form": 24,
+      "pos": 44,
+      "title": "Library classification",
+      "kind": "main",
+      "source": "Libraries organise materials so that readers can find works on related subjects. In a physical library, a classification system often assigns each item a location within a sequence of shelves. The system can be particularly useful when readers wish to explore a subject without knowing the title of a specific book. They may encounter related works by browsing near a book that interests them.\n\nAssigning a single physical location can be difficult when a book addresses several subjects. A study of the environmental effects of road construction might interest readers of engineering, ecology and public policy. Placing it in one section makes it less visible to readers browsing the other sections. Catalogue records can help address this limitation by attaching several subject terms to the same item, allowing different searches to lead to the same location.\n\nClassification systems must also be maintained as knowledge and terminology change. A term widely used when a collection was established may no longer be familiar to contemporary readers. Changing the term everywhere however, may make older references difficult to interpret. Libraries can preserve links between earlier and newer terminology so that searches using either expression remain useful. Organising a collection thus involves both arranging physical materials and maintaining intellectual connections among them, with the aim of supporting different ways of searching for information.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Libraries combine physical arrangement with flexible catalogue connections to support discovery across subjects and changing terminology.",
+      "originalDistractors": [
+        "The main purpose of classification is to prevent readers from browsing unfamiliar subjects.",
+        "Books should be assigned to as many physical locations as there are relevant subjects.",
+        "Updating terminology is useful only when earlier expressions are completely removed."
+      ],
+      "distractors": [
+        "Libraries should organise books primarily according to the terminology used at the time of publication.",
+        "The main benefit of catalogues is to make the physical arrangement of collections unnecessary.",
+        "Classification systems should use a single subject term for each book to simplify searching."
+      ],
+      "why": "The passage explains browsing, interdisciplinary discovery and maintaining links as terminology evolves.",
+      "evidence": "both arranging physical materials and maintaining intellectual connections among them",
+      "rationale": "Physical arrangement plus flexible terms. Proposed distractors contrast a nearby but unsupported claim with the source-supported answer. Final selected combinations require independent semantic review."
+    }
+  ]
+}

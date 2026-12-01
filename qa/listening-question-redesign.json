@@ -1,0 +1,35 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "overlayBase": "qa-listening-editorial-next",
+  "candidateVersion": "qa-listening-question-redesign",
+  "active": false,
+  "activationAllowed": false,
+  "semanticAcceptance": "pending",
+  "items": [
+    {
+      "form": 9,
+      "pos": 31,
+      "original": {
+        "source": "Applications for the student innovation fund must include a one-page description of the problem and an estimated budget. A complete prototype is not required. Shortlisted applicants will be invited to explain their ideas in person the following month.",
+        "ask": "What is not required at application?",
+        "answer": "A complete prototype.",
+        "distractors": [
+          "An estimated budget for the proposed project.",
+          "A description of the problem the project addresses.",
+          "A one-page summary submitted with the application."
+        ]
+      },
+      "replacement": {
+        "ask": "What does the announcement say about prototypes?",
+        "answer": "Applicants need not complete one before applying.",
+        "distractors": [
+          "Applicants must show one when they apply.",
+          "A prototype can replace the problem description.",
+          "Shortlisted applicants must submit one before interview."
+        ],
+        "why": "В объявлении прямо сказано, что готовый прототип не обязателен при подаче заявки. При этом требуется описание проблемы и примерный бюджет. Для кандидатов, прошедших отбор, указана очная презентация идеи, а не требование принести прототип."
+      },
+      "rationale": "The original negative question has only two distinct required components in the source, producing synonymous distractors. Ask positively about the stated prototype policy, with distinct incorrect claims about initial submission, substitution and shortlisting. Preserve audio and original version."
+    }
+  ]
+}

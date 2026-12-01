@@ -53,3 +53,19 @@
 - Прогресс пилота хранится в отдельном поле `course.grammarA105` внутри существующего хранилища профиля. Проверена изоляция ключей `speakbase.v1` и `speakbase.v1.vladlen`; старые 46 индексов и их completion/history не менялись. Миграция старого прогресса не запускалась.
 - Браузерный QA пилота прошёл на мобильном viewport: теория появляется первой, таблицы/разделы рендерятся, практика закрыта до перехода, ответы переживают reload, возврат к теории и каталог не теряют прогресс, профили не смешиваются; ошибок страницы нет. Существующие проверки grammar lecture, content, practice bank, interface и mobile compatibility также проходят.
 - Следующий контрольный этап: Марина просматривает пилот A1-05 на телефоне/компьютере и оценивает удобство конспекта и практики. После её review корректируем эталон; только затем масштабируем структуру на остальные 93 блока. Старые индексы не переставлять и не мигрировать без отдельного резервного/тестового плана.
+
+## 29 November — adaptive practice v1
+
+Implemented separate opt-in two-stage Reading/Listening in runner 32. Router 35/27, second stage 15/20 from distinct existing forms, same item-type counts, 70% local threshold, lexical-load proxy, independent timers (21/9; 18/7 or 11), saved immutable route and legacy fixed attempts retained. Official ETS confirms multistage design: https://www.in.ets.org/newsroom/toefl-transformation-announcement.html . Splits, threshold and difficulty proxy are SpeakBase design choices, not ETS calibration. Real browser and editorial difficulty acceptance pending. Do not equate results to ETS scores.
+
+## 29 November — real AI checkpoint
+
+Qwen text smoke 6/6 passed in run 46281394297. Launch independent full text acceptance and actual speech backend screening; results pending. A single speech inference slot protects the local service against concurrent speech-model loads. Writing prompt structure checks now reflect authored three-action email and two-viewpoint discussion format; observed lengths are reported rather than treating obsolete editorial ranges as ETS requirements. No account data or learner recordings involved.
+
+## 29 November — adaptive learning practice
+
+New targeted practice is separate from error repetition. It selects unseen same-type closed questions from existing exam banks or the exact grammar lesson, avoids repeated sources, and selects an editorial workload band from recent distinct objective responses. At least 3 checked items are needed: below 50% foundation, from 80% challenge, otherwise mixed. No CEFR or ETS calibration is claimed; Listening review uses browser synthesis. Unrated and AI-only answers are excluded from this difficulty decision. Existing draft protection and profile-local persistence remain in place. Real speech screening passed 4/4 (46282305974); first real full grammar run passed 4 and was blocked after one request, with 20 not run (46282305969).
+
+## 29 November — grammar lesson evidence in adaptive analytics
+
+Read current closed library-lesson evidence from existing reviewSchedule snapshots, with exact current prompt/key/options/alternatives validation. Skip duplicate practice events, newer practice rows and ambiguous same-day legacy records. Integrate latest snapshots into grammar weak-topic/next-task selection and error review, but exclude snapshots from longitudinal trends; no historic attempts invented, no migration, no writes. Open answers continue to use existing AI-linked history. Tests pending.

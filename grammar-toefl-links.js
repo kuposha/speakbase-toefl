@@ -71,8 +71,19 @@
     if(skill===2)return {...base,taskFormat:'Build a Sentence (guided practice)',ask:cue+' Собери ответ, начав с «'+chunks[0]+'». Фрагменты: '+chunks.slice(1).reverse().concat(chunks[0]).join(' / '),model,exact:true,tip:'Сверь порядок фрагментов и целевую конструкцию: '+lesson.title+'.'};
     return {...base,taskFormat:'Listen and Repeat (guided practice)',ask:'Repeat the sentence you hear, keeping the words and grammar.',source:model,model,repeat:true,tip:'Прослушай фразу, повтори её вслух и введи расшифровку. Проверяется совпадение текста, не произношение.'};
   }
-  function startTopic(id,skill){
-    const task=topicTask(id,skill);
+  const productionFormats={email:'Write an Email',discussion:'Write for an Academic Discussion',interview:'Take an Interview'};
+  function productionTask(id,format){
+    const lesson=lookup(id),r=root.grammarToeflProduction?.[id],type=productionFormats[format];
+    if(!lesson||!r||!type)return null;
+    const skill=format==='interview'?0:2,level=id.slice(0,2),guided=/^A/.test(level);
+    const base={skill,level,levelSource:'target',min:format==='email'?7:format==='discussion'?10:1,grammarId:id,topicTaskId:id+':'+format,topicProduction:true,taskFormat:type,grammarFocus:r.focus,topic:type+' · '+id+' · '+lesson.title};
+    const target=guided?'Учебная адаптация: начни с 3–5 связанных предложений; важнее ясный смысл, чем длина.':'Учебная практика: развивай мысль и проверяй точность формы. Образец — один возможный ответ, не обязательный шаблон.';
+    if(format==='email')return {...base,source:'Situation: '+r.scene+'.\nYou are writing to the '+r.recipient+'.\nIn your email:\n'+r.goals.map(g=>'• '+g).join('\n'),ask:'Write an email that addresses all three points. You may invent reasonable details if needed. '+r.focus,model:r.emailModel,tip:target+' Проверь три пункта, цель, обращение, тон и целевую грамматику.',rubric:['Выполнены все три пункта','Цель письма и организация','Тон и формат обращения','Целевая грамматика: '+r.focus,'Точность словаря']};
+    if(format==='discussion')return {...base,source:'Professor: '+r.question+'\nMia: '+r.peerA+'\nLeo: '+r.peerB,ask:'Contribute your own view to the class discussion. Refer to an idea from the discussion and support your view with a reason or example. '+r.focus,model:r.discussionModel,tip:target+' Добавь собственный аргумент, отреагируй на одну позицию и приведи уместную деталь.',rubric:['Ответ по теме и позиция','Реакция на обсуждение и развитие мысли','Связность и логика','Целевая грамматика: '+r.focus,'Точность словаря']};
+    return {...base,ask:r.interview,interviewQuestion:r.interview,model:r.interviewModel,tip:target+' '+r.focus+' Ответь вслух; запись можно прослушать. Это один тренировочный вопрос интервью, не полная секция.',rubric:['Прямой ответ на вопрос','Развитие мысли и пример','Связность и беглость','Целевая грамматика: '+r.focus,'Произношение и разборчивость']};
+  }
+  function startTopic(id,skill,format){
+    const task=format?productionTask(id,format):topicTask(id,skill);
     if(!task)return;
     if(db.draft){
       modal('<h2>Есть незавершённая тренировка</h2><p>Сначала закончи текущую тренировку, чтобы не потерять ответы и черновик.</p>'+btn('Продолжить сохранённую тренировку','resume()','primary')+btn('Закрыть','closeModal()','link'));
@@ -90,8 +101,9 @@
       return '<div class="row"><span><b>'+skill+'</b> — '+items.map(function(x){return esc(x.type)+' ('+esc(x.why)+')'}).join('; ')+'</span>'+
         (withButtons&&/^[ABC][12]-\d{2}$/.test(id)?'<button type="button" class="btn" onclick="GrammarToefl.startTopic(\''+id+'\','+SKILLS[skill]+')">Практика темы</button>':'')+'</div>';
     }).join('');
-    return '<section class="panel toefl-links" data-toefl-links="'+esc(id)+'"><h3>Где эта тема встречается в TOEFL</h3><p class="note">Учебная привязка Speakbase к TOEFL iBT 2026. Кнопки открывают конкретные задания этой темы: короткий текст Reading, отдельную озвучиваемую реплику Listening, Build a Sentence и Listen and Repeat. Это авторская сокращённая практика, не официальный пробник ETS; остальные форматы указаны как ориентиры.</p><div class="stack">'+rows+'</div></section>';
+    const productive=withButtons&&/^[ABC][12]-\d{2}$/.test(id)?'<h4>Самостоятельный ответ · Writing & Speaking</h4><div class="stack">'+Object.keys(productionFormats).map(format=>'<button type="button" class="btn" onclick="GrammarToefl.startTopic(\''+id+'\','+(format==='interview'?0:2)+',\''+format+'\')">'+productionFormats[format]+'</button>').join('')+'</div>':'';
+    return '<section class="panel toefl-links" data-toefl-links="'+esc(id)+'"><h3>Где эта тема встречается в TOEFL</h3><p class="note">Учебная привязка Speakbase к TOEFL iBT 2026. Авторская практика по теме: четыре базовых навыка и три формата самостоятельного ответа. Уровни A1–A2 адаптированы для обучения, интервью представлено отдельным вопросом. Это не официальный пробник ETS.</p><div class="stack">'+rows+'</div>'+productive+'</section>';
   }
-  var api={links:links,linkStrings:linkStrings,panelHtml:panelHtml,topicTask:topicTask,startTopic:startTopic,TYPES:TYPES,SKILLS:SKILLS,levelOf:levelOf};
+  var api={links:links,linkStrings:linkStrings,panelHtml:panelHtml,topicTask:topicTask,productionTask:productionTask,startTopic:startTopic,TYPES:TYPES,SKILLS:SKILLS,levelOf:levelOf};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.GrammarToefl=api;
 })(typeof window!=='undefined'?window:globalThis);

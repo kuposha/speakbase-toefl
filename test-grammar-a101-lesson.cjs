@@ -49,11 +49,11 @@ const root=__dirname;
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const origin='http://127.0.0.1:'+server.address().port;
-  await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(e=>e.inert=false)"}));
+  await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
   await page.goto(origin);
   await page.waitForFunction(()=>typeof grammarLibraryView==='function'&&typeof openGrammarA101==='function'&&typeof grammarA101Markdown==='string');
   await page.evaluate(()=>{page=8;render()});
-  await page.getByRole('button',{name:'Начать A1-01'}).click();
+  await page.locator('.a105-launch').filter({hasText:'Sentence building and basic word order'}).getByRole('button',{name:'Начать урок'}).click();
   assert.equal(await page.getByRole('heading',{name:'Sentence building and basic word order'}).count(),1);
   const theory=page.locator('.a105-theory');
   const theoryText=await theory.innerText();
@@ -89,11 +89,15 @@ const root=__dirname;
    const field=page.locator('#a101Answer');
    if(item.options)await field.selectOption({label:item.answer});
    else if(item.open)await field.fill('I work at home. I study English. I read books. I listen to music in the evening.');
-   else await field.fill((item.accepted||[item.answer])[0]);
+   else await field.fill(({G8:'At home, we study English.',I6:'Every evening I study English.'})[item.id]||(item.accepted||[item.answer])[0]);
    await page.getByRole('button',{name:'Проверить ответ'}).click();
-   feedback=await page.locator('.a105-feedback').innerText();
-   if(item.open)assert(feedback.includes('автоматическая оценка открытого текста пока не подключена'),'open response must be transparently marked as not AI-evaluated');
-   else assert(feedback.includes('Верно'),'answer key failed for '+item.id+': '+feedback);
+   if(item.open){
+    const review=page.locator('.self-review.ai-only-review');await review.waitFor();
+    assert.match(await review.innerText(),/Пока нет надёжной AI-оценки, он не считается правильным или неправильным/);
+    assert.ok(await review.getByRole('button',{name:'Получить AI-разбор',exact:true}).isVisible());
+    const saved=await page.evaluate(()=>db.h.at(-1));assert.equal(saved.correct,null);assert.equal(saved.reviewStatus,'pending');assert.ok(!saved.aiReview);
+    assert.equal(await page.locator('.answer-feedback').count(),1);
+   }else{feedback=await page.locator('.a105-feedback').innerText();assert(feedback.includes('Верно'),'answer key failed for '+item.id+': '+feedback);}
    await page.getByRole('button',{name:'Следующее задание'}).click();
   }
   assert.equal(await page.getByRole('heading',{name:'Практика завершена'}).count(),1);
@@ -111,7 +115,7 @@ const root=__dirname;
   await page.evaluate(()=>{page=8;render()});
   assert.equal(await page.getByRole('heading',{name:'Практика завершена'}).count(),1,'completed lesson must restore after reload');
   await page.getByRole('button',{name:'Вернуться в каталог'}).click();
-  await page.getByRole('button',{name:'Продолжить A1-01 (27/27)'}).click();
+  await page.locator('.a105-launch').filter({hasText:'Sentence building and basic word order'}).getByRole('button',{name:'Продолжить (27/27)',exact:true}).click();
   assert.equal(await page.getByRole('heading',{name:'Sentence building and basic word order'}).count(),1,'theory must remain revisitable after completion');
 
   const isolation=await page.evaluate(()=>{
@@ -123,7 +127,7 @@ const root=__dirname;
   assert.deepEqual(isolation,{marinaAnswers:27,vladlenAnswers:1,marinaPos:26,vladlenPos:2});
 
   await page.getByRole('button',{name:'К каталогу грамматики'}).click();
-  await page.getByRole('button',{name:'Открыть пилотный урок'}).click();
+  await page.getByRole('button',{name:'Открыть урок'}).click();
   assert.equal(await page.getByRole('heading',{name:'Present Simple: утвердительные предложения'}).count(),1,'A1-01 wrapper must preserve access to A1-05');
   assert.equal(errors.length,0,errors.join('; '));
   console.log('A1-01 lesson QA passed: source IDs, 27-item key audit, theory-first gate, all keys, open-response disclosure, 390px layout, saved/resumed state, local Marina/Vladlen separation, A1-05 access; zero page errors.');

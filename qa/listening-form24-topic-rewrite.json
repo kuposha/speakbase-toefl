@@ -1,0 +1,335 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "overlayBase": "qa-listening-combined-20261201",
+  "candidateVersion": "qa-listening-form24-topics-20261201",
+  "sourceCommit": "602fa030e032390bd385d11c29edf425c2a522dc",
+  "active": false,
+  "activationAllowed": false,
+  "semanticAcceptance": "pending",
+  "audioAcceptance": "pending",
+  "items": [
+    {
+      "form": 24,
+      "pos": 0,
+      "original": {
+        "source": "Could you check whether everyone has received the update?",
+        "answer": "Yes, I'll confirm with the group and resend it if necessary."
+      },
+      "topic": "campus accommodation",
+      "source": "Would it be all right if I left my suitcase here until check-in?",
+      "answer": "Yes, just collect it before reception closes.",
+      "distractors": [
+        "Check-in starts at three in the afternoon.",
+        "The suitcase has a small luggage tag.",
+        "The reception desk is beside the lift."
+      ],
+      "why": "The speaker asks permission to leave luggage. The reply grants permission and adds a collection deadline.",
+      "audio": "audio/exam-listening-topic-20261201/24-1.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 1,
+      "original": {
+        "source": "What needs to happen before we can release it?",
+        "answer": "We need to finish the regression tests and resolve any major defects."
+      },
+      "topic": "orientation",
+      "source": "I can't find the room where the orientation starts.",
+      "answer": "Follow me; I'm heading there now.",
+      "distractors": [
+        "Orientation lasts until five this afternoon.",
+        "The room has a large projector.",
+        "I attended orientation last September."
+      ],
+      "why": "The speaker needs directions. Offering to lead the speaker to the room directly solves that problem.",
+      "audio": "audio/exam-listening-topic-20261201/24-2.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 2,
+      "original": {
+        "source": "Would you be able to reproduce the problem?",
+        "answer": "Yes, it occurs when I reload the page during an unfinished task."
+      },
+      "topic": "food and dietary preferences",
+      "source": "Do you happen to know whether the café has any dairy-free options?",
+      "answer": "Yes, they serve oat milk and vegan sandwiches.",
+      "distractors": [
+        "The café opens early on weekdays.",
+        "The lunch menu is printed on the board.",
+        "The sandwiches come in two sizes."
+      ],
+      "why": "This is a question about dairy-free food and drinks; the reply confirms suitable options.",
+      "audio": "audio/exam-listening-topic-20261201/24-3.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 3,
+      "original": {
+        "source": "How do we know the recording was saved correctly?",
+        "answer": "We can reopen it in a new session and play it back."
+      },
+      "topic": "library borrowing",
+      "source": "Why won't the library renew my book?",
+      "answer": "Another reader may have reserved it.",
+      "distractors": [
+        "The library has three reading rooms.",
+        "The book has an illustrated cover.",
+        "I returned a different book yesterday."
+      ],
+      "why": "A reservation by another reader is a plausible explanation for the refusal to renew the loan.",
+      "audio": "audio/exam-listening-topic-20261201/24-4.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 4,
+      "original": {
+        "source": "Do you think this is enough evidence?",
+        "answer": "It confirms one scenario, but we should test the other account too."
+      },
+      "topic": "academic fieldwork",
+      "source": "How did you get on with your fieldwork?",
+      "answer": "Quite well; we collected enough soil samples.",
+      "distractors": [
+        "The field station opens at eight.",
+        "We travelled there by minibus.",
+        "The sampling equipment belongs to our department."
+      ],
+      "why": "The question asks how successfully fieldwork went, and the reply evaluates it with a result.",
+      "audio": "audio/exam-listening-topic-20261201/24-5.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 5,
+      "original": {
+        "source": "Could you tell me what remains unresolved?",
+        "answer": "The connection works locally, but remote synchronisation still needs checking."
+      },
+      "topic": "shared housing",
+      "source": "Could you let me know when the washing machine is free?",
+      "answer": "Sure, I'll text you when it's finished.",
+      "distractors": [
+        "The machine has six different settings.",
+        "I bought detergent at the supermarket.",
+        "The laundry room is on the ground floor."
+      ],
+      "why": "The reply accepts a request for notification about availability.",
+      "audio": "audio/exam-listening-topic-20261201/24-6.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 6,
+      "original": {
+        "source": "What should we do if a test fails?",
+        "answer": "Identify the cause, correct it and rerun the affected checks."
+      },
+      "topic": "neighbour relations",
+      "source": "Would you mind keeping the noise down after ten?",
+      "answer": "Of course, we'll turn the music down.",
+      "distractors": [
+        "The speakers were bought last month.",
+        "The concert starts at half past nine.",
+        "The building has three residential floors."
+      ],
+      "why": "The polite request concerns noise. The reply agrees to reduce it.",
+      "audio": "audio/exam-listening-topic-20261201/24-7.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 7,
+      "original": {
+        "source": "I think the result should be labelled more clearly.",
+        "answer": "Agreed; it is a practice result, not an official score."
+      },
+      "topic": "student clubs",
+      "source": "What made you decide to join the hiking club?",
+      "answer": "I wanted to explore the local countryside.",
+      "distractors": [
+        "The club meets on alternate Saturdays.",
+        "The next walk begins at the station.",
+        "Membership lasts for the whole year."
+      ],
+      "why": "The question asks for the motivation, not the schedule or conditions of membership.",
+      "audio": "audio/exam-listening-topic-20261201/24-8.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 8,
+      "original": {
+        "source": "Can we confirm the data stay separate?",
+        "answer": "We should check that one account cannot access the other's records."
+      },
+      "topic": "event registration",
+      "source": "Is the registration fee refundable if I cancel?",
+      "answer": "Only if you cancel before next Friday.",
+      "distractors": [
+        "Registration costs twenty euros per person.",
+        "The booking form has two sections.",
+        "Your confirmation was sent this morning."
+      ],
+      "why": "The reply answers the refund question by stating the condition under which it is available.",
+      "audio": "audio/exam-listening-topic-20261201/24-9.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 9,
+      "original": {
+        "source": "Would you mind checking the published version as well?",
+        "answer": "Of course, I'll verify it rather than assume the deployment succeeded."
+      },
+      "topic": "laboratory supplies",
+      "source": "I thought the lab coats were included in the course fee.",
+      "answer": "They are, but you need to collect one.",
+      "distractors": [
+        "The coats are washed every Friday.",
+        "The laboratory is on the second floor.",
+        "The course fee is printed on your receipt."
+      ],
+      "why": "The reply confirms the speaker's expectation and explains the collection requirement.",
+      "audio": "audio/exam-listening-topic-20261201/24-10.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 10,
+      "original": {
+        "source": "What is your assessment of the current state?",
+        "answer": "Most features work, but the unresolved tests prevent a final release claim."
+      },
+      "topic": "weather and transport",
+      "source": "I'm not keen on taking the motorway in this weather.",
+      "answer": "Let's take the quieter road through town.",
+      "distractors": [
+        "The motorway was built several decades ago.",
+        "Our car has a new set of tyres.",
+        "The town centre has a railway station."
+      ],
+      "why": "The speaker expresses reluctance to use a route; the reply proposes a different route.",
+      "audio": "audio/exam-listening-topic-20261201/24-11.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 11,
+      "original": {
+        "source": "Could you distinguish what was tested from what was inferred?",
+        "answer": "Certainly, I'll list the observed results separately from assumptions."
+      },
+      "topic": "campus shuttle",
+      "source": "How often does the shuttle run between the campuses?",
+      "answer": "Every twenty minutes during the day.",
+      "distractors": [
+        "The journey takes roughly twenty minutes.",
+        "The shuttle stops beside the library.",
+        "The first bus leaves at half past seven."
+      ],
+      "why": "The key gives the interval between services. Journey duration, stop location and first departure are different facts.",
+      "audio": "audio/exam-listening-topic-20261201/24-12.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 12,
+      "original": {
+        "source": "Have we checked the recovery procedure?",
+        "answer": "Not yet; let's verify that a previous version can be restored."
+      },
+      "topic": "picnic invitation",
+      "source": "Would you like me to bring a dish to the picnic?",
+      "answer": "That would be great. Could you bring a salad?",
+      "distractors": [
+        "The picnic area is beside the river.",
+        "We bought paper plates yesterday.",
+        "The food will be served on two tables."
+      ],
+      "why": "The reply accepts the offer and suggests a specific dish.",
+      "audio": "audio/exam-listening-topic-20261201/24-13.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 13,
+      "original": {
+        "source": "What would make this ready for users?",
+        "answer": "Complete the required features and verify realistic user journeys."
+      },
+      "topic": "volunteer schedule",
+      "source": "My timetable clashes with the volunteer induction.",
+      "answer": "Ask if there's another session next week.",
+      "distractors": [
+        "The induction includes a safety talk.",
+        "The volunteers wear blue name badges.",
+        "The timetable was printed last Monday."
+      ],
+      "why": "The key proposes resolving the conflict by asking about another session.",
+      "audio": "audio/exam-listening-topic-20261201/24-14.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 14,
+      "original": {
+        "source": "Could you avoid exposing sensitive information in the report?",
+        "answer": "Certainly, I'll report the outcome without including credentials."
+      },
+      "topic": "student identification",
+      "source": "What do I need to do to collect my student card?",
+      "answer": "Show your photo ID at the reception desk.",
+      "distractors": [
+        "The card has a blue university logo.",
+        "The reception area has been renovated.",
+        "The campus shop sells card holders."
+      ],
+      "why": "The key specifies the required action and location.",
+      "audio": "audio/exam-listening-topic-20261201/24-15.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 15,
+      "original": {
+        "source": "How should we deal with a check we cannot perform?",
+        "answer": "Record the reason and avoid marking it as passed."
+      },
+      "topic": "guest lecture",
+      "source": "Have you heard who's giving the history lecture tomorrow?",
+      "answer": "Yes, a historian from Montreal is visiting.",
+      "distractors": [
+        "The lecture hall has a new microphone.",
+        "Tomorrow's lecture begins at two thirty.",
+        "I read the textbook's first chapter."
+      ],
+      "why": "The question asks who will give the lecture, and the reply identifies the visiting historian.",
+      "audio": "audio/exam-listening-topic-20261201/24-16.wav",
+      "status": "draft"
+    },
+    {
+      "form": 24,
+      "pos": 16,
+      "original": {
+        "source": "Are you happy to proceed with the release?",
+        "answer": "Only once the required checks have been completed successfully."
+      },
+      "topic": "cultural event",
+      "source": "I'm glad we managed to get tickets for the concert.",
+      "answer": "Me too; it was nearly sold out.",
+      "distractors": [
+        "The tickets were printed on thick paper.",
+        "The venue has an upstairs balcony.",
+        "The concert programme has six pages."
+      ],
+      "why": "The reply shares the speaker's relief and explains why securing tickets was fortunate.",
+      "audio": "audio/exam-listening-topic-20261201/24-17.wav",
+      "status": "draft"
+    }
+  ]
+}

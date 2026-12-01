@@ -15,7 +15,7 @@ const {chromium}=require('playwright-core');
   try{
     const page=await browser.newPage({viewport:{width:390,height:844}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(el=>el.inert=false)"}));
+    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
     await page.goto(origin);
     await page.evaluate(()=>{localStorage.clear();localStorage.setItem('sb.active','marina')});
     await page.reload();
@@ -51,7 +51,7 @@ const {chromium}=require('playwright-core');
       out.libAnswer=GrammarLessonEngine.getState(lib).answers[lit.id];
       out.libSchedule=db.reviewSchedule['grammar::'+lib+'::'+lit.id];
       out.libId=lit.id;
-      const oi=s.items.findIndex(i=>i.grammarItemId&&i.grammarId===lessonId&&!i.exact);s.pos=oi;s.draft='The report has a clear structure.';checkLesson();out.open=GrammarLessonEngine.getState(lessonId).answers[s.items[oi].grammarItemId];
+      const oi=s.items.findIndex(i=>i.grammarItemId&&i.grammarId===lessonId&&!i.exact);if(oi<0)throw Error('open grammar exercise must exist');s.pos=oi;s.feedback=null;s.draft='The report has a clear structure.';checkLesson();out.open=GrammarLessonEngine.getState(lessonId).answers[s.items[oi].grammarItemId];
       out.staleRejected=!GrammarLessonEngine.record(lessonId,item.grammarItemId,'old answer',true,'daily','outdated prompt');
       out.pilots=['A1-01','A1-05'].map(id=>{const cfg=dailyGrammarConfig(id),q=cfg.items[0];return GrammarLessonEngine.record(id,q.id,q.answer,true,'daily',q.prompt)&&window.grammarPilotState(id).answers[q.id].ok;});
       return out;

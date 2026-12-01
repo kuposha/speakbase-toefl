@@ -4,7 +4,7 @@ const fs=require('node:fs/promises');
 const path=require('node:path');
 const http=require('node:http');
 const root=__dirname;
-const resources=new Set(['/','/index.html','/style.css','/mobile.css','/vendor/supabase.js']);
+const resources=new Set(['/','/index.html','/style.css','/mobile.css','/design-v5.css','/grammar-a1-05.css','/vendor/supabase.js']);
 (async()=>{
   for(const name of await fs.readdir(root))if(/^[\w.-]+\.js$/.test(name))resources.add('/'+name);
   const server=http.createServer(async(req,res)=>{
@@ -20,7 +20,7 @@ const resources=new Set(['/','/index.html','/style.css','/mobile.css','/vendor/s
     const page=await browser.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const origin='http://127.0.0.1:'+server.address().port;
-    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:"document.querySelectorAll('[inert]').forEach(e=>e.inert=false)"}));
+    await page.route(origin+'/cloud.js*',route=>route.fulfill({contentType:'text/javascript',body:require('./scripts/browser-cloud-fixture.cjs').cloudFixture}));
     await page.goto(origin);
     await page.waitForFunction(()=>typeof learningInsights==='function'&&typeof examItems==='function');
     const practiceIndex=await page.evaluate(()=>{
@@ -28,10 +28,11 @@ const resources=new Set(['/','/index.html','/style.css','/mobile.css','/vendor/s
       const i=db.h.length-1;review(i);return i;
     });
     assert.equal(await page.locator('.self-review-form').count(),1);
-    for(let i=0;i<5;i++)await page.locator('.self-review-form select').nth(i).selectOption(String(i%3));
-    await page.locator('.self-review-form textarea').fill('Improve the example and tone.');
-    await page.locator('.self-review-form button[type=submit]').click();
-    assert.equal(await page.evaluate(i=>db.h[i].selfReview.score,practiceIndex),4);
+    assert.equal(await page.locator('.self-review-form select,.self-review-form textarea,.self-review-form button[type=submit]').count(),0,'AI-only review must not ask the learner to self-grade');
+    assert.match(await page.locator('.ai-only-review').innerText(),/AI-разбор ответа/);
+    const initial=await page.evaluate(i=>({correct:db.h[i].correct,score:validAiScore(db.h[i]),self:db.h[i].selfReview??null}),practiceIndex);
+    assert.deepEqual(initial,{correct:null,score:null,self:null});
+    await page.evaluate(i=>{db.h[i].aiReview={practice_estimate:4,reliable:true};persist()},practiceIndex);
     const examSetup=await page.evaluate(()=>{
       examStudioState();
       const writing=examItems(0,2),writePos=writing.findIndex(item=>item.answer==null&&!item.tokens&&!item.options);
@@ -45,20 +46,22 @@ const resources=new Set(['/','/index.html','/style.css','/mobile.css','/vendor/s
       return {writePos,speakPos};
     });
     assert.equal(await page.locator('.self-review-form').count(),2);
-    for(let formIndex=0;formIndex<2;formIndex++){
-      const form=page.locator('.self-review-form').nth(formIndex);
-      await form.evaluate(el=>{const details=el.closest('details');if(details)details.open=true});
-      for(let i=0;i<5;i++)await form.locator('select').nth(i).selectOption('1');
-      await form.locator('button[type=submit]').click();
-    }
-    const saved=await page.evaluate(({writePos,speakPos})=>{
+    assert.equal(await page.locator('.self-review-form select,.self-review-form textarea,.self-review-form button[type=submit]').count(),0,'exam open responses must not be self-graded');
+    await page.evaluate(({writePos,speakPos})=>{
       const a=db.examStudio.history[0].answers;
-      return [a['2-'+writePos].selfReview.score,a['3-'+speakPos].selfReview.score,learningInsights().weak.length];
+      a['2-'+writePos].aiReview={practice_estimate:5,reliable:true};
+      a['3-'+speakPos].aiReview={practice_estimate:5,reliable:false};
+      persist();
     },examSetup);
-    assert.deepEqual(saved.slice(0,2),[5,5]);
-    await page.evaluate(()=>{page=0;render()});
+    await page.reload();
+    const saved=await page.evaluate(({writePos,speakPos})=>{
+      const a=db.examStudio.history[0].answers,insights=learningInsights();
+      return {practice:validAiScore(db.h[0]),writing:validAiScore(a['2-'+writePos]),speaking:validAiScore(a['3-'+speakPos]),correct:[a['2-'+writePos].correct,a['3-'+speakPos].correct],writingCount:insights.skills[2].aiReviewCount,speakingCount:insights.skills[0].aiReviewCount};
+    },examSetup);
+    assert.deepEqual(saved,{practice:4,writing:5,speaking:null,correct:[null,null],writingCount:2,speakingCount:0});
+    await page.evaluate(()=>{page=4;render()});
     assert.ok(await page.locator('.learning-plan').isVisible());
     assert.equal(errors.length,0,errors.join('; '));
-    console.log('Learning browser QA passed: practice and exam self-review persist, weak-skill analytics render, zero page errors.');
+    console.log('Learning browser QA passed: AI-only open-response UI, synthetic reliable scores persist, unreliable scores excluded, analytics render, zero page errors. No real inference.');
   }finally{await browser.close();server.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 13,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 12,
+      "pos": 17,
+      "source": "Student: The seminar requires us to discuss a current news article, but mine was published two years ago.\nTutor: It can be useful as background, but find a recent report on the same issue. Bring both so you can compare what has changed.\nStudent: I'll look for one today.",
+      "ask": "Why is the student's article insufficient?",
+      "answer": "It is not recent enough for the task.",
+      "originalDistractors": [
+        "It deals with a different issue from the seminar topic.",
+        "It contains too much background information for the discussion.",
+        "It is a recent opinion piece rather than a news report."
+      ],
+      "distractors": [
+        "It concerns another issue.",
+        "It lacks background detail.",
+        "It is an opinion piece rather than a news report."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The seminar requires current news, but the student's article is two years old; it remains useful as background rather than as the main current source."
+    },
+    {
+      "form": 12,
+      "pos": 18,
+      "source": "Student: The seminar requires us to discuss a current news article, but mine was published two years ago.\nTutor: It can be useful as background, but find a recent report on the same issue. Bring both so you can compare what has changed.\nStudent: I'll look for one today.",
+      "ask": "What does the tutor recommend?",
+      "answer": "Find a newer article and compare the two.",
+      "originalDistractors": [
+        "Compare two older reports on different issues.",
+        "Replace the old article with a recent one without using it again.",
+        "Use the older article to predict future developments."
+      ],
+      "distractors": [
+        "Find two older reports.",
+        "Predict future developments.",
+        "Replace the old article without comparing it with anything else."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor asks the student to bring the older article and a recent report about the same issue so they can compare developments over time."
+    },
+    {
+      "form": 12,
+      "pos": 19,
+      "source": "A: The workshop registration page shows a fee, but our invitation says students attend free.\nB: There is a student code in the invitation. Enter it before the payment step, and the charge disappears.\nA: I overlooked the code. Thanks.",
+      "ask": "Why does the page show a fee?",
+      "answer": "The student code has not been entered.",
+      "originalDistractors": [
+        "The student selected a paid workshop instead of the invited event.",
+        "The registration fee will be reimbursed only after attendance.",
+        "The invitation provides a discount rather than free attendance."
+      ],
+      "distractors": [
+        "The wrong workshop was selected.",
+        "The fee is reimbursed later.",
+        "The invitation provides a discount rather than free attendance."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B explains that entering the student code from the invitation removes the charge; A admits overlooking it."
+    },
+    {
+      "form": 12,
+      "pos": 20,
+      "source": "A: The workshop registration page shows a fee, but our invitation says students attend free.\nB: There is a student code in the invitation. Enter it before the payment step, and the charge disappears.\nA: I overlooked the code. Thanks.",
+      "ask": "When should the code be entered?",
+      "answer": "Before payment.",
+      "originalDistractors": [
+        "When the registration confirmation arrives.",
+        "On the day of the workshop at the entrance.",
+        "After selecting a payment method and completing the transaction."
+      ],
+      "distractors": [
+        "After payment.",
+        "At the entrance.",
+        "When the registration confirmation arrives."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The code must be entered before the payment step so that the fee is removed rather than charged and refunded later."
+    },
+    {
+      "form": 12,
+      "pos": 21,
+      "source": "Student: The audio in my presentation is much louder than my speaking voice.\nTechnician: Reduce the clip's volume in the presentation settings. Also test both sources using the actual room speakers, not just your headphones.\nStudent: Can I come in fifteen minutes early?",
+      "ask": "What problem is reported?",
+      "answer": "An imbalance between recorded audio and speech.",
+      "originalDistractors": [
+        "The speaking voice is distorted through the room speakers.",
+        "The recorded clip cannot be heard through headphones.",
+        "The recording begins before the student finishes speaking."
+      ],
+      "distractors": [
+        "Distorted speech.",
+        "An inaudible recording.",
+        "The recording begins before the student finishes speaking."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student reports that the recorded sound is much louder than their own voice, so the two audio sources need balancing."
+    },
+    {
+      "form": 12,
+      "pos": 22,
+      "source": "Student: The audio in my presentation is much louder than my speaking voice.\nTechnician: Reduce the clip's volume in the presentation settings. Also test both sources using the actual room speakers, not just your headphones.\nStudent: Can I come in fifteen minutes early?",
+      "ask": "Where should the student test the sound?",
+      "answer": "Through the room's speakers.",
+      "originalDistractors": [
+        "Through the laptop's built-in speakers in a quiet room.",
+        "Using the presentation headphones at home.",
+        "Through the microphone without playing the recorded clip."
+      ],
+      "distractors": [
+        "Through headphones.",
+        "Through laptop speakers.",
+        "Through the microphone without playing the recorded clip."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The technician specifically recommends testing both audio sources through the actual presentation room's speakers rather than relying on headphones."
+    },
+    {
+      "form": 12,
+      "pos": 23,
+      "source": "A: The experiment instructions say to wait for a stable temperature, but our reading keeps changing slowly.\nB: Let's record several readings at one-minute intervals. If the variation becomes small enough, we can proceed.\nA: I'll make a table for the readings.",
+      "ask": "Why have they not proceeded?",
+      "answer": "The temperature has not stabilised.",
+      "originalDistractors": [
+        "The temperature has reached a stable but incorrect value.",
+        "They have not agreed on the recording interval.",
+        "The temperature has changed too quickly for the sensor to register."
+      ],
+      "distractors": [
+        "The reading is incorrect.",
+        "The interval is undecided.",
+        "The temperature has changed too quickly for the sensor to register."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The procedure requires a stable temperature, but A observes that the reading still changes slowly. They must establish stability before proceeding."
+    },
+    {
+      "form": 12,
+      "pos": 24,
+      "source": "A: The experiment instructions say to wait for a stable temperature, but our reading keeps changing slowly.\nB: Let's record several readings at one-minute intervals. If the variation becomes small enough, we can proceed.\nA: I'll make a table for the readings.",
+      "ask": "What will they do next?",
+      "answer": "Record readings over time.",
+      "originalDistractors": [
+        "Adjust the temperature until it reaches the first recorded value.",
+        "Take a single reading after a fixed one-minute delay.",
+        "Repeat the entire experiment at a different temperature."
+      ],
+      "distractors": [
+        "Take a single reading.",
+        "Adjust the temperature.",
+        "Repeat the entire experiment at a different temperature."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B suggests taking several readings at one-minute intervals to determine whether variation becomes sufficiently small; A will prepare a recording table."
+    },
+    {
+      "form": 12,
+      "pos": 25,
+      "source": "Student: I want to join the evening conversation class, but my speaking level is lower than the recommended level.\nTeacher: Try the afternoon foundation group first. It focuses on everyday exchanges and you'll be able to transfer when you're comfortable.\nStudent: I'll ask about its timetable.",
+      "ask": "Which group is recommended?",
+      "answer": "The afternoon foundation group.",
+      "originalDistractors": [
+        "The evening foundation group.",
+        "An afternoon class for advanced speakers.",
+        "A private version of the evening conversation course."
+      ],
+      "distractors": [
+        "The evening foundation group.",
+        "An advanced afternoon group.",
+        "A private version of the evening conversation course."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher recommends starting with the afternoon foundation group, whose everyday exchanges are better suited to the student's current speaking level."
+    },
+    {
+      "form": 12,
+      "pos": 26,
+      "source": "Student: I want to join the evening conversation class, but my speaking level is lower than the recommended level.\nTeacher: Try the afternoon foundation group first. It focuses on everyday exchanges and you'll be able to transfer when you're comfortable.\nStudent: I'll ask about its timetable.",
+      "ask": "When may the student transfer?",
+      "answer": "When ready for more demanding conversation.",
+      "originalDistractors": [
+        "Once the afternoon timetable matches the evening schedule.",
+        "After completing a specified number of foundation classes.",
+        "As soon as a place becomes vacant in the evening group, regardless of level."
+      ],
+      "distractors": [
+        "When the timetables match.",
+        "After a fixed number of classes.",
+        "As soon as a place becomes vacant in the evening group, regardless of level."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher says the student can transfer when comfortable with everyday exchanges, making readiness rather than a fixed date the condition."
+    },
+    {
+      "form": 12,
+      "pos": 27,
+      "source": "The student centre will host an international food evening next month. Anyone preparing food must list the main ingredients and possible allergens on a card beside their dish. The organisers will supply plates, but participants should bring any special serving utensils they need.",
+      "ask": "What must food providers display?",
+      "answer": "Ingredient and allergen information.",
+      "originalDistractors": [
+        "The names of the cooks and their departments.",
+        "A list of utensils supplied by the organisers.",
+        "The number of servings and suggested serving temperature."
+      ],
+      "distractors": [
+        "The cooks' names.",
+        "A list of utensils.",
+        "The number of servings and suggested serving temperature."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The card beside each dish must name its main ingredients and possible allergens, not just identify the person who prepared it."
+    },
+    {
+      "form": 12,
+      "pos": 28,
+      "source": "The student centre will host an international food evening next month. Anyone preparing food must list the main ingredients and possible allergens on a card beside their dish. The organisers will supply plates, but participants should bring any special serving utensils they need.",
+      "ask": "What should providers bring if necessary?",
+      "answer": "Special serving utensils.",
+      "originalDistractors": [
+        "Plates for every guest.",
+        "Printed copies of the event programme.",
+        "A card listing the ingredients of every other dish."
+      ],
+      "distractors": [
+        "Plates for guests.",
+        "Event programmes.",
+        "A card listing the ingredients of every other dish."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The organisers provide plates, but each participant is responsible for any special utensils needed to serve their own food."
+    },
+    {
+      "form": 12,
+      "pos": 29,
+      "source": "The department will offer a mock examination on Saturday. The practice paper will use the same question types as the assessment, but the results will not count toward final grades. Students should arrive fifteen minutes before the start to receive instructions.",
+      "ask": "What is true of the result?",
+      "answer": "It does not affect the final grade.",
+      "originalDistractors": [
+        "It replaces the next graded assessment.",
+        "It contributes to the final grade only if it is higher.",
+        "It determines who can sit the final examination."
+      ],
+      "distractors": [
+        "It replaces the next assessment.",
+        "It determines exam eligibility.",
+        "It contributes to the final grade only if it is higher."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Although the mock paper uses the same question types, its results are explicitly excluded from final grades."
+    },
+    {
+      "form": 12,
+      "pos": 30,
+      "source": "The department will offer a mock examination on Saturday. The practice paper will use the same question types as the assessment, but the results will not count toward final grades. Students should arrive fifteen minutes before the start to receive instructions.",
+      "ask": "Why arrive early?",
+      "answer": "To receive instructions.",
+      "originalDistractors": [
+        "To complete the first section before others arrive.",
+        "To collect their graded practice papers.",
+        "To choose which assessment questions to attempt."
+      ],
+      "distractors": [
+        "To collect graded papers.",
+        "To choose questions.",
+        "To complete the first section before others arrive."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students should be present fifteen minutes before the start so the instructions can be given before the practice paper begins."
+    },
+    {
+      "form": 12,
+      "pos": 31,
+      "source": "The campus's south car park will become a temporary delivery area on Monday. Permit holders can use the east car park without an additional charge that day. Please do not leave vehicles in the south area overnight on Sunday.",
+      "ask": "Where may permit holders park on Monday?",
+      "answer": "The east car park.",
+      "originalDistractors": [
+        "The south car park after the deliveries finish.",
+        "The east car park only with a new permit.",
+        "The delivery area beside the south entrance."
+      ],
+      "distractors": [
+        "The south car park.",
+        "The delivery area.",
+        "A different car park requiring a new permit."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: On Monday the south car park is reserved for deliveries; existing permit holders may use the east car park without paying extra."
+    },
+    {
+      "form": 12,
+      "pos": 32,
+      "source": "The campus's south car park will become a temporary delivery area on Monday. Permit holders can use the east car park without an additional charge that day. Please do not leave vehicles in the south area overnight on Sunday.",
+      "ask": "What should drivers avoid on Sunday?",
+      "answer": "Leaving vehicles in the south car park overnight.",
+      "originalDistractors": [
+        "Parking in the east area during the afternoon.",
+        "Moving vehicles from the south area before Monday.",
+        "Leaving their permit in the car overnight."
+      ],
+      "distractors": [
+        "Parking in the east area.",
+        "Moving vehicles before Monday.",
+        "Leaving their permit in the car overnight."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The south area must be clear for deliveries on Monday, so the notice specifically prohibits leaving cars there overnight on Sunday."
+    },
+    {
+      "form": 12,
+      "pos": 33,
+      "source": "The media centre has extended the loan period for microphones from one day to three. The change applies to microphones only; cameras and tripods must still be returned by the original deadline shown on each reservation.",
+      "ask": "What loan period has changed?",
+      "answer": "Microphones may be kept for three days.",
+      "originalDistractors": [
+        "All media equipment may be kept for three days.",
+        "Microphones may now be kept for one day only.",
+        "Cameras may be kept for three days instead of one."
+      ],
+      "distractors": [
+        "All equipment has a three-day loan.",
+        "Microphone loans have been shortened.",
+        "Cameras may be kept for three days instead of one."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Only the microphone loan has been extended, from one day to three; the other equipment keeps its existing return conditions."
+    },
+    {
+      "form": 12,
+      "pos": 34,
+      "source": "The media centre has extended the loan period for microphones from one day to three. The change applies to microphones only; cameras and tripods must still be returned by the original deadline shown on each reservation.",
+      "ask": "What should camera borrowers follow?",
+      "answer": "The original reservation deadline.",
+      "originalDistractors": [
+        "The new three-day microphone loan period.",
+        "A revised deadline to be issued by the media centre.",
+        "A deadline chosen when the camera is collected."
+      ],
+      "distractors": [
+        "The microphone deadline.",
+        "A new deadline.",
+        "A deadline chosen when the camera is collected."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The change is restricted to microphones, so the deadline printed on an existing camera reservation is still applicable."
+    },
+    {
+      "form": 12,
+      "pos": 35,
+      "source": "When people learn a physical skill, they often improve rapidly during the first few practice sessions and then progress more slowly. Early gains may come from understanding the basic movement and avoiding obvious errors. Later improvement requires refining timing, coordination and consistency. A slower rate of progress does not necessarily mean practice has stopped working. Coaches may vary exercises to target specific weaknesses and use measurements over several sessions rather than judge a learner by one attempt. The pattern of improvement is therefore often uneven, especially as a skill becomes more demanding.",
+      "ask": "What is the central topic?",
+      "answer": "Why progress in skill learning can slow over time.",
+      "originalDistractors": [
+        "Why physical skills are learned at a constant rate.",
+        "Why coaches should measure progress only during the first session.",
+        "How to compare learning a physical skill with memorising information."
+      ],
+      "distractors": [
+        "Why progress occurs at a constant rate.",
+        "Why measurement should stop after the first session.",
+        "How physical skill learning compares with memorising information."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer explains why early progress is often rapid and subsequent gains become more gradual as refinement and consistency become important."
+    },
+    {
+      "form": 12,
+      "pos": 36,
+      "source": "When people learn a physical skill, they often improve rapidly during the first few practice sessions and then progress more slowly. Early gains may come from understanding the basic movement and avoiding obvious errors. Later improvement requires refining timing, coordination and consistency. A slower rate of progress does not necessarily mean practice has stopped working. Coaches may vary exercises to target specific weaknesses and use measurements over several sessions rather than judge a learner by one attempt. The pattern of improvement is therefore often uneven, especially as a skill becomes more demanding.",
+      "ask": "What often explains early improvement?",
+      "answer": "Learning basic movements and correcting obvious errors.",
+      "originalDistractors": [
+        "Repeating a complex movement without understanding its basics.",
+        "Perfecting every aspect of timing before learning the movement.",
+        "Avoiding any correction of errors during early sessions."
+      ],
+      "distractors": [
+        "Repeating a complex movement without understanding it.",
+        "Perfecting the timing before learning the movement.",
+        "Avoiding any correction of errors during early sessions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Early improvements often follow from grasping the basic movement and correcting obvious errors, before more difficult refinements are needed."
+    },
+    {
+      "form": 12,
+      "pos": 37,
+      "source": "When people learn a physical skill, they often improve rapidly during the first few practice sessions and then progress more slowly. Early gains may come from understanding the basic movement and avoiding obvious errors. Later improvement requires refining timing, coordination and consistency. A slower rate of progress does not necessarily mean practice has stopped working. Coaches may vary exercises to target specific weaknesses and use measurements over several sessions rather than judge a learner by one attempt. The pattern of improvement is therefore often uneven, especially as a skill becomes more demanding.",
+      "ask": "What should a coach do when progress slows?",
+      "answer": "Target specific weaknesses and observe several sessions.",
+      "originalDistractors": [
+        "Return permanently to the earliest and simplest exercises.",
+        "Judge improvement from the single most recent attempt.",
+        "Stop practising because additional improvement is impossible."
+      ],
+      "distractors": [
+        "Use only introductory exercises.",
+        "Judge the most recent attempt alone.",
+        "Stop practising because additional improvement is impossible."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The coach can adjust exercises to specific weaknesses and evaluate improvement across several sessions rather than overreact to one attempt."
+    },
+    {
+      "form": 12,
+      "pos": 38,
+      "source": "When people learn a physical skill, they often improve rapidly during the first few practice sessions and then progress more slowly. Early gains may come from understanding the basic movement and avoiding obvious errors. Later improvement requires refining timing, coordination and consistency. A slower rate of progress does not necessarily mean practice has stopped working. Coaches may vary exercises to target specific weaknesses and use measurements over several sessions rather than judge a learner by one attempt. The pattern of improvement is therefore often uneven, especially as a skill becomes more demanding.",
+      "ask": "What does the lecturer imply?",
+      "answer": "Slower progress can still represent useful learning.",
+      "originalDistractors": [
+        "Practice has become ineffective whenever progress slows.",
+        "Only large improvements should count as successful learning.",
+        "A learner who improves slowly must have forgotten the basic movement."
+      ],
+      "distractors": [
+        "Slow progress means practice is ineffective.",
+        "Only large gains count.",
+        "A learner who improves slowly must have forgotten the basic movement."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Later gains may be smaller because refinement is more demanding; a slower improvement rate does not establish that learning has stopped."
+    },
+    {
+      "form": 12,
+      "pos": 39,
+      "source": "An organism's colour can serve different functions depending on its habitat. Some animals have patterns that blend into the background, reducing the chance of detection. Others use conspicuous colours as signals, for example to warn potential predators that they are unpleasant to eat. In some cases, harmless species resemble warningly coloured species and gain protection from predators that avoid the pattern. The effectiveness of each strategy depends on how relevant observers perceive the signal. Biologists therefore study coloration together with behaviour, habitat and the responses of other organisms.",
+      "ask": "What is the main topic?",
+      "answer": "Different functions of animal coloration.",
+      "originalDistractors": [
+        "Why all animal colours make organisms difficult to detect.",
+        "How predators learn to distinguish animals by their body size.",
+        "How animals acquire identical colour patterns in every habitat."
+      ],
+      "distractors": [
+        "Camouflage in all animals.",
+        "Predator recognition of body size.",
+        "How animals acquire identical colour patterns in every habitat."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Animal coloration may provide camouflage or function as a warning signal, and its effectiveness depends on the surrounding habitat and observers."
+    },
+    {
+      "form": 12,
+      "pos": 40,
+      "source": "An organism's colour can serve different functions depending on its habitat. Some animals have patterns that blend into the background, reducing the chance of detection. Others use conspicuous colours as signals, for example to warn potential predators that they are unpleasant to eat. In some cases, harmless species resemble warningly coloured species and gain protection from predators that avoid the pattern. The effectiveness of each strategy depends on how relevant observers perceive the signal. Biologists therefore study coloration together with behaviour, habitat and the responses of other organisms.",
+      "ask": "What is a function of conspicuous warning colours?",
+      "answer": "Discourage predators from attacking.",
+      "originalDistractors": [
+        "Make the animal blend into every background.",
+        "Make a predator less likely to recognise a familiar pattern.",
+        "Show that the animal is suitable food for predators."
+      ],
+      "distractors": [
+        "Blend into the background.",
+        "Attract predators.",
+        "Make a predator less likely to recognise a familiar pattern."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Conspicuous colours can warn predators that an organism may be unpleasant to eat and thereby discourage an attack."
+    },
+    {
+      "form": 12,
+      "pos": 41,
+      "source": "An organism's colour can serve different functions depending on its habitat. Some animals have patterns that blend into the background, reducing the chance of detection. Others use conspicuous colours as signals, for example to warn potential predators that they are unpleasant to eat. In some cases, harmless species resemble warningly coloured species and gain protection from predators that avoid the pattern. The effectiveness of each strategy depends on how relevant observers perceive the signal. Biologists therefore study coloration together with behaviour, habitat and the responses of other organisms.",
+      "ask": "How may a harmless species benefit from resemblance?",
+      "answer": "Predators may avoid the familiar warning pattern.",
+      "originalDistractors": [
+        "Predators become unable to perceive any bright colours.",
+        "The harmless species acquires the same unpleasant taste.",
+        "The resemblance prevents the animal from being seen at all."
+      ],
+      "distractors": [
+        "Predators cannot perceive bright colours.",
+        "The species acquires an unpleasant taste.",
+        "The resemblance prevents the animal from being seen at all."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A harmless species that resembles a warningly coloured species may gain protection if predators avoid the familiar pattern."
+    },
+    {
+      "form": 12,
+      "pos": 42,
+      "source": "An organism's colour can serve different functions depending on its habitat. Some animals have patterns that blend into the background, reducing the chance of detection. Others use conspicuous colours as signals, for example to warn potential predators that they are unpleasant to eat. In some cases, harmless species resemble warningly coloured species and gain protection from predators that avoid the pattern. The effectiveness of each strategy depends on how relevant observers perceive the signal. Biologists therefore study coloration together with behaviour, habitat and the responses of other organisms.",
+      "ask": "Why study the observers' responses?",
+      "answer": "Signal effectiveness depends on how they interpret it.",
+      "originalDistractors": [
+        "The same colour always produces an identical response in all species.",
+        "Observers determine the colour of an animal through their own actions.",
+        "Warning colours are effective independently of whether predators notice them."
+      ],
+      "distractors": [
+        "Every observer reacts identically.",
+        "Observers change the animal's colour.",
+        "Warning colours work independently of whether predators notice them."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Coloration is a signal only in relation to how relevant observers perceive and respond to it, so biologists examine those responses."
+    },
+    {
+      "form": 12,
+      "pos": 43,
+      "source": "The cost of a machine includes more than its purchase price. Equipment may require energy, replacement parts and maintenance throughout its working life. A cheaper machine that consumes significantly more electricity can eventually cost more than a higher-priced alternative. The comparison depends on how often the equipment is used, energy prices and expected lifetime. Engineers and managers sometimes calculate total cost of ownership to include these factors. Such analysis is especially useful when evaluating equipment that will operate for many hours each day.",
+      "ask": "What is the talk about?",
+      "answer": "Costs across the working life of equipment.",
+      "originalDistractors": [
+        "How to reduce the initial price paid for industrial machines.",
+        "Why energy prices remain unchanged during equipment use.",
+        "How to select replacement parts without considering maintenance."
+      ],
+      "distractors": [
+        "Initial equipment prices.",
+        "Energy price stability.",
+        "How to select replacement parts without considering maintenance."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains total cost of ownership, which includes relevant expenditures over the equipment's working life as well as its purchase price."
+    },
+    {
+      "form": 12,
+      "pos": 44,
+      "source": "The cost of a machine includes more than its purchase price. Equipment may require energy, replacement parts and maintenance throughout its working life. A cheaper machine that consumes significantly more electricity can eventually cost more than a higher-priced alternative. The comparison depends on how often the equipment is used, energy prices and expected lifetime. Engineers and managers sometimes calculate total cost of ownership to include these factors. Such analysis is especially useful when evaluating equipment that will operate for many hours each day.",
+      "ask": "Why might a cheaper machine become more expensive overall?",
+      "answer": "Its running costs may be higher.",
+      "originalDistractors": [
+        "Its purchase price increases after the machine has been installed.",
+        "Its lower initial price guarantees a longer service life.",
+        "Its replacement parts always cost less than those of expensive machines."
+      ],
+      "distractors": [
+        "Its initial price rises.",
+        "It lasts longer.",
+        "Its replacement parts always cost less than those of expensive machines."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A low purchase price can be outweighed by greater electricity, maintenance or other operating expenses accumulated during use."
+    },
+    {
+      "form": 12,
+      "pos": 45,
+      "source": "The cost of a machine includes more than its purchase price. Equipment may require energy, replacement parts and maintenance throughout its working life. A cheaper machine that consumes significantly more electricity can eventually cost more than a higher-priced alternative. The comparison depends on how often the equipment is used, energy prices and expected lifetime. Engineers and managers sometimes calculate total cost of ownership to include these factors. Such analysis is especially useful when evaluating equipment that will operate for many hours each day.",
+      "ask": "What does total cost of ownership include?",
+      "answer": "Purchase and relevant operating costs.",
+      "originalDistractors": [
+        "Only the price of the machine at the time of purchase.",
+        "Only electricity costs after the machine's warranty expires.",
+        "The initial price minus the amount of energy the machine consumes."
+      ],
+      "distractors": [
+        "Purchase price alone.",
+        "Electricity costs alone.",
+        "The initial price minus the amount of energy the machine consumes."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Total cost of ownership combines acquisition cost with relevant running expenses such as energy, replacement parts and maintenance."
+    },
+    {
+      "form": 12,
+      "pos": 46,
+      "source": "The cost of a machine includes more than its purchase price. Equipment may require energy, replacement parts and maintenance throughout its working life. A cheaper machine that consumes significantly more electricity can eventually cost more than a higher-priced alternative. The comparison depends on how often the equipment is used, energy prices and expected lifetime. Engineers and managers sometimes calculate total cost of ownership to include these factors. Such analysis is especially useful when evaluating equipment that will operate for many hours each day.",
+      "ask": "When is this analysis especially useful?",
+      "answer": "For equipment used frequently over time.",
+      "originalDistractors": [
+        "For machines that will be purchased but never operated.",
+        "When two products have exactly identical costs over their entire lives.",
+        "When initial price is the only factor that can be compared."
+      ],
+      "distractors": [
+        "For unused machines.",
+        "When all costs are identical.",
+        "When initial price is the only factor that can be compared."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Frequent use over a long period can make operating expenses a substantial part of total cost, making lifecycle analysis particularly valuable."
+    }
+  ]
+}

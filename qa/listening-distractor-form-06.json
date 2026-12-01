@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 6,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 5,
+      "pos": 17,
+      "source": "Student: I've been assigned a research topic that overlaps with a project I completed last semester.\nSupervisor: You can build on your earlier work, but this report must investigate a new question. Send me a revised proposal showing what you intend to add.\nStudent: I'll focus on a different group of participants.",
+      "ask": "What concern does the student have?",
+      "answer": "The new topic overlaps earlier work.",
+      "originalDistractors": [
+        "The new topic requires evidence that cannot be collected.",
+        "The new project must be finished before the semester begins.",
+        "The student is unsure which supervisor is responsible for the topic."
+      ],
+      "distractors": [
+        "The evidence is unavailable.",
+        "The deadline is too early.",
+        "The student is unsure which supervisor is responsible for the topic."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student notices that the assigned topic overlaps a previous project. The supervisor permits building on it only if the new report investigates a different question."
+    },
+    {
+      "form": 5,
+      "pos": 18,
+      "source": "Student: I've been assigned a research topic that overlaps with a project I completed last semester.\nSupervisor: You can build on your earlier work, but this report must investigate a new question. Send me a revised proposal showing what you intend to add.\nStudent: I'll focus on a different group of participants.",
+      "ask": "What does the supervisor request?",
+      "answer": "A proposal explaining the new contribution.",
+      "originalDistractors": [
+        "A report containing only the results from last semester.",
+        "A proposal that removes every reference to earlier research.",
+        "A list of alternative topics without a proposed research question."
+      ],
+      "distractors": [
+        "A report of earlier results.",
+        "A list of alternative topics.",
+        "A proposal that removes every reference to earlier research."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The supervisor requests a revised proposal showing the new contribution. The student plans to investigate a different participant group."
+    },
+    {
+      "form": 5,
+      "pos": 19,
+      "source": "A: The volunteer rota shows me working at the information desk and the equipment table at the same time.\nB: That's a copying error. You are assigned to the information desk until noon, and then you can help with equipment.\nA: I'll make sure the other volunteer knows.",
+      "ask": "What is wrong with the rota?",
+      "answer": "It assigns two duties at once.",
+      "originalDistractors": [
+        "One volunteer is assigned to a desk that has been removed.",
+        "The rota gives different start times for the same duty.",
+        "The equipment duty has been assigned to no one."
+      ],
+      "distractors": [
+        "A duty is missing.",
+        "Start times are incorrect.",
+        "The equipment duty has been assigned to no one."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A finds that the rota assigns both the information desk and the equipment table at the same time. B identifies this as a copying error."
+    },
+    {
+      "form": 5,
+      "pos": 20,
+      "source": "A: The volunteer rota shows me working at the information desk and the equipment table at the same time.\nB: That's a copying error. You are assigned to the information desk until noon, and then you can help with equipment.\nA: I'll make sure the other volunteer knows.",
+      "ask": "What should A do before noon?",
+      "answer": "Work at the information desk.",
+      "originalDistractors": [
+        "Help at both desks until the afternoon changeover.",
+        "Work at the equipment table until the information desk opens.",
+        "Ask the other volunteer to cover the information desk for the morning."
+      ],
+      "distractors": [
+        "Cover both desks.",
+        "Work with equipment.",
+        "Ask the other volunteer to cover the information desk for the morning."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B clarifies that A should work at the information desk until noon, then help with equipment. The sequence replaces the overlapping assignments."
+    },
+    {
+      "form": 5,
+      "pos": 21,
+      "source": "Student: The online map says my seminar is in building D, but my confirmation says building B.\nAdministrator: Building D is the old location. The department moved last week, so follow the confirmation. We'll update the map this afternoon.\nStudent: Thanks. I would have gone to the wrong place.",
+      "ask": "Which location is correct?",
+      "answer": "Building B.",
+      "originalDistractors": [
+        "Building B until noon, then building D.",
+        "Building D until the map is updated.",
+        "The location that appeared on the map before the move."
+      ],
+      "distractors": [
+        "Building D.",
+        "Both buildings.",
+        "The location on the old map."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The administrator identifies building D as the former location and tells the student to follow the confirmation, which lists building B."
+    },
+    {
+      "form": 5,
+      "pos": 22,
+      "source": "Student: The online map says my seminar is in building D, but my confirmation says building B.\nAdministrator: Building D is the old location. The department moved last week, so follow the confirmation. We'll update the map this afternoon.\nStudent: Thanks. I would have gone to the wrong place.",
+      "ask": "What needs updating?",
+      "answer": "The online map.",
+      "originalDistractors": [
+        "The confirmation sent to the student.",
+        "The department's relocation schedule.",
+        "The signs for the seminar in building B."
+      ],
+      "distractors": [
+        "The confirmation.",
+        "The timetable.",
+        "The signs for the seminar in building B."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The confirmation already identifies the correct location. The map still shows the old building and is scheduled to be updated that afternoon."
+    },
+    {
+      "form": 5,
+      "pos": 23,
+      "source": "A: I can't hear the audio in the interview clip you shared.\nB: Strange, it plays on my computer. I exported the video with two audio channels; perhaps your player is using the empty one.\nA: Could you export a version with only the recorded channel?\nB: I'll do that now.",
+      "ask": "What problem does A report?",
+      "answer": "No audible sound in the clip.",
+      "originalDistractors": [
+        "The recording plays with sound in only certain sections.",
+        "The clip contains a different interview than expected.",
+        "The sound is audible but the speaker's words are unclear."
+      ],
+      "distractors": [
+        "Only some sections have sound.",
+        "The interview is wrong.",
+        "The sound is audible but the speaker's words are unclear."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A says they cannot hear the audio at all, while B can play it locally. B suspects that A's player may be using the empty audio channel."
+    },
+    {
+      "form": 5,
+      "pos": 24,
+      "source": "A: I can't hear the audio in the interview clip you shared.\nB: Strange, it plays on my computer. I exported the video with two audio channels; perhaps your player is using the empty one.\nA: Could you export a version with only the recorded channel?\nB: I'll do that now.",
+      "ask": "What does A request?",
+      "answer": "An export using the channel with sound.",
+      "originalDistractors": [
+        "An export containing both channels at higher volume.",
+        "A copy of the interview in a different video resolution.",
+        "A separate file containing the unused audio channel."
+      ],
+      "distractors": [
+        "An export with both channels.",
+        "A higher-resolution video.",
+        "A separate file containing the unused audio channel."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A asks for a new export using only the channel that contains the recording. B agrees, addressing the possible channel selection issue."
+    },
+    {
+      "form": 5,
+      "pos": 25,
+      "source": "Student: I'd like to join the field trip, but I have a part-time shift that ends at eight.\nCoordinator: The bus leaves at seven thirty. You can meet us at the site, provided you arrive before the safety briefing at ten.\nStudent: I'll arrange a train and check the walking route from the station.",
+      "ask": "Why cannot the student take the group bus?",
+      "answer": "A work shift ends after departure.",
+      "originalDistractors": [
+        "The bus leaves before the student's work shift begins.",
+        "The group bus does not stop at the student's workplace.",
+        "The student must attend the safety briefing before boarding the bus."
+      ],
+      "distractors": [
+        "The student starts work after departure.",
+        "The bus stops elsewhere.",
+        "The student must attend the safety briefing before boarding the bus."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student works until eight, but the group bus leaves at seven thirty. The timing makes the bus impossible to catch after work."
+    },
+    {
+      "form": 5,
+      "pos": 26,
+      "source": "Student: I'd like to join the field trip, but I have a part-time shift that ends at eight.\nCoordinator: The bus leaves at seven thirty. You can meet us at the site, provided you arrive before the safety briefing at ten.\nStudent: I'll arrange a train and check the walking route from the station.",
+      "ask": "When must the student reach the site?",
+      "answer": "Before the ten o'clock briefing.",
+      "originalDistractors": [
+        "At the station by eight o'clock.",
+        "At the bus departure point before seven thirty.",
+        "Any time after the group finishes the safety briefing."
+      ],
+      "distractors": [
+        "At the station by eight.",
+        "At the bus by seven thirty.",
+        "Any time after the group finishes the safety briefing."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The coordinator permits independent travel only if the student reaches the site before the ten o'clock safety briefing. The student plans a train journey and checks the walking route."
+    },
+    {
+      "form": 5,
+      "pos": 27,
+      "source": "The student health centre will run an information session on managing examination stress next Tuesday. It is an educational workshop rather than an individual counselling appointment. Students seeking personal support can book a separate appointment through the centre's website.",
+      "ask": "What kind of event is advertised?",
+      "answer": "An educational group workshop.",
+      "originalDistractors": [
+        "A series of private counselling appointments.",
+        "A workshop for training new health-centre counsellors.",
+        "An individual assessment followed by a group consultation."
+      ],
+      "distractors": [
+        "Private counselling.",
+        "Counsellor training.",
+        "An individual assessment followed by a group consultation."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The health centre advertises an educational session about examination stress, explicitly distinguishing it from an individual counselling appointment."
+    },
+    {
+      "form": 5,
+      "pos": 28,
+      "source": "The student health centre will run an information session on managing examination stress next Tuesday. It is an educational workshop rather than an individual counselling appointment. Students seeking personal support can book a separate appointment through the centre's website.",
+      "ask": "How can someone seek individual support?",
+      "answer": "Book a separate appointment online.",
+      "originalDistractors": [
+        "Attend the group session and wait for an individual assessment afterward.",
+        "Ask the workshop organiser to convert the group session into a private appointment.",
+        "Register for the workshop twice through the website."
+      ],
+      "distractors": [
+        "Ask during the workshop.",
+        "Register for the session twice.",
+        "Ask the organiser to convert the group session into a private appointment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students wanting personal support are directed to book a separate appointment via the health centre's website instead of relying on the educational group session."
+    },
+    {
+      "form": 5,
+      "pos": 29,
+      "source": "A collection point for used electronic devices will be available outside the engineering building on Friday. Please remove personal information from devices before bringing them. The collection team accepts small computers, phones and cables, but cannot take large household appliances.",
+      "ask": "What should people do before donating a device?",
+      "answer": "Remove personal data.",
+      "originalDistractors": [
+        "Separate the device from its cables before arrival.",
+        "Register each device at the engineering office in advance.",
+        "Remove the device's battery regardless of its condition."
+      ],
+      "distractors": [
+        "Remove the battery.",
+        "Register the device.",
+        "Separate the device from its cables before arrival."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The notice specifically requests removal of personal information from devices before donation; the collection point is outside the engineering building on Friday."
+    },
+    {
+      "form": 5,
+      "pos": 30,
+      "source": "A collection point for used electronic devices will be available outside the engineering building on Friday. Please remove personal information from devices before bringing them. The collection team accepts small computers, phones and cables, but cannot take large household appliances.",
+      "ask": "Which item is not accepted?",
+      "answer": "A large household appliance.",
+      "originalDistractors": [
+        "A small desktop computer.",
+        "A phone with its personal data removed.",
+        "An electronic device cable."
+      ],
+      "distractors": [
+        "A small desktop computer.",
+        "A phone without personal data.",
+        "An electronic device cable."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The team accepts small computers, phones and cables but excludes large household appliances from this collection."
+    },
+    {
+      "form": 5,
+      "pos": 31,
+      "source": "The theatre group is looking for volunteers to help with costumes for its winter production. Sewing experience is helpful but not essential. A short introductory session will take place on Wednesday, where volunteers can choose tasks that suit their skills. Sign up at the arts office.",
+      "ask": "What experience is required?",
+      "answer": "No prior sewing experience is essential.",
+      "originalDistractors": [
+        "Previous sewing experience in a theatre production.",
+        "Completion of a costume-design course.",
+        "Experience with at least one specific costume task."
+      ],
+      "distractors": [
+        "Previous professional sewing experience.",
+        "Completion of a costume-design course.",
+        "Experience with at least one specific costume task."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Sewing experience is described as helpful but not essential, so volunteers without previous sewing experience may sign up."
+    },
+    {
+      "form": 5,
+      "pos": 32,
+      "source": "The theatre group is looking for volunteers to help with costumes for its winter production. Sewing experience is helpful but not essential. A short introductory session will take place on Wednesday, where volunteers can choose tasks that suit their skills. Sign up at the arts office.",
+      "ask": "What happens at the introductory session?",
+      "answer": "Volunteers choose suitable tasks.",
+      "originalDistractors": [
+        "Volunteers must demonstrate their sewing skills before they can join.",
+        "Volunteers receive their final costume assignments without choosing.",
+        "Volunteers will register for a separate winter production."
+      ],
+      "distractors": [
+        "Demonstrate sewing skills.",
+        "Receive fixed assignments.",
+        "Volunteers will register for a separate winter production."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The introductory session allows volunteers to select costume tasks suited to their individual skills rather than requiring everyone to perform the same work."
+    },
+    {
+      "form": 5,
+      "pos": 33,
+      "source": "Students who wish to attend the visiting researcher's seminar should register by Tuesday. The talk will be streamed for people who cannot attend in person, but questions from online participants must be submitted through the moderator. The recording will be available for one week afterwards.",
+      "ask": "How can online participants ask questions?",
+      "answer": "Through the moderator.",
+      "originalDistractors": [
+        "By asking the visiting researcher directly during the stream.",
+        "By emailing questions only after the recording has expired.",
+        "By submitting questions to the registration office before Tuesday."
+      ],
+      "distractors": [
+        "Directly to the researcher.",
+        "By email afterward.",
+        "By submitting questions to the registration office before Tuesday."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The announcement says online participants must submit questions through the moderator, while the talk itself is streamed for remote access."
+    },
+    {
+      "form": 5,
+      "pos": 34,
+      "source": "Students who wish to attend the visiting researcher's seminar should register by Tuesday. The talk will be streamed for people who cannot attend in person, but questions from online participants must be submitted through the moderator. The recording will be available for one week afterwards.",
+      "ask": "How long will the recording remain available?",
+      "answer": "One week.",
+      "originalDistractors": [
+        "Until the end of the seminar day.",
+        "Until the registration deadline on Tuesday.",
+        "For one month after the seminar."
+      ],
+      "distractors": [
+        "One day.",
+        "One month.",
+        "Until Tuesday."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The seminar recording remains available for one week after the event; registration by Tuesday is a separate deadline."
+    },
+    {
+      "form": 5,
+      "pos": 35,
+      "source": "When engineers evaluate the reliability of a component, they often distinguish between a single large force and many smaller forces applied repeatedly. A metal part may survive one load without visible damage, yet develop tiny cracks after thousands of repeated loading cycles. This process is known as fatigue. The cracks may grow gradually until the part can no longer support its usual load. Engineers investigate fatigue by testing specimens under controlled repeated forces and examining where cracks begin. Regular inspection is also important because a component that looks intact from a distance may already contain small defects.",
+      "ask": "What is the topic?",
+      "answer": "Damage caused by repeated loading.",
+      "originalDistractors": [
+        "The effects of a single maximum force on a new component.",
+        "How engineers select materials based only on visible defects.",
+        "How the weight of a metal component determines its reliability."
+      ],
+      "distractors": [
+        "A single large force.",
+        "Material weight and reliability.",
+        "How engineers select materials based only on visible defects."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture explains fatigue, in which repeated loading can create and enlarge cracks even when a single load causes no visible damage."
+    },
+    {
+      "form": 5,
+      "pos": 36,
+      "source": "When engineers evaluate the reliability of a component, they often distinguish between a single large force and many smaller forces applied repeatedly. A metal part may survive one load without visible damage, yet develop tiny cracks after thousands of repeated loading cycles. This process is known as fatigue. The cracks may grow gradually until the part can no longer support its usual load. Engineers investigate fatigue by testing specimens under controlled repeated forces and examining where cracks begin. Regular inspection is also important because a component that looks intact from a distance may already contain small defects.",
+      "ask": "How does fatigue differ from a single overload?",
+      "answer": "Damage can accumulate over many cycles.",
+      "originalDistractors": [
+        "It occurs only when a force exceeds the maximum load at once.",
+        "It immediately produces a large visible fracture.",
+        "It is measured by the weight of an unloaded specimen."
+      ],
+      "distractors": [
+        "It requires one maximum force.",
+        "It causes an immediate fracture.",
+        "It is measured by the weight of an unloaded specimen."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Fatigue differs from a single overload because repeated smaller forces can gradually accumulate damage over many loading cycles."
+    },
+    {
+      "form": 5,
+      "pos": 37,
+      "source": "When engineers evaluate the reliability of a component, they often distinguish between a single large force and many smaller forces applied repeatedly. A metal part may survive one load without visible damage, yet develop tiny cracks after thousands of repeated loading cycles. This process is known as fatigue. The cracks may grow gradually until the part can no longer support its usual load. Engineers investigate fatigue by testing specimens under controlled repeated forces and examining where cracks begin. Regular inspection is also important because a component that looks intact from a distance may already contain small defects.",
+      "ask": "Why might a component appear intact?",
+      "answer": "Early cracks can be very small.",
+      "originalDistractors": [
+        "Repeated forces remove small cracks from the metal.",
+        "Fatigue occurs only on surfaces that cannot be inspected.",
+        "A component without visible damage cannot experience fatigue."
+      ],
+      "distractors": [
+        "Repeated loading removes cracks.",
+        "Cracks are always hidden.",
+        "A component without visible damage cannot experience fatigue."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Cracks at an early stage can be too small to notice from a distance, even though the component is already damaged."
+    },
+    {
+      "form": 5,
+      "pos": 38,
+      "source": "When engineers evaluate the reliability of a component, they often distinguish between a single large force and many smaller forces applied repeatedly. A metal part may survive one load without visible damage, yet develop tiny cracks after thousands of repeated loading cycles. This process is known as fatigue. The cracks may grow gradually until the part can no longer support its usual load. Engineers investigate fatigue by testing specimens under controlled repeated forces and examining where cracks begin. Regular inspection is also important because a component that looks intact from a distance may already contain small defects.",
+      "ask": "What method is mentioned for investigating fatigue?",
+      "answer": "Apply controlled repeated forces.",
+      "originalDistractors": [
+        "Apply one large force until a specimen breaks.",
+        "Examine specimens without applying any load.",
+        "Compare the mass of components after removing visible cracks."
+      ],
+      "distractors": [
+        "Apply one large force.",
+        "Inspect unloaded specimens.",
+        "Compare the mass of components after removing visible cracks."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Engineers apply repeated forces under controlled conditions and examine where cracks begin to investigate the fatigue process."
+    },
+    {
+      "form": 5,
+      "pos": 39,
+      "source": "A museum visitor may encounter an object displayed far from the place where it was originally used. Its appearance can be interesting, but without context the visitor may misunderstand its function. Curators use photographs, maps or descriptions of ordinary activities to help reconstruct that context. For example, a simple wooden tool may become more meaningful when visitors see how it was held and what material it shaped. However, reconstructions should distinguish evidence from educated guesses. A display that appears convincing is not necessarily historically accurate unless its interpretation is supported by records or research.",
+      "ask": "What is the main idea?",
+      "answer": "Context and evidence help visitors interpret objects.",
+      "originalDistractors": [
+        "Attractive displays are sufficient to explain historical objects.",
+        "Museum visitors learn best when all reconstruction is avoided.",
+        "Curators should rely on an object's appearance rather than external records."
+      ],
+      "distractors": [
+        "Attractive displays explain objects.",
+        "Reconstructions should be avoided.",
+        "Curators should rely on an object's appearance rather than external records."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer emphasises using contextual material and supported interpretations to help visitors understand objects accurately."
+    },
+    {
+      "form": 5,
+      "pos": 40,
+      "source": "A museum visitor may encounter an object displayed far from the place where it was originally used. Its appearance can be interesting, but without context the visitor may misunderstand its function. Curators use photographs, maps or descriptions of ordinary activities to help reconstruct that context. For example, a simple wooden tool may become more meaningful when visitors see how it was held and what material it shaped. However, reconstructions should distinguish evidence from educated guesses. A display that appears convincing is not necessarily historically accurate unless its interpretation is supported by records or research.",
+      "ask": "Why mention a wooden tool?",
+      "answer": "To show how use can be clarified by context.",
+      "originalDistractors": [
+        "To show that wooden objects are easier to preserve than metal ones.",
+        "To demonstrate that a tool's original material reveals its exact age.",
+        "To explain why every museum needs a reconstruction of a workshop."
+      ],
+      "distractors": [
+        "To compare wood and metal preservation.",
+        "To establish the exact age of tools.",
+        "To explain why every museum needs a reconstruction of a workshop."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Showing how the wooden tool was held and what it shaped helps visitors understand its function beyond its appearance alone."
+    },
+    {
+      "form": 5,
+      "pos": 41,
+      "source": "A museum visitor may encounter an object displayed far from the place where it was originally used. Its appearance can be interesting, but without context the visitor may misunderstand its function. Curators use photographs, maps or descriptions of ordinary activities to help reconstruct that context. For example, a simple wooden tool may become more meaningful when visitors see how it was held and what material it shaped. However, reconstructions should distinguish evidence from educated guesses. A display that appears convincing is not necessarily historically accurate unless its interpretation is supported by records or research.",
+      "ask": "What distinction should reconstructions make?",
+      "answer": "Evidence versus informed speculation.",
+      "originalDistractors": [
+        "The object's original location versus its current display location.",
+        "Photographs taken indoors versus photographs taken outdoors.",
+        "Visually convincing displays versus unattractive displays."
+      ],
+      "distractors": [
+        "Original and current locations.",
+        "Indoor and outdoor photographs.",
+        "Visually convincing displays versus unattractive displays."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Reconstructions should distinguish claims supported by evidence from informed guesses, even if both look convincing to visitors."
+    },
+    {
+      "form": 5,
+      "pos": 42,
+      "source": "A museum visitor may encounter an object displayed far from the place where it was originally used. Its appearance can be interesting, but without context the visitor may misunderstand its function. Curators use photographs, maps or descriptions of ordinary activities to help reconstruct that context. For example, a simple wooden tool may become more meaningful when visitors see how it was held and what material it shaped. However, reconstructions should distinguish evidence from educated guesses. A display that appears convincing is not necessarily historically accurate unless its interpretation is supported by records or research.",
+      "ask": "What makes an interpretation trustworthy?",
+      "answer": "Support from records or research.",
+      "originalDistractors": [
+        "A realistic appearance without supporting documentation.",
+        "The number of visitors who agree with the interpretation.",
+        "The object's placement next to other visually similar objects."
+      ],
+      "distractors": [
+        "A realistic appearance.",
+        "Visitor agreement.",
+        "The object's placement next to other visually similar objects."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer says historical accuracy depends on support from records or research, not simply how persuasive a display appears."
+    },
+    {
+      "form": 5,
+      "pos": 43,
+      "source": "Imagine a team developing a new navigation application. During early testing, users may complete a task successfully but take several unnecessary steps. If the team records only whether the task was completed, these difficulties remain hidden. Usability researchers also observe the route users follow, the time they spend, and points at which they hesitate or ask for help. These observations can reveal problems that users do not mention in a questionnaire. The team can then redesign the interface and repeat the test to see whether the change reduces confusion. Successful completion is important, but it is only one indicator of usability.",
+      "ask": "What is the lecturer's main point?",
+      "answer": "Usability requires more evidence than task completion.",
+      "originalDistractors": [
+        "Usability can be measured by the total number of completed tasks.",
+        "Usability researchers should rely primarily on questionnaires.",
+        "Redesigning an interface eliminates the need for further testing."
+      ],
+      "distractors": [
+        "Completion alone measures usability.",
+        "Questionnaires are the main evidence.",
+        "Redesigning an interface eliminates the need for further testing."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Completion indicates whether users achieved a goal, but observations of their steps, time and hesitation reveal additional usability issues."
+    },
+    {
+      "form": 5,
+      "pos": 44,
+      "source": "Imagine a team developing a new navigation application. During early testing, users may complete a task successfully but take several unnecessary steps. If the team records only whether the task was completed, these difficulties remain hidden. Usability researchers also observe the route users follow, the time they spend, and points at which they hesitate or ask for help. These observations can reveal problems that users do not mention in a questionnaire. The team can then redesign the interface and repeat the test to see whether the change reduces confusion. Successful completion is important, but it is only one indicator of usability.",
+      "ask": "What could be hidden by a completion-only measure?",
+      "answer": "Unnecessary steps and confusion.",
+      "originalDistractors": [
+        "The overall proportion of participants who finish a task.",
+        "Whether the navigation application can open at all.",
+        "The number of tasks originally included in the test."
+      ],
+      "distractors": [
+        "The completion rate.",
+        "Whether the app opens.",
+        "The number of tasks originally included in the test."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Users may finish despite taking unnecessary steps or experiencing confusion, so a completion-only measure can hide those difficulties."
+    },
+    {
+      "form": 5,
+      "pos": 45,
+      "source": "Imagine a team developing a new navigation application. During early testing, users may complete a task successfully but take several unnecessary steps. If the team records only whether the task was completed, these difficulties remain hidden. Usability researchers also observe the route users follow, the time they spend, and points at which they hesitate or ask for help. These observations can reveal problems that users do not mention in a questionnaire. The team can then redesign the interface and repeat the test to see whether the change reduces confusion. Successful completion is important, but it is only one indicator of usability.",
+      "ask": "Why observe hesitation?",
+      "answer": "It can reveal difficulties users may not report.",
+      "originalDistractors": [
+        "It shows that every slow user has misunderstood the same feature.",
+        "It eliminates the need to examine the route a user follows.",
+        "It allows researchers to replace all other measures of usability."
+      ],
+      "distractors": [
+        "It proves users misunderstand one feature.",
+        "It replaces route observation.",
+        "It allows researchers to replace all other measures of usability."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Observing hesitation can reveal difficulties that a user does not mention in a questionnaire or cannot easily describe afterwards."
+    },
+    {
+      "form": 5,
+      "pos": 46,
+      "source": "Imagine a team developing a new navigation application. During early testing, users may complete a task successfully but take several unnecessary steps. If the team records only whether the task was completed, these difficulties remain hidden. Usability researchers also observe the route users follow, the time they spend, and points at which they hesitate or ask for help. These observations can reveal problems that users do not mention in a questionnaire. The team can then redesign the interface and repeat the test to see whether the change reduces confusion. Successful completion is important, but it is only one indicator of usability.",
+      "ask": "Why repeat a test after redesign?",
+      "answer": "To check whether confusion has decreased.",
+      "originalDistractors": [
+        "To ensure that participants remember the original interface.",
+        "To record completion rates without considering user behaviour.",
+        "To confirm that every redesigned screen looks different."
+      ],
+      "distractors": [
+        "To test users' memory.",
+        "To record completion rates alone.",
+        "To confirm that every redesigned screen looks different."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Repeating the test after a change lets the team assess whether that redesign actually reduced confusion rather than merely changed the interface."
+    }
+  ]
+}

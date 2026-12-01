@@ -274,21 +274,21 @@
     {
       "id": "G3",
       "group": "Управляемая практика",
-      "prompt": "Choose the grammatical model with suggest.",
+      "prompt": "Choose the grammatical suggestion with suggest followed directly by a verb in -ing.",
       "options": [
         "She suggested to take a break.",
         "She suggested taking a break.",
-        "She suggested take a break."
+        "She suggested that we take a break."
       ],
       "answer": "She suggested taking a break.",
       "accepted": [
         "She suggested taking a break."
       ],
-      "why": "Suggest + V-ing.",
+      "why": "Suggest + V-ing: suggested taking a break. Suggest that we take a break тоже стандартная модель, но вопрос требует -ing непосредственно после suggest. Suggested to take a break в этом значении не подходит.",
       "distractorWhy": "To-infinitive здесь не подходит.",
       "distractorRationales": {
         "She suggested to take a break.": "To-infinitive здесь не подходит.",
-        "She suggested take a break.": "Bare infinitive не является этой моделью."
+        "She suggested that we take a break.": "That-clause — грамматическая альтернативная модель suggest, но здесь требуется форма -ing сразу после suggest."
       },
       "skillTarget": "gerund-infinitive-basic",
       "interactionType": "single-choice",
@@ -299,11 +299,11 @@
     {
       "id": "G4",
       "group": "Управляемая практика",
-      "prompt": "Choose the polite request with mind.",
+      "prompt": "You want the other person to wait a moment. Choose the polite request with would you mind followed by -ing.",
       "options": [
         "Would you mind waiting a moment?",
         "Would you mind to wait a moment?",
-        "Would you mind wait a moment?"
+        "Would you mind if I waited a moment?"
       ],
       "answer": "Would you mind waiting a moment?",
       "accepted": [
@@ -313,7 +313,7 @@
       "distractorWhy": "To wait не модель mind.",
       "distractorRationales": {
         "Would you mind to wait a moment?": "To wait не модель mind.",
-        "Would you mind wait a moment?": "Wait без -ing неверно."
+        "Would you mind if I waited a moment?": "Это просьба разрешить самому говорящему подождать, а не просьба собеседнику подождать."
       },
       "skillTarget": "gerund-infinitive-basic",
       "interactionType": "single-choice",
@@ -324,10 +324,10 @@
     {
       "id": "G5",
       "group": "Управляемая практика",
-      "prompt": "Choose the sentence with want and a different person performing the action.",
+      "prompt": "You want the listener, not yourself, to check the file. Choose the object + to-infinitive pattern with want.",
       "options": [
         "I want you check the file.",
-        "I want you checking to the file.",
+        "I want to check the file.",
         "I want you to check the file."
       ],
       "answer": "I want you to check the file.",
@@ -338,7 +338,7 @@
       "distractorWhy": "Пропущено to.",
       "distractorRationales": {
         "I want you check the file.": "Пропущено to.",
-        "I want you checking to the file.": "Нарушены модель и порядок."
+        "I want to check the file.": "В этой модели второе действие выполняет сам говорящий, а по условию нужен другой исполнитель."
       },
       "skillTarget": "gerund-infinitive-basic",
       "interactionType": "single-choice",
@@ -449,7 +449,7 @@
     {
       "id": "I4",
       "group": "Самостоятельная практика",
-      "prompt": "Which pair is grammatical after help?",
+      "prompt": "Which pair gives both standard infinitive patterns for asking someone to help carry an object?",
       "options": [
         "help me carrying it / help me to carrying it",
         "help me carried it / help me to carried it",
@@ -459,7 +459,7 @@
       "accepted": [
         "help me carry it / help me to carry it"
       ],
-      "why": "Help допускает bare infinitive и to-infinitive.",
+      "why": "После help + object допустимы help me carry it и help me to carry it. To в этой конструкции необязательно. Не нужно считать одну из этих форм ошибкой.",
       "distractorWhy": "Эти варианты не целевые модели помощи.",
       "distractorRationales": {
         "help me carrying it / help me to carrying it": "Эти варианты не целевые модели помощи.",
@@ -524,9 +524,9 @@
     {
       "id": "I7",
       "group": "Самостоятельная практика",
-      "prompt": "Choose the grammatically parallel preference with prefer A to B.",
+      "prompt": "Choose the parallel preference pattern with prefer + -ing + prepositional to + -ing.",
       "options": [
-        "I prefer reading to watch TV in this pattern.",
+        "I prefer to read rather than watch TV.",
         "I prefer reading than watching TV.",
         "I prefer reading to watching TV."
       ],
@@ -535,9 +535,9 @@
         "I prefer reading to watching TV."
       ],
       "why": "Prefer doing to doing; to — предлог.",
-      "distractorWhy": "После prepositional to нужна -ing.",
+      "distractorWhy": "Это допустимая альтернативная модель с инфинитивами и rather than, но вопрос требует параллельные -ing с предлогом to.",
       "distractorRationales": {
-        "I prefer reading to watch TV in this pattern.": "После prepositional to нужна -ing.",
+        "I prefer to read rather than watch TV.": "Это допустимая альтернативная модель с инфинитивами и rather than, но вопрос требует параллельные -ing с предлогом to.",
         "I prefer reading than watching TV.": "В этой модели нужно to, не than."
       },
       "skillTarget": "gerund-infinitive-basic",
@@ -549,9 +549,9 @@
     {
       "id": "I8",
       "group": "Самостоятельная практика",
-      "prompt": "Choose the negative infinitive following decide.",
+      "prompt": "Choose the sentence saying that the decision was to stay in, not that no decision was made.",
       "options": [
-        "We decided don't to go out.",
+        "We didn't decide to go out.",
         "We decided not to go out.",
         "We decided not to going out."
       ],
@@ -560,9 +560,9 @@
         "We decided not to go out."
       ],
       "why": "Not to + V1 образует отрицательный infinitive.",
-      "distractorWhy": "Don't здесь не используется.",
+      "distractorWhy": "Didn't decide сообщает, что решения выйти не было; decided not to go out означает принятое решение не выходить.",
       "distractorRationales": {
-        "We decided don't to go out.": "Don't здесь не используется.",
+        "We didn't decide to go out.": "Didn't decide сообщает, что решения выйти не было; decided not to go out означает принятое решение не выходить.",
         "We decided not to going out.": "Going не V1."
       },
       "skillTarget": "gerund-infinitive-basic",
@@ -624,9 +624,9 @@
     {
       "id": "E2",
       "group": "Выходная проверка",
-      "prompt": "Please don't forget to send the file. Choose the equivalent reminder.",
+      "prompt": "Please don't forget to send the file. Choose the reminder using remember and an infinitive.",
       "options": [
-        "Remember sending the file as an already completed action.",
+        "I remember sending the file.",
         "Remember send the file.",
         "Remember to send the file."
       ],
@@ -635,9 +635,9 @@
         "Remember to send the file."
       ],
       "why": "Remember to do — не забыть выполнить.",
-      "distractorWhy": "Remember doing — воспоминание о сделанном.",
+      "distractorWhy": "Remember doing сообщает о воспоминании об уже выполненном действии, а нужен совет не забыть выполнить его.",
       "distractorRationales": {
-        "Remember sending the file as an already completed action.": "Remember doing — воспоминание о сделанном.",
+        "I remember sending the file.": "Remember doing сообщает о воспоминании об уже выполненном действии, а нужен совет не забыть выполнить его.",
         "Remember send the file.": "Пропущено to."
       },
       "skillTarget": "gerund-infinitive-basic",
@@ -649,9 +649,9 @@
     {
       "id": "E3",
       "group": "Выходная проверка",
-      "prompt": "Choose the purpose of a visit.",
+      "prompt": "Choose the sentence giving the purpose of the visit with a to-infinitive.",
       "options": [
-        "I came for borrow a book.",
+        "I came for a book.",
         "I came to borrow a book.",
         "I came to borrowing a book."
       ],
@@ -660,9 +660,9 @@
         "I came to borrow a book."
       ],
       "why": "To + V1 выражает цель.",
-      "distractorWhy": "For + V1 не подходит.",
+      "distractorWhy": "For + noun — допустимая фраза цели, но здесь требуется конструкция с to + V1.",
       "distractorRationales": {
-        "I came for borrow a book.": "For + V1 не подходит.",
+        "I came for a book.": "For + noun — допустимая фраза цели, но здесь требуется конструкция с to + V1.",
         "I came to borrowing a book.": "Borrowing не V1."
       },
       "skillTarget": "gerund-infinitive-basic",
@@ -699,9 +699,9 @@
     {
       "id": "E5",
       "group": "Выходная проверка",
-      "prompt": "Choose the sentence with the correct forms after would like and practise.",
+      "prompt": "Choose the sentence expressing a specific wish to practise speaking.",
       "options": [
-        "I'd like practising to speak English as the target pattern.",
+        "I like practising speaking English.",
         "I'd like to practise speak English.",
         "I'd like to practise speaking English."
       ],
@@ -710,9 +710,9 @@
         "I'd like to practise speaking English."
       ],
       "why": "Would like + to V1, practise + -ing.",
-      "distractorWhy": "Неверная целевая модель после would like.",
+      "distractorWhy": "Like + -ing выражает обычное удовольствие, а не конкретное желание с would like.",
       "distractorRationales": {
-        "I'd like practising to speak English as the target pattern.": "Неверная целевая модель после would like.",
+        "I like practising speaking English.": "Like + -ing выражает обычное удовольствие, а не конкретное желание с would like.",
         "I'd like to practise speak English.": "После practise нужна -ing."
       },
       "skillTarget": "gerund-infinitive-basic",
@@ -727,12 +727,12 @@
       "prompt": "Напиши 8–10 предложений о привычках, планах и предпочтениях. Используй enjoy, finish, avoid, decide, hope, want + person, would like, prefer и preposition + -ing. Добавь один вопрос и отрицательный infinitive.",
       "open": true,
       "rubric": [
-        "Модели частотных глаголов выбраны верно.",
-        "После modal стоит V1 без to.",
-        "Object + to употребляется при другом исполнителе.",
-        "После предлога стоит -ing.",
-        "Общее предпочтение и конкретное желание различены.",
-        "Вопросы и отрицания сохраняют verb pattern."
+        "В 8–10 связанных предложениях описаны привычки, планы и предпочтения.",
+        "Enjoy/finish/avoid требуют подходящей формы -ing; decide/hope — to-infinitive.",
+        "Want + object + to правильно указывает другого исполнителя.",
+        "Would like и prefer передают конкретное желание и предпочтение; предлог + -ing употреблён правильно.",
+        "Есть вопрос и отрицательный инфинитив; порядок слов и главный глагол согласованы.",
+        "Использованы все требуемые модели; объяснено различие как минимум двух близких конструкций."
       ],
       "skillTarget": "Самостоятельное применение A2-12",
       "interactionType": "open-production",
@@ -741,6 +741,6 @@
       "contentVersion": "1.1-draft"
     }
   ],
-  "markdown": "# Speakbase — A2-12: Basic gerund and infinitive patterns\n\n**Curriculum ID:** `A2-12`  \n**Уровень:** A2  \n**Версия:** 1.1-draft\n**Статус:** drafted; selected source text checked; full source-page and learner acceptance pending\n**Предварительные темы:** A1-05, A1-13  \n**Связь со старым каталогом:** Полное ядро — №35 Gerunds and Infinitives; №36 Verb Patterns\n\n## 1. Результаты обучения\n\n- Использовать -ing и to-infinitive после частотных глаголов и выражений предпочтения\n- Выбирать целевую форму по значению, структуре предложения и контексту.\n- Объяснять, почему близкая грамматическая форма меняет смысл или регистр.\n- Находить и исправлять типичные ошибки русскоязычных студентов.\n\n## 2. Источники и статус сверки\n\n| Source | PDF navigation | Lesson-specific checks | Status |\n|---|---|---|---|\n| GR-01 U52-55 | PDF pages 115-122 (Unit 52-55) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U53-55 | PDF pages 118-123 (Unit 53-55) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U58-60 | PDF pages 128-133 (Unit 58-60) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-03 U30-31 | PDF pages 84-87 (Unit 30-31) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-05 A2 p58-71 | PDF pages 58-71 (A2 Grammar Requirements; corpus-based learner evidence) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n\nUnit/page locations are navigation aids only. They do not prove that the cited explanation, examples, restrictions and answer key have been checked for this lesson. Examples and explanations below are Speakbase-authored, not quotations from the textbook.\n\nПеред переводом этого урока в source-verified необходимо открыть целевые страницы конкретного издания, записать печатную и PDF-пагинацию, сверить ограничения и исключения. Для GR-03 со сканированными страницами обязательна визуальная проверка.\n\n**Evidence for this editorial pass:** GR-02 Units 53–59 theory text directly consulted (PDF pp. 118–130 even; printed pp. 106–118): -ing and to-infinitive verb complements, object patterns, preference and basic meaning contrasts. Other source/exercise/visual verification pending. The selected source text was consulted; not all pages, exercises, editions, scanned GR-03 pages or GR-05 descriptors were checked. Author-created explanations and practice are not copied source exercises.\n\n## 3. Место темы и границы\n\nНе своди gerund/infinitive к правилу «после этого глагола всегда -ing». Учи частотные verb patterns и контекст выбора.\n\nСтарый каталог содержит: №35 Gerunds and Infinitives; №36 Verb Patterns. Его статус — Полное ядро. Старые отметки завершения не переносятся автоматически на новый постоянный ID. Тема рассматривается в уровне A2 и не заменяет обязательные prerequisites.\n\n## 4. Полный конспект\n\n### 4.1. Основная идея и функция конструкции\n\nGerund и infinitive — неличные формы глагола. В этой теме изучаем, какая форма используется после другого глагола: enjoy reading, want to read, can read. Русский перевод часто одинаков («читать»), поэтому нужно запоминать английский глагол вместе с его моделью. Форма -ing здесь не является автоматически Continuous: I enjoy reading — это Present Simple глагола enjoy.\n\nУ to-infinitive часто выражается намерение, решение, желание или цель, но нельзя объяснить все конструкции только этим смыслом. Hope to pass — надеяться сдать; enjoy studying — получать удовольствие от занятий; avoid making mistakes — избегать ошибок. После одних глаголов возможна только определённая модель в данном значении, после других есть выбор. Важно изучать устойчивую конструкцию целиком и проверять, кто выполняет второе действие.\n\n### 4.2. Формирование и грамматическая модель\n\n| Модель | Частотные глаголы | Пример |\n|---|---|---|\n| verb + V-ing | enjoy, finish, avoid, mind, suggest, keep | I enjoy reading. |\n| verb + to + V1 | want, hope, decide, plan, agree, promise, learn, need | We plan to study. |\n| verb + object + to V1 | want, ask, tell, advise, invite | She asked me to wait. |\n| modal + V1 | can, should, must | I can swim. |\n| make/let + person + V1 | make, let | Let me explain. |\n| help + (to) V1 | help | Help me (to) carry it. |\n| preposition + V-ing | interested in, good at, before, after | She's good at drawing. |\n| would like + to V1 | конкретное желание | I'd like to join. |\n\nФорма -ing: read → reading, make → making, run → running, study → studying. To-infinitive: to + начальная форма, без -s/-ed/-ing. Отрицание to-infinitive: not to + V1 (I decided not to go). Отрицание -ing: not + V-ing (I enjoy not having to hurry). Время и согласование выражаются главным глаголом: She enjoys reading; She enjoyed reading; She will enjoy reading. После did меняется главный глагол: Did she decide to go? В вопросе Would you like to come? auxiliary would уже стоит перед subject. После предлога V-ing сохраняется даже в прошедшем контексте: I was interested in learning.\n\n### 4.3. Как выбрать подходящую форму\n\nНайди первый глагол или предлог, который определяет форму следующего. Если это enjoy/finish/avoid/mind/suggest, обычно выбирай -ing. Если decide/hope/plan/want/learn/agree/promise — to V1. Если перед формой стоит modal, используй V1 без to. Если действие выполняет другой человек, проверь наличие object: I want to leave (я хочу уйти); I want you to leave (я хочу, чтобы ты ушла).\n\nLike/love/hate/prefer часто допускают -ing и to V1, особенно для общих повторяющихся занятий. Like doing часто подчёркивает удовольствие, like to do может выражать привычный выбор: I like to check my work before submitting it. Это оттенок, не абсолютное правило. Would like/would love/would prefer для конкретного желания обычно требуют to V1: I'd like to travel this summer. Prefer A to B: I prefer tea to coffee; I prefer reading to watching TV. В последней конструкции to — предлог, поэтому после него -ing. Можно также сказать I prefer to read rather than watch TV.\n\n### 4.4. Сравнение с близкими конструкциями\n\n| Пример | Значение |\n|---|---|\n| I enjoy studying. | Мне нравится заниматься. |\n| I want to study. | Я хочу заниматься. |\n| I want you to study. | Я хочу, чтобы ты занималась. |\n| I like reading. | Мне нравится чтение. |\n| I'd like to read this book. | Я хотела бы прочитать эту книгу. |\n| I stopped reading. | Я прекратила читать. |\n| I stopped to read the sign. | Я остановилась, чтобы прочитать вывеску. |\n\n### 4.5. Примеры с переводом и объяснением\n\n| English | Перевод | Почему это подходит |\n| --- | --- | --- |\n| I enjoy listening to podcasts. | Мне нравится слушать подкасты. | Enjoy + V-ing. |\n| She decided to join the club. | Она решила вступить в клуб. | Decide + to-infinitive. |\n| We finished writing the report. | Мы закончили писать отчёт. | Finish + V-ing. |\n| He asked me to send the link. | Он попросил меня отправить ссылку. | Ask + object + to V1. |\n| I'd like to practise speaking. | Я хотела бы попрактиковаться в разговоре. | Would like + to; practise + -ing. |\n| She's interested in learning Italian. | Она заинтересована в изучении итальянского. | Preposition in + -ing. |\n\n### 4.6. Исключения, ограничения и границы употребления\n\nНе ставь to после suggest в модели suggest doing: She suggested studying together. Возможна отдельная модель suggest that we study together, но не suggest us to study в обычной стандартной конструкции. Mind + V-ing, включая Would you mind opening the window? Help допускает to и bare infinitive; поэтому задание не должно объявлять один из этих вариантов ошибкой без специального требования. Make/let + object + V1: They made me wait, Let me go. В пассиве make требует to (I was made to wait) — позднейшая тема.\n\nRemember to do — не забыть сделать; remember doing — помнить, как уже делал. Stop doing — прекратить действие, stop to do — остановиться ради другой цели. Try to do — стараться, try doing — попробовать способ. Эти различия подробно изучаются в B1-13. На A2 достаточно распознавать их на простых примерах. Не превращай правило -ing в «любое прошлое действие», а to — в «любое будущее». Begin/start/continue часто допускают обе формы. In expressions such as look forward to meeting you, to — предлог, поэтому -ing; в want to meet to является частью инфинитива. Цель действия часто передаётся to V1: I came to ask a question.\n\n### 4.7. Типичные ошибки русскоязычных студентов\n\n| Ошибка | Исправление | Объяснение |\n| --- | --- | --- |\n| I enjoy to read. | I enjoy reading. | Enjoy требует -ing. |\n| He decided going home. | He decided to go home. | Decide + to V1. |\n| She wants me help her. | She wants me to help her. | Want + object + to V1. |\n| I can to swim. | I can swim. | После modal bare infinitive. |\n| Would you mind to wait? | Would you mind waiting? | Mind требует -ing. |\n\n### 4.8. Произношение и восприятие на слух\n\nTo перед инфинитивом в связной речи часто безударно. В I'd like to LEARN выделяется смысловой глагол. Произноси -ing в reading, studying как /ɪŋ/ без добавочного /g/. Различай I like READING и I'd like to READ по всей фразе. Сокращение I'd здесь означает I would. Отдельная фонетическая сверка и аудиоматериалы ещё не проверены.\n\nСначала прослушай или прочитай пример, затем произнеси его целиком. Обрати внимание на смысловое ударение и форму конструкции; не ориентируйся только на буквенный перевод.\n\n### 4.9. Академический английский и TOEFL-перенос\n\nВ Listening распознавай намерения, рекомендации, просьбы и предпочтения: The tutor suggested reviewing the notes; The student decided to revise. В Speaking употребляй устойчивые verb patterns, когда рассказываешь о хобби и планах. В Writing Email используй I'd like to ask…, Could you help me find…?. В Build a Sentence проверяй, какую форму требует первый глагол. Это авторская практика, не официальное задание ETS.\n\nЭто авторская практика переноса навыка. Она не является официальным заданием TOEFL и не выдаётся за официальный результат экзамена.\n\n### 4.10. Примеры для управляемого разбора\n\n- I enjoy listening to podcasts. — Мне нравится слушать подкасты. Enjoy + V-ing.\n- She decided to join the club. — Она решила вступить в клуб. Decide + to-infinitive.\n- We finished writing the report. — Мы закончили писать отчёт. Finish + V-ing.\n\nДля каждого примера назови целевую конструкцию, объясни выбор и составь новое предложение в другом контексте. Затем перейди к заданиям: сначала диагностика, затем управляемая и самостоятельная практика, затем новые вопросы выходной проверки.\n\n### 4.11. Самопроверка\n\nПеред отправкой ответа проверь:\n1. Модели частотных глаголов выбраны верно.\n2. После modal стоит V1 без to.\n3. Object + to употребляется при другом исполнителе.\n4. После предлога стоит -ing.\n5. Общее предпочтение и конкретное желание различены.\n6. Вопросы и отрицания сохраняют verb pattern.\n\n### 4.12. Краткая памятка\n\nEnjoy/finish/avoid/mind/suggest + -ing. Want/decide/hope/plan/learn/agree/promise + to V1. Modal + V1. Want/ask/tell + object + to V1. Preposition + V-ing. Like/love/hate/prefer могут допускать обе формы; would like обычно + to. Запоминай модель вместе с глаголом.\n\nНе выбирай форму только по одному знакомому слову: проверь контекст, значение и структуру. При ошибке вернись к соответствующей части конспекта и составь собственный пример.\n\n## 5. Практика\n\nВ приложении практика разделена на входную диагностику, управляемые задания, самостоятельную практику и новую выходную проверку. Закрытые ответы получают rationale и разбор ошибки. Свободный текст сохраняется и оценивается по рубрике; до подключения и реальной проверки AI-движка система не выдаёт его за автоматическую AI-оценку.\n\n## 6. Интервальное повторение\n\nПовторяй не весь урок автоматически, а конкретную ошибку: выбор формы, согласование, word order, значение, регистр или пунктуацию. Новая попытка должна менять лексический контекст и формулировку, чтобы проверять перенос, а не запоминание одной строки.\n\n## 7. Технический статус\n\n- Постоянный ID: `A2-12`.\n- Прогресс хранится отдельно в course.grammarLessons[\"A2-12\"].\n- Содержание и ключи имеют статус draft; 24 авторских закрытых задания и объяснения вычитаны, выбранные тексты источников проверены. Полная постраничная и пользовательская приёмка остаются открытыми.\n- Предварительное выполнение порогов не равно окончательному mastered: нужны отсроченное повторение и learner review.",
+  "markdown": "# Speakbase — A2-12: Basic gerund and infinitive patterns\n\n**Curriculum ID:** `A2-12`  \n**Уровень:** A2  \n**Версия:** 1.1-draft\n**Статус:** drafted; selected source text checked; full source-page and learner acceptance pending\n**Предварительные темы:** A1-05, A1-13  \n**Связь со старым каталогом:** Полное ядро — №35 Gerunds and Infinitives; №36 Verb Patterns\n\n## 1. Результаты обучения\n\n- Использовать -ing и to-infinitive после частотных глаголов и выражений предпочтения\n- Выбирать целевую форму по значению, структуре предложения и контексту.\n- Объяснять, почему близкая грамматическая форма меняет смысл или регистр.\n- Находить и исправлять типичные ошибки русскоязычных студентов.\n\n## 2. Источники и статус сверки\n\n| Source | PDF navigation | Lesson-specific checks | Status |\n|---|---|---|---|\n| GR-01 U52-55 | PDF pages 115-122 (Unit 52-55) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U53-55 | PDF pages 118-123 (Unit 53-55) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U58-60 | PDF pages 128-133 (Unit 58-60) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-03 U30-31 | PDF pages 84-87 (Unit 30-31) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-05 A2 p58-71 | PDF pages 58-71 (A2 Grammar Requirements; corpus-based learner evidence) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n\nUnit/page locations are navigation aids only. They do not prove that the cited explanation, examples, restrictions and answer key have been checked for this lesson. Examples and explanations below are Speakbase-authored, not quotations from the textbook.\n\nПеред переводом этого урока в source-verified необходимо открыть целевые страницы конкретного издания, записать печатную и PDF-пагинацию, сверить ограничения и исключения. Для GR-03 со сканированными страницами обязательна визуальная проверка.\n\n**Evidence for this editorial pass:** GR-02 Units 53–59 theory text directly consulted (PDF pp. 118–130 even; printed pp. 106–118): -ing and to-infinitive verb complements, object patterns, preference and basic meaning contrasts. Other source/exercise/visual verification pending. The selected source text was consulted; not all pages, exercises, editions, scanned GR-03 pages or GR-05 descriptors were checked. Author-created explanations and practice are not copied source exercises.\n\n**Final manual pass (text and item review):** GR-01 U52–55 selected theory excerpts PDF pp. 115,117,119,121; GR-02 U53–55,58–60 selected theory excerpts pp. 118,120,122,128,130,132; GR-03 U30–31 rendered theory PDF pp. 84,86 (printed pp. 60,62) visually reopened; GR-05 A2 pp. 70–71 selected verb-pattern descriptors, p. 58 supporting infinitive example. Other descriptors in source range are supporting context, not direct verification of every model. All 24 closed items/options/keys/rationales, lecture and W1 reread. Full source exercise pages, audio/learner acceptance pending.\n\n## 3. Место темы и границы\n\nНе своди gerund/infinitive к правилу «после этого глагола всегда -ing». Учи частотные verb patterns и контекст выбора.\n\nСтарый каталог содержит: №35 Gerunds and Infinitives; №36 Verb Patterns. Его статус — Полное ядро. Старые отметки завершения не переносятся автоматически на новый постоянный ID. Тема рассматривается в уровне A2 и не заменяет обязательные prerequisites.\n\n## 4. Полный конспект\n\n### 4.1. Основная идея и функция конструкции\n\nGerund и infinitive — неличные формы глагола. В этой теме изучаем, какая форма используется после другого глагола: enjoy reading, want to read, can read. Русский перевод часто одинаков («читать»), поэтому нужно запоминать английский глагол вместе с его моделью. Форма -ing здесь не является автоматически Continuous: I enjoy reading — это Present Simple глагола enjoy.\n\nTo-infinitive часто выражает намерение, решение, желание или цель, но выбор модели определяется управляющим словом и значением, а не только этим смыслом. Hope to pass — надеяться сдать; enjoy studying — получать удовольствие от занятий; avoid making mistakes — избегать ошибок. После одних глаголов возможна только определённая модель в данном значении, после других есть выбор. Важно изучать устойчивую конструкцию целиком и проверять, кто выполняет второе действие.\n\n### 4.2. Формирование и грамматическая модель\n\n| Модель | Частотные глаголы | Пример |\n|---|---|---|\n| verb + V-ing | enjoy, finish, avoid, mind, suggest, keep | I enjoy reading. |\n| verb + to + V1 | want, hope, decide, plan, agree, promise, learn, need | We plan to study. |\n| verb + object + to V1 | want, ask, tell, advise, invite | She asked me to wait. |\n| modal + V1 | can, should, must | I can swim. |\n| make/let + person + V1 | make, let | Let me explain. |\n| help + (to) V1 | help | Help me (to) carry it. |\n| preposition + V-ing | interested in, good at, before, after | She's good at drawing. |\n| would like + to V1 | конкретное желание | I'd like to join. |\n\nФорма -ing: read → reading, make → making, run → running, study → studying. To-infinitive: to + начальная форма, без -s/-ed/-ing. Отрицание to-infinitive: not to + V1 (I decided not to go). Отрицание -ing: not + V-ing (I enjoy not having to hurry). Время и согласование выражаются главным глаголом: She enjoys reading; She enjoyed reading; She will enjoy reading. После did меняется главный глагол: Did she decide to go? В вопросе Would you like to come? auxiliary would уже стоит перед subject. После предлога, когда его дополнение выражено глагольной формой, обычно используется V-ing: I was interested in learning. Предлог может также иметь обычное именное дополнение: I was interested in science.\n\n### 4.3. Как выбрать подходящую форму\n\nНайди первый глагол или предлог, который определяет форму следующего. Если это enjoy/finish/avoid/mind/suggest, обычно выбирай -ing. Если decide/hope/plan/want/learn/agree/promise — to V1. Если перед формой стоит modal, используй V1 без to. Если действие выполняет другой человек, проверь модель конкретного первого глагола: I want to leave (я хочу уйти); I want you to leave (я хочу, чтобы ты ушла). Tell обычно требует адресата в активе: She told me to wait. Hope/decide не принимают такую же модель с object + to; вместо I hope you to come скажи I hope you can come.\n\nLike/love/hate/prefer часто допускают -ing и to V1, особенно для общих повторяющихся занятий. Like doing часто подчёркивает удовольствие, like to do может выражать привычный выбор: I like to check my work before submitting it. Это оттенок, не абсолютное правило. Would like/would love/would prefer для конкретного желания обычно сочетаются с to V1: I'd like to travel this summer. Существительное также возможно: I'd like a cup of tea. В вопросе о разрешении Would you mind if I opened the window? действует другая модель, чем Would you mind opening the window? (просим собеседника открыть). Prefer A to B: I prefer tea to coffee; I prefer reading to watching TV. В последней конструкции to — предлог, поэтому после него -ing. Можно также сказать I prefer to read rather than watch TV.\n\n### 4.4. Сравнение с близкими конструкциями\n\n| Пример | Значение |\n|---|---|\n| I enjoy studying. | Мне нравится заниматься. |\n| I want to study. | Я хочу заниматься. |\n| I want you to study. | Я хочу, чтобы ты занималась. |\n| I like reading. | Мне нравится чтение. |\n| I'd like to read this book. | Я хотела бы прочитать эту книгу. |\n| I stopped reading. | Я прекратила читать. |\n| I stopped to read the sign. | Я остановилась, чтобы прочитать вывеску. |\n\n### 4.5. Примеры с переводом и объяснением\n\n| English | Перевод | Почему это подходит |\n| --- | --- | --- |\n| I enjoy listening to podcasts. | Мне нравится слушать подкасты. | Enjoy + V-ing. |\n| She decided to join the club. | Она решила вступить в клуб. | Decide + to-infinitive. |\n| We finished writing the report. | Мы закончили писать отчёт. | Finish + V-ing. |\n| He asked me to send the link. | Он попросил меня отправить ссылку. | Ask + object + to V1. |\n| I'd like to practise speaking. | Я хотела бы попрактиковаться в разговоре. | Would like + to; practise + -ing. |\n| She's interested in learning Italian. | Она заинтересована в изучении итальянского. | Preposition in + -ing. |\n\n### 4.6. Исключения, ограничения и границы употребления\n\nНе ставь to после suggest в модели suggest doing: She suggested studying together. Возможна отдельная модель suggest that we study together, но не suggest us to study в обычной стандартной конструкции. Mind + V-ing, включая Would you mind opening the window? Help допускает to и bare infinitive; поэтому задание не должно объявлять один из этих вариантов ошибкой без специального требования. Make/let + object + V1: They made me wait, Let me go. В пассиве make требует to (I was made to wait) — позднейшая тема. Для let в значении разрешения в пассиве обычно употребляется be allowed to: I was allowed to leave.\n\nRemember to do — не забыть сделать; remember doing — помнить, как уже делал. Stop doing — прекратить действие, stop to do — остановиться ради другой цели. Try to do — стараться, try doing — попробовать способ. Эти различия подробно изучаются в B1-13. На A2 достаточно распознавать их на простых примерах. Не превращай правило -ing в «любое прошлое действие», а to — в «любое будущее». Begin/start/continue часто допускают обе формы, но не во всех сочетаниях с одинаковой естественностью: I'm starting to understand обычно предпочтительнее I'm starting understanding. В выражениях вроде look forward to meeting you, to — предлог, поэтому -ing; в want to meet to является частью инфинитива. Цель действия часто передаётся to V1: I came to ask a question. Если после for стоит существительное, оно тоже может сообщать цель: I came for a book. For + V-ing чаще описывает назначение предмета: This tool is for opening boxes. Не путай назначение предмета с целью конкретного действия.\n\n### 4.7. Типичные ошибки русскоязычных студентов\n\n| Ошибка | Исправление | Объяснение |\n| --- | --- | --- |\n| I enjoy to read. | I enjoy reading. | Enjoy требует -ing. |\n| He decided going home. | He decided to go home. | Decide + to V1. |\n| She wants me help her. | She wants me to help her. | Want + object + to V1. |\n| I can to swim. | I can swim. | После изученных core modals используется bare infinitive. |\n| Would you mind to wait? | Would you mind waiting? | Mind требует -ing. |\n\n### 4.8. Произношение и восприятие на слух\n\nTo перед инфинитивом в связной речи часто безударно. В I'd like to LEARN выделяется смысловой глагол. Произноси -ing в reading, studying как /ɪŋ/ без добавочного /g/. Различай I like READING и I'd like to READ по всей фразе. Сокращение I'd здесь означает I would. Отдельная фонетическая сверка и аудиоматериалы ещё не проверены.\n\nСначала прослушай или прочитай пример, затем произнеси его целиком. Обрати внимание на смысловое ударение и форму конструкции; не ориентируйся только на буквенный перевод.\n\n### 4.9. Академический английский и TOEFL-перенос\n\nВ Listening распознавай намерения, рекомендации, просьбы и предпочтения: The tutor suggested reviewing the notes; The student decided to revise. В Speaking употребляй устойчивые verb patterns, когда рассказываешь о хобби и планах. В Writing Email используй I'd like to ask…, Could you help me find…?. В Build a Sentence проверяй, какую форму требует первый глагол. Это авторская практика, не официальное задание ETS.\n\nЭто авторская практика переноса навыка. Она не является официальным заданием TOEFL и не выдаётся за официальный результат экзамена.\n\n### 4.10. Примеры для управляемого разбора\n\n- I enjoy listening to podcasts. — Мне нравится слушать подкасты. Enjoy + V-ing.\n- She decided to join the club. — Она решила вступить в клуб. Decide + to-infinitive.\n- We finished writing the report. — Мы закончили писать отчёт. Finish + V-ing.\n\nДля каждого примера назови целевую конструкцию, объясни выбор и составь новое предложение в другом контексте. Затем перейди к заданиям: сначала диагностика, затем управляемая и самостоятельная практика, затем новые вопросы выходной проверки.\n\n### 4.11. Самопроверка\n\nПеред отправкой ответа проверь:\n1. Модели частотных глаголов выбраны верно.\n2. После modal стоит V1 без to.\n3. Object + to употребляется при другом исполнителе.\n4. После предлога стоит -ing.\n5. Общее предпочтение и конкретное желание различены.\n6. Вопросы и отрицания сохраняют verb pattern.\n\n**Дополнительное уточнение.** Запоминай модель целиком: suggest doing или suggest that + clause; help somebody (to) do. Stop doing означает прекратить действие, stop to do — остановиться ради другой цели. Remember doing относится к воспоминанию о событии, remember to do — не забыть выполнить действие.\n\n### 4.12. Краткая памятка\n\nEnjoy/finish/avoid/mind/suggest + -ing. Want/decide/hope/plan/learn/agree/promise + to V1. Modal + V1. Want/ask/tell + object + to V1. Preposition + V-ing. Like/love/hate/prefer могут допускать обе формы; would like обычно + to. Запоминай модель вместе с глаголом.\n\nНе выбирай форму только по одному знакомому слову: проверь контекст, значение и структуру. При ошибке вернись к соответствующей части конспекта и составь собственный пример.\n\n## 5. Практика\n\nВ приложении практика разделена на входную диагностику, управляемые задания, самостоятельную практику и новую выходную проверку. Закрытые ответы получают rationale и разбор ошибки. Свободный текст сохраняется и оценивается по рубрике; до подключения и реальной проверки AI-движка система не выдаёт его за автоматическую AI-оценку.\n\n## 6. Интервальное повторение\n\nПовторяй не весь урок автоматически, а конкретную ошибку: выбор формы, согласование, word order, значение, регистр или пунктуацию. Новая попытка должна менять лексический контекст и формулировку, чтобы проверять перенос, а не запоминание одной строки.\n\n## 7. Технический статус\n\n- Постоянный ID: `A2-12`.\n- Прогресс хранится отдельно в course.grammarLessons[\"A2-12\"].\n- Содержание и ключи имеют статус draft; 24 авторских закрытых задания и объяснения вычитаны, выбранные тексты источников проверены. Полная постраничная и пользовательская приёмка остаются открытыми.\n- Предварительное выполнение порогов не равно окончательному mastered: нужны отсроченное повторение и learner review.",
   "theoryEnd": "## 5."
 }

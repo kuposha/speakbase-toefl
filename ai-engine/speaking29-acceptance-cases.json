@@ -1,0 +1,249 @@
+{
+  "rubricVersion": "speaking-practice-2",
+  "note": "Synthetic textual examples; instructor review required, no audio inference.",
+  "cases": [
+    {
+      "id": "F01-P07-sample",
+      "function": "identify",
+      "task_type": "interview",
+      "prompt": "What kind of information do you look for before entering a park?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Назови нужную информацию и объясни, как она помогает подготовиться.",
+      "transcript": "I look for a map, opening hours and information about paths. I also check whether there are places to refill a water bottle. That information helps me decide how much time I need and what to bring.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P07-alternative",
+      "function": "identify",
+      "task_type": "interview",
+      "prompt": "What kind of information do you look for before entering a park?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Назови нужную информацию и объясни, как она помогает подготовиться.",
+      "transcript": "I check whether the park has an accessible route and a place to sit. I also look for rules about bringing food. Knowing this helps me choose a route that suits the people I am visiting with.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P07-irrelevant",
+      "function": "identify",
+      "task_type": "interview",
+      "prompt": "What kind of information do you look for before entering a park?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Назови нужную информацию и объясни, как она помогает подготовиться.",
+      "transcript": "My favourite musical instrument is a piano. I like listening to songs after dinner. My neighbour has an old guitar.",
+      "expected_text": "",
+      "expectation": "offtopic"
+    },
+    {
+      "id": "F10-P07-sample",
+      "function": "experience",
+      "task_type": "interview",
+      "prompt": "What is a meal you have enjoyed preparing for someone else?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Опиши блюдо, обстоятельства и действие, важное для другого человека.",
+      "transcript": "I once made a simple pasta dish for a friend who was visiting. I chose a recipe that I knew well and prepared the ingredients before they arrived. Cooking for someone else made me pay more attention to timing and to their food preferences.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F10-P07-alternative",
+      "function": "experience",
+      "task_type": "interview",
+      "prompt": "What is a meal you have enjoyed preparing for someone else?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Опиши блюдо, обстоятельства и действие, важное для другого человека.",
+      "transcript": "I once cooked a vegetable soup for my cousin. I asked what ingredients she liked and started early so the soup would be ready at lunchtime. It was a simple dish, but preparing it for another person made the meal feel special.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F10-P07-irrelevant",
+      "function": "experience",
+      "task_type": "interview",
+      "prompt": "What is a meal you have enjoyed preparing for someone else?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Опиши блюдо, обстоятельства и действие, важное для другого человека.",
+      "transcript": "My favourite musical instrument is a piano. I like listening to songs after dinner. My neighbour has an old guitar.",
+      "expected_text": "",
+      "expectation": "offtopic"
+    },
+    {
+      "id": "F01-P09-sample",
+      "function": "compare",
+      "task_type": "interview",
+      "prompt": "How is visiting a park alone different from going with friends?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Сопоставь два способа посещения по одному или двум критериям.",
+      "transcript": "When I go alone, I can walk at my own speed and stop whenever something interests me. With friends, I enjoy talking and sharing discoveries, but we have to agree on a route. Both experiences are relaxing in different ways.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P09-alternative",
+      "function": "compare",
+      "task_type": "interview",
+      "prompt": "How is visiting a park alone different from going with friends?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Сопоставь два способа посещения по одному или двум критериям.",
+      "transcript": "When I walk with friends, we can notice different things and share ideas. Alone, I can choose a shorter path without discussing the decision. I enjoy both, but they offer different kinds of relaxation.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P09-irrelevant",
+      "function": "compare",
+      "task_type": "interview",
+      "prompt": "How is visiting a park alone different from going with friends?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Сопоставь два способа посещения по одному или двум критериям.",
+      "transcript": "My favourite musical instrument is a piano. I like listening to songs after dinner. My neighbour has an old guitar.",
+      "expected_text": "",
+      "expectation": "offtopic"
+    },
+    {
+      "id": "F02-P08-sample",
+      "function": "explain",
+      "task_type": "interview",
+      "prompt": "Why might watching a demonstration be easier than reading instructions for a craft?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Объясни преимущество демонстрации, желательно с примером.",
+      "transcript": "A demonstration shows details that written instructions can leave unclear, such as the pressure a person applies. When I watch a teacher, I can see the movement and imitate it. Instructions are still useful afterwards, when I want to remember the steps.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F02-P08-alternative",
+      "function": "explain",
+      "task_type": "interview",
+      "prompt": "Why might watching a demonstration be easier than reading instructions for a craft?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Объясни преимущество демонстрации, желательно с примером.",
+      "transcript": "A demonstration lets students see the order of the steps, especially when an instruction uses an unfamiliar term. For instance, a teacher can show exactly how to hold a tool. Students can then return to the written guide to check details.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F02-P08-irrelevant",
+      "function": "explain",
+      "task_type": "interview",
+      "prompt": "Why might watching a demonstration be easier than reading instructions for a craft?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Объясни преимущество демонстрации, желательно с примером.",
+      "transcript": "My favourite musical instrument is a piano. I like listening to songs after dinner. My neighbour has an old guitar.",
+      "expected_text": "",
+      "expectation": "offtopic"
+    },
+    {
+      "id": "F01-P08-sample",
+      "function": "problem",
+      "task_type": "interview",
+      "prompt": "Imagine that the map at a park is confusing. How would you find your way?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Предложи последовательные действия, не требующие знания конкретного парка.",
+      "transcript": "I would first look for a sign showing the nearest information point. If I could not find one, I would ask a member of staff rather than choose a random path. A clear photograph of the map might also help me check directions later.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P08-alternative",
+      "function": "problem",
+      "task_type": "interview",
+      "prompt": "Imagine that the map at a park is confusing. How would you find your way?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Предложи последовательные действия, не требующие знания конкретного парка.",
+      "transcript": "I would stop at the nearest marked point and look for the official trail signs. If the route were still unclear, I would ask a worker for directions. That would be more reliable than following a path just because other people were using it.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P08-irrelevant",
+      "function": "problem",
+      "task_type": "interview",
+      "prompt": "Imagine that the map at a park is confusing. How would you find your way?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Предложи последовательные действия, не требующие знания конкретного парка.",
+      "transcript": "My favourite musical instrument is a piano. I like listening to songs after dinner. My neighbour has an old guitar.",
+      "expected_text": "",
+      "expectation": "offtopic"
+    },
+    {
+      "id": "F03-P09-sample",
+      "function": "hypothetical",
+      "task_type": "interview",
+      "prompt": "Suppose you arrive at a station and your connecting train has been cancelled. What would you do?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Опиши реалистичный план при отмене пересадки.",
+      "transcript": "I would check the information board for another departure and ask the staff whether my ticket could be used on it. If the delay were long, I would contact anyone expecting me. I would avoid buying another ticket until I understood the available options.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F03-P09-alternative",
+      "function": "hypothetical",
+      "task_type": "interview",
+      "prompt": "Suppose you arrive at a station and your connecting train has been cancelled. What would you do?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Опиши реалистичный план при отмене пересадки.",
+      "transcript": "I would open the train operator’s timetable and look for a later connection. I would then check with the station staff whether I could use my existing ticket. If I had to wait for several hours, I would let my family know.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F03-P09-irrelevant",
+      "function": "hypothetical",
+      "task_type": "interview",
+      "prompt": "Suppose you arrive at a station and your connecting train has been cancelled. What would you do?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Опиши реалистичный план при отмене пересадки.",
+      "transcript": "My favourite musical instrument is a piano. I like listening to songs after dinner. My neighbour has an old guitar.",
+      "expected_text": "",
+      "expectation": "offtopic"
+    },
+    {
+      "id": "F01-P10-sample",
+      "function": "evaluate",
+      "task_type": "interview",
+      "prompt": "What makes an outdoor place a good setting for learning, rather than just recreation?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Объясни признаки учебной среды и приведи связанный пример.",
+      "transcript": "An outdoor place becomes educational when people can connect what they see with an explanation. For example, a short sign about a plant can encourage visitors to observe its leaves closely. Activities should invite questions without turning a relaxing visit into a formal lesson.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P10-alternative",
+      "function": "evaluate",
+      "task_type": "interview",
+      "prompt": "What makes an outdoor place a good setting for learning, rather than just recreation?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Объясни признаки учебной среды и приведи связанный пример.",
+      "transcript": "I think a good learning place encourages people to investigate something for themselves. A pond, for example, could have signs suggesting questions about the animals that live there. Visitors could learn through observation without needing a formal class.",
+      "expected_text": "",
+      "expectation": "strong"
+    },
+    {
+      "id": "F01-P10-irrelevant",
+      "function": "evaluate",
+      "task_type": "interview",
+      "prompt": "What makes an outdoor place a good setting for learning, rather than just recreation?\n\nAnswer the interviewer.\n\nContent focus (formative, not a mandatory answer): Объясни признаки учебной среды и приведи связанный пример.",
+      "transcript": "My favourite musical instrument is a piano. I like listening to songs after dinner. My neighbour has an old guitar.",
+      "expected_text": "",
+      "expectation": "offtopic"
+    },
+    {
+      "id": "F01-P00-exact",
+      "function": "repeat",
+      "task_type": "listen_repeat",
+      "prompt": "Welcome to the visitor centre.\n\nRepeat what you heard.",
+      "transcript": "Welcome to the visitor centre.",
+      "expected_text": "Welcome to the visitor centre.",
+      "expectation": "exact"
+    },
+    {
+      "id": "F01-P00-omission",
+      "function": "repeat",
+      "task_type": "listen_repeat",
+      "prompt": "Welcome to the visitor centre.\n\nRepeat what you heard.",
+      "transcript": "Welcome the visitor centre.",
+      "expected_text": "Welcome to the visitor centre.",
+      "expectation": "omission"
+    },
+    {
+      "id": "F03-P03-exact",
+      "function": "repeat",
+      "task_type": "listen_repeat",
+      "prompt": "Breakfast is available after we cross the border.\n\nRepeat what you heard.",
+      "transcript": "Breakfast is available after we cross the border.",
+      "expected_text": "Breakfast is available after we cross the border.",
+      "expectation": "exact"
+    },
+    {
+      "id": "F03-P03-omission",
+      "function": "repeat",
+      "task_type": "listen_repeat",
+      "prompt": "Breakfast is available after we cross the border.\n\nRepeat what you heard.",
+      "transcript": "Breakfast available after we cross the border.",
+      "expected_text": "Breakfast is available after we cross the border.",
+      "expectation": "omission"
+    },
+    {
+      "id": "F11-P06-exact",
+      "function": "repeat",
+      "task_type": "listen_repeat",
+      "prompt": "Visitors who wear glasses may need to change the focus after someone else uses the telescope.\n\nRepeat what you heard.",
+      "transcript": "Visitors who wear glasses may need to change the focus after someone else uses the telescope.",
+      "expected_text": "Visitors who wear glasses may need to change the focus after someone else uses the telescope.",
+      "expectation": "exact"
+    },
+    {
+      "id": "F11-P06-omission",
+      "function": "repeat",
+      "task_type": "listen_repeat",
+      "prompt": "Visitors who wear glasses may need to change the focus after someone else uses the telescope.\n\nRepeat what you heard.",
+      "transcript": "Visitors wear glasses may need to change the focus after someone else uses the telescope.",
+      "expected_text": "Visitors who wear glasses may need to change the focus after someone else uses the telescope.",
+      "expectation": "omission"
+    }
+  ]
+}

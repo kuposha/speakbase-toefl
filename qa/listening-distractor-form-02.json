@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 2,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 1,
+      "pos": 17,
+      "source": "Student: I need a copy of my enrollment certificate, but the online system says it is unavailable.\nAdministrator: We are updating the records this week. I can print a temporary certificate today, though the official digital copy won't be available until Monday.\nStudent: A printed one will do for my visa appointment. Thanks.",
+      "ask": "Why is the digital certificate unavailable?",
+      "answer": "Records are being updated.",
+      "originalDistractors": [
+        "The official copy is waiting for the student's approval.",
+        "The request must be made again on Monday.",
+        "The system has no record of the certificate request."
+      ],
+      "distractors": [
+        "Records are being deleted.",
+        "The student's approval is missing.",
+        "The office has not received the certificate request."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The administrator says the records are being updated this week. Monday is the expected availability date, not an instruction to submit a new request."
+    },
+    {
+      "form": 1,
+      "pos": 18,
+      "source": "Student: I need a copy of my enrollment certificate, but the online system says it is unavailable.\nAdministrator: We are updating the records this week. I can print a temporary certificate today, though the official digital copy won't be available until Monday.\nStudent: A printed one will do for my visa appointment. Thanks.",
+      "ask": "What will the student obtain today?",
+      "answer": "A temporary printed certificate.",
+      "originalDistractors": [
+        "A confirmation of the Monday release date instead of a certificate.",
+        "A printed version of the official digital certificate.",
+        "A certificate showing a revised enrolment status."
+      ],
+      "distractors": [
+        "An official digital certificate.",
+        "An appointment confirmation.",
+        "A printed record of the student's revised enrolment status."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The administrator offers a temporary printed certificate today; the official digital copy will only be available on Monday. The temporary version meets the student's immediate need."
+    },
+    {
+      "form": 1,
+      "pos": 19,
+      "source": "A: Have you finished the introduction to our podcast?\nB: Almost. I recorded it twice, but there is a constant hum in the background.\nA: The microphone was next to the computer fan. Try the smaller studio upstairs; it has quieter equipment.\nB: I'll reserve it for tomorrow.",
+      "ask": "What is wrong with the recording?",
+      "answer": "Background noise is audible.",
+      "originalDistractors": [
+        "The introduction was recorded in the wrong order.",
+        "The microphone cuts out during the speaker's pauses.",
+        "The second recording contains only part of the introduction."
+      ],
+      "distractors": [
+        "The speech is incomplete.",
+        "The introduction is out of order.",
+        "The microphone cuts out during pauses."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B describes a constant hum; A connects it to the computer fan beside the microphone. The issue is unwanted background noise rather than missing speech."
+    },
+    {
+      "form": 1,
+      "pos": 20,
+      "source": "A: Have you finished the introduction to our podcast?\nB: Almost. I recorded it twice, but there is a constant hum in the background.\nA: The microphone was next to the computer fan. Try the smaller studio upstairs; it has quieter equipment.\nB: I'll reserve it for tomorrow.",
+      "ask": "What does A suggest?",
+      "answer": "Use another recording room.",
+      "originalDistractors": [
+        "Repeat the recording in the same room with the computer switched off.",
+        "Move the microphone farther away from the speaker.",
+        "Edit the hum out of the existing recordings."
+      ],
+      "distractors": [
+        "Edit the existing recordings.",
+        "Move the microphone away.",
+        "Switch off the computer and record in the same room."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A explicitly recommends the smaller upstairs studio because its equipment is quieter. B plans to reserve that room for the next day."
+    },
+    {
+      "form": 1,
+      "pos": 21,
+      "source": "Student: I ordered the recommended textbook, but the supplier says it will arrive in three weeks.\nTutor: You only need chapters two and three for the next seminar. I have put those chapters on reserve in the library. You can read them there until your copy arrives.\nStudent: That's a relief.",
+      "ask": "Why does the student speak to the tutor?",
+      "answer": "The textbook delivery is delayed.",
+      "originalDistractors": [
+        "The next seminar requires chapters not in the recommended edition.",
+        "The supplier sent the wrong textbook.",
+        "The student cannot borrow the book for the required period."
+      ],
+      "distractors": [
+        "The wrong textbook arrived.",
+        "The supplier has cancelled the order.",
+        "The next seminar requires chapters from a different edition."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student says the supplier will deliver the textbook in three weeks. The tutor provides interim access to the relevant chapters before that delivery."
+    },
+    {
+      "form": 1,
+      "pos": 22,
+      "source": "Student: I ordered the recommended textbook, but the supplier says it will arrive in three weeks.\nTutor: You only need chapters two and three for the next seminar. I have put those chapters on reserve in the library. You can read them there until your copy arrives.\nStudent: That's a relief.",
+      "ask": "How can the student prepare now?",
+      "answer": "Read the reserved chapters.",
+      "originalDistractors": [
+        "Request the chapters directly from the supplier.",
+        "Use a summary of the chapters during the seminar.",
+        "Wait for the next seminar after the book arrives."
+      ],
+      "distractors": [
+        "Request a refund.",
+        "Use the tutor's summary.",
+        "Wait until the book arrives in three weeks."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor has put chapters two and three on reserve at the library. Reading them there lets the student prepare without waiting for the purchased textbook."
+    },
+    {
+      "form": 1,
+      "pos": 23,
+      "source": "A: Did you book the sports hall for our training?\nB: I tried, but the website only allows members to book seven days in advance. Our session is ten days away.\nA: Then set a reminder for Thursday. The hall usually fills up quickly.\nB: I'll do that.",
+      "ask": "What prevents B from booking now?",
+      "answer": "The date is outside the booking window.",
+      "originalDistractors": [
+        "The booking requires a separate training membership.",
+        "The website has no record of the group's usual session.",
+        "The sports hall has not released any dates for the month."
+      ],
+      "distractors": [
+        "The group lacks a membership.",
+        "The training session has been cancelled.",
+        "The hall is closed for the whole month."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The booking system opens seven days in advance, but the desired session is ten days away. The problem is timing, not a confirmed lack of available slots."
+    },
+    {
+      "form": 1,
+      "pos": 24,
+      "source": "A: Did you book the sports hall for our training?\nB: I tried, but the website only allows members to book seven days in advance. Our session is ten days away.\nA: Then set a reminder for Thursday. The hall usually fills up quickly.\nB: I'll do that.",
+      "ask": "What will B probably do?",
+      "answer": "Try again on Thursday.",
+      "originalDistractors": [
+        "Ask staff to make an exception to the seven-day rule.",
+        "Book the same time for a week earlier.",
+        "Wait until the day of the training session."
+      ],
+      "distractors": [
+        "Contact the hall staff.",
+        "Book an earlier date.",
+        "Wait until the day of the training session."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A recommends setting a reminder for Thursday because the hall fills quickly, and B agrees to do so. This indicates another booking attempt then."
+    },
+    {
+      "form": 1,
+      "pos": 25,
+      "source": "Student: I'm returning this tripod. One of the clips became loose while I was using it.\nAssistant: Thanks for telling me. I'll mark it for inspection. You won't be charged unless the damage was caused by misuse.\nStudent: It was loose when I first unfolded it. Shall I write that down?\nAssistant: Yes, please.",
+      "ask": "Why will the assistant mark the tripod?",
+      "answer": "It needs inspection.",
+      "originalDistractors": [
+        "It needs to be checked for late return.",
+        "It will be prepared for another booking immediately.",
+        "It needs a new equipment induction label."
+      ],
+      "distractors": [
+        "It is overdue.",
+        "It is ready to borrow.",
+        "It needs a new equipment induction label."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The loose clip is a reported defect. The assistant marks the tripod for inspection and explains that any charge depends on whether misuse caused the damage."
+    },
+    {
+      "form": 1,
+      "pos": 26,
+      "source": "Student: I'm returning this tripod. One of the clips became loose while I was using it.\nAssistant: Thanks for telling me. I'll mark it for inspection. You won't be charged unless the damage was caused by misuse.\nStudent: It was loose when I first unfolded it. Shall I write that down?\nAssistant: Yes, please.",
+      "ask": "What is the student asked to do?",
+      "answer": "Describe when the problem appeared.",
+      "originalDistractors": [
+        "Explain how long the tripod was borrowed.",
+        "Report the clip's current position in a photograph.",
+        "Confirm that the tripod was damaged during transport."
+      ],
+      "distractors": [
+        "Report the borrowing period.",
+        "Photograph the loose clip.",
+        "Confirm it was damaged during transport."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student says the clip was already loose when first unfolded and offers to record that fact. The assistant accepts, so the onset of the defect is the requested information."
+    },
+    {
+      "form": 1,
+      "pos": 27,
+      "source": "The language centre will offer additional pronunciation sessions next week. Beginners should register for the Monday group, while intermediate students can attend on Wednesday. Both groups meet in room nine at four in the afternoon. Registration closes on Friday because the centre must prepare individual materials.",
+      "ask": "Why is registration required by Friday?",
+      "answer": "To prepare materials for participants.",
+      "originalDistractors": [
+        "To determine which level should meet in room nine.",
+        "To confirm the centre's revised opening hours.",
+        "To distribute materials before the Friday registration period ends."
+      ],
+      "distractors": [
+        "To allocate the classroom.",
+        "To confirm opening hours.",
+        "To distribute materials before the registration period closes."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The centre must prepare individual materials for those registered, so it closes registration on Friday before the additional sessions take place."
+    },
+    {
+      "form": 1,
+      "pos": 28,
+      "source": "The language centre will offer additional pronunciation sessions next week. Beginners should register for the Monday group, while intermediate students can attend on Wednesday. Both groups meet in room nine at four in the afternoon. Registration closes on Friday because the centre must prepare individual materials.",
+      "ask": "When should intermediate learners attend?",
+      "answer": "Wednesday at four.",
+      "originalDistractors": [
+        "Monday at four.",
+        "Wednesday at nine.",
+        "Friday at four."
+      ],
+      "distractors": [
+        "Monday at four.",
+        "Wednesday at nine.",
+        "Friday at four."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Beginners meet Monday; intermediate students attend Wednesday. Both sessions use room nine at four in the afternoon."
+    },
+    {
+      "form": 1,
+      "pos": 29,
+      "source": "Students travelling to the regional exhibition should collect their train tickets from the department office on Thursday. If you have already purchased your own ticket, bring the receipt instead. The department will reimburse the standard fare, but cannot cover first-class upgrades.",
+      "ask": "What should students with their own tickets bring?",
+      "answer": "Proof of payment.",
+      "originalDistractors": [
+        "The original train ticket without a payment record.",
+        "A replacement ticket collected from the department.",
+        "A receipt for the department's ticket purchase."
+      ],
+      "distractors": [
+        "Their ticket only.",
+        "The department's receipt.",
+        "A new ticket from the department."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students who have already bought their own ticket should bring its receipt rather than collecting a second ticket from the department."
+    },
+    {
+      "form": 1,
+      "pos": 30,
+      "source": "Students travelling to the regional exhibition should collect their train tickets from the department office on Thursday. If you have already purchased your own ticket, bring the receipt instead. The department will reimburse the standard fare, but cannot cover first-class upgrades.",
+      "ask": "Which expense will not be reimbursed?",
+      "answer": "A first-class upgrade.",
+      "originalDistractors": [
+        "The standard fare paid by a student directly.",
+        "The standard portion of a first-class ticket.",
+        "The fare of a ticket purchased before Thursday."
+      ],
+      "distractors": [
+        "The standard fare.",
+        "The booking fee.",
+        "The fare for a ticket purchased before Thursday."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The department reimburses the standard fare but explicitly excludes the additional cost of first-class upgrades."
+    },
+    {
+      "form": 1,
+      "pos": 31,
+      "source": "Please note that the bicycle parking area near the west gate will be closed this weekend. A temporary rack has been installed behind the gym. Security staff will remove any bicycles left in the closed area before maintenance begins on Saturday morning.",
+      "ask": "Where can bicycles be parked during the closure?",
+      "answer": "Behind the gym.",
+      "originalDistractors": [
+        "Near the west gate outside the closed rack.",
+        "Beside the security office at the main entrance.",
+        "In the regular parking area until maintenance finishes."
+      ],
+      "distractors": [
+        "By the west gate.",
+        "Beside reception.",
+        "In the regular parking area before maintenance starts."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The normal west-gate bicycle area is closed; the announcement names the temporary rack behind the gym as the alternative."
+    },
+    {
+      "form": 1,
+      "pos": 32,
+      "source": "Please note that the bicycle parking area near the west gate will be closed this weekend. A temporary rack has been installed behind the gym. Security staff will remove any bicycles left in the closed area before maintenance begins on Saturday morning.",
+      "ask": "Why must bicycles be removed by Saturday?",
+      "answer": "Maintenance is about to begin.",
+      "originalDistractors": [
+        "Security is moving bicycles to the temporary rack permanently.",
+        "The west gate will reopen for a special event on Saturday.",
+        "The temporary rack will be removed on Saturday morning."
+      ],
+      "distractors": [
+        "The gate is reopening.",
+        "Security will relocate the rack.",
+        "The temporary parking area will be removed that morning."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Maintenance begins Saturday morning and security will remove bicycles remaining in the closed area beforehand, so owners need to relocate them."
+    },
+    {
+      "form": 1,
+      "pos": 33,
+      "source": "The student film society will screen its documentary twice on Friday. The earlier screening at two is reserved for school groups. Members and other visitors should attend the seven o'clock screening. Please reserve a free seat online because the screening room has limited capacity.",
+      "ask": "Who is the afternoon screening intended for?",
+      "answer": "School groups.",
+      "originalDistractors": [
+        "Film society members who have reserved seats.",
+        "Visitors who cannot attend at seven.",
+        "Students helping to organise the documentary screening."
+      ],
+      "distractors": [
+        "Society members.",
+        "Other visitors.",
+        "Students organising the documentary screening."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The two o'clock screening is reserved specifically for school groups; members and other visitors are directed to the evening showing."
+    },
+    {
+      "form": 1,
+      "pos": 34,
+      "source": "The student film society will screen its documentary twice on Friday. The earlier screening at two is reserved for school groups. Members and other visitors should attend the seven o'clock screening. Please reserve a free seat online because the screening room has limited capacity.",
+      "ask": "Why should visitors reserve a seat?",
+      "answer": "Space in the room is limited.",
+      "originalDistractors": [
+        "Only society members can obtain a seat at the evening screening.",
+        "The organisers need to determine whether to charge for admission.",
+        "Seats are assigned according to the order in which visitors arrive."
+      ],
+      "distractors": [
+        "Only members may attend.",
+        "Admission fees may change.",
+        "Seats are assigned in order of arrival."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Although admission is free, the room has limited capacity, so advance online seat reservations help manage the number of attendees."
+    },
+    {
+      "form": 1,
+      "pos": 35,
+      "source": "In today's geology class, we'll look at why a rock can tell us more than its appearance suggests. Some rocks form when molten material cools. If cooling takes place underground, crystals often have enough time to grow relatively large. Near the surface, rapid cooling can produce smaller crystals. Geologists use texture as one clue to a rock's formation history. However, texture alone cannot always identify its mineral composition, so they may also examine colour, hardness and chemical properties. The important point is that several observations are needed to reconstruct a rock's history reliably.",
+      "ask": "What is the main purpose of the talk?",
+      "answer": "To explain how rock properties reveal formation history.",
+      "originalDistractors": [
+        "To compare the hardness of minerals found underground.",
+        "To explain why rocks of different colours have identical compositions.",
+        "To describe how geologists measure the depth of molten material."
+      ],
+      "distractors": [
+        "To compare mineral hardness.",
+        "To explain the colours of different rocks.",
+        "To describe how geologists measure the depth of molten material."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture explains how cooling produces different crystal textures and why additional observations are needed to reconstruct formation history."
+    },
+    {
+      "form": 1,
+      "pos": 36,
+      "source": "In today's geology class, we'll look at why a rock can tell us more than its appearance suggests. Some rocks form when molten material cools. If cooling takes place underground, crystals often have enough time to grow relatively large. Near the surface, rapid cooling can produce smaller crystals. Geologists use texture as one clue to a rock's formation history. However, texture alone cannot always identify its mineral composition, so they may also examine colour, hardness and chemical properties. The important point is that several observations are needed to reconstruct a rock's history reliably.",
+      "ask": "Why can underground cooling produce larger crystals?",
+      "answer": "Crystals have more time to grow.",
+      "originalDistractors": [
+        "Molten material contains larger crystals before it cools.",
+        "Underground rocks contain fewer mineral types.",
+        "Rapid cooling near the surface increases crystal growth."
+      ],
+      "distractors": [
+        "Cooling occurs more rapidly.",
+        "The rocks contain fewer minerals.",
+        "Molten material already contains large crystals before cooling."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Cooling underground is typically slower, giving crystals a longer period in which to grow than during rapid surface cooling."
+    },
+    {
+      "form": 1,
+      "pos": 37,
+      "source": "In today's geology class, we'll look at why a rock can tell us more than its appearance suggests. Some rocks form when molten material cools. If cooling takes place underground, crystals often have enough time to grow relatively large. Near the surface, rapid cooling can produce smaller crystals. Geologists use texture as one clue to a rock's formation history. However, texture alone cannot always identify its mineral composition, so they may also examine colour, hardness and chemical properties. The important point is that several observations are needed to reconstruct a rock's history reliably.",
+      "ask": "What limitation of texture is mentioned?",
+      "answer": "It may not establish mineral composition.",
+      "originalDistractors": [
+        "It cannot provide any clues about cooling conditions.",
+        "It reveals chemical properties but not crystal size.",
+        "It can identify composition only when the rock has small crystals."
+      ],
+      "distractors": [
+        "It cannot reveal cooling rates.",
+        "It shows only chemical properties.",
+        "It identifies minerals only in rocks with small crystals."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Texture can offer clues about formation history, but it does not necessarily reveal which minerals the rock contains."
+    },
+    {
+      "form": 1,
+      "pos": 38,
+      "source": "In today's geology class, we'll look at why a rock can tell us more than its appearance suggests. Some rocks form when molten material cools. If cooling takes place underground, crystals often have enough time to grow relatively large. Near the surface, rapid cooling can produce smaller crystals. Geologists use texture as one clue to a rock's formation history. However, texture alone cannot always identify its mineral composition, so they may also examine colour, hardness and chemical properties. The important point is that several observations are needed to reconstruct a rock's history reliably.",
+      "ask": "What approach does the lecturer recommend?",
+      "answer": "Use several observations together.",
+      "originalDistractors": [
+        "Identify rocks using their colour alone.",
+        "Determine hardness before examining any other property.",
+        "Compare only rocks that cooled at the same depth."
+      ],
+      "distractors": [
+        "Use colour alone.",
+        "Compare only crystal size.",
+        "Measure hardness before examining any other property."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer recommends combining texture with observations such as colour, hardness and chemical properties to improve the reliability of the interpretation."
+    },
+    {
+      "form": 1,
+      "pos": 39,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "What is the main topic?",
+      "answer": "The role of context in understanding speech.",
+      "originalDistractors": [
+        "How background noise changes the physical production of words.",
+        "Why listeners remember familiar words longer than unfamiliar words.",
+        "How people adjust their speaking volume in crowded rooms."
+      ],
+      "distractors": [
+        "How people speak in crowds.",
+        "The effects of noise on speaking volume.",
+        "Why listeners remember familiar words longer than unfamiliar words."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains how context and expectations contribute to speech recognition when some of the acoustic information is missing."
+    },
+    {
+      "form": 1,
+      "pos": 40,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "Why does the lecturer mention salt?",
+      "answer": "To illustrate how context can help predict a word.",
+      "originalDistractors": [
+        "To demonstrate that short words are always easier to hear.",
+        "To show that familiar words eliminate background noise.",
+        "To explain why requests are spoken more clearly than statements."
+      ],
+      "distractors": [
+        "To compare word lengths.",
+        "To explain why requests are spoken more clearly.",
+        "To show that familiar words eliminate background noise."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The familiar request to pass the salt makes its final word predictable even if that part of the recording is partially obscured."
+    },
+    {
+      "form": 1,
+      "pos": 41,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "What possible disadvantage of expectations is described?",
+      "answer": "They can lead listeners to misidentify unexpected words.",
+      "originalDistractors": [
+        "Listeners may stop using context when a sentence is familiar.",
+        "Listeners may become more sensitive to unexpected sounds.",
+        "Listeners may recognise an unfamiliar context without hearing a word."
+      ],
+      "distractors": [
+        "They may distract listeners.",
+        "Listeners may become more sensitive to unexpected sounds.",
+        "Listeners may ignore context whenever sentences are familiar."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Expectations help fill gaps, but they can cause a listener to substitute an expected word for a different word actually spoken."
+    },
+    {
+      "form": 1,
+      "pos": 42,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "How do researchers investigate this phenomenon?",
+      "answer": "Compare recognition under different contexts and noise levels.",
+      "originalDistractors": [
+        "Measure the speaking volume of people in crowded rooms.",
+        "Compare how frequently familiar words occur in written texts.",
+        "Ask listeners to repeat sentences only in a quiet environment."
+      ],
+      "distractors": [
+        "Measure people's speaking volume.",
+        "Compare the frequency of familiar words in written texts.",
+        "Ask listeners to repeat sentences only in a quiet environment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Researchers vary both the noise level and the familiarity of the context, then compare how accurately people recognise the speech."
+    },
+    {
+      "form": 1,
+      "pos": 43,
+      "source": "Consider the difference between a natural forest and a plantation with trees of the same age. In a natural forest, dead branches and fallen trunks provide shelter and food for many organisms. As these materials decay, nutrients gradually return to the soil. A plantation managed for timber may remove much of this dead wood to simplify harvesting. Such management can increase the amount of usable timber, but may reduce certain habitats. Forest managers increasingly consider leaving selected fallen material in appropriate locations. The goal is to balance production with ecological functions rather than assuming that all dead wood is waste.",
+      "ask": "What is the central idea?",
+      "answer": "Dead wood can have valuable ecological functions.",
+      "originalDistractors": [
+        "Plantations reproduce the habitat conditions of natural forests.",
+        "Dead wood reduces the supply of nutrients to living trees.",
+        "Timber production requires removing every fallen branch."
+      ],
+      "distractors": [
+        "Plantations reproduce natural habitats.",
+        "Dead wood removes soil nutrients.",
+        "Timber production requires removing every fallen branch."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer argues that dead material provides habitats and returns nutrients to the soil, so selected material can be worth retaining."
+    },
+    {
+      "form": 1,
+      "pos": 44,
+      "source": "Consider the difference between a natural forest and a plantation with trees of the same age. In a natural forest, dead branches and fallen trunks provide shelter and food for many organisms. As these materials decay, nutrients gradually return to the soil. A plantation managed for timber may remove much of this dead wood to simplify harvesting. Such management can increase the amount of usable timber, but may reduce certain habitats. Forest managers increasingly consider leaving selected fallen material in appropriate locations. The goal is to balance production with ecological functions rather than assuming that all dead wood is waste.",
+      "ask": "What happens as fallen wood decomposes?",
+      "answer": "Nutrients return to the soil.",
+      "originalDistractors": [
+        "The material becomes unavailable to other organisms.",
+        "Nutrients remain permanently stored inside the fallen trunks.",
+        "The soil loses nutrients as the wood breaks down."
+      ],
+      "distractors": [
+        "Nutrients remain in trunks.",
+        "Soil nutrients are lost.",
+        "The material becomes unavailable to other organisms."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: As branches and trunks decompose, nutrients are gradually released back into the forest soil."
+    },
+    {
+      "form": 1,
+      "pos": 45,
+      "source": "Consider the difference between a natural forest and a plantation with trees of the same age. In a natural forest, dead branches and fallen trunks provide shelter and food for many organisms. As these materials decay, nutrients gradually return to the soil. A plantation managed for timber may remove much of this dead wood to simplify harvesting. Such management can increase the amount of usable timber, but may reduce certain habitats. Forest managers increasingly consider leaving selected fallen material in appropriate locations. The goal is to balance production with ecological functions rather than assuming that all dead wood is waste.",
+      "ask": "Why may timber plantations remove dead wood?",
+      "answer": "To simplify harvesting operations.",
+      "originalDistractors": [
+        "To increase the number of habitats for decomposers.",
+        "To accelerate the return of nutrients to the soil.",
+        "To reproduce the variety of conditions in natural forests."
+      ],
+      "distractors": [
+        "To create habitats.",
+        "To increase nutrient cycling.",
+        "To reproduce the conditions found in natural forests."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Removing dead material may make harvesting operations simpler, although the lecturer notes that this can reduce certain ecological habitats."
+    },
+    {
+      "form": 1,
+      "pos": 46,
+      "source": "Consider the difference between a natural forest and a plantation with trees of the same age. In a natural forest, dead branches and fallen trunks provide shelter and food for many organisms. As these materials decay, nutrients gradually return to the soil. A plantation managed for timber may remove much of this dead wood to simplify harvesting. Such management can increase the amount of usable timber, but may reduce certain habitats. Forest managers increasingly consider leaving selected fallen material in appropriate locations. The goal is to balance production with ecological functions rather than assuming that all dead wood is waste.",
+      "ask": "What practice does the lecturer describe?",
+      "answer": "Retaining some dead material where appropriate.",
+      "originalDistractors": [
+        "Retaining all dead trees regardless of location.",
+        "Replacing fallen wood with trees of the same age.",
+        "Removing fallen material only after all nutrients have returned to soil."
+      ],
+      "distractors": [
+        "Remove all fallen branches.",
+        "Replace dead wood with living trees.",
+        "Remove fallen material only after all nutrients have returned to soil."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Managers can leave selected fallen material at suitable sites as a compromise between timber production and ecological functions."
+    }
+  ]
+}

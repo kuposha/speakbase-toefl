@@ -149,10 +149,10 @@
     {
       "id": "D2",
       "group": "Входная диагностика",
-      "prompt": "Choose the adjective describing the taste of the soup.",
+      "prompt": "Choose the sentence describing the flavour of the soup with an adjective after linking verb taste.",
       "options": [
         "The soup tastes good.",
-        "The soup tastes well in flavour.",
+        "The cook tastes the soup carefully.",
         "The soup tastes goodly."
       ],
       "answer": "The soup tastes good.",
@@ -160,9 +160,9 @@
         "The soup tastes good."
       ],
       "why": "Taste как linking verb требует adjective в этом значении.",
-      "distractorWhy": "Well не обычная оценка вкуса.",
+      "distractorWhy": "Carefully описывает действие повара, а не качество вкуса самого супа.",
       "distractorRationales": {
-        "The soup tastes well in flavour.": "Well не обычная оценка вкуса.",
+        "The cook tastes the soup carefully.": "Carefully описывает действие повара, а не качество вкуса самого супа.",
         "The soup tastes goodly.": "Goodly не нужная форма."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
@@ -174,21 +174,21 @@
     {
       "id": "D3",
       "group": "Входная диагностика",
-      "prompt": "Choose the natural neutral word order with a short direct object.",
+      "prompt": "Choose the neutral end-position manner adverb after the direct object.",
       "options": [
         "She explained clearly the rule.",
-        "She explained the rule clear.",
+        "She clearly explained the rule.",
         "She explained the rule clearly."
       ],
       "answer": "She explained the rule clearly.",
       "accepted": [
         "She explained the rule clearly."
       ],
-      "why": "Verb + object, затем manner adverb.",
+      "why": "She explained the rule clearly — нейтральная конечная позиция наречия после дополнения. She clearly explained the rule также грамматически правильно, но не выполняет требование о конечной позиции. Наречие между коротким глаголом и дополнением обычно не нейтрально.",
       "distractorWhy": "Разделение короткого verb и object здесь не нейтрально.",
       "distractorRationales": {
         "She explained clearly the rule.": "Разделение короткого verb и object здесь не нейтрально.",
-        "She explained the rule clear.": "Clear — adjective, не нужное наречие."
+        "She clearly explained the rule.": "Это грамматический порядок с наречием перед глаголом, но вопрос просит нейтральную конечную позицию после дополнения."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
       "interactionType": "single-choice",
@@ -224,11 +224,11 @@
     {
       "id": "G1",
       "group": "Управляемая практика",
-      "prompt": "Choose the sentence meaning that he makes a lot of effort.",
+      "prompt": "Choose the sentence saying that he makes a lot of effort, not that he does very little.",
       "options": [
         "He works hard.",
         "He hardly works.",
-        "He works hardly in that sense."
+        "He works late."
       ],
       "answer": "He works hard.",
       "accepted": [
@@ -238,7 +238,7 @@
       "distractorWhy": "Hardly означает почти не.",
       "distractorRationales": {
         "He hardly works.": "Hardly означает почти не.",
-        "He works hardly in that sense.": "Hardly не равно hard."
+        "He works late.": "Late сообщает о времени работы, но не обязательно об усилиях."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
       "interactionType": "single-choice",
@@ -299,10 +299,10 @@
     {
       "id": "G4",
       "group": "Управляемая практика",
-      "prompt": "Choose the sentence about recent contact using lately.",
+      "prompt": "Choose the question about contact during the recent period, using lately.",
       "options": [
         "Have you seen your tutor lately?",
-        "Have you seen your tutor latey?",
+        "Have you seen your tutor today?",
         "Have you seen your tutor latestly?"
       ],
       "answer": "Have you seen your tutor lately?",
@@ -310,9 +310,9 @@
         "Have you seen your tutor lately?"
       ],
       "why": "Lately означает в последнее время.",
-      "distractorWhy": "Latey не существует.",
+      "distractorWhy": "Today ограничивает вопрос сегодняшним днём, а lately относится к более широкому недавнему периоду.",
       "distractorRationales": {
-        "Have you seen your tutor latey?": "Latey не существует.",
+        "Have you seen your tutor today?": "Today ограничивает вопрос сегодняшним днём, а lately относится к более широкому недавнему периоду.",
         "Have you seen your tutor latestly?": "Latestly не стандартное наречие."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
@@ -399,9 +399,9 @@
     {
       "id": "I2",
       "group": "Самостоятельная практика",
-      "prompt": "Choose the usual order of place and time at the end.",
+      "prompt": "Choose the usual end order place → time, referring to yesterday's meeting at the library.",
       "options": [
-        "We met yesterday at the yesterday library.",
+        "Yesterday we met at the library.",
         "We met at the library yesterday.",
         "We met at yesterday the library."
       ],
@@ -409,10 +409,10 @@
       "accepted": [
         "We met at the library yesterday."
       ],
-      "why": "Place обычно перед time.",
-      "distractorWhy": "Лишнее yesterday нарушает фразу.",
+      "why": "We met at the library yesterday ставит место перед временем в конце. Yesterday we met at the library тоже правильный порядок, когда время вынесено в начало. Здесь проверяется конкретная конечная модель.",
+      "distractorWhy": "Это допустимая начальная позиция времени; вопрос требует оба обстоятельства в конце, место перед временем.",
       "distractorRationales": {
-        "We met yesterday at the yesterday library.": "Лишнее yesterday нарушает фразу.",
+        "Yesterday we met at the library.": "Это допустимая начальная позиция времени; вопрос требует оба обстоятельства в конце, место перед временем.",
         "We met at yesterday the library.": "Yesterday не определяет library так."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
@@ -449,10 +449,10 @@
     {
       "id": "I4",
       "group": "Самостоятельная практика",
-      "prompt": "Choose the question about an expected completed result.",
+      "prompt": "Choose the neutral question asking if the expected worksheet has been completed by now.",
       "options": [
         "Have you finish the worksheet yet?",
-        "Have you finished the worksheet still as the neutral form?",
+        "Are you still working on the worksheet?",
         "Have you finished the worksheet yet?"
       ],
       "answer": "Have you finished the worksheet yet?",
@@ -463,7 +463,7 @@
       "distractorWhy": "Finish — V1.",
       "distractorRationales": {
         "Have you finish the worksheet yet?": "Finish — V1.",
-        "Have you finished the worksheet still as the neutral form?": "Still выражает продолжение, не обычный вопрос о достижении результата."
+        "Are you still working on the worksheet?": "Still спрашивает о продолжающемся процессе, а yet в Present Perfect — о достижении ожидаемого результата."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
       "interactionType": "single-choice",
@@ -474,11 +474,11 @@
     {
       "id": "I5",
       "group": "Самостоятельная практика",
-      "prompt": "Choose the correct negative expressing that a past habit no longer continues.",
+      "prompt": "Choose the sentence with not…any more, meaning the job has ended.",
       "options": [
         "She doesn't works here any more.",
         "She doesn't work here any more.",
-        "She no longer work here."
+        "She no longer works here."
       ],
       "answer": "She doesn't work here any more.",
       "accepted": [
@@ -488,7 +488,7 @@
       "distractorWhy": "Works после doesn't неверно.",
       "distractorRationales": {
         "She doesn't works here any more.": "Works после doesn't неверно.",
-        "She no longer work here.": "She requires works с no longer."
+        "She no longer works here.": "Это грамматический эквивалент по смыслу, но вопрос требует модель not…any more."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
       "interactionType": "single-choice",
@@ -499,11 +499,11 @@
     {
       "id": "I6",
       "group": "Самостоятельная практика",
-      "prompt": "The bag is so heavy that you cannot lift it. Choose the excessive-degree expression.",
+      "prompt": "The bag exceeds your lifting ability. Choose the sentence expressing excessive weight with too.",
       "options": [
         "It's too heavy to lift.",
         "It's enough heavy to lift.",
-        "It's heavy too to lift."
+        "It's very heavy."
       ],
       "answer": "It's too heavy to lift.",
       "accepted": [
@@ -513,7 +513,7 @@
       "distractorWhy": "Enough после adjective и другой смысл.",
       "distractorRationales": {
         "It's enough heavy to lift.": "Enough после adjective и другой смысл.",
-        "It's heavy too to lift.": "Too стоит перед heavy в этом значении."
+        "It's very heavy.": "Very усиливает признак, но сама фраза не говорит, превышает ли вес возможности поднять сумку."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
       "interactionType": "single-choice",
@@ -624,9 +624,9 @@
     {
       "id": "E2",
       "group": "Выходная проверка",
-      "prompt": "Choose the marker of the final step.",
+      "prompt": "Choose the sequence marker explicitly presenting saving as the last step.",
       "options": [
-        "Usually, save the file as the last step marker.",
+        "Next, save the file.",
         "Hardly, save the file.",
         "Finally, save the file."
       ],
@@ -635,9 +635,9 @@
         "Finally, save the file."
       ],
       "why": "Finally обозначает последний этап.",
-      "distractorWhy": "Usually — частота.",
+      "distractorWhy": "Next вводит следующий этап и не обязательно означает, что он последний.",
       "distractorRationales": {
-        "Usually, save the file as the last step marker.": "Usually — частота.",
+        "Next, save the file.": "Next вводит следующий этап и не обязательно означает, что он последний.",
         "Hardly, save the file.": "Hardly — почти не."
       },
       "skillTarget": "adverbs-manner-time-degree-sequence",
@@ -727,12 +727,12 @@
       "prompt": "Опиши свой учебный день или инструкцию в 8–10 предложениях. Используй manner, frequency, time, degree, sequence, пару hard/hardly, too/enough и still/yet. Объясни позицию четырёх наречий.",
       "open": true,
       "rubric": [
-        "Adjective/adverb различены по функции.",
-        "Наречия частоты стоят в естественной позиции.",
-        "Hard/hardly и late/lately не перепутаны.",
-        "Too/enough выражают правильное значение и порядок.",
-        "Временные и последовательные наречия логичны.",
-        "Грамматическая структура и смысл понятны."
+        "В 8–10 связанных предложениях описан день или последовательность учебных действий.",
+        "Есть наречия образа действия, частоты, времени, степени и последовательности в естественных позициях.",
+        "Hard/hardly используются с различным значением; adjective/adverb после linking verb различены.",
+        "Too/enough и still/yet соответствуют заданному контексту.",
+        "Объяснена позиция четырёх наречий и хотя бы одна допустимая альтернативная позиция.",
+        "Смысловые связи и порядок действий ясны; слово не меняет значение из-за ошибочной позиции."
       ],
       "skillTarget": "Самостоятельное применение A2-11",
       "interactionType": "open-production",
@@ -741,6 +741,6 @@
       "contentVersion": "1.1-draft"
     }
   ],
-  "markdown": "# Speakbase — A2-11: Adverbs of manner, time, degree and sequence\n\n**Curriculum ID:** `A2-11`  \n**Уровень:** A2  \n**Версия:** 1.1-draft\n**Статус:** drafted; selected source text checked; full source-page and learner acceptance pending\n**Предварительные темы:** A1-11, A1-12  \n**Связь со старым каталогом:** Частично — №19 Adverbs\n\n## 1. Результаты обучения\n\n- Описывать как/когда/насколько часто происходит действие; правильно размещать наречия\n- Выбирать целевую форму по значению, структуре предложения и контексту.\n- Объяснять, почему близкая грамматическая форма меняет смысл или регистр.\n- Находить и исправлять типичные ошибки русскоязычных студентов.\n\n## 2. Источники и статус сверки\n\n| Source | PDF navigation | Lesson-specific checks | Status |\n|---|---|---|---|\n| GR-01 U86-96 | PDF pages 183-204 (Unit 86-96) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U98-104 | PDF pages 208-221 (Unit 98-104) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U109-112 | PDF pages 230-237 (Unit 109-112) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-03 U74-77 | PDF pages 172-179 (Unit 74-77) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-05 A2 p10-14 | PDF pages 10-14 (A2 Grammar Requirements; corpus-based learner evidence) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n\nUnit/page locations are navigation aids only. They do not prove that the cited explanation, examples, restrictions and answer key have been checked for this lesson. Examples and explanations below are Speakbase-authored, not quotations from the textbook.\n\nПеред переводом этого урока в source-verified необходимо открыть целевые страницы конкретного издания, записать печатную и PDF-пагинацию, сверить ограничения и исключения. Для GR-03 со сканированными страницами обязательна визуальная проверка.\n\n**Evidence for this editorial pass:** GR-02 Units 99–102, 109–111 selected theory text directly checked (PDF pp. 210, 212, 214, 216, 230, 232, 234; printed pp. 198–204, 218–222); Units 103–104 theory text also directly checked (PDF pp. 218, 220; printed pp. 206, 208); selected additional source verification pending. The selected source text was consulted; not all pages, exercises, editions, scanned GR-03 pages or GR-05 descriptors were checked. Author-created explanations and practice are not copied source exercises.\n\n## 3. Место темы и границы\n\nРазбери manner/time/degree/sequence adverbs и позицию наречий; проверь adjective/adverb, too/enough и частотные исключения.\n\nСтарый каталог содержит: №19 Adverbs. Его статус — Частично. Старые отметки завершения не переносятся автоматически на новый постоянный ID. Тема рассматривается в уровне A2 и не заменяет обязательные prerequisites.\n\n## 4. Полный конспект\n\n### 4.1. Основная идея и функция конструкции\n\nAdverb (наречие) уточняет действие, качество, другое наречие или целое высказывание. Наречия образа действия отвечают на how? (carefully), времени — when? (yesterday), частоты — how often? (usually), степени — how much? (very, too), последовательности — in what order? (first, then, finally). Важно не только выбрать слово, но и поставить его в естественную позицию.\n\nСравни a careful student и The student writes carefully. Careful описывает человека, carefully — способ действия. После be, look, feel, seem, smell, taste, sound в значении состояния/впечатления обычно употребляется adjective: She looks tired; The soup tastes good. Но если описываем действие самого глагола, нужен adverb: She looked carefully at the picture. Одно и то же слово может иметь разные функции в зависимости от контекста.\n\n### 4.2. Формирование и грамматическая модель\n\n| Тип | Обычная позиция | Пример |\n|---|---|---|\n| Manner | после verb/object | She reads the text slowly. |\n| Place | после verb/object | We met at school. |\n| Time | в конце или начале | We met yesterday. |\n| Frequency | перед main verb | I often study at home. |\n| Frequency с be | после be | She is often busy. |\n| Frequency с auxiliary/modal | после первого auxiliary | I have never tried it. |\n| Degree | перед adjective/adverb | very tired, quite slowly |\n| Enough | после adjective/adverb, перед noun | warm enough, enough time |\n| Sequence | часто в начале | First, open the file. |\n\nМногие наречия образуются добавлением -ly: slow → slowly, careful → carefully. Consonant + y → ily: happy → happily, easy → easily. После -le в simple/terrible обычно -ly с изменением основы: simply, terribly. Не все слова на -ly — наречия: friendly, lovely, lonely обычно прилагательные. Good — adjective, well — обычное наречие, но well также adjective в значении здоровый. Fast, hard, late, early могут быть и adjectives, и adverbs без -ly: run fast, work hard, arrive late, wake up early. Hardly означает почти не, lately — недавно/в последнее время. Не заменяй hard на hardly только для образования наречия.\n\n### 4.3. Как выбрать подходящую форму\n\nОпредели, что именно уточняется: noun → adjective; действие → adverb of manner; степень качества → degree adverb; частота → frequency adverb. Для manner чаще ставь наречие после дополнения: She speaks English fluently. Не разделяй без необходимости короткий глагол и прямое дополнение. Для place/time обычно место перед временем: We studied at the library yesterday. Если нужно обозначить время как тему высказывания, вынеси его в начало.\n\nAlways, usually, often, sometimes, rarely, never обычно стоят перед смысловым глаголом, после be и после первого auxiliary/modal: He often calls; He's often busy; He has often called. Sometimes допускает начало или конец предложения. Never/hardly already имеют отрицательный смысл: I hardly ever watch TV, не I don't hardly ever watch TV в стандартной письменной речи. Still обычно в середине и сообщает о продолжении: She is still working; yet обычно в конце вопроса/отрицания: Has she finished yet? Already часто в середине или конце: She has already finished. No longer — в середине, not…any more — в конце.\n\n### 4.4. Сравнение с близкими конструкциями\n\n| Пример | Значение |\n|---|---|\n| He works hard. | Он усердно работает. |\n| He hardly works. | Он почти не работает. |\n| She arrived late. | Она пришла поздно. |\n| I haven't seen her lately. | Я не видела её в последнее время. |\n| The room is very cold. | В комнате очень холодно. |\n| The room is too cold to study in. | Слишком холодно, чтобы заниматься. |\n| The room is warm enough. | Достаточно тепло. |\n\n### 4.5. Примеры с переводом и объяснением\n\n| English | Перевод | Почему это подходит |\n| --- | --- | --- |\n| She checked the figures carefully. | Она внимательно проверила цифры. | Manner после object. |\n| The soup smells wonderful. | Суп пахнет замечательно. | Adjective описывает впечатление от супа. |\n| I usually arrive early. | Обычно я прихожу рано. | Frequency перед main verb, early без -ly. |\n| He has already sent the email. | Он уже отправил письмо. | Already после auxiliary. |\n| This box is too heavy to lift. | Эту коробку слишком тяжело поднимать. | Too + adjective + to-infinitive. |\n| We have enough chairs for everyone. | У нас достаточно стульев для всех. | Enough перед noun. |\n\n### 4.6. Исключения, ограничения и границы употребления\n\nToo означает чрезмерную степень, которая мешает или превышает нужное: too heavy to carry. Very просто усиливает качество, не обязательно указывает проблему. Enough ставится после adjective/adverb: old enough, quickly enough; перед noun: enough chairs. So + adjective/adverb: so cold, so quickly; such + noun phrase: such a cold day. Quite может означать довольно или полностью в зависимости от прилагательного и варианта английского. Rather/fairly и even подробнее отрабатываются позднее; не назначай им фиксированную силу без контекста.\n\nНейтральный порядок слов не означает единственную допустимую позицию любого наречия. Slowly he opened the door возможно для выразительного эффекта; carefully check the figures — нормальная позиция перед глаголом. Не утверждай, что manner всегда стоит только в конце. First, next, then, after that, finally организуют последовательность; afterwards означает позднее, а не обязательно «поэтому». At first означает сначала, часто перед последующим изменением; first может обозначать первый шаг. Finally может выражать последний этап или долгожданный результат. В коротких инструкциях запятая после first/then может быть необязательной, но ясность важна. Слова too и also также могут означать добавление; too в конце предложения (I like it too) не означает чрезмерность.\n\n### 4.7. Типичные ошибки русскоязычных студентов\n\n| Ошибка | Исправление | Объяснение |\n| --- | --- | --- |\n| She speaks fluently English (нейтральный порядок). | She speaks English fluently. | Verb и object обычно рядом. |\n| He works hardly (если усердно). | He works hard. | Hardly меняет значение на почти не. |\n| The music sounds beautifully (если музыка красивая). | The music sounds beautiful. | Linking verb + adjective. |\n| She is enough tall. | She is tall enough. | Enough после adjective. |\n| He always is late (нейтральная полная фраза). | He is always late. | Frequency обычно после be. |\n\n### 4.8. Произношение и восприятие на слух\n\nСмысловое ударение зависит от фокуса: She speaks English VERY WELL. Hard и hardly различаются окончанием и значением; слушай полную фразу. В последовательности first/next/finally небольшие паузы помогают отделять этапы. Never и always могут выделяться для усиления контраста. Отдельная проверка словарного произношения пока не выполнена.\n\nСначала прослушай или прочитай пример, затем произнеси его целиком. Обрати внимание на смысловое ударение и форму конструкции; не ориентируйся только на буквенный перевод.\n\n### 4.9. Академический английский и TOEFL-перенос\n\nВ Listening различай степень, частоту и последовательность: hardly ever и often передают разные факты. В Reading учитывай ограничители too, enough, almost и already. В Speaking описывай действия и порядок решения задачи; в Writing ставь наречия так, чтобы было понятно, к какому слову они относятся. Например, The team carefully checked the data and then repeated the experiment.\n\nЭто авторская практика переноса навыка. Она не является официальным заданием TOEFL и не выдаётся за официальный результат экзамена.\n\n### 4.10. Примеры для управляемого разбора\n\n- She checked the figures carefully. — Она внимательно проверила цифры. Manner после object.\n- The soup smells wonderful. — Суп пахнет замечательно. Adjective описывает впечатление от супа.\n- I usually arrive early. — Обычно я прихожу рано. Frequency перед main verb, early без -ly.\n\nДля каждого примера назови целевую конструкцию, объясни выбор и составь новое предложение в другом контексте. Затем перейди к заданиям: сначала диагностика, затем управляемая и самостоятельная практика, затем новые вопросы выходной проверки.\n\n### 4.11. Самопроверка\n\nПеред отправкой ответа проверь:\n1. Adjective/adverb различены по функции.\n2. Наречия частоты стоят в естественной позиции.\n3. Hard/hardly и late/lately не перепутаны.\n4. Too/enough выражают правильное значение и порядок.\n5. Временные и последовательные наречия логичны.\n6. Грамматическая структура и смысл понятны.\n\n### 4.12. Краткая памятка\n\nAdjective описывает noun/состояние после linking verb; adverb описывает действие/степень/время. Manner часто после object, frequency перед main verb, после be/первого auxiliary. Hard ≠ hardly, late ≠ lately, good ≠ well. Too — чрезмерно; enough после adjective и перед noun. First/then/finally показывают порядок.\n\nНе выбирай форму только по одному знакомому слову: проверь контекст, значение и структуру. При ошибке вернись к соответствующей части конспекта и составь собственный пример.\n\n## 5. Практика\n\nВ приложении практика разделена на входную диагностику, управляемые задания, самостоятельную практику и новую выходную проверку. Закрытые ответы получают rationale и разбор ошибки. Свободный текст сохраняется и оценивается по рубрике; до подключения и реальной проверки AI-движка система не выдаёт его за автоматическую AI-оценку.\n\n## 6. Интервальное повторение\n\nПовторяй не весь урок автоматически, а конкретную ошибку: выбор формы, согласование, word order, значение, регистр или пунктуацию. Новая попытка должна менять лексический контекст и формулировку, чтобы проверять перенос, а не запоминание одной строки.\n\n## 7. Технический статус\n\n- Постоянный ID: `A2-11`.\n- Прогресс хранится отдельно в course.grammarLessons[\"A2-11\"].\n- Содержание и ключи имеют статус draft; 24 авторских закрытых задания и объяснения вычитаны, выбранные тексты источников проверены. Полная постраничная и пользовательская приёмка остаются открытыми.\n- Предварительное выполнение порогов не равно окончательному mastered: нужны отсроченное повторение и learner review.",
+  "markdown": "# Speakbase — A2-11: Adverbs of manner, time, degree and sequence\n\n**Curriculum ID:** `A2-11`  \n**Уровень:** A2  \n**Версия:** 1.1-draft\n**Статус:** drafted; selected source text checked; full source-page and learner acceptance pending\n**Предварительные темы:** A1-11, A1-12  \n**Связь со старым каталогом:** Частично — №19 Adverbs\n\n## 1. Результаты обучения\n\n- Описывать как/когда/насколько часто происходит действие; правильно размещать наречия\n- Выбирать целевую форму по значению, структуре предложения и контексту.\n- Объяснять, почему близкая грамматическая форма меняет смысл или регистр.\n- Находить и исправлять типичные ошибки русскоязычных студентов.\n\n## 2. Источники и статус сверки\n\n| Source | PDF navigation | Lesson-specific checks | Status |\n|---|---|---|---|\n| GR-01 U86-96 | PDF pages 183-204 (Unit 86-96) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U98-104 | PDF pages 208-221 (Unit 98-104) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-02 U109-112 | PDF pages 230-237 (Unit 109-112) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-03 U74-77 | PDF pages 172-179 (Unit 74-77) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n| GR-05 A2 p10-14 | PDF pages 10-14 (A2 Grammar Requirements; corpus-based learner evidence) | Compare the rule, examples, restrictions and exercises against this lesson | unit-page indexed; content review pending |\n\nUnit/page locations are navigation aids only. They do not prove that the cited explanation, examples, restrictions and answer key have been checked for this lesson. Examples and explanations below are Speakbase-authored, not quotations from the textbook.\n\nПеред переводом этого урока в source-verified необходимо открыть целевые страницы конкретного издания, записать печатную и PDF-пагинацию, сверить ограничения и исключения. Для GR-03 со сканированными страницами обязательна визуальная проверка.\n\n**Evidence for this editorial pass:** GR-02 Units 99–102, 109–111 selected theory text directly checked (PDF pp. 210, 212, 214, 216, 230, 232, 234; printed pp. 198–204, 218–222); Units 103–104 theory text also directly checked (PDF pp. 218, 220; printed pp. 206, 208); selected additional source verification pending. The selected source text was consulted; not all pages, exercises, editions, scanned GR-03 pages or GR-05 descriptors were checked. Author-created explanations and practice are not copied source exercises.\n\n**Final manual pass (text and item review):** GR-01 U86–87,92–96 selected theory excerpts PDF pp. 183,185,195,197,199,201,203; GR-02 U98–104,109–112 selected theory excerpts pp. 208–220,230–236 (even pages); GR-03 U74–75 rendered theory PDF pp. 172,174 (printed pp. 148,150) visually reopened; GR-05 A2 pp. 10–14 selected descriptors. All 24 closed items/options/keys/rationales, lecture and W1 reread. Remaining GR-03 U76–77, full exercise pages, visual/audio and learner acceptance pending.\n\n## 3. Место темы и границы\n\nРазбери manner/time/degree/sequence adverbs и позицию наречий; проверь adjective/adverb, too/enough и частотные исключения.\n\nСтарый каталог содержит: №19 Adverbs. Его статус — Частично. Старые отметки завершения не переносятся автоматически на новый постоянный ID. Тема рассматривается в уровне A2 и не заменяет обязательные prerequisites.\n\n## 4. Полный конспект\n\n### 4.1. Основная идея и функция конструкции\n\nAdverb (наречие) уточняет действие, качество, другое наречие или целое высказывание. Наречия образа действия отвечают на how? (carefully), времени — when? (yesterday), частоты — how often? (usually), степени — how much? (very, too), последовательности — in what order? (first, then, finally). Важно не только выбрать слово, но и поставить его в естественную позицию.\n\nСравни a careful student и The student writes carefully. Careful описывает человека, carefully — способ действия. После be, look, feel, seem, smell, taste, sound в значении состояния/впечатления обычно употребляется adjective: She looks tired; The soup tastes good. Но если описываем действие самого глагола, нужен adverb: She looked carefully at the picture. Одно и то же слово может иметь разные функции в зависимости от контекста.\n\n### 4.2. Формирование и грамматическая модель\n\n| Тип | Обычная позиция | Пример |\n|---|---|---|\n| Manner | после verb/object | She reads the text slowly. |\n| Place | после verb/object | We met at school. |\n| Time | в конце или начале | We met yesterday. |\n| Frequency | перед main verb | I often study at home. |\n| Frequency с be | после be | She is often busy. |\n| Frequency с auxiliary/modal | после первого auxiliary | I have never tried it. |\n| Degree | перед adjective/adverb | very tired, quite slowly |\n| Enough | после adjective/adverb, перед noun | warm enough, enough time |\n| Sequence | часто в начале | First, open the file. |\n\nМногие наречия образуются добавлением -ly: slow → slowly, careful → carefully. Consonant + y → ily: happy → happily, easy → easily. Если adjective оканчивается на согласную + le, часто заменяем e на y: simply, terribly. Но sole → solely. При окончании -ic обычно добавляем -ally: automatic → automatically; public → publicly — распространённое исключение. Не все слова на -ly — наречия: friendly, lovely, lonely обычно прилагательные. Good — adjective, well — обычное наречие, но well также adjective в значении здоровый. Fast, hard, late, early могут быть и adjectives, и adverbs без -ly: run fast, work hard, arrive late, wake up early. Hardly означает почти не, lately — в последнее время. Nearly и almost означают «почти» без обязательного отрицательного смысла: I almost finished (почти закончила). Hardly ever — почти никогда. Не заменяй hard на hardly только для образования наречия.\n\n### 4.3. Как выбрать подходящую форму\n\nОпредели, что именно уточняется: noun → adjective; действие → adverb of manner; степень качества → degree adverb; частота → frequency adverb. Для manner чаще ставь наречие после дополнения: She speaks English fluently. Не разделяй без необходимости короткий глагол и прямое дополнение. Для нескольких обстоятельств в конце нейтральный порядок обычно manner → place → time: We worked quietly at the library yesterday. Длинное обстоятельство, контраст или смысловой акцент могут менять порядок; это предпочтение, а не абсолютное правило. Если нужно обозначить время как тему высказывания, вынеси его в начало.\n\nAlways, usually, often, sometimes, rarely, never обычно стоят перед смысловым глаголом, после be и после первого auxiliary/modal: He often calls; He's often busy; He has often called. Sometimes допускает начало или конец предложения; often также может стоять в конце: We meet often. Определённая частота, например once a week, every day, обычно стоит в конце или начале, а не между коротким глаголом и объектом. Never/hardly already имеют отрицательный смысл: I hardly ever watch TV, не I don't hardly ever watch TV в стандартной письменной речи. Still обычно в середине и сообщает о продолжении: She is still working; yet обычно в конце вопроса/отрицания: Has she finished yet? Already часто в середине или конце: She has already finished; She has finished already. Yet в формальном стиле возможно и после отрицания перед V3: She has not yet finished. No longer — в середине, not…any more — в конце.\n\n### 4.4. Сравнение с близкими конструкциями\n\n| Пример | Значение |\n|---|---|\n| He works hard. | Он усердно работает. |\n| He hardly works. | Он почти не работает. |\n| She arrived late. | Она пришла поздно. |\n| I haven't seen her lately. | Я не видела её в последнее время. |\n| The room is very cold. | В комнате очень холодно. |\n| The room is too cold to study in. | Слишком холодно, чтобы заниматься. |\n| The room is warm enough. | Достаточно тепло. |\n\n### 4.5. Примеры с переводом и объяснением\n\n| English | Перевод | Почему это подходит |\n| --- | --- | --- |\n| She checked the figures carefully. | Она внимательно проверила цифры. | Manner после object. |\n| The soup smells wonderful. | Суп пахнет замечательно. | Adjective описывает впечатление от супа. |\n| I usually arrive early. | Обычно я прихожу рано. | Frequency перед main verb, early без -ly. |\n| He has already sent the email. | Он уже отправил письмо. | Already после auxiliary. |\n| This box is too heavy to lift. | Эту коробку слишком тяжело поднимать. | Too + adjective + to-infinitive. |\n| We have enough chairs for everyone. | У нас достаточно стульев для всех. | Enough перед noun. |\n\n### 4.6. Исключения, ограничения и границы употребления\n\nToo означает чрезмерную степень, которая мешает или превышает нужное: too heavy to carry. Very просто усиливает качество, не обязательно указывает проблему. Enough ставится после adjective/adverb: old enough, quickly enough; перед noun: enough chairs. So + adjective/adverb: so cold, so quickly; such + noun phrase: such a cold day. Quite может означать «довольно» или «полностью» в зависимости от прилагательного и варианта английского: quite warm (довольно тепло), quite certain (вполне уверена). Really и very обычно усиливают признак; really может также уточнять глагол: I really like this. Very much часто ставится после объекта: I like this very much. Rather/fairly и even подробнее отрабатываются позднее; не назначай им фиксированную силу без контекста.\n\nНейтральный порядок слов не означает единственную допустимую позицию любого наречия. Slowly he opened the door возможно для выразительного эффекта; carefully check the figures — нормальная позиция перед глаголом. Если объект очень длинный, наречие иногда стоит и между глаголом и объектом. Позиция может менять область действия: Only Mia answered (только Mia), Mia answered only one question (только на один вопрос). Не утверждай, что manner всегда стоит только в конце. First, next, then, after that, finally организуют последовательность; afterwards означает позднее, а не обязательно «поэтому». At first означает сначала, часто перед последующим изменением; first может обозначать первый шаг. Finally может выражать последний этап или долгожданный результат. В коротких инструкциях запятая после first/then может быть необязательной, но ясность важна. Слова too и also также могут означать добавление; too в конце предложения (I like it too) не означает чрезмерность.\n\n### 4.7. Типичные ошибки русскоязычных студентов\n\n| Ошибка | Исправление | Объяснение |\n| --- | --- | --- |\n| She speaks fluently English (нейтральный порядок). | She speaks English fluently. | Verb и object обычно рядом. |\n| He works hardly (если усердно). | He works hard. | Hardly меняет значение на почти не. |\n| The music sounds beautifully (если музыка красивая). | The music sounds beautiful. | Linking verb + adjective. |\n| She is enough tall. | She is tall enough. | Enough после adjective. |\n| He always is late (нейтральная полная фраза). | He is always late. | Frequency обычно после be. |\n\n### 4.8. Произношение и восприятие на слух\n\nСмысловое ударение зависит от фокуса: She speaks English VERY WELL. Hard и hardly различаются окончанием и значением; слушай полную фразу. В последовательности first/next/finally небольшие паузы помогают отделять этапы. Never и always могут выделяться для усиления контраста. Отдельная проверка словарного произношения пока не выполнена.\n\nСначала прослушай или прочитай пример, затем произнеси его целиком. Обрати внимание на смысловое ударение и форму конструкции; не ориентируйся только на буквенный перевод.\n\n### 4.9. Академический английский и TOEFL-перенос\n\nВ Listening различай степень, частоту и последовательность: hardly ever и often передают разные факты. В Reading учитывай ограничители too, enough, almost и already. В Speaking описывай действия и порядок решения задачи; в Writing ставь наречия так, чтобы было понятно, к какому слову они относятся. Например, The team carefully checked the data and then repeated the experiment.\n\nЭто авторская практика переноса навыка. Она не является официальным заданием TOEFL и не выдаётся за официальный результат экзамена.\n\n### 4.10. Примеры для управляемого разбора\n\n- She checked the figures carefully. — Она внимательно проверила цифры. Manner после object.\n- The soup smells wonderful. — Суп пахнет замечательно. Adjective описывает впечатление от супа.\n- I usually arrive early. — Обычно я прихожу рано. Frequency перед main verb, early без -ly.\n\nДля каждого примера назови целевую конструкцию, объясни выбор и составь новое предложение в другом контексте. Затем перейди к заданиям: сначала диагностика, затем управляемая и самостоятельная практика, затем новые вопросы выходной проверки.\n\n### 4.11. Самопроверка\n\nПеред отправкой ответа проверь:\n1. Adjective/adverb различены по функции.\n2. Наречия частоты стоят в естественной позиции.\n3. Hard/hardly и late/lately не перепутаны.\n4. Too/enough выражают правильное значение и порядок.\n5. Временные и последовательные наречия логичны.\n6. Грамматическая структура и смысл понятны.\n\n**Дополнительное уточнение.** Позиция наречия зависит от его функции и смыслового акцента. Yesterday we met at the library и We met at the library yesterday одинаково грамматичны; второй вариант демонстрирует нейтральный порядок место → время в конце. Не путай hard (усердно) и hardly (едва, почти не).\n\n### 4.12. Краткая памятка\n\nAdjective описывает noun/состояние после linking verb; adverb описывает действие/степень/время. Manner часто после object, frequency перед main verb, после be/первого auxiliary. Hard ≠ hardly, late ≠ lately; good обычно adjective, well обычно adverb, но well также adjective со значением «здоровый». Too — чрезмерно; enough после adjective и перед noun. First/then/finally показывают порядок.\n\nНе выбирай форму только по одному знакомому слову: проверь контекст, значение и структуру. При ошибке вернись к соответствующей части конспекта и составь собственный пример.\n\n## 5. Практика\n\nВ приложении практика разделена на входную диагностику, управляемые задания, самостоятельную практику и новую выходную проверку. Закрытые ответы получают rationale и разбор ошибки. Свободный текст сохраняется и оценивается по рубрике; до подключения и реальной проверки AI-движка система не выдаёт его за автоматическую AI-оценку.\n\n## 6. Интервальное повторение\n\nПовторяй не весь урок автоматически, а конкретную ошибку: выбор формы, согласование, word order, значение, регистр или пунктуацию. Новая попытка должна менять лексический контекст и формулировку, чтобы проверять перенос, а не запоминание одной строки.\n\n## 7. Технический статус\n\n- Постоянный ID: `A2-11`.\n- Прогресс хранится отдельно в course.grammarLessons[\"A2-11\"].\n- Содержание и ключи имеют статус draft; 24 авторских закрытых задания и объяснения вычитаны, выбранные тексты источников проверены. Полная постраничная и пользовательская приёмка остаются открытыми.\n- Предварительное выполнение порогов не равно окончательному mastered: нужны отсроченное повторение и learner review.",
   "theoryEnd": "## 5."
 }

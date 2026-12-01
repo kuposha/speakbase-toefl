@@ -1,0 +1,35 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "overlayBase": "qa-listening-question-redesign",
+  "candidateVersion": "qa-listening-appointment-redesign",
+  "active": false,
+  "activationAllowed": false,
+  "semanticAcceptance": "pending",
+  "items": [
+    {
+      "form": 10,
+      "pos": 34,
+      "original": {
+        "source": "The cycle repair station outside the student centre will be staffed on Monday and Thursday afternoons. Staff can demonstrate simple adjustments, but major mechanical repairs should be taken to a professional shop. You do not need an appointment for the demonstrations.",
+        "ask": "What is unnecessary for demonstrations?",
+        "answer": "An appointment.",
+        "distractors": [
+          "Bringing a bicycle if a demonstration involves an adjustment.",
+          "Attending during one of the staffed afternoon sessions.",
+          "Using the repair station outside the student centre."
+        ]
+      },
+      "replacement": {
+        "ask": "What does the announcement say about attending demonstrations?",
+        "answer": "Visitors can attend without booking an appointment.",
+        "distractors": [
+          "Visitors must book a time in advance.",
+          "Visitors must arrange the demonstration through a professional shop.",
+          "Visitors can attend only after completing a repair course."
+        ],
+        "why": "Для демонстраций простых регулировок запись не нужна. Сотрудники работают по понедельникам и четвергам после полудня. В профессиональную мастерскую рекомендуют обращаться для сложного ремонта, а не для записи на демонстрацию."
+      },
+      "rationale": "Replace a negative question with a direct question about the explicitly stated appointment policy. No other unmentioned requirements are treated as necessary."
+    }
+  ]
+}

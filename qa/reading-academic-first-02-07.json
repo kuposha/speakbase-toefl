@@ -1,0 +1,678 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "source-grounded review proposals",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 2,
+      "pos": 35,
+      "title": "Memory and retrieval",
+      "kind": "detail",
+      "source": "A student can recognise every sentence on a page yet struggle to explain the same information with the book closed. Recognition supplies cues that are absent during independent recall. This distinction helps explain why rereading, although useful for initial understanding, can create an exaggerated impression of readiness for an examination.\n\nRetrieval practice changes what the learner does. Instead of looking at an answer again, the student tries to produce it from memory. The attempt can reveal gaps that familiar-looking notes conceal. Checking the answer afterwards is important because an incorrect response, if repeatedly practised without correction, may become easier to reproduce.\n\nTiming also matters. Answering the same question immediately after reading it may require little effort because its wording is still readily available. Returning to it on a later day creates an opportunity to recover information after some forgetting. The interval should nevertheless leave a reasonable chance of success; repeatedly failing to retrieve an unfamiliar concept is not the same as practising knowledge that has been understood.\n\nThese observations suggest a practical sequence: establish the meaning of new material, attempt to recall it without the original cues, and use feedback to correct the result. Retrieval complements comprehension rather than replacing it.",
+      "ask": "What can rereading make a student overestimate?",
+      "answer": "The ability to recall information without the text.",
+      "originalDistractors": [
+        "The number of unfamiliar words in the text.",
+        "The time needed to recognise printed sentences.",
+        "The usefulness of receiving corrective feedback."
+      ],
+      "distractors": [
+        "The quantity of new vocabulary in a passage.",
+        "The time required to recognise familiar sentences.",
+        "The extent to which feedback has corrected earlier errors."
+      ],
+      "why": "Familiar sentences provide cues, so recognising them can create confidence that is not matched by independent recall.",
+      "evidence": "Recognition supplies cues that are absent during independent recall.",
+      "rationale": "Rereading can inflate confidence in unaided recall. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 36,
+      "title": "Memory and retrieval",
+      "kind": "vocab",
+      "source": "A student can recognise every sentence on a page yet struggle to explain the same information with the book closed. Recognition supplies cues that are absent during independent recall. This distinction helps explain why rereading, although useful for initial understanding, can create an exaggerated impression of readiness for an examination.\n\nRetrieval practice changes what the learner does. Instead of looking at an answer again, the student tries to produce it from memory. The attempt can reveal gaps that familiar-looking notes conceal. Checking the answer afterwards is important because an incorrect response, if repeatedly practised without correction, may become easier to reproduce.\n\nTiming also matters. Answering the same question immediately after reading it may require little effort because its wording is still readily available. Returning to it on a later day creates an opportunity to recover information after some forgetting. The interval should nevertheless leave a reasonable chance of success; repeatedly failing to retrieve an unfamiliar concept is not the same as practising knowledge that has been understood.\n\nThese observations suggest a practical sequence: establish the meaning of new material, attempt to recall it without the original cues, and use feedback to correct the result. Retrieval complements comprehension rather than replacing it.",
+      "ask": "In the passage, the word \"conceal\" is closest in meaning to...",
+      "answer": "Hide.",
+      "originalDistractors": [
+        "Measure.",
+        "Correct.",
+        "Create."
+      ],
+      "distractors": [
+        "Evaluate.",
+        "Repair.",
+        "Generate."
+      ],
+      "why": "Familiar-looking notes conceal gaps by making the learner less aware of what cannot yet be recalled.",
+      "evidence": "familiar-looking notes conceal",
+      "rationale": "Hide. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 37,
+      "title": "Memory and retrieval",
+      "kind": "inference",
+      "source": "A student can recognise every sentence on a page yet struggle to explain the same information with the book closed. Recognition supplies cues that are absent during independent recall. This distinction helps explain why rereading, although useful for initial understanding, can create an exaggerated impression of readiness for an examination.\n\nRetrieval practice changes what the learner does. Instead of looking at an answer again, the student tries to produce it from memory. The attempt can reveal gaps that familiar-looking notes conceal. Checking the answer afterwards is important because an incorrect response, if repeatedly practised without correction, may become easier to reproduce.\n\nTiming also matters. Answering the same question immediately after reading it may require little effort because its wording is still readily available. Returning to it on a later day creates an opportunity to recover information after some forgetting. The interval should nevertheless leave a reasonable chance of success; repeatedly failing to retrieve an unfamiliar concept is not the same as practising knowledge that has been understood.\n\nThese observations suggest a practical sequence: establish the meaning of new material, attempt to recall it without the original cues, and use feedback to correct the result. Retrieval complements comprehension rather than replacing it.",
+      "ask": "What can be inferred about an unsuccessful retrieval attempt?",
+      "answer": "It can be useful if the learner uses feedback to address the gap.",
+      "originalDistractors": [
+        "It proves that the material should never be studied again.",
+        "It has the same effect as correctly recalling an understood idea.",
+        "It shows that all earlier comprehension was absent."
+      ],
+      "distractors": [
+        "It indicates that rereading is more effective than retrieval for all material.",
+        "It provides the same memory practice as correctly retrieving a familiar concept.",
+        "It establishes that the learner did not understand any of the material initially."
+      ],
+      "why": "The passage says retrieval reveals gaps and recommends checking answers. Failure can therefore guide correction, without itself demonstrating successful learning.",
+      "evidence": "The attempt can reveal gaps that familiar-looking notes conceal.",
+      "rationale": "Feedback on unsuccessful recall can identify gaps to address. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 38,
+      "title": "Memory and retrieval",
+      "kind": "purpose",
+      "source": "A student can recognise every sentence on a page yet struggle to explain the same information with the book closed. Recognition supplies cues that are absent during independent recall. This distinction helps explain why rereading, although useful for initial understanding, can create an exaggerated impression of readiness for an examination.\n\nRetrieval practice changes what the learner does. Instead of looking at an answer again, the student tries to produce it from memory. The attempt can reveal gaps that familiar-looking notes conceal. Checking the answer afterwards is important because an incorrect response, if repeatedly practised without correction, may become easier to reproduce.\n\nTiming also matters. Answering the same question immediately after reading it may require little effort because its wording is still readily available. Returning to it on a later day creates an opportunity to recover information after some forgetting. The interval should nevertheless leave a reasonable chance of success; repeatedly failing to retrieve an unfamiliar concept is not the same as practising knowledge that has been understood.\n\nThese observations suggest a practical sequence: establish the meaning of new material, attempt to recall it without the original cues, and use feedback to correct the result. Retrieval complements comprehension rather than replacing it.",
+      "ask": "Why does the author mention information remaining readily available immediately after reading?",
+      "answer": "To explain why an immediate answer may demand less retrieval effort.",
+      "originalDistractors": [
+        "To recommend eliminating all immediate practice.",
+        "To argue that forgetting prevents later learning.",
+        "To show that wording is more important than meaning."
+      ],
+      "distractors": [
+        "To explain why practising a question immediately can eliminate the need for later review.",
+        "To show why the effort required for recall increases with familiarity.",
+        "To illustrate how recalling exact wording can replace understanding a concept."
+      ],
+      "why": "The comparison introduces the reason for returning later, when the answer is less accessible and recall requires more effort.",
+      "evidence": "its wording is still readily available",
+      "rationale": "Immediate recall may use lingering cues. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 39,
+      "title": "Memory and retrieval",
+      "kind": "main",
+      "source": "A student can recognise every sentence on a page yet struggle to explain the same information with the book closed. Recognition supplies cues that are absent during independent recall. This distinction helps explain why rereading, although useful for initial understanding, can create an exaggerated impression of readiness for an examination.\n\nRetrieval practice changes what the learner does. Instead of looking at an answer again, the student tries to produce it from memory. The attempt can reveal gaps that familiar-looking notes conceal. Checking the answer afterwards is important because an incorrect response, if repeatedly practised without correction, may become easier to reproduce.\n\nTiming also matters. Answering the same question immediately after reading it may require little effort because its wording is still readily available. Returning to it on a later day creates an opportunity to recover information after some forgetting. The interval should nevertheless leave a reasonable chance of success; repeatedly failing to retrieve an unfamiliar concept is not the same as practising knowledge that has been understood.\n\nThese observations suggest a practical sequence: establish the meaning of new material, attempt to recall it without the original cues, and use feedback to correct the result. Retrieval complements comprehension rather than replacing it.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Recall attempts, feedback and appropriate spacing can supplement initial comprehension.",
+      "originalDistractors": [
+        "Recognition and independent recall are interchangeable measures of understanding.",
+        "Successful study depends on recalling concepts before understanding them.",
+        "Longer delays always produce better learning regardless of success."
+      ],
+      "distractors": [
+        "Recognition of familiar information provides a reliable measure of readiness for independent recall.",
+        "Learners should begin by recalling new material repeatedly before investigating its meaning.",
+        "The main purpose of spacing is to make retrieval increasingly difficult, even when attempts consistently fail."
+      ],
+      "why": "The three paragraphs distinguish recognition from recall, explain corrective feedback and qualify the value of spacing.",
+      "evidence": "Retrieval complements comprehension rather than replacing it.",
+      "rationale": "Initial understanding, spaced recall and correction work together. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 35,
+      "title": "River sediment",
+      "kind": "detail",
+      "source": "A river carries more than water. Its moving current transports particles ranging from sand to much finer material. When the river enters a lake, water can spread across a broader area and the current often slows. Particles that were carried by faster water may then settle onto the bottom.\n\nNot all particles settle at the same rate. Under similar conditions, sand generally falls out of suspension sooner than fine particles. Deposits close to the river mouth may consequently differ from those farther into the lake. A sample taken at one location therefore cannot automatically represent all the material delivered by the river.\n\nContinued deposition can build a delta, but delivery alone does not determine whether a delta grows. Waves may move recently deposited particles along the shore. Currents can also carry material away from the river mouth. If this removal exceeds the supply of new sediment over an extended period, parts of the delta can retreat even while the river continues to deliver particles.\n\nA delta is thus better understood as the outcome of competing movements than as a permanent pile of river-borne material. Researchers assessing its development need to consider both the incoming supply and the processes that redistribute or remove it.",
+      "ask": "Why may particles settle when a river enters a lake?",
+      "answer": "The current can slow as water spreads.",
+      "originalDistractors": [
+        "The lake immediately dissolves all fine particles.",
+        "The particles gain the ability to float.",
+        "The river stops supplying material."
+      ],
+      "distractors": [
+        "Fine particles dissolve as they enter the lake.",
+        "Suspended particles become more buoyant in still water.",
+        "The incoming river ceases carrying particles at its mouth."
+      ],
+      "why": "Slower water may no longer keep the transported particles suspended.",
+      "evidence": "the current often slows",
+      "rationale": "Slower flow permits deposition. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 36,
+      "title": "River sediment",
+      "kind": "vocab",
+      "source": "A river carries more than water. Its moving current transports particles ranging from sand to much finer material. When the river enters a lake, water can spread across a broader area and the current often slows. Particles that were carried by faster water may then settle onto the bottom.\n\nNot all particles settle at the same rate. Under similar conditions, sand generally falls out of suspension sooner than fine particles. Deposits close to the river mouth may consequently differ from those farther into the lake. A sample taken at one location therefore cannot automatically represent all the material delivered by the river.\n\nContinued deposition can build a delta, but delivery alone does not determine whether a delta grows. Waves may move recently deposited particles along the shore. Currents can also carry material away from the river mouth. If this removal exceeds the supply of new sediment over an extended period, parts of the delta can retreat even while the river continues to deliver particles.\n\nA delta is thus better understood as the outcome of competing movements than as a permanent pile of river-borne material. Researchers assessing its development need to consider both the incoming supply and the processes that redistribute or remove it.",
+      "ask": "In the passage, \"redistribute\" is closest in meaning to...",
+      "answer": "Move to different locations.",
+      "originalDistractors": [
+        "Convert into water.",
+        "Determine the original age of.",
+        "Prevent from reaching any shoreline."
+      ],
+      "distractors": [
+        "Break down chemically.",
+        "Establish the age of.",
+        "Keep away from the shore."
+      ],
+      "why": "Waves and currents move deposited material elsewhere, changing its distribution.",
+      "evidence": "processes that redistribute or remove it",
+      "rationale": "Move among locations. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 37,
+      "title": "River sediment",
+      "kind": "inference",
+      "source": "A river carries more than water. Its moving current transports particles ranging from sand to much finer material. When the river enters a lake, water can spread across a broader area and the current often slows. Particles that were carried by faster water may then settle onto the bottom.\n\nNot all particles settle at the same rate. Under similar conditions, sand generally falls out of suspension sooner than fine particles. Deposits close to the river mouth may consequently differ from those farther into the lake. A sample taken at one location therefore cannot automatically represent all the material delivered by the river.\n\nContinued deposition can build a delta, but delivery alone does not determine whether a delta grows. Waves may move recently deposited particles along the shore. Currents can also carry material away from the river mouth. If this removal exceeds the supply of new sediment over an extended period, parts of the delta can retreat even while the river continues to deliver particles.\n\nA delta is thus better understood as the outcome of competing movements than as a permanent pile of river-borne material. Researchers assessing its development need to consider both the incoming supply and the processes that redistribute or remove it.",
+      "ask": "What can be inferred if a river keeps delivering sediment while its delta retreats?",
+      "answer": "Processes removing sediment may outweigh the incoming supply.",
+      "originalDistractors": [
+        "The river must have stopped flowing into the lake.",
+        "Every incoming particle must be dissolved immediately.",
+        "The delta must contain only sand."
+      ],
+      "distractors": [
+        "The river no longer transports particles to its mouth.",
+        "Fine particles entering the lake settle more rapidly than sand.",
+        "The delta is composed entirely of sediment that was deposited recently."
+      ],
+      "why": "The passage explicitly compares supply and removal; retreat can occur despite continued delivery when removal is greater.",
+      "evidence": "If this removal exceeds the supply of new sediment",
+      "rationale": "Removal greater than supply can cause retreat. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 38,
+      "title": "River sediment",
+      "kind": "purpose",
+      "source": "A river carries more than water. Its moving current transports particles ranging from sand to much finer material. When the river enters a lake, water can spread across a broader area and the current often slows. Particles that were carried by faster water may then settle onto the bottom.\n\nNot all particles settle at the same rate. Under similar conditions, sand generally falls out of suspension sooner than fine particles. Deposits close to the river mouth may consequently differ from those farther into the lake. A sample taken at one location therefore cannot automatically represent all the material delivered by the river.\n\nContinued deposition can build a delta, but delivery alone does not determine whether a delta grows. Waves may move recently deposited particles along the shore. Currents can also carry material away from the river mouth. If this removal exceeds the supply of new sediment over an extended period, parts of the delta can retreat even while the river continues to deliver particles.\n\nA delta is thus better understood as the outcome of competing movements than as a permanent pile of river-borne material. Researchers assessing its development need to consider both the incoming supply and the processes that redistribute or remove it.",
+      "ask": "Why does the author mention samples collected at different locations?",
+      "answer": "To show that one deposit may not represent the river's entire sediment load.",
+      "originalDistractors": [
+        "To establish that sand is absent near river mouths.",
+        "To argue that samples cannot provide any useful evidence.",
+        "To demonstrate that particles always settle at identical rates."
+      ],
+      "distractors": [
+        "To demonstrate why sand is deposited mainly far from the river mouth.",
+        "To establish that sediment samples provide insufficient evidence at every location.",
+        "To explain why fine particles and sand accumulate at the same rate."
+      ],
+      "why": "Different settling rates produce spatially different deposits, which limits inference from a single sample.",
+      "evidence": "Deposits close to the river mouth may consequently differ from those farther into the lake.",
+      "rationale": "Spatial variation limits single-sample interpretation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 39,
+      "title": "River sediment",
+      "kind": "main",
+      "source": "A river carries more than water. Its moving current transports particles ranging from sand to much finer material. When the river enters a lake, water can spread across a broader area and the current often slows. Particles that were carried by faster water may then settle onto the bottom.\n\nNot all particles settle at the same rate. Under similar conditions, sand generally falls out of suspension sooner than fine particles. Deposits close to the river mouth may consequently differ from those farther into the lake. A sample taken at one location therefore cannot automatically represent all the material delivered by the river.\n\nContinued deposition can build a delta, but delivery alone does not determine whether a delta grows. Waves may move recently deposited particles along the shore. Currents can also carry material away from the river mouth. If this removal exceeds the supply of new sediment over an extended period, parts of the delta can retreat even while the river continues to deliver particles.\n\nA delta is thus better understood as the outcome of competing movements than as a permanent pile of river-borne material. Researchers assessing its development need to consider both the incoming supply and the processes that redistribute or remove it.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Delta development reflects sediment delivery, selective settling and subsequent removal or movement.",
+      "originalDistractors": [
+        "A delta grows whenever a river delivers any amount of sand.",
+        "All lake deposits accurately represent the same river material.",
+        "Waves create sediment while rivers only remove it."
+      ],
+      "distractors": [
+        "A continuous supply of river sediment is sufficient to ensure that the delta expands.",
+        "Sediment deposited throughout a lake has the same composition as the material at the river mouth.",
+        "The formation of a delta depends chiefly on the rate at which waves deposit sediment from the lake."
+      ],
+      "why": "The passage follows transport and deposition, then explains why removal and redistribution also determine growth.",
+      "evidence": "the outcome of competing movements",
+      "rationale": "Supply, sorting, transport and removal determine delta development. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 35,
+      "title": "Borrowed words",
+      "kind": "detail",
+      "source": "When a community adopts a word from another language, it does not necessarily adopt all the word's existing meanings. A term encountered in connection with one imported product may become the usual name for that product, even if speakers of the source language use it more broadly. Borrowing therefore involves interpretation as well as imitation.\n\nTrade offers one setting for this process. Merchants and customers may repeatedly hear a term while discussing a particular kind of cloth or food. The circumstances of those encounters help establish what local speakers think the term refers to. The same expression introduced elsewhere through a different activity may develop a different local meaning.\n\nPronunciation can change too. Speakers may substitute familiar sounds for unfamiliar ones or adjust the word's shape to patterns common in their own language. Such changes do not necessarily indicate that speakers misunderstood the object being named. The sound pattern and the range of meanings can develop partly independently.\n\nOver generations, repeated use can make an initially novel expression seem ordinary. A later speaker may know its local meaning without knowing where it originated. To explain the present form and meaning of a borrowed word, researchers therefore examine both its linguistic origins and the situations in which receiving communities used it.",
+      "ask": "How can a borrowed word acquire a narrower meaning?",
+      "answer": "It may become associated with one product from its original range of meanings.",
+      "originalDistractors": [
+        "It must retain every meaning of the source word.",
+        "It loses all connection with community activities.",
+        "It can be used only by people fluent in both languages."
+      ],
+      "distractors": [
+        "Speakers reproduce all the meanings attached to the original word.",
+        "The borrowed term becomes unrelated to the objects speakers encounter.",
+        "Only speakers who know both languages continue to use the term."
+      ],
+      "why": "Repeated encounters with one product can lead the receiving community to associate the term specifically with that product.",
+      "evidence": "may become the usual name for that product",
+      "rationale": "Product-specific context narrows the source meaning. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 36,
+      "title": "Borrowed words",
+      "kind": "vocab",
+      "source": "When a community adopts a word from another language, it does not necessarily adopt all the word's existing meanings. A term encountered in connection with one imported product may become the usual name for that product, even if speakers of the source language use it more broadly. Borrowing therefore involves interpretation as well as imitation.\n\nTrade offers one setting for this process. Merchants and customers may repeatedly hear a term while discussing a particular kind of cloth or food. The circumstances of those encounters help establish what local speakers think the term refers to. The same expression introduced elsewhere through a different activity may develop a different local meaning.\n\nPronunciation can change too. Speakers may substitute familiar sounds for unfamiliar ones or adjust the word's shape to patterns common in their own language. Such changes do not necessarily indicate that speakers misunderstood the object being named. The sound pattern and the range of meanings can develop partly independently.\n\nOver generations, repeated use can make an initially novel expression seem ordinary. A later speaker may know its local meaning without knowing where it originated. To explain the present form and meaning of a borrowed word, researchers therefore examine both its linguistic origins and the situations in which receiving communities used it.",
+      "ask": "In the passage, \"novel\" is closest in meaning to...",
+      "answer": "New and unfamiliar.",
+      "originalDistractors": [
+        "Written as fiction.",
+        "Difficult to pronounce.",
+        "Already forgotten."
+      ],
+      "distractors": [
+        "Fictional.",
+        "Hard to articulate.",
+        "No longer remembered."
+      ],
+      "why": "The contrast is between an initially unfamiliar expression and one that later becomes ordinary.",
+      "evidence": "an initially novel expression seem ordinary",
+      "rationale": "Initially unfamiliar. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 37,
+      "title": "Borrowed words",
+      "kind": "inference",
+      "source": "When a community adopts a word from another language, it does not necessarily adopt all the word's existing meanings. A term encountered in connection with one imported product may become the usual name for that product, even if speakers of the source language use it more broadly. Borrowing therefore involves interpretation as well as imitation.\n\nTrade offers one setting for this process. Merchants and customers may repeatedly hear a term while discussing a particular kind of cloth or food. The circumstances of those encounters help establish what local speakers think the term refers to. The same expression introduced elsewhere through a different activity may develop a different local meaning.\n\nPronunciation can change too. Speakers may substitute familiar sounds for unfamiliar ones or adjust the word's shape to patterns common in their own language. Such changes do not necessarily indicate that speakers misunderstood the object being named. The sound pattern and the range of meanings can develop partly independently.\n\nOver generations, repeated use can make an initially novel expression seem ordinary. A later speaker may know its local meaning without knowing where it originated. To explain the present form and meaning of a borrowed word, researchers therefore examine both its linguistic origins and the situations in which receiving communities used it.",
+      "ask": "What can be inferred about two communities borrowing the same expression?",
+      "answer": "Their different circumstances may lead them to use it with different meanings.",
+      "originalDistractors": [
+        "Both communities must borrow it during the same trade encounter.",
+        "Their pronunciations must remain identical to the source language.",
+        "One community's usage must prevent the other from adopting the word."
+      ],
+      "distractors": [
+        "The communities must have adopted the term in the same commercial setting.",
+        "Both communities retain the pronunciation used in the original language.",
+        "Adoption in one community prevents another community from developing its own use."
+      ],
+      "why": "The passage links local meaning to the activities through which each community encounters the expression.",
+      "evidence": "The same expression introduced elsewhere through a different activity may develop a different local meaning.",
+      "rationale": "Use context can produce different meanings. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 38,
+      "title": "Borrowed words",
+      "kind": "purpose",
+      "source": "When a community adopts a word from another language, it does not necessarily adopt all the word's existing meanings. A term encountered in connection with one imported product may become the usual name for that product, even if speakers of the source language use it more broadly. Borrowing therefore involves interpretation as well as imitation.\n\nTrade offers one setting for this process. Merchants and customers may repeatedly hear a term while discussing a particular kind of cloth or food. The circumstances of those encounters help establish what local speakers think the term refers to. The same expression introduced elsewhere through a different activity may develop a different local meaning.\n\nPronunciation can change too. Speakers may substitute familiar sounds for unfamiliar ones or adjust the word's shape to patterns common in their own language. Such changes do not necessarily indicate that speakers misunderstood the object being named. The sound pattern and the range of meanings can develop partly independently.\n\nOver generations, repeated use can make an initially novel expression seem ordinary. A later speaker may know its local meaning without knowing where it originated. To explain the present form and meaning of a borrowed word, researchers therefore examine both its linguistic origins and the situations in which receiving communities used it.",
+      "ask": "Why does the author mention substituting familiar sounds?",
+      "answer": "To distinguish adaptation of pronunciation from misunderstanding what a word names.",
+      "originalDistractors": [
+        "To show that adopted words cannot refer to imported products.",
+        "To establish that all meaning changes originate in pronunciation.",
+        "To argue that sound patterns never change after borrowing."
+      ],
+      "distractors": [
+        "To explain why products imported through trade tend to retain their original names.",
+        "To suggest that semantic changes are caused by speakers' difficulty producing unfamiliar sounds.",
+        "To establish that changes to a word's sound occur only before it is adopted."
+      ],
+      "why": "The next sentence rejects the assumption that a changed sound necessarily reflects misunderstanding of the referent.",
+      "evidence": "Such changes do not necessarily indicate that speakers misunderstood the object being named.",
+      "rationale": "Phonological adaptation differs from semantic misunderstanding. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 39,
+      "title": "Borrowed words",
+      "kind": "main",
+      "source": "When a community adopts a word from another language, it does not necessarily adopt all the word's existing meanings. A term encountered in connection with one imported product may become the usual name for that product, even if speakers of the source language use it more broadly. Borrowing therefore involves interpretation as well as imitation.\n\nTrade offers one setting for this process. Merchants and customers may repeatedly hear a term while discussing a particular kind of cloth or food. The circumstances of those encounters help establish what local speakers think the term refers to. The same expression introduced elsewhere through a different activity may develop a different local meaning.\n\nPronunciation can change too. Speakers may substitute familiar sounds for unfamiliar ones or adjust the word's shape to patterns common in their own language. Such changes do not necessarily indicate that speakers misunderstood the object being named. The sound pattern and the range of meanings can develop partly independently.\n\nOver generations, repeated use can make an initially novel expression seem ordinary. A later speaker may know its local meaning without knowing where it originated. To explain the present form and meaning of a borrowed word, researchers therefore examine both its linguistic origins and the situations in which receiving communities used it.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Borrowed words develop through local contexts of use as well as adaptation of language forms.",
+      "originalDistractors": [
+        "Borrowing copies a source word's form and complete meaning without change.",
+        "Trade prevents adopted expressions from becoming ordinary vocabulary.",
+        "Knowing a word's origin is required to use its local meaning."
+      ],
+      "distractors": [
+        "Borrowed terms maintain their original range of meanings even when their pronunciation changes.",
+        "Commercial exchange limits the extent to which a borrowed term becomes part of ordinary speech.",
+        "The use of borrowed vocabulary depends on continued knowledge of its linguistic origin."
+      ],
+      "why": "The passage describes contextual narrowing, pronunciation changes and conventionalisation through repeated use.",
+      "evidence": "Borrowing therefore involves interpretation as well as imitation.",
+      "rationale": "Contextual use and adaptation shape borrowed words. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 35,
+      "title": "Passive cooling",
+      "kind": "detail",
+      "source": "Keeping a building comfortable in summer does not always begin with removing heat from its rooms. Some designs first reduce the amount of heat that enters. Exterior shutters, for example, can intercept sunlight before it reaches windows and indoor surfaces. Their usefulness depends partly on when and where sunlight strikes the building.\n\nAnother approach takes advantage of differences between daytime and night-time temperatures. Walls and other substantial materials can absorb heat during the day. If outdoor air becomes cooler after sunset, ventilation can help carry some of that stored heat away. The building then begins the next day with less accumulated warmth. When nights remain hot, this opportunity is much smaller.\n\nInsulation serves a different function: it slows heat transfer. It can reduce incoming heat when the exterior is warmer, but it does not itself remove heat generated inside. A design that limits heat entry may therefore still need a way to release internal gains.\n\nThese measures also interact with the surroundings. Opening windows may introduce traffic noise or polluted air, making an otherwise promising ventilation strategy impractical. Designers consequently need to assess climate, orientation and local conditions together. A successful strategy in a place with cool, quiet nights cannot simply be transferred unchanged to every urban site.",
+      "ask": "What is the immediate function of exterior shutters described in the passage?",
+      "answer": "To prevent some sunlight from heating indoor surfaces.",
+      "originalDistractors": [
+        "To extract stored heat directly from walls at night.",
+        "To cool outdoor air before it enters through a window.",
+        "To remove heat produced by indoor equipment."
+      ],
+      "distractors": [
+        "To release the heat stored in walls after sunset.",
+        "To decrease the temperature of the air entering the room.",
+        "To reduce heat produced by appliances inside the building."
+      ],
+      "why": "The first paragraph explains that shutters intercept sunlight before it reaches windows and surfaces.",
+      "evidence": "intercept sunlight before it reaches windows and indoor surfaces",
+      "rationale": "Shutters prevent solar heat gain. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 36,
+      "title": "Passive cooling",
+      "kind": "vocab",
+      "source": "Keeping a building comfortable in summer does not always begin with removing heat from its rooms. Some designs first reduce the amount of heat that enters. Exterior shutters, for example, can intercept sunlight before it reaches windows and indoor surfaces. Their usefulness depends partly on when and where sunlight strikes the building.\n\nAnother approach takes advantage of differences between daytime and night-time temperatures. Walls and other substantial materials can absorb heat during the day. If outdoor air becomes cooler after sunset, ventilation can help carry some of that stored heat away. The building then begins the next day with less accumulated warmth. When nights remain hot, this opportunity is much smaller.\n\nInsulation serves a different function: it slows heat transfer. It can reduce incoming heat when the exterior is warmer, but it does not itself remove heat generated inside. A design that limits heat entry may therefore still need a way to release internal gains.\n\nThese measures also interact with the surroundings. Opening windows may introduce traffic noise or polluted air, making an otherwise promising ventilation strategy impractical. Designers consequently need to assess climate, orientation and local conditions together. A successful strategy in a place with cool, quiet nights cannot simply be transferred unchanged to every urban site.",
+      "ask": "In the passage, the word \"accumulated\" is closest in meaning to...",
+      "answer": "Built up over time.",
+      "originalDistractors": [
+        "Distributed evenly.",
+        "Generated outdoors.",
+        "Removed completely."
+      ],
+      "distractors": [
+        "Spread evenly.",
+        "Produced outside.",
+        "Already removed."
+      ],
+      "why": "Accumulated warmth is heat retained from earlier periods, rather than heat that has already been removed.",
+      "evidence": "less accumulated warmth",
+      "rationale": "Built up. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 37,
+      "title": "Passive cooling",
+      "kind": "inference",
+      "source": "Keeping a building comfortable in summer does not always begin with removing heat from its rooms. Some designs first reduce the amount of heat that enters. Exterior shutters, for example, can intercept sunlight before it reaches windows and indoor surfaces. Their usefulness depends partly on when and where sunlight strikes the building.\n\nAnother approach takes advantage of differences between daytime and night-time temperatures. Walls and other substantial materials can absorb heat during the day. If outdoor air becomes cooler after sunset, ventilation can help carry some of that stored heat away. The building then begins the next day with less accumulated warmth. When nights remain hot, this opportunity is much smaller.\n\nInsulation serves a different function: it slows heat transfer. It can reduce incoming heat when the exterior is warmer, but it does not itself remove heat generated inside. A design that limits heat entry may therefore still need a way to release internal gains.\n\nThese measures also interact with the surroundings. Opening windows may introduce traffic noise or polluted air, making an otherwise promising ventilation strategy impractical. Designers consequently need to assess climate, orientation and local conditions together. A successful strategy in a place with cool, quiet nights cannot simply be transferred unchanged to every urban site.",
+      "ask": "What can be inferred about insulation in a room with substantial internal heat gains?",
+      "answer": "Slowing incoming heat alone may not keep the room comfortable.",
+      "originalDistractors": [
+        "Insulation must actively lower the temperature of outdoor air.",
+        "Internal heat production stops when the walls are insulated.",
+        "Insulation works only when windows remain open."
+      ],
+      "distractors": [
+        "Insulation reduces the temperature of the incoming outside air.",
+        "Reducing heat transfer stops heat from being produced by occupants and appliances.",
+        "The insulation can reduce incoming heat only while windows are open."
+      ],
+      "why": "The third paragraph distinguishes reducing heat transfer from releasing heat produced indoors.",
+      "evidence": "it does not itself remove heat generated inside",
+      "rationale": "Insulation alone cannot release internal heat. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 38,
+      "title": "Passive cooling",
+      "kind": "purpose",
+      "source": "Keeping a building comfortable in summer does not always begin with removing heat from its rooms. Some designs first reduce the amount of heat that enters. Exterior shutters, for example, can intercept sunlight before it reaches windows and indoor surfaces. Their usefulness depends partly on when and where sunlight strikes the building.\n\nAnother approach takes advantage of differences between daytime and night-time temperatures. Walls and other substantial materials can absorb heat during the day. If outdoor air becomes cooler after sunset, ventilation can help carry some of that stored heat away. The building then begins the next day with less accumulated warmth. When nights remain hot, this opportunity is much smaller.\n\nInsulation serves a different function: it slows heat transfer. It can reduce incoming heat when the exterior is warmer, but it does not itself remove heat generated inside. A design that limits heat entry may therefore still need a way to release internal gains.\n\nThese measures also interact with the surroundings. Opening windows may introduce traffic noise or polluted air, making an otherwise promising ventilation strategy impractical. Designers consequently need to assess climate, orientation and local conditions together. A successful strategy in a place with cool, quiet nights cannot simply be transferred unchanged to every urban site.",
+      "ask": "Why does the author mention traffic noise and polluted air?",
+      "answer": "To explain why a thermally useful measure may be unsuitable at a particular site.",
+      "originalDistractors": [
+        "To claim that closed windows always make buildings hotter.",
+        "To show that shutters remove all outdoor pollutants.",
+        "To establish that urban nights are always warmer than days."
+      ],
+      "distractors": [
+        "To explain why keeping windows closed prevents every form of indoor cooling.",
+        "To demonstrate how exterior shading can improve the quality of outdoor air.",
+        "To show that temperatures in cities are consistently higher at night than during the day."
+      ],
+      "why": "The examples add practical constraints to the discussion of cooling potential.",
+      "evidence": "making an otherwise promising ventilation strategy impractical",
+      "rationale": "Noise and pollution limit practical ventilation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 39,
+      "title": "Passive cooling",
+      "kind": "main",
+      "source": "Keeping a building comfortable in summer does not always begin with removing heat from its rooms. Some designs first reduce the amount of heat that enters. Exterior shutters, for example, can intercept sunlight before it reaches windows and indoor surfaces. Their usefulness depends partly on when and where sunlight strikes the building.\n\nAnother approach takes advantage of differences between daytime and night-time temperatures. Walls and other substantial materials can absorb heat during the day. If outdoor air becomes cooler after sunset, ventilation can help carry some of that stored heat away. The building then begins the next day with less accumulated warmth. When nights remain hot, this opportunity is much smaller.\n\nInsulation serves a different function: it slows heat transfer. It can reduce incoming heat when the exterior is warmer, but it does not itself remove heat generated inside. A design that limits heat entry may therefore still need a way to release internal gains.\n\nThese measures also interact with the surroundings. Opening windows may introduce traffic noise or polluted air, making an otherwise promising ventilation strategy impractical. Designers consequently need to assess climate, orientation and local conditions together. A successful strategy in a place with cool, quiet nights cannot simply be transferred unchanged to every urban site.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Passive cooling combines measures whose effectiveness depends on both heat flows and local conditions.",
+      "originalDistractors": [
+        "Exterior shutters alone provide the same cooling benefit in every climate.",
+        "Insulation and night ventilation remove stored heat through identical processes.",
+        "Noise is the main determinant of temperature inside all buildings."
+      ],
+      "distractors": [
+        "The cooling effect of exterior shutters depends mainly on their ability to release heat stored inside walls.",
+        "Night ventilation and insulation perform the same function in a building's heat balance.",
+        "The selection of a passive cooling method should be based mainly on outdoor noise levels rather than thermal conditions."
+      ],
+      "why": "The passage differentiates shading, night ventilation and insulation before considering site-specific limits.",
+      "evidence": "assess climate, orientation and local conditions together",
+      "rationale": "Different mechanisms and site-specific limits. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 35,
+      "title": "Citizen science",
+      "kind": "detail",
+      "source": "Volunteer observers can contribute records from places that a small professional research team could rarely visit. A bird-monitoring project, for instance, may receive reports from hundreds of neighbourhoods within a single morning. This coverage makes citizen science valuable, but the resulting map shows where people reported birds, not simply where birds existed.\n\nAccess influences that distinction. Observers may repeatedly visit familiar parks near roads while leaving remote areas poorly surveyed. A location with few reports might therefore have few birds, few observers, or both. The total number of records alone cannot resolve these possibilities.\n\nDetection introduces another complication. A conspicuous bird may attract attention more readily than a small, quiet species in dense vegetation. Search duration matters too: a person watching for an hour has more opportunities to notice birds than someone passing through briefly. Recording how and how long people searched helps researchers interpret differences between lists.\n\nThese limitations do not make volunteer observations useless. Instead, they shape the questions that can responsibly be asked of them. Researchers can compare records collected under similar conditions and check broad patterns against more systematic surveys. Agreement between methods can strengthen confidence, while disagreement provides a reason to investigate the observation process before concluding that the bird population has changed.",
+      "ask": "Why might a remote location have few bird reports?",
+      "answer": "It may receive little attention from observers.",
+      "originalDistractors": [
+        "Its birds must all be quiet species.",
+        "It must contain fewer birds than nearby parks.",
+        "Professional teams must have excluded its records."
+      ],
+      "distractors": [
+        "Most birds in the area may have identical quiet calls.",
+        "The area necessarily supports a smaller bird population than accessible parks.",
+        "The survey organisers exclude records submitted from distant locations."
+      ],
+      "why": "The passage explicitly separates low reporting effort from low bird abundance.",
+      "evidence": "Observers may repeatedly visit familiar parks near roads while leaving remote areas poorly surveyed.",
+      "rationale": "Low observation effort can explain few reports. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 36,
+      "title": "Citizen science",
+      "kind": "vocab",
+      "source": "Volunteer observers can contribute records from places that a small professional research team could rarely visit. A bird-monitoring project, for instance, may receive reports from hundreds of neighbourhoods within a single morning. This coverage makes citizen science valuable, but the resulting map shows where people reported birds, not simply where birds existed.\n\nAccess influences that distinction. Observers may repeatedly visit familiar parks near roads while leaving remote areas poorly surveyed. A location with few reports might therefore have few birds, few observers, or both. The total number of records alone cannot resolve these possibilities.\n\nDetection introduces another complication. A conspicuous bird may attract attention more readily than a small, quiet species in dense vegetation. Search duration matters too: a person watching for an hour has more opportunities to notice birds than someone passing through briefly. Recording how and how long people searched helps researchers interpret differences between lists.\n\nThese limitations do not make volunteer observations useless. Instead, they shape the questions that can responsibly be asked of them. Researchers can compare records collected under similar conditions and check broad patterns against more systematic surveys. Agreement between methods can strengthen confidence, while disagreement provides a reason to investigate the observation process before concluding that the bird population has changed.",
+      "ask": "In the passage, the word \"conspicuous\" is closest in meaning to...",
+      "answer": "Easy to notice.",
+      "originalDistractors": [
+        "Difficult to identify scientifically.",
+        "Common in remote regions.",
+        "Unable to move quietly."
+      ],
+      "distractors": [
+        "Hard to classify.",
+        "Found in remote areas.",
+        "Unable to remain quiet."
+      ],
+      "why": "The contrast with a small, quiet species explains that conspicuous birds attract attention more readily.",
+      "evidence": "A conspicuous bird may attract attention more readily",
+      "rationale": "Easy to notice. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 37,
+      "title": "Citizen science",
+      "kind": "inference",
+      "source": "Volunteer observers can contribute records from places that a small professional research team could rarely visit. A bird-monitoring project, for instance, may receive reports from hundreds of neighbourhoods within a single morning. This coverage makes citizen science valuable, but the resulting map shows where people reported birds, not simply where birds existed.\n\nAccess influences that distinction. Observers may repeatedly visit familiar parks near roads while leaving remote areas poorly surveyed. A location with few reports might therefore have few birds, few observers, or both. The total number of records alone cannot resolve these possibilities.\n\nDetection introduces another complication. A conspicuous bird may attract attention more readily than a small, quiet species in dense vegetation. Search duration matters too: a person watching for an hour has more opportunities to notice birds than someone passing through briefly. Recording how and how long people searched helps researchers interpret differences between lists.\n\nThese limitations do not make volunteer observations useless. Instead, they shape the questions that can responsibly be asked of them. Researchers can compare records collected under similar conditions and check broad patterns against more systematic surveys. Agreement between methods can strengthen confidence, while disagreement provides a reason to investigate the observation process before concluding that the bird population has changed.",
+      "ask": "What can be inferred about two lists containing the same number of birds?",
+      "answer": "Their totals may be difficult to compare without information about search effort.",
+      "originalDistractors": [
+        "They necessarily describe identical local populations.",
+        "They must have been produced by equally experienced observers.",
+        "Their similarity proves that access had no effect."
+      ],
+      "distractors": [
+        "The two locations support the same number of individual birds.",
+        "The observers must have similar levels of experience in identifying birds.",
+        "The similarity establishes that access to the sites did not influence the data."
+      ],
+      "why": "Different search durations and conditions can produce totals that do not directly reflect population differences.",
+      "evidence": "a person watching for an hour has more opportunities to notice birds than someone passing through briefly",
+      "rationale": "Different observation efforts can produce similar counts. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 38,
+      "title": "Citizen science",
+      "kind": "purpose",
+      "source": "Volunteer observers can contribute records from places that a small professional research team could rarely visit. A bird-monitoring project, for instance, may receive reports from hundreds of neighbourhoods within a single morning. This coverage makes citizen science valuable, but the resulting map shows where people reported birds, not simply where birds existed.\n\nAccess influences that distinction. Observers may repeatedly visit familiar parks near roads while leaving remote areas poorly surveyed. A location with few reports might therefore have few birds, few observers, or both. The total number of records alone cannot resolve these possibilities.\n\nDetection introduces another complication. A conspicuous bird may attract attention more readily than a small, quiet species in dense vegetation. Search duration matters too: a person watching for an hour has more opportunities to notice birds than someone passing through briefly. Recording how and how long people searched helps researchers interpret differences between lists.\n\nThese limitations do not make volunteer observations useless. Instead, they shape the questions that can responsibly be asked of them. Researchers can compare records collected under similar conditions and check broad patterns against more systematic surveys. Agreement between methods can strengthen confidence, while disagreement provides a reason to investigate the observation process before concluding that the bird population has changed.",
+      "ask": "Why does the author mention comparing volunteer records with systematic surveys?",
+      "answer": "To describe a way of examining whether apparent patterns depend on observation methods.",
+      "originalDistractors": [
+        "To argue that volunteer projects should stop collecting records.",
+        "To establish that every systematic survey is error-free.",
+        "To suggest that agreement proves every individual record correct."
+      ],
+      "distractors": [
+        "To suggest that professional observations should replace reports from volunteers.",
+        "To establish that systematically designed surveys are free from detection errors.",
+        "To explain why agreement between methods validates every individual bird record."
+      ],
+      "why": "The comparison checks broad patterns and directs attention to the observation process when methods disagree.",
+      "evidence": "Agreement between methods can strengthen confidence, while disagreement provides a reason to investigate the observation process",
+      "rationale": "Compare broad patterns and observation effects. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 39,
+      "title": "Citizen science",
+      "kind": "main",
+      "source": "Volunteer observers can contribute records from places that a small professional research team could rarely visit. A bird-monitoring project, for instance, may receive reports from hundreds of neighbourhoods within a single morning. This coverage makes citizen science valuable, but the resulting map shows where people reported birds, not simply where birds existed.\n\nAccess influences that distinction. Observers may repeatedly visit familiar parks near roads while leaving remote areas poorly surveyed. A location with few reports might therefore have few birds, few observers, or both. The total number of records alone cannot resolve these possibilities.\n\nDetection introduces another complication. A conspicuous bird may attract attention more readily than a small, quiet species in dense vegetation. Search duration matters too: a person watching for an hour has more opportunities to notice birds than someone passing through briefly. Recording how and how long people searched helps researchers interpret differences between lists.\n\nThese limitations do not make volunteer observations useless. Instead, they shape the questions that can responsibly be asked of them. Researchers can compare records collected under similar conditions and check broad patterns against more systematic surveys. Agreement between methods can strengthen confidence, while disagreement provides a reason to investigate the observation process before concluding that the bird population has changed.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Volunteer records extend coverage, but useful interpretation requires attention to access, detection and effort.",
+      "originalDistractors": [
+        "Large numbers of volunteer reports automatically eliminate sampling problems.",
+        "Bird-reporting maps show exact population sizes without further information.",
+        "Only remote locations can provide reliable evidence about bird populations."
+      ],
+      "distractors": [
+        "Gathering enough volunteer reports removes the need to examine differences in sampling effort.",
+        "Maps of submitted bird records can establish actual population sizes without additional observations.",
+        "Volunteer observations provide reliable population evidence only when collected in remote areas."
+      ],
+      "why": "The passage balances geographical coverage with specific limits and approaches to evaluating them.",
+      "evidence": "the resulting map shows where people reported birds, not simply where birds existed",
+      "rationale": "Coverage balanced with sampling and detection limits. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 35,
+      "title": "Musical expectation",
+      "kind": "detail",
+      "source": "Music unfolds through time, so listeners continually encounter sounds in relation to what has already happened. A repeated rhythm can establish a pattern that makes a later beat seem predictable. When a composer delays or changes an expected event, the departure can become noticeable precisely because the earlier pattern was clear.\n\nHarmony can produce a similar effect. A sequence of chords may suggest that a particular resolution is approaching. Postponing that chord can sustain a sense of tension. The eventual arrival may then be experienced differently from the same chord heard without the preceding sequence. The effect depends on relationships between events rather than on an isolated sound alone.\n\nNot every listener forms identical expectations. Familiarity with a musical tradition can shape which sequences seem ordinary and which seem surprising. Two people hearing the same phrase may consequently anticipate different continuations. This does not require either person to describe those expectations using technical vocabulary.\n\nIndeed, a listener may follow a regular beat without reading musical notation or naming its metre. Formal instruction can supply ways to analyse a pattern, but recognition can also develop through repeated listening. When studying responses to a musical deviation, researchers therefore need to consider both the immediate pattern and the listening experience that participants bring to it.",
+      "ask": "How can a composer sustain harmonic tension according to the passage?",
+      "answer": "By postponing a chord that listeners expect to resolve a sequence.",
+      "originalDistractors": [
+        "By removing every relationship between successive sounds.",
+        "By requiring listeners to read notation before hearing the piece.",
+        "By repeating the final chord before establishing any pattern."
+      ],
+      "distractors": [
+        "By eliminating the pattern connecting successive chords.",
+        "By making listeners follow a score during the performance.",
+        "By introducing a final chord before developing the expectations that precede it."
+      ],
+      "why": "The second paragraph identifies delayed resolution as a way to maintain tension.",
+      "evidence": "Postponing that chord can sustain a sense of tension.",
+      "rationale": "Delayed harmonic resolution. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 36,
+      "title": "Musical expectation",
+      "kind": "vocab",
+      "source": "Music unfolds through time, so listeners continually encounter sounds in relation to what has already happened. A repeated rhythm can establish a pattern that makes a later beat seem predictable. When a composer delays or changes an expected event, the departure can become noticeable precisely because the earlier pattern was clear.\n\nHarmony can produce a similar effect. A sequence of chords may suggest that a particular resolution is approaching. Postponing that chord can sustain a sense of tension. The eventual arrival may then be experienced differently from the same chord heard without the preceding sequence. The effect depends on relationships between events rather than on an isolated sound alone.\n\nNot every listener forms identical expectations. Familiarity with a musical tradition can shape which sequences seem ordinary and which seem surprising. Two people hearing the same phrase may consequently anticipate different continuations. This does not require either person to describe those expectations using technical vocabulary.\n\nIndeed, a listener may follow a regular beat without reading musical notation or naming its metre. Formal instruction can supply ways to analyse a pattern, but recognition can also develop through repeated listening. When studying responses to a musical deviation, researchers therefore need to consider both the immediate pattern and the listening experience that participants bring to it.",
+      "ask": "In the passage, the word \"departure\" is closest in meaning to...",
+      "answer": "A deviation from an established pattern.",
+      "originalDistractors": [
+        "A musician leaving the performance.",
+        "The beginning of a familiar melody.",
+        "A reduction in the volume of a sound."
+      ],
+      "distractors": [
+        "The end of a performance.",
+        "The opening of a melody.",
+        "A decrease in loudness."
+      ],
+      "why": "The departure refers back to changing or delaying the event made predictable by repetition.",
+      "evidence": "the departure can become noticeable precisely because the earlier pattern was clear",
+      "rationale": "Deviation from established pattern. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 37,
+      "title": "Musical expectation",
+      "kind": "inference",
+      "source": "Music unfolds through time, so listeners continually encounter sounds in relation to what has already happened. A repeated rhythm can establish a pattern that makes a later beat seem predictable. When a composer delays or changes an expected event, the departure can become noticeable precisely because the earlier pattern was clear.\n\nHarmony can produce a similar effect. A sequence of chords may suggest that a particular resolution is approaching. Postponing that chord can sustain a sense of tension. The eventual arrival may then be experienced differently from the same chord heard without the preceding sequence. The effect depends on relationships between events rather than on an isolated sound alone.\n\nNot every listener forms identical expectations. Familiarity with a musical tradition can shape which sequences seem ordinary and which seem surprising. Two people hearing the same phrase may consequently anticipate different continuations. This does not require either person to describe those expectations using technical vocabulary.\n\nIndeed, a listener may follow a regular beat without reading musical notation or naming its metre. Formal instruction can supply ways to analyse a pattern, but recognition can also develop through repeated listening. When studying responses to a musical deviation, researchers therefore need to consider both the immediate pattern and the listening experience that participants bring to it.",
+      "ask": "What can be inferred about an unfamiliar musical sequence?",
+      "answer": "It may surprise listeners differently depending on their prior experience.",
+      "originalDistractors": [
+        "It must be incomprehensible to anyone without formal instruction.",
+        "It has the same effect regardless of earlier sounds.",
+        "It prevents every listener from recognising a beat."
+      ],
+      "distractors": [
+        "The sequence cannot be understood by someone who has not studied musical theory.",
+        "The response to the sequence is unaffected by sounds that precede it.",
+        "Listeners lose the ability to identify a repeated rhythm when the melody is unfamiliar."
+      ],
+      "why": "The third paragraph connects different expectations with familiarity with musical traditions.",
+      "evidence": "Familiarity with a musical tradition can shape which sequences seem ordinary and which seem surprising.",
+      "rationale": "Experience shapes anticipation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 38,
+      "title": "Musical expectation",
+      "kind": "purpose",
+      "source": "Music unfolds through time, so listeners continually encounter sounds in relation to what has already happened. A repeated rhythm can establish a pattern that makes a later beat seem predictable. When a composer delays or changes an expected event, the departure can become noticeable precisely because the earlier pattern was clear.\n\nHarmony can produce a similar effect. A sequence of chords may suggest that a particular resolution is approaching. Postponing that chord can sustain a sense of tension. The eventual arrival may then be experienced differently from the same chord heard without the preceding sequence. The effect depends on relationships between events rather than on an isolated sound alone.\n\nNot every listener forms identical expectations. Familiarity with a musical tradition can shape which sequences seem ordinary and which seem surprising. Two people hearing the same phrase may consequently anticipate different continuations. This does not require either person to describe those expectations using technical vocabulary.\n\nIndeed, a listener may follow a regular beat without reading musical notation or naming its metre. Formal instruction can supply ways to analyse a pattern, but recognition can also develop through repeated listening. When studying responses to a musical deviation, researchers therefore need to consider both the immediate pattern and the listening experience that participants bring to it.",
+      "ask": "Why does the author mention following a beat without reading notation?",
+      "answer": "To distinguish recognising a pattern from formally describing it.",
+      "originalDistractors": [
+        "To establish that notation has no analytical value.",
+        "To show that all listeners expect identical continuations.",
+        "To explain why harmony depends entirely on written symbols."
+      ],
+      "distractors": [
+        "To argue that written notation contributes nothing to understanding music.",
+        "To establish that the same rhythmic pattern produces identical expectations in all listeners.",
+        "To show that harmonic tension is created by the written representation rather than the sounds."
+      ],
+      "why": "The example supports the distinction between learned perceptual recognition and explicit technical knowledge.",
+      "evidence": "Formal instruction can supply ways to analyse a pattern, but recognition can also develop through repeated listening.",
+      "rationale": "Perceptual pattern recognition differs from explicit analysis. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 39,
+      "title": "Musical expectation",
+      "kind": "main",
+      "source": "Music unfolds through time, so listeners continually encounter sounds in relation to what has already happened. A repeated rhythm can establish a pattern that makes a later beat seem predictable. When a composer delays or changes an expected event, the departure can become noticeable precisely because the earlier pattern was clear.\n\nHarmony can produce a similar effect. A sequence of chords may suggest that a particular resolution is approaching. Postponing that chord can sustain a sense of tension. The eventual arrival may then be experienced differently from the same chord heard without the preceding sequence. The effect depends on relationships between events rather than on an isolated sound alone.\n\nNot every listener forms identical expectations. Familiarity with a musical tradition can shape which sequences seem ordinary and which seem surprising. Two people hearing the same phrase may consequently anticipate different continuations. This does not require either person to describe those expectations using technical vocabulary.\n\nIndeed, a listener may follow a regular beat without reading musical notation or naming its metre. Formal instruction can supply ways to analyse a pattern, but recognition can also develop through repeated listening. When studying responses to a musical deviation, researchers therefore need to consider both the immediate pattern and the listening experience that participants bring to it.",
+      "ask": "Which statement best summarizes the passage?",
+      "answer": "Musical expectations reflect developing sound patterns and listeners' prior experience.",
+      "originalDistractors": [
+        "A chord creates the same response independently of its musical context.",
+        "Only formally trained musicians can detect departures from regular rhythms.",
+        "Musical surprise is determined solely by the loudness of a sound."
+      ],
+      "distractors": [
+        "Listeners' responses to particular chords can be predicted independently of the preceding musical sequence.",
+        "Detecting a change in a musical pattern requires formal training in reading notation.",
+        "The effect of a surprising musical event depends primarily on changes in the loudness of the sounds."
+      ],
+      "why": "The passage links rhythm and harmony to context, then qualifies these effects through familiarity and recognition.",
+      "evidence": "consider both the immediate pattern and the listening experience that participants bring to it",
+      "rationale": "Expectations depend on musical context and experience. Proposed alternatives remain subject to independent review."
+    }
+  ],
+  "sourceReviewFlags": [
+    {
+      "form": 2,
+      "pos": 39,
+      "title": "Memory and retrieval",
+      "issue": "Explanation says 'three paragraphs' but the passage contains four. Correct explanation separately.",
+      "accepted": false
+    }
+  ]
+}

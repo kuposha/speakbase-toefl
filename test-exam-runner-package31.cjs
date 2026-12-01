@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const c=vm.createContext({});
+for(const f of ['exam-reading-academic.js','exam-reading-data.js','exam-listening-data.js','exam-listening-extra.js','exam-listening-init.js','exam-writing-data.js','exam-speaking-data.js','exam-history-data.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+const runner=fs.readFileSync('exam-studio.js','utf8');vm.runInContext(runner.slice(0,runner.indexOf('function examCounts')),c);
+vm.runInContext(runner.slice(runner.indexOf('function examWritingStage('),runner.indexOf('function examInput(')),c);
+vm.runInContext(runner.slice(runner.indexOf('function examKey('),runner.indexOf('async function examAdvance(')),c);
+let count=0;
+for(let f=0;f<24;f++)for(let p=0;p<30;p+=10){c.f=f;c.p=p;count+=vm.runInContext(`(()=>{const a={form:f,bankVersion:examBankVersion,runnerVersion:31,sections:[0],section:0,pos:p,draft:'',audioId:null,answers:{}};const items=examAttemptItems(a,0),group=examClozeGroup(a,items);if(!group||group.start!==p||group.end!==p+10)throw Error('Group');
+ const values=group.items.map(x=>x.answer);a.clozeDraft={start:p,values:values.slice()};examSaveDraft(a);for(let i=0;i<10;i++)if(a.answers[examKey(0,p+i)].correct!==true)throw Error('Correct key');
+ a.clozeDraft.values[0]='';a.clozeDraft.values[1]='!';examSaveDraft(a);if(a.answers[examKey(0,p)]||a.answers[examKey(0,p+1)].correct!==false)throw Error('Cleared/incorrect gap');
+ a.clozeDraft=null;if(examClozeValues(a,group)[2]!==values[2])throw Error('Restore');
+ if(examClozeGroup({...a,runnerVersion:30},items)!==null||examClozeGroup({...a,pos:30},items)!==null)throw Error('Legacy or daily life grouped');return 10})()`,c)}
+assert.equal(count,720);
+const {inventory,assertExamAudio}=require('./scripts/exam-audio-inventory.cjs');const rows=inventory(__dirname);
+const historical=rows.filter(r=>!r.path.startsWith('audio/exam-listening-topic-20261201/'));const additions=rows.filter(r=>r.path.startsWith('audio/exam-listening-topic-20261201/'));
+assert.equal(historical.length,1056);assert.equal(new Set(rows.map(r=>r.path)).size,1073);assert.equal(rows.length,1073);
+assert.deepEqual(additions.map(r=>r.path).sort(),Array.from({length:17},(_,i)=>'audio/exam-listening-topic-20261201/24-'+(i+1)+'.wav').sort());
+assert.equal(rows.filter(r=>r.path.startsWith('audio/exam-listening/')).length,696);
+assert.equal(rows.filter(r=>r.path.startsWith('audio/exam-speaking/')).length,264);
+assert.equal(rows.filter(r=>r.path.startsWith('audio/exam-speaking-29/')).length,96);
+if(rows.some(r=>r.status!=='header-ok'))assert.throws(()=>assertExamAudio(__dirname),/required exam recordings/);else assert.equal(assertExamAudio(__dirname),1073);
+console.log('PASS 72 ten-gap passages, 720 keys, cleared/wrong/restored gaps, legacy runner; 1056 historical +17 exact new audio paths and release gate.');

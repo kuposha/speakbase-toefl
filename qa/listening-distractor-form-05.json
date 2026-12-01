@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 5,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 4,
+      "pos": 17,
+      "source": "Student: I signed up for the afternoon speaking assessment, but my practical exam has just been moved to the same time.\nTeacher: There is one space in the morning session. I'll transfer you if you can arrive by nine fifteen.\nStudent: That's possible. I'll take the earlier bus.",
+      "ask": "Why does the student need to change sessions?",
+      "answer": "Another examination now conflicts with it.",
+      "originalDistractors": [
+        "The student has been assigned to the wrong speaking level.",
+        "The morning assessment has been moved to the afternoon.",
+        "The student needs more time to prepare for the speaking assessment."
+      ],
+      "distractors": [
+        "The speaking level is wrong.",
+        "The morning session moved.",
+        "The student needs more time to prepare for the speaking assessment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The practical examination has been moved to the same time as the scheduled speaking assessment. This conflict prompts the request to transfer to the morning session."
+    },
+    {
+      "form": 4,
+      "pos": 18,
+      "source": "Student: I signed up for the afternoon speaking assessment, but my practical exam has just been moved to the same time.\nTeacher: There is one space in the morning session. I'll transfer you if you can arrive by nine fifteen.\nStudent: That's possible. I'll take the earlier bus.",
+      "ask": "What condition must the student meet?",
+      "answer": "Arrive by nine fifteen.",
+      "originalDistractors": [
+        "Contact the practical examiner to cancel the other test.",
+        "Arrive before the start of the original afternoon session.",
+        "Wait for a confirmation that another morning place has opened."
+      ],
+      "distractors": [
+        "Cancel the practical exam.",
+        "Arrive that afternoon.",
+        "Wait for confirmation of another available morning place."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher can transfer the student into the one available morning space if the student arrives by nine fifteen. The student plans to take an earlier bus to meet that condition."
+    },
+    {
+      "form": 4,
+      "pos": 19,
+      "source": "A: I noticed the shared folder contains three copies of the final report.\nB: I uploaded a backup before making corrections. The file marked revised is the one we should submit.\nA: Let's move the older versions into a separate archive folder so nobody selects the wrong file.",
+      "ask": "What caused the multiple copies?",
+      "answer": "A backup was saved before revisions.",
+      "originalDistractors": [
+        "Each speaker uploaded a final version independently.",
+        "The original file was automatically duplicated during submission.",
+        "The file marked revised was copied into multiple folders by mistake."
+      ],
+      "distractors": [
+        "Both speakers submitted copies.",
+        "The upload duplicated the file.",
+        "The revised file was copied into multiple folders by mistake."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B deliberately uploaded a backup before editing. The older copy therefore reflects a backup stage rather than another separate final submission."
+    },
+    {
+      "form": 4,
+      "pos": 20,
+      "source": "A: I noticed the shared folder contains three copies of the final report.\nB: I uploaded a backup before making corrections. The file marked revised is the one we should submit.\nA: Let's move the older versions into a separate archive folder so nobody selects the wrong file.",
+      "ask": "What do the speakers plan to do?",
+      "answer": "Separate older versions from the final file.",
+      "originalDistractors": [
+        "Rename all three copies as final versions.",
+        "Replace the archive with the file marked revised.",
+        "Send the previous versions to the tutor for approval."
+      ],
+      "distractors": [
+        "Rename every copy as final.",
+        "Delete the final version.",
+        "Send the previous versions to the tutor for approval."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A proposes moving the older copies into a separate archive folder so nobody selects the wrong version. The revised file remains the one for submission."
+    },
+    {
+      "form": 4,
+      "pos": 21,
+      "source": "Customer: The headphones I bought yesterday work on my computer but not on my phone.\nAssistant: Your phone doesn't have the same socket. We have an adapter, but first check whether it supports your particular model.\nCustomer: I'll show you the model number.",
+      "ask": "Why might the headphones not work with the phone?",
+      "answer": "The connection type is different.",
+      "originalDistractors": [
+        "The headphones are only designed to operate with computers.",
+        "The adapter has already been tested and found faulty.",
+        "The phone's audio settings need to match those of the computer."
+      ],
+      "distractors": [
+        "The headphones are faulty.",
+        "The adapter is damaged.",
+        "The phone's audio settings need to match those of the computer."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The assistant explains that the phone has a different socket. An appropriate adapter may solve the compatibility problem, but it must suit the particular model."
+    },
+    {
+      "form": 4,
+      "pos": 22,
+      "source": "Customer: The headphones I bought yesterday work on my computer but not on my phone.\nAssistant: Your phone doesn't have the same socket. We have an adapter, but first check whether it supports your particular model.\nCustomer: I'll show you the model number.",
+      "ask": "What will the customer provide?",
+      "answer": "The phone's model number.",
+      "originalDistractors": [
+        "The model number of the computer used for testing.",
+        "The order number from the headphone purchase.",
+        "The manufacturer's instructions for the headphones."
+      ],
+      "distractors": [
+        "The computer model.",
+        "The purchase receipt.",
+        "The manufacturer's instructions for the headphones."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The assistant needs to check whether the adapter supports the particular phone model; the customer offers to show that model number."
+    },
+    {
+      "form": 4,
+      "pos": 23,
+      "source": "Student: I want to use a historical photograph in my presentation, but I can't find the photographer's name.\nLibrarian: Look at the catalogue record rather than the image itself. If the creator is unknown, cite the archive and its reference number. Don't invent a name.\nStudent: I'll check that record.",
+      "ask": "Where should the student look for the name?",
+      "answer": "In the catalogue record.",
+      "originalDistractors": [
+        "The identification details printed on the image itself.",
+        "A list of photographers in the presentation notes.",
+        "The image's original location in the exhibition."
+      ],
+      "distractors": [
+        "On the photograph itself.",
+        "In the presentation notes.",
+        "In a list of photographers from the exhibition."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The librarian explicitly recommends consulting the catalogue record rather than the photograph itself to find the creator's information."
+    },
+    {
+      "form": 4,
+      "pos": 24,
+      "source": "Student: I want to use a historical photograph in my presentation, but I can't find the photographer's name.\nLibrarian: Look at the catalogue record rather than the image itself. If the creator is unknown, cite the archive and its reference number. Don't invent a name.\nStudent: I'll check that record.",
+      "ask": "What should the student do if the name remains unknown?",
+      "answer": "Cite the archive and reference number.",
+      "originalDistractors": [
+        "Cite the catalogue without the individual item's reference number.",
+        "Attribute the image to the organisation that requested the presentation.",
+        "Use the name of the person who added the image to the catalogue."
+      ],
+      "distractors": [
+        "Cite only the catalogue.",
+        "Invent a likely creator.",
+        "Use the name of the person who added the image to the catalogue."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: If no creator is known, the librarian says to cite the archive and its reference number. This preserves a traceable source without inventing authorship."
+    },
+    {
+      "form": 4,
+      "pos": 25,
+      "source": "A: Our hiking group was supposed to meet at the northern car park, but the access road has flooded.\nB: The eastern entrance is open. It adds about fifteen minutes to the walk, but everyone can reach it by bus.\nA: I'll send a new meeting point to the group.",
+      "ask": "Why must the group change its meeting point?",
+      "answer": "The road to the original location is flooded.",
+      "originalDistractors": [
+        "The original entrance has no bus service for the group.",
+        "The walking route from the original entrance is fifteen minutes longer.",
+        "The group has been asked to avoid the northern car park during an event."
+      ],
+      "distractors": [
+        "There is no bus service at the car park.",
+        "The bus stops at a different car park.",
+        "The group has been asked to avoid the northern car park during an event."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A explains that the access road to the northern car park has flooded. The eastern entrance is open, so the group changes its meeting point."
+    },
+    {
+      "form": 4,
+      "pos": 26,
+      "source": "A: Our hiking group was supposed to meet at the northern car park, but the access road has flooded.\nB: The eastern entrance is open. It adds about fifteen minutes to the walk, but everyone can reach it by bus.\nA: I'll send a new meeting point to the group.",
+      "ask": "What is an advantage of the eastern entrance?",
+      "answer": "It is accessible by public transport.",
+      "originalDistractors": [
+        "It is fifteen minutes closer to the group by foot.",
+        "It is served by a private shuttle arranged by the organisers.",
+        "It is the original starting point of the planned walk."
+      ],
+      "distractors": [
+        "It shortens the walk.",
+        "It has a private shuttle.",
+        "It is the original starting point of the planned walk."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B says everyone can reach the eastern entrance by bus. Its drawback is the additional fifteen minutes of walking, not a shorter route."
+    },
+    {
+      "form": 4,
+      "pos": 27,
+      "source": "The mathematics support centre has added a drop-in session on Friday afternoon. Students do not need to book, but should bring a question or an attempted solution. Staff can explain a method and help identify errors; they will not complete graded assignments on a student's behalf.",
+      "ask": "What should students bring?",
+      "answer": "A question or attempted solution.",
+      "originalDistractors": [
+        "A completed graded assignment for staff to mark.",
+        "A booking confirmation and a list of topics.",
+        "A textbook chapter without a specific problem to discuss."
+      ],
+      "distractors": [
+        "A booking confirmation.",
+        "A graded assignment.",
+        "A textbook chapter without a specific problem to discuss."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The drop-in requires no booking, but students should arrive with a question or their own attempted solution so staff can help with the difficulty."
+    },
+    {
+      "form": 4,
+      "pos": 28,
+      "source": "The mathematics support centre has added a drop-in session on Friday afternoon. Students do not need to book, but should bring a question or an attempted solution. Staff can explain a method and help identify errors; they will not complete graded assignments on a student's behalf.",
+      "ask": "What will staff not do?",
+      "answer": "Complete assessed work for students.",
+      "originalDistractors": [
+        "Explain the method used to solve a problem.",
+        "Identify errors in the student's own attempt.",
+        "Offer guidance on an attempted solution."
+      ],
+      "distractors": [
+        "Explain a solution method.",
+        "Identify errors.",
+        "Offer guidance on an attempted solution."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The centre offers explanations and error identification but will not do graded assignments on behalf of students, preserving responsibility for assessed work."
+    },
+    {
+      "form": 4,
+      "pos": 29,
+      "source": "All participants in the campus photography competition must submit their images by Sunday evening. Each person may enter up to three photographs. Please include a short caption explaining where each image was taken. Images showing identifiable people require permission from those people before submission.",
+      "ask": "How many photographs can each participant enter?",
+      "answer": "Up to three.",
+      "originalDistractors": [
+        "One photograph per location without an overall limit.",
+        "Exactly three photographs.",
+        "Two photographs and one caption."
+      ],
+      "distractors": [
+        "Exactly three.",
+        "Only one.",
+        "Two photographs and one caption."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Each entrant may submit a maximum of three photographs. The announcement does not require every participant to submit all three."
+    },
+    {
+      "form": 4,
+      "pos": 30,
+      "source": "All participants in the campus photography competition must submit their images by Sunday evening. Each person may enter up to three photographs. Please include a short caption explaining where each image was taken. Images showing identifiable people require permission from those people before submission.",
+      "ask": "When is additional permission needed?",
+      "answer": "When identifiable people appear in an image.",
+      "originalDistractors": [
+        "When an image was taken away from campus.",
+        "When a participant submits three photographs.",
+        "When the caption identifies where an image was taken."
+      ],
+      "distractors": [
+        "When photographs show campus buildings.",
+        "When three photographs are entered.",
+        "When the caption identifies where an image was taken."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Extra permission is required from people who can be identified in a photograph, not simply because of its location, caption or submission count."
+    },
+    {
+      "form": 4,
+      "pos": 31,
+      "source": "The campus café will introduce a reusable cup scheme on Monday. Customers pay a small deposit when borrowing a cup and receive the deposit back when returning it to any participating café. Cups can be returned without buying another drink. Personal reusable cups are also welcome.",
+      "ask": "How can customers recover their deposit?",
+      "answer": "Return the borrowed cup.",
+      "originalDistractors": [
+        "Buy another drink using the same borrowed cup.",
+        "Exchange the borrowed cup for a personal reusable cup.",
+        "Present the original purchase receipt without returning the cup."
+      ],
+      "distractors": [
+        "Buy another drink.",
+        "Show the receipt.",
+        "Exchange the borrowed cup for a personal reusable cup."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The deposit is refunded on return of the borrowed cup, and another drink purchase is not necessary to recover it."
+    },
+    {
+      "form": 4,
+      "pos": 32,
+      "source": "The campus café will introduce a reusable cup scheme on Monday. Customers pay a small deposit when borrowing a cup and receive the deposit back when returning it to any participating café. Cups can be returned without buying another drink. Personal reusable cups are also welcome.",
+      "ask": "Where may they return a borrowed cup?",
+      "answer": "At any participating café.",
+      "originalDistractors": [
+        "Only at the café where the cup was borrowed.",
+        "At any campus outlet, whether or not it joins the scheme.",
+        "Only at a café when buying another drink."
+      ],
+      "distractors": [
+        "At the original café only.",
+        "At any campus outlet.",
+        "Only at a café when buying another drink."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The notice allows return to any café participating in the scheme, regardless of the original borrowing location or whether another drink is purchased."
+    },
+    {
+      "form": 4,
+      "pos": 33,
+      "source": "The archive's reading room will open two hours later than usual on Tuesday because of staff training. Researchers with morning bookings may keep their reserved documents until the following day. Please contact the archive if the revised hours prevent you from visiting.",
+      "ask": "Why is the opening time changing?",
+      "answer": "Staff training is scheduled.",
+      "originalDistractors": [
+        "The archive is carrying out building maintenance.",
+        "Morning document reservations are being reorganised.",
+        "Staff will be attending a public research workshop."
+      ],
+      "distractors": [
+        "Building maintenance is planned.",
+        "Reservations are changing.",
+        "Staff will be attending a public research workshop."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The reading room opens two hours late on Tuesday because staff training is scheduled, not because researchers' bookings have been cancelled."
+    },
+    {
+      "form": 4,
+      "pos": 34,
+      "source": "The archive's reading room will open two hours later than usual on Tuesday because of staff training. Researchers with morning bookings may keep their reserved documents until the following day. Please contact the archive if the revised hours prevent you from visiting.",
+      "ask": "What accommodation is offered to morning visitors?",
+      "answer": "Their documents can remain reserved until the next day.",
+      "originalDistractors": [
+        "They may enter the reading room before it officially opens.",
+        "They may take reserved documents home overnight.",
+        "Their documents will automatically be transferred to a different archive."
+      ],
+      "distractors": [
+        "They can enter before opening.",
+        "They may borrow documents overnight.",
+        "Their documents will automatically be transferred to a different archive."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Researchers with morning bookings can keep their documents reserved until the following day if the later opening affects their visit."
+    },
+    {
+      "form": 4,
+      "pos": 35,
+      "source": "A common misconception about evaporation is that water must reach its boiling point before it can become vapour. In fact, molecules at a liquid's surface have a range of energies. Some have sufficient energy to escape even when the liquid is far below boiling temperature. This is why wet clothes can dry on a cool day. Evaporation tends to become faster when air movement carries moist air away from the surface. High humidity can slow it because the surrounding air already contains considerable water vapour. These factors explain why drying depends on more than temperature alone.",
+      "ask": "What misconception does the lecturer correct?",
+      "answer": "Evaporation requires boiling.",
+      "originalDistractors": [
+        "Water evaporates at the same rate in all weather conditions.",
+        "Evaporation can occur only when air is moving.",
+        "Water molecules at the surface all possess identical energy."
+      ],
+      "distractors": [
+        "Water evaporates at a constant rate.",
+        "Evaporation requires wind.",
+        "Water molecules at the surface all possess identical energy."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Some surface molecules can escape below the boiling point, so the lecture corrects the belief that boiling is required for evaporation."
+    },
+    {
+      "form": 4,
+      "pos": 36,
+      "source": "A common misconception about evaporation is that water must reach its boiling point before it can become vapour. In fact, molecules at a liquid's surface have a range of energies. Some have sufficient energy to escape even when the liquid is far below boiling temperature. This is why wet clothes can dry on a cool day. Evaporation tends to become faster when air movement carries moist air away from the surface. High humidity can slow it because the surrounding air already contains considerable water vapour. These factors explain why drying depends on more than temperature alone.",
+      "ask": "Why mention wet clothes?",
+      "answer": "To illustrate evaporation below boiling temperature.",
+      "originalDistractors": [
+        "To show how fabric raises water to its boiling point.",
+        "To demonstrate that cool air prevents evaporation.",
+        "To compare the drying temperatures of different materials."
+      ],
+      "distractors": [
+        "To show how fabric raises water temperature.",
+        "To show that cool air prevents evaporation.",
+        "To compare the drying temperatures of different materials."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Wet clothes drying on a cool day provide a familiar example of liquid water becoming vapour without reaching boiling temperature."
+    },
+    {
+      "form": 4,
+      "pos": 37,
+      "source": "A common misconception about evaporation is that water must reach its boiling point before it can become vapour. In fact, molecules at a liquid's surface have a range of energies. Some have sufficient energy to escape even when the liquid is far below boiling temperature. This is why wet clothes can dry on a cool day. Evaporation tends to become faster when air movement carries moist air away from the surface. High humidity can slow it because the surrounding air already contains considerable water vapour. These factors explain why drying depends on more than temperature alone.",
+      "ask": "How can air movement speed drying?",
+      "answer": "It carries moist air away.",
+      "originalDistractors": [
+        "It increases the humidity of the air at the wet surface.",
+        "It prevents energetic molecules from escaping the liquid.",
+        "It raises the boiling point of the water in the clothes."
+      ],
+      "distractors": [
+        "It raises water temperature.",
+        "It prevents molecules escaping.",
+        "It increases the humidity of the air at the wet surface."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Air movement removes moisture-rich air near the surface, allowing evaporation to proceed more rapidly."
+    },
+    {
+      "form": 4,
+      "pos": 38,
+      "source": "A common misconception about evaporation is that water must reach its boiling point before it can become vapour. In fact, molecules at a liquid's surface have a range of energies. Some have sufficient energy to escape even when the liquid is far below boiling temperature. This is why wet clothes can dry on a cool day. Evaporation tends to become faster when air movement carries moist air away from the surface. High humidity can slow it because the surrounding air already contains considerable water vapour. These factors explain why drying depends on more than temperature alone.",
+      "ask": "Why does high humidity slow evaporation?",
+      "answer": "The surrounding air already contains much water vapour.",
+      "originalDistractors": [
+        "Humid air increases the energy required for water to boil.",
+        "Humid air prevents the surrounding air from moving.",
+        "Humidity reduces the amount of liquid water on the surface."
+      ],
+      "distractors": [
+        "Humid air requires more energy to boil water.",
+        "Humid air prevents air movement around wet clothes.",
+        "Humidity reduces the amount of liquid water on the surface."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: When the surrounding air already contains considerable water vapour, evaporation tends to proceed more slowly."
+    },
+    {
+      "form": 4,
+      "pos": 39,
+      "source": "The way a question is phrased can affect the answers people give in a survey. Suppose one questionnaire asks whether a new park is worth its cost, while another asks whether residents support creating more green space. Both questions relate to the same proposal, but they direct attention to different considerations. Survey designers try to use neutral wording and test questions with a small group before collecting data widely. They also avoid combining two issues in one question, because respondents may agree with one part and disagree with the other. Clear wording helps make results easier to interpret.",
+      "ask": "What is the main topic?",
+      "answer": "How question wording can influence survey results.",
+      "originalDistractors": [
+        "How survey designers select the size of a representative sample.",
+        "How public parks influence the cost of local services.",
+        "Why people with similar opinions respond at different speeds."
+      ],
+      "distractors": [
+        "How to select survey samples.",
+        "How park costs are measured.",
+        "Why people with similar opinions respond at different speeds."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture shows how framing and combining questions can influence survey responses and make results harder to interpret."
+    },
+    {
+      "form": 4,
+      "pos": 40,
+      "source": "The way a question is phrased can affect the answers people give in a survey. Suppose one questionnaire asks whether a new park is worth its cost, while another asks whether residents support creating more green space. Both questions relate to the same proposal, but they direct attention to different considerations. Survey designers try to use neutral wording and test questions with a small group before collecting data widely. They also avoid combining two issues in one question, because respondents may agree with one part and disagree with the other. Clear wording helps make results easier to interpret.",
+      "ask": "Why compare the two park questions?",
+      "answer": "They emphasise different aspects of the proposal.",
+      "originalDistractors": [
+        "They measure support for two unrelated park projects.",
+        "They show that the cost and benefits of a park are identical issues.",
+        "They demonstrate that changing wording cannot affect an answer."
+      ],
+      "distractors": [
+        "They describe unrelated projects.",
+        "They ask exactly the same thing.",
+        "They demonstrate that changing wording cannot affect an answer."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: One version draws attention to cost and the other to green space, so respondents may consider different aspects of the same proposal."
+    },
+    {
+      "form": 4,
+      "pos": 41,
+      "source": "The way a question is phrased can affect the answers people give in a survey. Suppose one questionnaire asks whether a new park is worth its cost, while another asks whether residents support creating more green space. Both questions relate to the same proposal, but they direct attention to different considerations. Survey designers try to use neutral wording and test questions with a small group before collecting data widely. They also avoid combining two issues in one question, because respondents may agree with one part and disagree with the other. Clear wording helps make results easier to interpret.",
+      "ask": "Why avoid combining two issues in one question?",
+      "answer": "Respondents may have different views on the two issues.",
+      "originalDistractors": [
+        "It makes each survey unnecessarily short.",
+        "It requires respondents to provide more demographic information.",
+        "It prevents respondents from understanding either issue separately."
+      ],
+      "distractors": [
+        "It makes questionnaires too short.",
+        "It requires more demographic information.",
+        "It prevents respondents from understanding either issue separately."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A respondent could agree with one proposition but disagree with the other, making a single answer difficult to interpret."
+    },
+    {
+      "form": 4,
+      "pos": 42,
+      "source": "The way a question is phrased can affect the answers people give in a survey. Suppose one questionnaire asks whether a new park is worth its cost, while another asks whether residents support creating more green space. Both questions relate to the same proposal, but they direct attention to different considerations. Survey designers try to use neutral wording and test questions with a small group before collecting data widely. They also avoid combining two issues in one question, because respondents may agree with one part and disagree with the other. Clear wording helps make results easier to interpret.",
+      "ask": "What is the purpose of a small preliminary test?",
+      "answer": "Identify problems with questions before wide distribution.",
+      "originalDistractors": [
+        "Determine the final results without surveying more people.",
+        "Persuade respondents to support the proposed project.",
+        "Choose the opinions that should be included in the survey."
+      ],
+      "distractors": [
+        "Determine the final results before surveying everyone.",
+        "Persuade respondents to support the proposed project.",
+        "Choose the opinions that should be included in the survey."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Testing questions with a small group helps designers detect wording problems before distributing the survey widely."
+    },
+    {
+      "form": 4,
+      "pos": 43,
+      "source": "When an electrical device operates, some energy may be converted into forms that are not useful for its intended purpose. An electric motor, for instance, produces motion, but it may also become warm because of electrical resistance and friction. The useful output is only part of the total energy supplied. Engineers calculate efficiency by comparing useful output with input. Improving efficiency can reduce the energy required to perform the same task. However, the definition of useful output depends on the device: heat is unwanted in many motors but is the intended output of an electric heater.",
+      "ask": "What concept is explained?",
+      "answer": "Energy efficiency.",
+      "originalDistractors": [
+        "How electrical devices store energy after being switched off.",
+        "How engineers calculate the temperature of a motor.",
+        "How different devices produce identical useful outputs."
+      ],
+      "distractors": [
+        "Energy storage.",
+        "Motor temperature.",
+        "How different devices produce identical useful outputs."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains efficiency as the relationship between the useful energy output of a device and the energy supplied to it."
+    },
+    {
+      "form": 4,
+      "pos": 44,
+      "source": "When an electrical device operates, some energy may be converted into forms that are not useful for its intended purpose. An electric motor, for instance, produces motion, but it may also become warm because of electrical resistance and friction. The useful output is only part of the total energy supplied. Engineers calculate efficiency by comparing useful output with input. Improving efficiency can reduce the energy required to perform the same task. However, the definition of useful output depends on the device: heat is unwanted in many motors but is the intended output of an electric heater.",
+      "ask": "Why does the lecturer mention a warm motor?",
+      "answer": "To illustrate energy transferred into an unwanted form.",
+      "originalDistractors": [
+        "To show that heat is the motor's intended output.",
+        "To explain why warmer motors always produce more motion.",
+        "To illustrate a device that converts all input into useful work."
+      ],
+      "distractors": [
+        "To show heat is the motor's intended output.",
+        "To show that warm motors produce more motion.",
+        "To illustrate a device that converts all input into useful work."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The motor's warmth illustrates energy transferred through resistance and friction into a form that is not its intended useful output."
+    },
+    {
+      "form": 4,
+      "pos": 45,
+      "source": "When an electrical device operates, some energy may be converted into forms that are not useful for its intended purpose. An electric motor, for instance, produces motion, but it may also become warm because of electrical resistance and friction. The useful output is only part of the total energy supplied. Engineers calculate efficiency by comparing useful output with input. Improving efficiency can reduce the energy required to perform the same task. However, the definition of useful output depends on the device: heat is unwanted in many motors but is the intended output of an electric heater.",
+      "ask": "How is efficiency evaluated?",
+      "answer": "Compare useful output with energy input.",
+      "originalDistractors": [
+        "Compare the device's temperature before and after operation.",
+        "Compare the energy input of two devices regardless of their output.",
+        "Measure only the total energy that the device consumes."
+      ],
+      "distractors": [
+        "Compare operating temperatures.",
+        "Measure input alone.",
+        "Compare the energy input of two devices regardless of their output."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Efficiency compares useful output with energy input, rather than treating every form of output as equally useful."
+    },
+    {
+      "form": 4,
+      "pos": 46,
+      "source": "When an electrical device operates, some energy may be converted into forms that are not useful for its intended purpose. An electric motor, for instance, produces motion, but it may also become warm because of electrical resistance and friction. The useful output is only part of the total energy supplied. Engineers calculate efficiency by comparing useful output with input. Improving efficiency can reduce the energy required to perform the same task. However, the definition of useful output depends on the device: heat is unwanted in many motors but is the intended output of an electric heater.",
+      "ask": "Why is an electric heater mentioned?",
+      "answer": "Heat can be useful output in another device.",
+      "originalDistractors": [
+        "To show that heating devices do not require electrical input.",
+        "To demonstrate that heat is always wasted energy.",
+        "To explain why all motors should be replaced by heaters."
+      ],
+      "distractors": [
+        "Heaters require no electrical input.",
+        "Heat is always wasted energy.",
+        "To explain why all motors should be replaced by heaters."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: An electric heater illustrates that usefulness depends on purpose: heat is the desired output for a heater, unlike many motors."
+    }
+  ]
+}

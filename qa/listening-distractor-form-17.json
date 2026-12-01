@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 17,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 16,
+      "pos": 17,
+      "source": "Student: My research report has reached the word limit, but I haven't discussed the limitations yet.\nTutor: The method section includes some detail that could go into an appendix. Keep the key steps in the main text, then use the space you save to evaluate the limitations.\nStudent: I'll revise the structure.",
+      "ask": "What does the student still need to include?",
+      "answer": "A discussion of limitations.",
+      "originalDistractors": [
+        "A more detailed description of the method.",
+        "A summary of the key experimental steps.",
+        "An appendix containing the study's limitations instead of discussion."
+      ],
+      "distractors": [
+        "More method detail.",
+        "A summary of steps.",
+        "An appendix containing limitations instead of discussion."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student has reached the word limit before addressing limitations, and the tutor recommends finding space in the main report for that evaluation."
+    },
+    {
+      "form": 16,
+      "pos": 18,
+      "source": "Student: My research report has reached the word limit, but I haven't discussed the limitations yet.\nTutor: The method section includes some detail that could go into an appendix. Keep the key steps in the main text, then use the space you save to evaluate the limitations.\nStudent: I'll revise the structure.",
+      "ask": "How can space be saved?",
+      "answer": "Move nonessential methodological detail to an appendix.",
+      "originalDistractors": [
+        "Move the evaluation of limitations to an appendix.",
+        "Remove the key method steps from the main text.",
+        "Keep the detailed method and shorten the discussion instead."
+      ],
+      "distractors": [
+        "Move limitations to an appendix.",
+        "Remove key method steps.",
+        "Keep the detailed method and shorten the discussion instead."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor suggests relocating some methodological detail to an appendix while preserving the essential steps in the main text and freeing room for limitations."
+    },
+    {
+      "form": 16,
+      "pos": 19,
+      "source": "A: We interviewed three people with very similar backgrounds.\nB: That may explain why their views were so consistent. We should interview someone with a different experience before drawing a broad conclusion.\nA: I'll contact another participant.",
+      "ask": "Why might the interviews show similar views?",
+      "answer": "Participants have similar backgrounds.",
+      "originalDistractors": [
+        "They were interviewed using different sets of questions.",
+        "Their responses were selected from a larger varied sample.",
+        "The interviewer deliberately asked them to reach the same conclusion."
+      ],
+      "distractors": [
+        "Different interview questions.",
+        "A larger sample.",
+        "The interviewer deliberately asked them to reach the same conclusion."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B notes that the three interviewees have similar backgrounds, which may explain their consistent views and limits the breadth of the conclusion."
+    },
+    {
+      "form": 16,
+      "pos": 20,
+      "source": "A: We interviewed three people with very similar backgrounds.\nB: That may explain why their views were so consistent. We should interview someone with a different experience before drawing a broad conclusion.\nA: I'll contact another participant.",
+      "ask": "What do they plan to do?",
+      "answer": "Interview someone with a different experience.",
+      "originalDistractors": [
+        "Interview a fourth person from the same background to confirm the pattern.",
+        "Compare the existing responses without gathering further evidence.",
+        "Ask the original interviewees to agree on a single shared response."
+      ],
+      "distractors": [
+        "Interview a similar participant.",
+        "Use existing responses only.",
+        "Ask the original interviewees to agree on a single shared response."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: They plan to seek an additional participant with a different experience before generalizing from the existing three similar interviews."
+    },
+    {
+      "form": 16,
+      "pos": 21,
+      "source": "Student: I booked a study appointment for help with academic vocabulary, but the confirmation says grammar consultation.\nTeacher: The same tutor covers both areas. Send a short list of the words you struggle with so she can prepare vocabulary activities.\nStudent: I'll send some examples from my reading.",
+      "ask": "Why does the student contact the teacher?",
+      "answer": "The booking description seems incorrect.",
+      "originalDistractors": [
+        "The appointment is scheduled with the wrong tutor.",
+        "The student has requested a new appointment time.",
+        "The tutor has asked the student to study grammar instead of vocabulary."
+      ],
+      "distractors": [
+        "The tutor is wrong.",
+        "The appointment time changed.",
+        "The tutor has asked the student to study grammar instead of vocabulary."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student expected vocabulary help but received a confirmation labelled grammar consultation; the teacher explains the same tutor handles both."
+    },
+    {
+      "form": 16,
+      "pos": 22,
+      "source": "Student: I booked a study appointment for help with academic vocabulary, but the confirmation says grammar consultation.\nTeacher: The same tutor covers both areas. Send a short list of the words you struggle with so she can prepare vocabulary activities.\nStudent: I'll send some examples from my reading.",
+      "ask": "What should be sent before the appointment?",
+      "answer": "Examples of difficult vocabulary.",
+      "originalDistractors": [
+        "A list of sections the student has already mastered.",
+        "A copy of the booking confirmation with a new appointment time.",
+        "A completed grammar worksheet for the tutor to mark."
+      ],
+      "distractors": [
+        "Mastered topics.",
+        "A grammar worksheet.",
+        "A copy of the booking confirmation with a new appointment time."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The teacher asks for a short list of difficult words so the tutor can prepare vocabulary practice tailored to the student's needs."
+    },
+    {
+      "form": 16,
+      "pos": 23,
+      "source": "A: The model is accurate when we test it at room temperature, but not when the temperature rises.\nB: Perhaps one of our assumptions is no longer valid at higher temperatures. Let's examine which material properties change significantly.\nA: I'll start by reviewing the measurements.",
+      "ask": "What is the problem?",
+      "answer": "Model performance worsens at higher temperatures.",
+      "originalDistractors": [
+        "The model works only after the temperature rises.",
+        "The model's predictions are equally inaccurate at both temperatures.",
+        "The test results at room temperature are missing."
+      ],
+      "distractors": [
+        "The model fails at room temperature.",
+        "Room-temperature results are missing.",
+        "The model's predictions are equally inaccurate at both temperatures."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A reports acceptable accuracy at room temperature but poorer accuracy at higher temperatures, indicating a condition-dependent limitation."
+    },
+    {
+      "form": 16,
+      "pos": 24,
+      "source": "A: The model is accurate when we test it at room temperature, but not when the temperature rises.\nB: Perhaps one of our assumptions is no longer valid at higher temperatures. Let's examine which material properties change significantly.\nA: I'll start by reviewing the measurements.",
+      "ask": "What possibility does B suggest?",
+      "answer": "An assumption may fail under warmer conditions.",
+      "originalDistractors": [
+        "The room-temperature measurements may have used the wrong unit.",
+        "The higher-temperature test should use the same material properties without review.",
+        "The model may need more measurements at room temperature only."
+      ],
+      "distractors": [
+        "Incorrect room-temperature units.",
+        "Collect more room-temperature readings.",
+        "The higher-temperature test should use the same material properties without review."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: B suggests a model assumption may cease to hold when temperature rises and recommends examining material properties that change significantly."
+    },
+    {
+      "form": 16,
+      "pos": 25,
+      "source": "Student: I want to submit my portfolio as a website, but the assessment instructions require a PDF.\nTutor: Submit the required PDF with screenshots and brief explanations. You can include a website link as additional evidence, but the assessors must be able to evaluate the PDF on its own.\nStudent: I'll prepare both.",
+      "ask": "Which format is required?",
+      "answer": "PDF.",
+      "originalDistractors": [
+        "An online portfolio with a downloadable link.",
+        "A collection of separate image files.",
+        "A website with a written introduction but no PDF."
+      ],
+      "distractors": [
+        "HTML.",
+        "JPEG.",
+        "A website with a written introduction but no PDF."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor confirms that the assessment requires a PDF containing screenshots and explanations, even if the student also produces a website."
+    },
+    {
+      "form": 16,
+      "pos": 26,
+      "source": "Student: I want to submit my portfolio as a website, but the assessment instructions require a PDF.\nTutor: Submit the required PDF with screenshots and brief explanations. You can include a website link as additional evidence, but the assessors must be able to evaluate the PDF on its own.\nStudent: I'll prepare both.",
+      "ask": "What role can the website play?",
+      "answer": "Additional evidence.",
+      "originalDistractors": [
+        "A mandatory first step before the PDF can be assessed.",
+        "A place to store explanations that the PDF omits.",
+        "A substitute if the student cannot export a readable PDF."
+      ],
+      "distractors": [
+        "A mandatory step.",
+        "A replacement PDF.",
+        "A place to store explanations that the PDF omits."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The website may be linked as supplementary evidence, but the PDF must independently contain sufficient material for the assessors to evaluate it."
+    },
+    {
+      "form": 16,
+      "pos": 27,
+      "source": "The college will introduce a temporary study space in the old conference room during examination week. Seats are available on a first-come, first-served basis. Students may leave their belongings for short breaks, but desks left unattended for more than thirty minutes may be cleared by staff.",
+      "ask": "How are seats allocated?",
+      "answer": "In order of arrival.",
+      "originalDistractors": [
+        "According to the student's examination timetable.",
+        "Through advance online reservations.",
+        "According to how long the student plans to study."
+      ],
+      "distractors": [
+        "By exam timetable.",
+        "By online reservation.",
+        "According to how long the student plans to study."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The room operates on a first-come, first-served basis, so students obtain seats according to when they arrive."
+    },
+    {
+      "form": 16,
+      "pos": 28,
+      "source": "The college will introduce a temporary study space in the old conference room during examination week. Seats are available on a first-come, first-served basis. Students may leave their belongings for short breaks, but desks left unattended for more than thirty minutes may be cleared by staff.",
+      "ask": "When may a desk be cleared?",
+      "answer": "After more than thirty minutes unattended.",
+      "originalDistractors": [
+        "As soon as a student leaves for a short break.",
+        "After thirty minutes of continuous study.",
+        "At the end of each scheduled examination."
+      ],
+      "distractors": [
+        "After a short break.",
+        "After thirty minutes of study.",
+        "At the end of each scheduled examination."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Short breaks are allowed, but staff may clear desks that remain unattended for more than thirty minutes."
+    },
+    {
+      "form": 16,
+      "pos": 29,
+      "source": "The campus printing service will suspend large-format printing for two days while a new machine is installed. Standard document printing will continue as usual. Students needing posters urgently may use the partner printing centre near the railway station at the usual student rate.",
+      "ask": "What service is suspended?",
+      "answer": "Large-format printing.",
+      "originalDistractors": [
+        "Standard printing of ordinary documents.",
+        "All printing at the campus centre.",
+        "Printing at the partner centre near the station."
+      ],
+      "distractors": [
+        "Standard printing.",
+        "All campus printing.",
+        "Printing at the partner centre near the station."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The installation affects large-format printing for two days; standard document printing continues normally."
+    },
+    {
+      "form": 16,
+      "pos": 30,
+      "source": "The campus printing service will suspend large-format printing for two days while a new machine is installed. Standard document printing will continue as usual. Students needing posters urgently may use the partner printing centre near the railway station at the usual student rate.",
+      "ask": "What is the alternative for urgent posters?",
+      "answer": "Use the partner printing centre.",
+      "originalDistractors": [
+        "Submit posters through the standard document printers.",
+        "Wait until the new campus machine is installed.",
+        "Collect a large-format printer from the railway station."
+      ],
+      "distractors": [
+        "Use standard printers.",
+        "Wait for installation.",
+        "Collect a large-format printer from the railway station."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students who cannot wait for the campus machine may use the partner centre near the railway station at the normal student rate."
+    },
+    {
+      "form": 16,
+      "pos": 31,
+      "source": "The department's visiting speaker will discuss a current research project on Thursday. Attendees are encouraged to read the short background document available on the course page, although reading it is not a condition of entry. Questions will be collected at the end of the talk.",
+      "ask": "Is reading the background document compulsory?",
+      "answer": "No, it is recommended but optional.",
+      "originalDistractors": [
+        "Yes, it must be completed before entering.",
+        "Yes, but only for students wishing to ask questions.",
+        "No, the document will not be available until afterwards."
+      ],
+      "distractors": [
+        "Yes, for everyone.",
+        "Yes, for questioners only.",
+        "No, the document will not be available until afterwards."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Attendees are encouraged to read the background material, but the speaker's event does not require that preparation for entry."
+    },
+    {
+      "form": 16,
+      "pos": 32,
+      "source": "The department's visiting speaker will discuss a current research project on Thursday. Attendees are encouraged to read the short background document available on the course page, although reading it is not a condition of entry. Questions will be collected at the end of the talk.",
+      "ask": "When will questions be collected?",
+      "answer": "At the end of the talk.",
+      "originalDistractors": [
+        "Before the speaker begins the presentation.",
+        "While attendees read the background document.",
+        "During a separate consultation on Friday."
+      ],
+      "distractors": [
+        "Before the talk.",
+        "While reading the document.",
+        "During a separate consultation on Friday."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The announcement specifies that questions will be collected at the end of Thursday's talk."
+    },
+    {
+      "form": 16,
+      "pos": 33,
+      "source": "The university's language exchange scheme will match new participants this month. To help organisers make suitable matches, applicants should indicate both the languages they can speak and those they want to practise. Participants may request a different partner if their original schedules cannot be coordinated.",
+      "ask": "What information helps organisers match participants?",
+      "answer": "Languages offered and languages to practise.",
+      "originalDistractors": [
+        "Languages previously studied and examination scores.",
+        "Preferred meeting locations and student numbers.",
+        "Only the languages applicants wish to learn."
+      ],
+      "distractors": [
+        "Study history and grades.",
+        "Locations and student numbers.",
+        "Only the languages applicants wish to learn."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Organisers need to know both what a participant can offer and what that participant wants to practise in order to form suitable pairs."
+    },
+    {
+      "form": 16,
+      "pos": 34,
+      "source": "The university's language exchange scheme will match new participants this month. To help organisers make suitable matches, applicants should indicate both the languages they can speak and those they want to practise. Participants may request a different partner if their original schedules cannot be coordinated.",
+      "ask": "When may a different partner be requested?",
+      "answer": "If schedules cannot be coordinated.",
+      "originalDistractors": [
+        "If the participant has not studied a language formally.",
+        "Before the organisers make the first match.",
+        "If both participants already speak the same language."
+      ],
+      "distractors": [
+        "If they lack formal study.",
+        "Before the first match.",
+        "If both participants already speak the same language."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A replacement partner can be requested when the schedules of the original partners cannot be coordinated."
+    },
+    {
+      "form": 16,
+      "pos": 35,
+      "source": "When a researcher selects examples to illustrate a broad claim, the examples should represent more than the most convenient cases. Consider an investigation of a new teaching method. If the only students observed are those who volunteered because they already enjoy the subject, the findings may not apply to students with different motivations. A broader sample can help identify where a method succeeds and where it requires adaptation. This does not mean every investigation must include every possible learner. It means that conclusions should reflect the actual population studied and that important sampling limitations should be made explicit.",
+      "ask": "What is the central issue?",
+      "answer": "How the selection of participants affects conclusions.",
+      "originalDistractors": [
+        "How to select the most convenient examples for a research report.",
+        "How individual students choose a teaching method.",
+        "How to increase motivation by changing an academic subject."
+      ],
+      "distractors": [
+        "Convenience of recruitment.",
+        "Choice of teaching method.",
+        "How to increase motivation by changing an academic subject."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk explains how participant selection limits the conclusions that can be drawn from a study and why those limits should be stated explicitly."
+    },
+    {
+      "form": 16,
+      "pos": 36,
+      "source": "When a researcher selects examples to illustrate a broad claim, the examples should represent more than the most convenient cases. Consider an investigation of a new teaching method. If the only students observed are those who volunteered because they already enjoy the subject, the findings may not apply to students with different motivations. A broader sample can help identify where a method succeeds and where it requires adaptation. This does not mean every investigation must include every possible learner. It means that conclusions should reflect the actual population studied and that important sampling limitations should be made explicit.",
+      "ask": "Why may enthusiastic volunteers limit the findings?",
+      "answer": "They may differ from students with other motivations.",
+      "originalDistractors": [
+        "Their enthusiasm prevents them from learning the new method.",
+        "Their participation guarantees that they represent other learners.",
+        "Their performance can only be compared with previous volunteers."
+      ],
+      "distractors": [
+        "They cannot learn the method.",
+        "They represent all learners.",
+        "Their performance can only be compared with previous volunteers."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Volunteers who already enjoy a subject may respond differently from learners with other motivations, reducing the generalisability of the findings."
+    },
+    {
+      "form": 16,
+      "pos": 37,
+      "source": "When a researcher selects examples to illustrate a broad claim, the examples should represent more than the most convenient cases. Consider an investigation of a new teaching method. If the only students observed are those who volunteered because they already enjoy the subject, the findings may not apply to students with different motivations. A broader sample can help identify where a method succeeds and where it requires adaptation. This does not mean every investigation must include every possible learner. It means that conclusions should reflect the actual population studied and that important sampling limitations should be made explicit.",
+      "ask": "What can a broader sample reveal?",
+      "answer": "Where a method works or needs adaptation.",
+      "originalDistractors": [
+        "The exact number of students who enjoy every subject.",
+        "Whether the original volunteers have identical study habits.",
+        "Which participants are most convenient to recruit."
+      ],
+      "distractors": [
+        "How many enjoy every subject.",
+        "Who is easiest to recruit.",
+        "Whether the original volunteers have identical study habits."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Including learners with different motivations can reveal which groups benefit from the method and which may require adaptations."
+    },
+    {
+      "form": 16,
+      "pos": 38,
+      "source": "When a researcher selects examples to illustrate a broad claim, the examples should represent more than the most convenient cases. Consider an investigation of a new teaching method. If the only students observed are those who volunteered because they already enjoy the subject, the findings may not apply to students with different motivations. A broader sample can help identify where a method succeeds and where it requires adaptation. This does not mean every investigation must include every possible learner. It means that conclusions should reflect the actual population studied and that important sampling limitations should be made explicit.",
+      "ask": "How should conclusions be framed?",
+      "answer": "In relation to the population actually studied.",
+      "originalDistractors": [
+        "In relation to all learners regardless of who took part.",
+        "By describing only the most successful participants.",
+        "By omitting limitations if the study includes enough observations."
+      ],
+      "distractors": [
+        "For all learners.",
+        "For successful participants only.",
+        "By omitting limitations if the study includes enough observations."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Conclusions should reflect the actual population examined, and important limits arising from the sampling method should be explained."
+    },
+    {
+      "form": 16,
+      "pos": 39,
+      "source": "An electric power network must maintain a balance between the supply of electricity and the demand placed on it. Demand may rise sharply when many people use appliances at similar times. Some generators can increase output quickly, while others take longer to adjust. Operators use forecasts, flexible generation and other measures to maintain the balance. Energy storage can also help by taking in energy during periods of surplus and releasing it when needed. The challenge is not merely producing enough energy over a year; it is making energy available at the times when consumers require it.",
+      "ask": "What is the main challenge described?",
+      "answer": "Matching electricity supply to demand over time.",
+      "originalDistractors": [
+        "Estimating total electricity production over a calendar year.",
+        "Choosing appliances that consume an identical amount of power.",
+        "Comparing the construction costs of different generators."
+      ],
+      "distractors": [
+        "Estimating annual generation.",
+        "Selecting equal-power appliances.",
+        "Comparing the construction costs of different generators."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The network must keep supply and demand in balance as they change over time, not merely produce enough energy in total."
+    },
+    {
+      "form": 16,
+      "pos": 40,
+      "source": "An electric power network must maintain a balance between the supply of electricity and the demand placed on it. Demand may rise sharply when many people use appliances at similar times. Some generators can increase output quickly, while others take longer to adjust. Operators use forecasts, flexible generation and other measures to maintain the balance. Energy storage can also help by taking in energy during periods of surplus and releasing it when needed. The challenge is not merely producing enough energy over a year; it is making energy available at the times when consumers require it.",
+      "ask": "Why can demand rise sharply?",
+      "answer": "Many consumers may use appliances simultaneously.",
+      "originalDistractors": [
+        "Generators may take different amounts of time to start.",
+        "Consumers may distribute appliance use evenly throughout the day.",
+        "Stored energy may be released during a surplus."
+      ],
+      "distractors": [
+        "Generator startup times.",
+        "Even appliance use.",
+        "Stored energy may be released during a surplus."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Demand can increase quickly when many people operate electrical appliances at the same time, concentrating their consumption in one period."
+    },
+    {
+      "form": 16,
+      "pos": 41,
+      "source": "An electric power network must maintain a balance between the supply of electricity and the demand placed on it. Demand may rise sharply when many people use appliances at similar times. Some generators can increase output quickly, while others take longer to adjust. Operators use forecasts, flexible generation and other measures to maintain the balance. Energy storage can also help by taking in energy during periods of surplus and releasing it when needed. The challenge is not merely producing enough energy over a year; it is making energy available at the times when consumers require it.",
+      "ask": "How can storage help?",
+      "answer": "Shift available energy from surplus periods to demand periods.",
+      "originalDistractors": [
+        "Increase consumer demand whenever generation is low.",
+        "Make all generators adjust their output at the same rate.",
+        "Replace forecasting with a fixed annual supply estimate."
+      ],
+      "distractors": [
+        "Raise demand when supply falls.",
+        "Equalise generator response times.",
+        "Replace forecasting with a fixed annual supply estimate."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Storage takes in surplus energy and makes it available later when demand is greater, helping the network balance supply over time."
+    },
+    {
+      "form": 16,
+      "pos": 42,
+      "source": "An electric power network must maintain a balance between the supply of electricity and the demand placed on it. Demand may rise sharply when many people use appliances at similar times. Some generators can increase output quickly, while others take longer to adjust. Operators use forecasts, flexible generation and other measures to maintain the balance. Energy storage can also help by taking in energy during periods of surplus and releasing it when needed. The challenge is not merely producing enough energy over a year; it is making energy available at the times when consumers require it.",
+      "ask": "Why is annual production alone insufficient?",
+      "answer": "Energy must also be available when demanded.",
+      "originalDistractors": [
+        "Annual production measures only the speed of generator adjustment.",
+        "Annual production excludes the energy consumed by appliances.",
+        "Annual production is useful only when no storage is available."
+      ],
+      "distractors": [
+        "It measures generator speed.",
+        "It excludes appliance consumption.",
+        "Annual production is useful only when no storage is available."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A sufficient yearly total does not ensure that power is available at the particular moments when consumers need it."
+    },
+    {
+      "form": 16,
+      "pos": 43,
+      "source": "The word feedback is often used to describe comments that follow an assessment. However, useful feedback should help a learner decide what to do next, not merely explain what went wrong. A comment such as unclear argument may identify a problem without showing how to improve it. More specific guidance could point out that a paragraph presents a conclusion before establishing its supporting evidence. The learner can then revise the order and test whether the argument becomes easier to follow. Feedback is therefore most useful when it links an observed issue to an action the learner can take.",
+      "ask": "What is the main idea?",
+      "answer": "Effective feedback identifies an actionable way to improve.",
+      "originalDistractors": [
+        "Feedback is useful mainly when it identifies a learner's overall grade.",
+        "Feedback should list every mistake without suggesting revisions.",
+        "Feedback is more effective when learners receive identical comments."
+      ],
+      "distractors": [
+        "Provide an overall grade.",
+        "List mistakes without solutions.",
+        "Feedback is more effective when learners receive identical comments."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer argues that feedback should link a specific observed problem to an action that can help the learner improve."
+    },
+    {
+      "form": 16,
+      "pos": 44,
+      "source": "The word feedback is often used to describe comments that follow an assessment. However, useful feedback should help a learner decide what to do next, not merely explain what went wrong. A comment such as unclear argument may identify a problem without showing how to improve it. More specific guidance could point out that a paragraph presents a conclusion before establishing its supporting evidence. The learner can then revise the order and test whether the argument becomes easier to follow. Feedback is therefore most useful when it links an observed issue to an action the learner can take.",
+      "ask": "Why mention unclear argument?",
+      "answer": "To illustrate a comment that lacks specific guidance.",
+      "originalDistractors": [
+        "To show why an argument should never state a conclusion.",
+        "To demonstrate that the learner has already been given a revision plan.",
+        "To illustrate a comment that identifies the exact location of an error."
+      ],
+      "distractors": [
+        "To reject all conclusions.",
+        "To show a revision plan.",
+        "To illustrate a comment that identifies the exact location of an error."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The comment identifies a general problem but does not tell the learner what makes the argument unclear or how to revise it."
+    },
+    {
+      "form": 16,
+      "pos": 45,
+      "source": "The word feedback is often used to describe comments that follow an assessment. However, useful feedback should help a learner decide what to do next, not merely explain what went wrong. A comment such as unclear argument may identify a problem without showing how to improve it. More specific guidance could point out that a paragraph presents a conclusion before establishing its supporting evidence. The learner can then revise the order and test whether the argument becomes easier to follow. Feedback is therefore most useful when it links an observed issue to an action the learner can take.",
+      "ask": "What more useful guidance is suggested?",
+      "answer": "Explain the problem with the order of evidence and conclusion.",
+      "originalDistractors": [
+        "Tell the learner to write a longer conclusion without changing the argument.",
+        "Ask the learner to collect a completely different set of evidence.",
+        "Recommend removing all conclusions from the paragraph."
+      ],
+      "distractors": [
+        "Extend the conclusion without changing the argument.",
+        "Collect completely different evidence.",
+        "Recommend removing all conclusions from the paragraph."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer suggests identifying that a conclusion appears before its supporting evidence, so the learner can revise the order."
+    },
+    {
+      "form": 16,
+      "pos": 46,
+      "source": "The word feedback is often used to describe comments that follow an assessment. However, useful feedback should help a learner decide what to do next, not merely explain what went wrong. A comment such as unclear argument may identify a problem without showing how to improve it. More specific guidance could point out that a paragraph presents a conclusion before establishing its supporting evidence. The learner can then revise the order and test whether the argument becomes easier to follow. Feedback is therefore most useful when it links an observed issue to an action the learner can take.",
+      "ask": "What makes feedback useful?",
+      "answer": "A connection between an issue and a possible action.",
+      "originalDistractors": [
+        "A detailed grade with no explanation of the underlying issue.",
+        "A comparison with another student's performance alone.",
+        "A list of problems that the learner cannot act upon."
+      ],
+      "distractors": [
+        "A grade without explanation.",
+        "Comparison with classmates.",
+        "A list of problems that the learner cannot act upon."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The important link is between an observed difficulty and a practical next step the learner can take to address it."
+    }
+  ]
+}

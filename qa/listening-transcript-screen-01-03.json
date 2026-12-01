@@ -1,0 +1,1285 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "sourceCommit": "ce714b1b120d9f867effdb29a1b73979019644d6",
+  "status": "second transcript screen, not independent human or audio acceptance",
+  "activationAllowed": false,
+  "forms": [
+    {
+      "form": 1,
+      "path": "qa/listening-distractor-pilot.json",
+      "blob": "03fda02c236baae912898b506bf37a55fffad5c1"
+    },
+    {
+      "form": 2,
+      "path": "qa/listening-distractor-form-02.json",
+      "blob": "e5929ce4cad4dac3ada3c92c2a444e4f23c2500b"
+    },
+    {
+      "form": 3,
+      "path": "qa/listening-distractor-form-03.json",
+      "blob": "951c913307c0c166241e467b31b26b333fd32e71"
+    }
+  ],
+  "items": [
+    {
+      "form": 1,
+      "pos": 17,
+      "ask": "Why does Maya speak to the clerk?",
+      "answer": "Her current reservation is too short.",
+      "evidence": "the room is only available for thirty minutes",
+      "reason": "The initial confirmation establishes a duration problem, not a missing projector or group size.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "She needs a projector for the rehearsal.",
+        "She wants a larger group.",
+        "She never received confirmation."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 18,
+      "ask": "What limitation does room eight have?",
+      "answer": "It has no projector.",
+      "evidence": "it doesn't have a projector",
+      "reason": "The room is available all afternoon; the projector is its stated limitation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It closes at noon.",
+        "It is reserved for individual study.",
+        "It costs extra."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 19,
+      "ask": "What problem does the student identify?",
+      "answer": "The respondents mainly come from one department.",
+      "evidence": "almost everyone who answered was from the same department",
+      "reason": "The narrow respondent pool is explicit; incomplete responses and unknown recruitment are not stated.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Many respondents left questions blank.",
+        "Recruitment began before the survey was ready.",
+        "The recruitment channel is unknown."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 20,
+      "ask": "Why does the professor mention the student association?",
+      "answer": "It can help reach a broader group.",
+      "evidence": "the student association, which reaches several departments",
+      "reason": "The association broadens recruitment, not question design or respondent exclusion.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It can rewrite the survey.",
+        "It can confirm the identities of the first respondents.",
+        "It can decide which responses should be excluded."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 21,
+      "ask": "Why can't Jon collect the camera immediately?",
+      "answer": "He has not completed the in-person demonstration.",
+      "evidence": "you also need a brief in-person demonstration",
+      "reason": "The online module is already complete; the in-person prerequisite is missing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "He missed the online module.",
+        "His booking starts at eleven.",
+        "The camera needs to be inspected before use."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 22,
+      "ask": "Why does Jon reject the eleven o'clock session?",
+      "answer": "He has a class at that time.",
+      "evidence": "I have class until eleven twenty",
+      "reason": "The class conflicts with the eleven o'clock session; separate wrong reasons after overlay.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "His online safety module is unfinished.",
+        "He has another equipment reservation.",
+        "He wants a longer demonstration."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 23,
+      "ask": "Why is Mateo hesitant about attending?",
+      "answer": "He doubts his ability to participate in English.",
+      "evidence": "I'm worried my English isn't good enough",
+      "reason": "The concern is language confidence, not topic choice or compulsory attendance.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "He wants private tuition.",
+        "He has no discussion topic.",
+        "He thinks the event requires everyone to stay for both parts."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 24,
+      "ask": "How do question cards help participants?",
+      "answer": "They provide topics for the paired conversation.",
+      "evidence": "The host gives you question cards, so you don't have to invent a topic.",
+      "reason": "Cards supply conversation topics; partner logistics and proficiency selection are not stated.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "They indicate when to change partners.",
+        "They explain the rules of the later group conversation.",
+        "They let the host select participants by proficiency."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 25,
+      "ask": "Why does the student need help?",
+      "answer": "The badge shows an outdated department.",
+      "evidence": "it shows the name of my previous department",
+      "reason": "The old department is the specific badge error.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The conference name is wrong.",
+        "The opening session has changed.",
+        "The badge omits the student's name."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 26,
+      "ask": "What will the assistant do?",
+      "answer": "Update the record and print a replacement.",
+      "evidence": "I can update the record and print a replacement badge now.",
+      "reason": "Both update and reprint are planned; an unchanged reprint is insufficient.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reprint the existing record.",
+        "Ask the student to request an update from the former department.",
+        "Reserve a later session."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 27,
+      "ask": "What is the announcement mainly about?",
+      "answer": "A temporary change to building access.",
+      "evidence": "the main entrance will be closed while the automatic doors are replaced",
+      "reason": "The announcement concerns temporary access rather than a timetable change.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A revised laboratory timetable.",
+        "A permanent relocation of the science building's reception.",
+        "New laboratory safety rules."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 28,
+      "ask": "Which entrance should most students use on Monday morning?",
+      "answer": "The courtyard door near the bicycle racks.",
+      "evidence": "Please enter through the courtyard door beside the bicycle racks.",
+      "reason": "The courtyard is the general route; the accessible side entrance is a specific exception.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The accessible side entrance after contacting reception.",
+        "The original main entrance.",
+        "The door beside the building's reception desk."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 29,
+      "ask": "Why must presenters send slides in advance?",
+      "answer": "The organisers need to test the files on venue computers.",
+      "evidence": "We will test all files on the venue computers.",
+      "reason": "File testing is the purpose of early submission; extra setup is a separate arrangement.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The organisers want to assess the research findings.",
+        "The organisers need to schedule extra setup time.",
+        "The organisers plan to convert slides into posters."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 30,
+      "ask": "When can posters be delivered?",
+      "answer": "From eight on Friday morning.",
+      "evidence": "Posters can be delivered to the registration desk from eight o'clock on Friday morning.",
+      "reason": "The poster time is distinct from slide submission and early-access requests.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "On Wednesday evening.",
+        "On Thursday after requesting early access.",
+        "After the opening presentation."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 31,
+      "ask": "Why has the workshop changed?",
+      "answer": "Heavy rain is expected.",
+      "evidence": "because heavy rain is forecast",
+      "reason": "The forecast is the cause of the indoor change.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The soil is unsuitable.",
+        "Room fourteen is unavailable.",
+        "The workshop was overbooked."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 32,
+      "ask": "What activity will participants do instead of planting?",
+      "answer": "Plan a growing area and prepare labels.",
+      "evidence": "participants will learn how to plan a small growing area and prepare seed labels",
+      "reason": "Planning and labelling replace planting; alternatives that include immediate planting contradict the task.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Prepare soil for seedlings.",
+        "Learn to use gardening gloves and outdoor equipment.",
+        "Design a planting area and transplant seedlings immediately."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 33,
+      "ask": "What is required to collect an item?",
+      "answer": "A description and identification.",
+      "evidence": "must describe it and provide identification",
+      "reason": "The two-part key states both requirements; alternatives that substitute a different requirement are incorrect.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A purchase receipt.",
+        "A description and the name of the person who found it.",
+        "A collection appointment."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 34,
+      "ask": "When will items found late on Friday be processed?",
+      "answer": "Monday.",
+      "evidence": "will be processed on Monday rather than made available during the weekend",
+      "reason": "Monday is explicit; weekend opening does not imply weekend processing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Friday.",
+        "Saturday.",
+        "Sunday."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 35,
+      "ask": "What is the main purpose of the talk?",
+      "answer": "To explain factors that cause temperature differences within cities.",
+      "evidence": "why two neighbourhoods in the same city can have different temperatures",
+      "reason": "The talk addresses local temperature influences, not historical trends or construction sites.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To explain why average city temperatures rise over decades.",
+        "To describe building-site selection.",
+        "To compare the advantages of different street paving materials."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 36,
+      "ask": "Why can paved areas remain warm after sunset?",
+      "answer": "They release energy stored during the day.",
+      "evidence": "Some of that energy is stored and released after sunset.",
+      "reason": "Stored energy explains warmth after sunset; other mechanisms are not the stated explanation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They receive direct sunlight throughout the night.",
+        "They retain moisture from plants.",
+        "They prevent warm air from moving between buildings."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 37,
+      "ask": "What is one possible disadvantage of a narrow street?",
+      "answer": "Ventilation may be limited.",
+      "evidence": "A narrow street may receive less direct sunlight but also have less ventilation.",
+      "reason": "Less ventilation is the explicit disadvantage; no claim that storage stops.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Sunlight may increase.",
+        "Heat storage may stop.",
+        "Plants may dry out."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 38,
+      "ask": "Why does the lecturer recommend sensors in several streets?",
+      "answer": "To compare local conditions and identify different influences.",
+      "evidence": "The goal is to separate the effects of materials, vegetation, and local airflow",
+      "reason": "Several sensors distinguish local influences, not regional averages or construction stages.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To estimate temperatures across the region.",
+        "To measure the same street at different stages of construction.",
+        "To choose the street with the most accurate existing thermometer."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 39,
+      "ask": "What distinction does the lecturer make?",
+      "answer": "Recognising material and recalling it independently.",
+      "evidence": "the difference between recognition and recall",
+      "reason": "The key distinguishes familiarity from independently producing remembered information.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reading and understanding.",
+        "Memorising a page and repeating it while looking at the text.",
+        "Classroom and independent learning."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 40,
+      "ask": "What example of retrieval practice is given?",
+      "answer": "Closing a book and writing down remembered information.",
+      "evidence": "close the book and write down what you remember",
+      "reason": "Retrieval requires recall without looking; copying/rereading/highlighting are different actions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Copying a familiar explanation into a notebook while reading it.",
+        "Rereading until the text feels familiar.",
+        "Highlighting likely exam material."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 41,
+      "ask": "Why is checking the recalled information important?",
+      "answer": "It helps prevent repeated errors from becoming familiar.",
+      "evidence": "repeated mistakes can become familiar too",
+      "reason": "Checking helps prevent reinforcing errors; it does not replace initial reading.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It makes the original passage look less familiar.",
+        "It eliminates the need for initial reading.",
+        "It allows students to skip material they cannot remember."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 42,
+      "ask": "What is the benefit of spacing practice?",
+      "answer": "More demanding retrieval can strengthen memory.",
+      "evidence": "Spacing makes retrieval a little more demanding, but that demand can help strengthen memory.",
+      "reason": "The benefit is more demanding retrieval and stronger memory, not effortless recall.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It makes recall easier.",
+        "It removes the need for feedback.",
+        "It makes several repetitions in one sitting equally effective."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 43,
+      "ask": "What is the main subject of the talk?",
+      "answer": "How river restoration projects work and are evaluated.",
+      "evidence": "a project cannot be evaluated just by looking at its appearance immediately after construction",
+      "reason": "The lecture explains restoration methods and evaluation over time.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "How straight channels support drainage.",
+        "How researchers identify the original course of a river.",
+        "How organisms compete in pools."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 44,
+      "ask": "What is a possible benefit of reconnecting a floodplain?",
+      "answer": "High water can spread across a wider area.",
+      "evidence": "allowing high flows to spread over a wider area",
+      "reason": "Floodplain reconnection creates space for high flows, not a narrower faster channel.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Water flows faster through a narrower channel.",
+        "Upstream sediment stops entering.",
+        "All newly planted vegetation remains above floodwater."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 45,
+      "ask": "Why does the lecturer mention gravel beds and pools?",
+      "answer": "They illustrate habitat variety for different organisms.",
+      "evidence": "shallow gravel beds and deeper pools, which support organisms with different requirements",
+      "reason": "The examples demonstrate varied habitats, not transport or an exact historical reconstruction.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They improve channel navigation.",
+        "They replace water monitoring.",
+        "They demonstrate how to reproduce a river's exact historical course."
+      ]
+    },
+    {
+      "form": 1,
+      "pos": 46,
+      "ask": "Why is long-term monitoring needed?",
+      "answer": "Conditions can change after construction.",
+      "evidence": "Sediment arriving from upstream may fill new pools, and changing water levels can affect newly planted vegetation.",
+      "reason": "These changes explain why researchers monitor over several seasons.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The historical channel must be recreated.",
+        "Construction plans need approval.",
+        "Water quality never varies."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 17,
+      "ask": "Why is the digital certificate unavailable?",
+      "answer": "Records are being updated.",
+      "evidence": "We are updating the records this week.",
+      "reason": "The administrator explicitly explains the temporary unavailability.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Records are being deleted.",
+        "The student's approval is missing.",
+        "The office has not received the certificate request."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 18,
+      "ask": "What will the student obtain today?",
+      "answer": "A temporary printed certificate.",
+      "evidence": "I can print a temporary certificate today",
+      "reason": "The printed temporary certificate is available today; the official digital copy is not.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "An official digital certificate.",
+        "An appointment confirmation.",
+        "A printed record of the student's revised enrolment status."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 19,
+      "ask": "What is wrong with the recording?",
+      "answer": "Background noise is audible.",
+      "evidence": "there is a constant hum in the background",
+      "reason": "The problem is audible noise; no missing recording sections or intermittent microphone are described.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The introduction is out of order.",
+        "The microphone cuts out during pauses.",
+        "The second recording is incomplete."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 20,
+      "ask": "What does A suggest?",
+      "answer": "Use another recording room.",
+      "evidence": "Try the smaller studio upstairs; it has quieter equipment.",
+      "reason": "A proposes a different room, not editing or adjusting the original room.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Switch off the computer and record in the same room.",
+        "Move the microphone away from the speaker.",
+        "Edit the hum out of the recording."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 21,
+      "ask": "Why does the student speak to the tutor?",
+      "answer": "The textbook delivery is delayed.",
+      "evidence": "the supplier says it will arrive in three weeks",
+      "reason": "The student's immediate issue is the late textbook delivery.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The wrong textbook arrived.",
+        "The supplier has cancelled the order.",
+        "The next seminar requires chapters from a different edition."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 22,
+      "ask": "How can the student prepare now?",
+      "answer": "Read the reserved chapters.",
+      "evidence": "I have put those chapters on reserve in the library.",
+      "reason": "Reading the reserved chapters supplies the material needed for the seminar.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Request a refund.",
+        "Use the tutor's summary.",
+        "Wait until the book arrives in three weeks."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 23,
+      "ask": "What prevents B from booking now?",
+      "answer": "The date is outside the booking window.",
+      "evidence": "the website only allows members to book seven days in advance. Our session is ten days away.",
+      "reason": "The date, rather than a stated membership problem, prevents booking.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The group lacks a membership.",
+        "The training session has been cancelled.",
+        "The hall is closed for the whole month."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 24,
+      "ask": "What will B probably do?",
+      "answer": "Try again on Thursday.",
+      "evidence": "Then set a reminder for Thursday.",
+      "reason": "The recommendation plus B's agreement supports trying on Thursday.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Contact the hall staff.",
+        "Book an earlier date.",
+        "Wait until the day of the training session."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 25,
+      "ask": "Why will the assistant mark the tripod?",
+      "answer": "It needs inspection.",
+      "evidence": "I'll mark it for inspection.",
+      "reason": "The loose clip requires inspection, not late-return processing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It is overdue.",
+        "It is ready to borrow.",
+        "It needs a new equipment induction label."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 26,
+      "ask": "What is the student asked to do?",
+      "answer": "Describe when the problem appeared.",
+      "evidence": "It was loose when I first unfolded it. Shall I write that down?",
+      "reason": "The student's offer and assistant's assent support documenting when the problem appeared.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Report the borrowing period.",
+        "Photograph the loose clip.",
+        "Confirm it was damaged during transport."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 27,
+      "ask": "Why is registration required by Friday?",
+      "answer": "To prepare materials for participants.",
+      "evidence": "Registration closes on Friday because the centre must prepare individual materials.",
+      "reason": "Preparation, not distribution before registration closes, is the stated reason.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To allocate the classroom.",
+        "To confirm opening hours.",
+        "To distribute materials before the registration period closes."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 28,
+      "ask": "When should intermediate learners attend?",
+      "answer": "Wednesday at four.",
+      "evidence": "intermediate students can attend on Wednesday. Both groups meet in room nine at four",
+      "reason": "Wednesday at four is supported; nine is the room number.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Monday at four.",
+        "Wednesday at nine.",
+        "Friday at four."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 29,
+      "ask": "What should students with their own tickets bring?",
+      "answer": "Proof of payment.",
+      "evidence": "If you have already purchased your own ticket, bring the receipt instead.",
+      "reason": "The student's receipt is proof of payment, not a department ticket or receipt.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Their ticket without payment evidence.",
+        "A new ticket from the department.",
+        "The department's receipt."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 30,
+      "ask": "Which expense will not be reimbursed?",
+      "answer": "A first-class upgrade.",
+      "evidence": "The department will reimburse the standard fare, but cannot cover first-class upgrades.",
+      "reason": "The excluded expense is the upgrade; no other fee policy is given.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The standard fare.",
+        "The booking fee.",
+        "The fare for a ticket purchased before Thursday."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 31,
+      "ask": "Where can bicycles be parked during the closure?",
+      "answer": "Behind the gym.",
+      "evidence": "A temporary rack has been installed behind the gym.",
+      "reason": "The named parking location is unambiguous after excluding the overflow implication.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Beside the library.",
+        "Beside reception.",
+        "In the closed bicycle area."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 32,
+      "ask": "Why must bicycles be removed by Saturday?",
+      "answer": "Maintenance is about to begin.",
+      "evidence": "before maintenance begins on Saturday morning",
+      "reason": "Maintenance is the stated reason for removal, not a new event or temporary rack removal.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The gate is reopening.",
+        "Security will relocate the rack.",
+        "The temporary parking area will be removed that morning."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 33,
+      "ask": "Who is the afternoon screening intended for?",
+      "answer": "School groups.",
+      "evidence": "The earlier screening at two is reserved for school groups.",
+      "reason": "The afternoon screening is specifically reserved for school groups.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Society members.",
+        "Other visitors.",
+        "Students organising the documentary screening."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 34,
+      "ask": "Why should visitors reserve a seat?",
+      "answer": "Space in the room is limited.",
+      "evidence": "because the screening room has limited capacity",
+      "reason": "Limited seating is the purpose of reservations.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Only members may attend.",
+        "Admission fees may change.",
+        "Seats are assigned in order of arrival."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 35,
+      "ask": "What is the main purpose of the talk?",
+      "answer": "To explain how rock properties reveal formation history.",
+      "evidence": "Geologists use texture as one clue to a rock's formation history.",
+      "reason": "The lecture explains how several rock properties reveal formation history.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To compare mineral hardness.",
+        "To explain the colours of different rocks.",
+        "To describe how geologists measure the depth of molten material."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 36,
+      "ask": "Why can underground cooling produce larger crystals?",
+      "answer": "Crystals have more time to grow.",
+      "evidence": "crystals often have enough time to grow relatively large",
+      "reason": "Longer cooling time is the explanation for larger crystals.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Cooling occurs more rapidly.",
+        "The rocks contain fewer minerals.",
+        "Molten material already contains large crystals before cooling."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 37,
+      "ask": "What limitation of texture is mentioned?",
+      "answer": "It may not establish mineral composition.",
+      "evidence": "texture alone cannot always identify its mineral composition",
+      "reason": "Composition cannot always be established from texture alone; texture still gives formation clues.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It cannot reveal cooling rates.",
+        "It shows only chemical properties.",
+        "It identifies minerals only in rocks with small crystals."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 38,
+      "ask": "What approach does the lecturer recommend?",
+      "answer": "Use several observations together.",
+      "evidence": "several observations are needed to reconstruct a rock's history reliably",
+      "reason": "The recommended method combines observations.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Use colour alone.",
+        "Compare only crystal size.",
+        "Measure hardness before examining any other property."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 39,
+      "ask": "What is the main topic?",
+      "answer": "The role of context in understanding speech.",
+      "evidence": "The brain uses context to fill in some missing information.",
+      "reason": "The central topic is context in understanding speech, not how speaking volume changes.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "How noise changes the sounds speakers produce.",
+        "How long people remember familiar words.",
+        "How speakers adjust their volume in crowds."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 40,
+      "ask": "Why does the lecturer mention salt?",
+      "answer": "To illustrate how context can help predict a word.",
+      "evidence": "a partially obscured final word may be predictable from the situation",
+      "reason": "Salt illustrates contextual prediction, not word length or speaking clarity.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To compare word lengths.",
+        "To explain why requests are spoken more clearly.",
+        "To show that familiar words eliminate background noise."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 41,
+      "ask": "What possible disadvantage of expectations is described?",
+      "answer": "They can lead listeners to misidentify unexpected words.",
+      "evidence": "it can also introduce mistakes when an unexpected word is spoken",
+      "reason": "The specific disadvantage is mistaken recognition of unexpected words, not general distraction.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Listeners may stop using context in familiar sentences.",
+        "Listeners may become more sensitive to unexpected sounds.",
+        "Listeners may identify the context without hearing a word."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 42,
+      "ask": "How do researchers investigate this phenomenon?",
+      "answer": "Compare recognition under different contexts and noise levels.",
+      "evidence": "They compare familiar and unfamiliar contexts to see how expectations influence recognition.",
+      "reason": "The preceding sentence explicitly varies background noise; both variables support the key.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Measure people's speaking volume.",
+        "Compare the frequency of familiar words in written texts.",
+        "Ask listeners to repeat sentences only in a quiet environment."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 43,
+      "ask": "What is the central idea?",
+      "answer": "Dead wood can have valuable ecological functions.",
+      "evidence": "dead branches and fallen trunks provide shelter and food for many organisms",
+      "reason": "The lecture also explains nutrient cycling, supporting dead wood's ecological functions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Plantations reproduce natural habitats.",
+        "Dead wood removes soil nutrients.",
+        "Timber production requires removing every fallen branch."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 44,
+      "ask": "What happens as fallen wood decomposes?",
+      "answer": "Nutrients return to the soil.",
+      "evidence": "As these materials decay, nutrients gradually return to the soil.",
+      "reason": "The source states nutrient return, not permanent storage or soil depletion.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Nutrients remain in trunks.",
+        "Soil nutrients are lost.",
+        "The material becomes unavailable to other organisms."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 45,
+      "ask": "Why may timber plantations remove dead wood?",
+      "answer": "To simplify harvesting operations.",
+      "evidence": "may remove much of this dead wood to simplify harvesting",
+      "reason": "Harvesting is the stated practical reason.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To create habitats.",
+        "To increase nutrient cycling.",
+        "To reproduce the conditions found in natural forests."
+      ]
+    },
+    {
+      "form": 2,
+      "pos": 46,
+      "ask": "What practice does the lecturer describe?",
+      "answer": "Retaining some dead material where appropriate.",
+      "evidence": "leaving selected fallen material in appropriate locations",
+      "reason": "The described practice is selective retention rather than total removal or indiscriminate retention.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Remove all fallen branches.",
+        "Replace dead wood with living trees.",
+        "Remove fallen material only after all nutrients have returned to soil."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 17,
+      "ask": "What is the student's concern?",
+      "answer": "Lack of experience with a manual camera.",
+      "evidence": "I've never used a manual camera",
+      "reason": "The concern is lack of manual-camera experience.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Difficulty reserving a camera.",
+        "Uncertainty about course levels.",
+        "Concern that the first sessions involve editing rather than photography."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 18,
+      "ask": "What must the student do before class?",
+      "answer": "Reserve a camera.",
+      "evidence": "you must reserve it before class",
+      "reason": "The reserve requirement is explicit; previous experience or purchase is not required.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Buy a camera.",
+        "Complete the first session.",
+        "Demonstrate the camera controls to the instructor."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 19,
+      "ask": "What problem do the speakers face?",
+      "answer": "There are too few chairs.",
+      "evidence": "twenty people registered for the discussion, but only twelve chairs",
+      "reason": "The numerical shortage of chairs is the issue.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The room is inaccessible.",
+        "The supervisor is absent.",
+        "The spare chairs are reserved for another event."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 20,
+      "ask": "What does A ask B to consider?",
+      "answer": "Keeping the entrance accessible.",
+      "evidence": "leave enough space near the entrance for anyone who uses a wheelchair",
+      "reason": "The requested consideration is entrance access, not an earlier arrival.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Arranging chairs near the entrance.",
+        "Moving the original chairs.",
+        "Asking wheelchair users to arrive earlier."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 21,
+      "ask": "Why is the student worried?",
+      "answer": "The submission displays an unexpected filename.",
+      "evidence": "the system shows the wrong filename",
+      "reason": "The unexpected filename is the stated concern.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The upload is missing.",
+        "The submission time is incorrect.",
+        "The file size shown in the history is incorrect."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 22,
+      "ask": "What does the tutor request?",
+      "answer": "Information identifying the upload.",
+      "evidence": "Send me the correct filename and a screenshot of the confirmation.",
+      "reason": "The tutor asks for identifiers to investigate, not a new submission.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A new submission.",
+        "The essay's first page.",
+        "A list of the files submitted by other students."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 23,
+      "ask": "What is the visitor trying to find out?",
+      "answer": "Whether refreshments are available.",
+      "evidence": "Is the museum café open during the renovation?",
+      "reason": "The visitor wants to know whether refreshments are available during renovation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Whether renovation has finished.",
+        "Whether lunch is included.",
+        "Whether visitors may eat inside the exhibition rooms."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 24,
+      "ask": "What can the visitor purchase?",
+      "answer": "A sandwich at the courtyard kiosk.",
+      "evidence": "It serves drinks and sandwiches, not hot meals.",
+      "reason": "The kiosk serves sandwiches; main-café options and kiosk hot meals are incorrect.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "A hot lunch in the main café.",
+        "A cooked meal at the kiosk.",
+        "A sandwich inside the closed main café."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 25,
+      "ask": "Why did B revise the design?",
+      "answer": "The lettering may be difficult to read.",
+      "evidence": "its contrast is too low for the small lettering",
+      "reason": "Readability of small lettering motivates the revision.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The blue ink is unavailable.",
+        "The paper size is wrong.",
+        "The printer needs more information in the small lettering."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 26,
+      "ask": "What do they decide to do?",
+      "answer": "Test a printed sample.",
+      "evidence": "Let's print a small sample before we decide.",
+      "reason": "They choose testing before approval.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Approve the lighter design.",
+        "Ask the printer to choose.",
+        "Increase the text size without testing either design."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 27,
+      "ask": "Where should students hold group discussions?",
+      "answer": "On the ground floor.",
+      "evidence": "Collaborative workspaces on the ground floor will remain available without reservation.",
+      "reason": "Group work is permitted on the ground floor; fourth-floor restrictions are explicit.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "On the fourth floor.",
+        "Near reception.",
+        "In a reserved study room upstairs."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 28,
+      "ask": "Who should use the small booths?",
+      "answer": "Students attending online meetings.",
+      "evidence": "Students who need to attend online meetings should use the small booths near reception.",
+      "reason": "The booths are for online meetings; duplicate in-person collaboration alternatives excluded.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Students doing group work in person.",
+        "Students reading independently.",
+        "Students returning borrowed books."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 29,
+      "ask": "Who needs to arrive early?",
+      "answer": "People intending to use the equipment.",
+      "evidence": "anyone who wants to handle the equipment must attend a short safety briefing at ten thirty",
+      "reason": "Handling equipment, rather than watching, triggers the early arrival requirement.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Visitors who only watch.",
+        "Everyone attending the demonstration.",
+        "Visitors who have used the equipment before."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 30,
+      "ask": "What takes place at ten thirty?",
+      "answer": "A safety briefing.",
+      "evidence": "a short safety briefing at ten thirty",
+      "reason": "The briefing time is explicit; the main demonstration begins at eleven.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Equipment registration.",
+        "The main demonstration.",
+        "A practice period for all spectators."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 31,
+      "ask": "Which activity is still affected?",
+      "answer": "Advanced diving.",
+      "evidence": "Advanced diving sessions will be rescheduled.",
+      "reason": "Advanced diving remains affected, while beginner swimming resumes.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Beginner lessons.",
+        "Shallow-end swimming.",
+        "Lessons scheduled after the final checks."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 32,
+      "ask": "Why is the deep end unavailable?",
+      "answer": "Final maintenance checks are pending.",
+      "evidence": "while the final checks are completed",
+      "reason": "Pending checks explain deep-end closure.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Beginner classes need it.",
+        "Diving instructors are absent.",
+        "The pool is waiting for new class registrations."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 33,
+      "ask": "What should applicants include?",
+      "answer": "A reference.",
+      "evidence": "Please submit one reference from a teacher or employer together with your application.",
+      "reason": "The reference is explicit; existing semantic override removes alternatives that also answer reference.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "A résumé.",
+        "A list of availability dates.",
+        "A project proposal."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 34,
+      "ask": "What should someone do if a reference is delayed?",
+      "answer": "Apply on time and arrange later delivery.",
+      "evidence": "submit the application on time and ask the referee to send the document separately within five days",
+      "reason": "The required actions are on-time application and delayed but bounded reference delivery.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Wait for the reference.",
+        "Submit only the reference first.",
+        "Submit the application without ever sending a reference."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 35,
+      "ask": "What relationship is discussed?",
+      "answer": "Surface area and volume as size changes.",
+      "evidence": "its volume grows more rapidly than its surface area",
+      "reason": "The stated size relationship is between surface area and volume.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Body mass and movement.",
+        "The effect of insulation on body volume.",
+        "How an animal's shape determines its preferred habitat."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 36,
+      "ask": "Why do small mammals tend to lose heat relatively quickly?",
+      "answer": "Their surface area is large relative to volume.",
+      "evidence": "more surface area for each unit of body volume",
+      "reason": "The relevant measure is relative, not total, surface area.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They have larger total surface areas.",
+        "They have higher volume relative to area.",
+        "They always have less effective insulation than large mammals."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 37,
+      "ask": "Why mention a burrow?",
+      "answer": "To illustrate a behavioural way to reduce heat loss.",
+      "evidence": "a small mammal can reduce heat loss by sheltering in a burrow",
+      "reason": "The burrow exemplifies behavioural adaptation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To compare burrow sizes.",
+        "To explain why insulation is irrelevant underground.",
+        "To demonstrate that small mammals have greater body volume underground."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 38,
+      "ask": "What does the lecturer suggest about geometry?",
+      "answer": "It is useful but not the only factor.",
+      "evidence": "combine geometry with information about an animal's environment and adaptations",
+      "reason": "Geometry is useful alongside other factors.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It predicts all heat loss.",
+        "It matters only for identical sizes.",
+        "It should be replaced entirely by observations of behaviour."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 39,
+      "ask": "What is the talk about?",
+      "answer": "How reflected sound affects room acoustics.",
+      "evidence": "may travel directly from its source or reflect from surrounding surfaces",
+      "reason": "The lecture explains reflected sound and its effect on acoustics.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "How instruments produce sound.",
+        "The measurement of sound volume.",
+        "How to measure the distance between a speaker and listener."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 40,
+      "ask": "What is reverberation?",
+      "answer": "Sound that persists because of reflections.",
+      "evidence": "This persistence is known as reverberation.",
+      "reason": "The preceding sentence explains reflections continuing after sound stops.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Sound arriving directly.",
+        "The absorption of sound by curtains.",
+        "An increase in frequency after the sound stops."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 41,
+      "ask": "Why can excessive reverberation reduce speech clarity?",
+      "answer": "Successive sounds overlap.",
+      "evidence": "because successive sounds overlap",
+      "reason": "Overlap, not pitch or complete loss of sound, reduces speech clarity.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Sounds lose pitch.",
+        "Direct sound disappears.",
+        "Hard surfaces prevent sound from reaching distant listeners."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 42,
+      "ask": "How do designers choose acoustic treatments?",
+      "answer": "According to the intended use of the space.",
+      "evidence": "The ideal acoustic environment depends on whether the space is intended for a concert, a classroom or another activity.",
+      "reason": "The intended use determines appropriate acoustic treatment.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "According to room size alone.",
+        "Use the same absorption everywhere.",
+        "Maximise reverberation regardless of the activity intended for the space."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 43,
+      "ask": "What is the lecturer's main focus?",
+      "answer": "Resilience of urban travel networks.",
+      "evidence": "A network with several alternative routes is often more resilient when one road becomes blocked.",
+      "reason": "The central concern is network resilience, not normal maximum speed.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Maximum road speeds.",
+        "Traffic volume under normal conditions.",
+        "Reducing construction costs by removing alternative routes."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 44,
+      "ask": "What benefit do alternative routes offer?",
+      "answer": "Journeys can continue when a route is blocked.",
+      "evidence": "several alternative routes is often more resilient when one road becomes blocked",
+      "reason": "Alternative routes permit continued journeys after a blockage.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Travel times become identical.",
+        "Public transport becomes unnecessary.",
+        "They allow road construction to continue without extra costs."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 45,
+      "ask": "Why does the lecturer mention the cost of roads?",
+      "answer": "To explain a trade-off in adding infrastructure.",
+      "evidence": "building additional roads is expensive and can create other problems",
+      "reason": "The mention of cost explains a trade-off in infrastructure expansion.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To justify removing existing roads.",
+        "To show why new roads are the only solution.",
+        "To explain why traffic infrastructure occupies no valuable space."
+      ]
+    },
+    {
+      "form": 3,
+      "pos": 46,
+      "ask": "What is the goal of resilience planning?",
+      "answer": "Maintain essential journeys during disruptions.",
+      "evidence": "ensure that essential journeys can continue even when one part of the network fails",
+      "reason": "The goal is continued essential travel under disruption.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Maximise normal travel speeds.",
+        "Make every road equally busy.",
+        "Eliminate the use of alternative transport during disruptions."
+      ]
+    }
+  ]
+}

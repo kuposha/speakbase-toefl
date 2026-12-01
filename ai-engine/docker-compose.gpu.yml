@@ -1,0 +1,4 @@
+# Optional override for supported NVIDIA GPU / Docker Desktop.
+services:
+  ollama:
+    gpus: all

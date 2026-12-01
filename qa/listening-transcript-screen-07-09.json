@@ -1,0 +1,1285 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "sourceCommit": "aa5a351cdacc6bc3d0d839887554beb1d14ffceb",
+  "status": "second transcript screen, not independent human or audio acceptance",
+  "activationAllowed": false,
+  "forms": [
+    {
+      "form": 7,
+      "path": "qa/listening-distractor-form-07.json",
+      "blob": "bed6b4c2d64f835b3bc65962503617c77796a91d"
+    },
+    {
+      "form": 8,
+      "path": "qa/listening-distractor-form-08.json",
+      "blob": "5728d954139db4470288725912a779ab29b32d55"
+    },
+    {
+      "form": 9,
+      "path": "qa/listening-distractor-form-09.json",
+      "blob": "6f5f48371e5e30fb877bc9bd644eac85d4dff24a"
+    }
+  ],
+  "items": [
+    {
+      "form": 7,
+      "pos": 17,
+      "ask": "Why does the student contact the adviser?",
+      "answer": "The intended job has changed.",
+      "evidence": "I've decided to apply for an engineering placement",
+      "reason": "The intended position changed from marketing to engineering.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The appointment time is unsuitable.",
+        "The original advertisement was withdrawn.",
+        "The adviser suggested applying for two placements."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 18,
+      "ask": "What will the adviser modify?",
+      "answer": "The practice questions.",
+      "evidence": "I'll adapt our questions",
+      "reason": "The adviser adapts the practice questions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The appointment time.",
+        "The actual application.",
+        "The list of available placements."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 19,
+      "ask": "What may explain the inconsistency?",
+      "answer": "The sensors were in different conditions.",
+      "evidence": "one sensor beside a sunny window and the other in shade",
+      "reason": "Different environmental conditions may explain inconsistent readings.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The recording times differed.",
+        "The scales were different.",
+        "The readings were taken after the sensors had been moved."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 20,
+      "ask": "What will they do next?",
+      "answer": "Test the sensors in the same place.",
+      "evidence": "move both to the same location for comparison",
+      "reason": "The speakers plan a same-location trial.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Move only one sensor.",
+        "Compare with earlier readings.",
+        "Record readings at the window and in the shade again."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 21,
+      "ask": "How can the student borrow a book?",
+      "answer": "Show alternative photographic identification.",
+      "evidence": "Show another photo ID and I can access your record",
+      "reason": "Alternative photo identification permits borrowing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Present the security report.",
+        "Request a borrowing pass.",
+        "Have the librarian look up the record without any ID."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 22,
+      "ask": "Why contact security?",
+      "answer": "To prevent misuse of the lost card.",
+      "evidence": "so nobody else can use it",
+      "reason": "Reporting the card prevents misuse.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To arrange a loan.",
+        "To obtain replacement identification.",
+        "To confirm the student's library membership."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 23,
+      "ask": "What is the problem?",
+      "answer": "The presentation exceeds the time limit.",
+      "evidence": "Our presentation is fourteen minutes and the limit is ten",
+      "reason": "The presentation is four minutes over its limit.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The background lacks detail.",
+        "The time slot has changed.",
+        "The conclusion contains fewer examples than required."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 24,
+      "ask": "Which part will be shortened most?",
+      "answer": "The background section.",
+      "evidence": "The background section takes five minutes. We could summarise it in two",
+      "reason": "The background is explicitly reduced by three minutes.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The conclusion.",
+        "The main examples.",
+        "The transition into the background."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 25,
+      "ask": "What mistake occurred?",
+      "answer": "The wrong desk model arrived.",
+      "evidence": "the delivered model has shelves instead",
+      "reason": "The delivered desk does not match the drawer model.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The ordered desk was not dispatched.",
+        "The desk arrived with a missing shelf.",
+        "The order record specifies a different model."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 26,
+      "ask": "What should the customer keep?",
+      "answer": "The packaging.",
+      "evidence": "Please keep the packaging",
+      "reason": "Packaging is needed for collection.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The instructions.",
+        "The shelves.",
+        "The order confirmation."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 27,
+      "ask": "What is provided?",
+      "answer": "Climbing equipment.",
+      "evidence": "All necessary equipment is provided",
+      "reason": "Equipment, not clothing or transportation, is provided.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Flexible clothing.",
+        "Permission forms.",
+        "Transportation to the sports centre."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 28,
+      "ask": "Why arrive early?",
+      "answer": "For a safety introduction.",
+      "evidence": "arrive fifteen minutes early for a safety introduction",
+      "reason": "Safety instruction is the stated purpose.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To collect suitable clothing.",
+        "To practise climbing before instruction.",
+        "To reserve equipment."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 29,
+      "ask": "What remains accessible?",
+      "answer": "Online exercises from personal devices.",
+      "evidence": "Students can still access the online exercises from their own devices",
+      "reason": "Personal-device access remains available.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The laboratory computers through a remote connection.",
+        "The laboratory computers if students bring headsets.",
+        "Only downloaded exercises without internet access."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 30,
+      "ask": "What condition applies to headsets?",
+      "answer": "Return them before closing.",
+      "evidence": "must be returned before closing time",
+      "reason": "Headsets are due before closing.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reserve them in advance.",
+        "Use them only in the laboratory.",
+        "They must be returned before the next day's opening time."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 31,
+      "ask": "Who can attend?",
+      "answer": "Students with or without a draft.",
+      "evidence": "attendance is open to students who have not started",
+      "reason": "A draft is optional; the key includes both groups.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Only students with a finished CV draft.",
+        "Only students with an individual consultation booking.",
+        "Only students who have received CV feedback."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 32,
+      "ask": "How can students obtain individual feedback?",
+      "answer": "Book a separate session.",
+      "evidence": "Individual feedback sessions will be offered separately after the workshop through the booking system",
+      "reason": "Separate booked feedback is specified.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Request a draft review during the group workshop.",
+        "Submit a draft with workshop registration.",
+        "Wait for automatic written feedback."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 33,
+      "ask": "When does the exhibition end?",
+      "answer": "Eight tonight.",
+      "evidence": "Visitors already inside may stay until eight",
+      "reason": "Eight is closing time for the exhibition itself.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Seven tonight.",
+        "Seven tomorrow evening.",
+        "One hour after tomorrow's opening."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 34,
+      "ask": "Who can remain after seven?",
+      "answer": "Visitors already inside.",
+      "evidence": "Visitors already inside may stay until eight",
+      "reason": "The key specifies visitors who are already inside.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "New arrivals.",
+        "Staff-door users.",
+        "Visitors with an advance booking for tomorrow."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 35,
+      "ask": "Why can a steel ship float?",
+      "answer": "Its overall shape and air-filled volume reduce average density.",
+      "evidence": "its shape encloses a large volume of air",
+      "reason": "The air-filled shape reduces the overall average density.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Steel becomes less dense in water.",
+        "Cargo creates an upward force.",
+        "The ship's steel hull does not displace any water."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 36,
+      "ask": "What happens when cargo is added?",
+      "answer": "The ship displaces more water and sits lower.",
+      "evidence": "Loading additional cargo makes the ship sit lower",
+      "reason": "Lower position corresponds to greater water displacement.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The ship displaces less water and rises.",
+        "It stays at the same height but displaces heavier water.",
+        "It rises as its average density decreases."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 37,
+      "ask": "What does the lecturer say about displaced water?",
+      "answer": "Its weight relates to the upward force.",
+      "evidence": "The weight of the displaced water corresponds to the upward force acting on the object.",
+      "reason": "The lecture explicitly links weight to upward force.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Its volume alone determines the ship's total weight.",
+        "Its weight is unrelated to the upward force.",
+        "Its weight decreases as cargo is added."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 38,
+      "ask": "Why calculate loading limits?",
+      "answer": "To maintain a safe margin above the water.",
+      "evidence": "leave sufficient space between the water and the deck",
+      "reason": "Loading limits preserve the safe margin.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To maximise cargo regardless of deck height.",
+        "To minimise the displaced water volume.",
+        "To maintain constant depth regardless of load."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 39,
+      "ask": "What distinction is made?",
+      "answer": "A headline summarises briefly while an article supplies context.",
+      "evidence": "A headline must convey a topic quickly within a limited space, while the article can explain qualifications and context.",
+      "reason": "Headlines are brief; articles can add context.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A headline provides detailed context while the article only summarises.",
+        "Both provide identical information.",
+        "An article is mainly intended to repeat the headline in different words."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 40,
+      "ask": "Why mention a small sample?",
+      "answer": "To illustrate an important qualification a headline may omit.",
+      "evidence": "a headline describing a study as a breakthrough may omit that the experiment involved a small sample",
+      "reason": "The small sample is an example of omitted qualification.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To claim small experiments are never useful.",
+        "To show how readers calculate sample size from headlines.",
+        "To link headline length to study quality."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 41,
+      "ask": "How can researchers isolate headline effects?",
+      "answer": "Vary the headline while keeping the article constant.",
+      "evidence": "compare reactions to the same article with different headlines",
+      "reason": "Keeping the article fixed isolates the headline.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Change both headline and article.",
+        "Compare unrelated articles.",
+        "Keep the headline unchanged and vary the sample size of the study."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 42,
+      "ask": "What risk does relying on headlines create?",
+      "answer": "Readers may draw unsupported conclusions.",
+      "evidence": "may form conclusions that the full article does not support",
+      "reason": "Unsupported conclusions are the stated risk.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Readers may learn more qualifications.",
+        "Readers may miss the topic.",
+        "Readers may automatically consult every source before forming an opinion."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 43,
+      "ask": "What is phototropism?",
+      "answer": "Growth in response to directional light.",
+      "evidence": "A plant growing near a window may gradually bend toward the light. This response is known as phototropism.",
+      "reason": "Directional light elicits the growth response.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Roots moving toward water.",
+        "Energy production in a leaf.",
+        "The growth of stems at identical rates on both sides."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 44,
+      "ask": "What produces the bending described?",
+      "answer": "Unequal growth on opposite sides of the stem.",
+      "evidence": "differences in growth on opposite sides of the stem",
+      "reason": "Unequal stem growth causes bending.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Roots moving toward light.",
+        "Equal growth on both sides.",
+        "A change in leaf colour without a change in growth."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 45,
+      "ask": "How can researchers test the response?",
+      "answer": "Change light direction and observe growth.",
+      "evidence": "changing the direction of illumination and recording stem growth over time",
+      "reason": "The experiment varies light direction and records growth.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Keep illumination constant.",
+        "Change the pot size.",
+        "Compare the colour of leaves before moving the roots."
+      ]
+    },
+    {
+      "form": 7,
+      "pos": 46,
+      "ask": "Why might someone rotate a household plant?",
+      "answer": "To encourage more even growth.",
+      "evidence": "Rotating a pot every few days may produce a more even shape",
+      "reason": "Rotation may encourage more even growth.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To stop responses to light.",
+        "To increase root movement.",
+        "To ensure every species grows at an identical speed."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 17,
+      "ask": "Why was the answer rejected?",
+      "answer": "It was not rounded as required.",
+      "evidence": "The system expects the answer rounded to two decimal places.",
+      "reason": "Rounding format, not calculation method, caused rejection.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It needed more decimal places.",
+        "The textbook uses another formula.",
+        "The result was entered as a fraction instead of a decimal."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 18,
+      "ask": "What should the student change?",
+      "answer": "The numerical format.",
+      "evidence": "Try entering three point one four rather than the longer value.",
+      "reason": "The required change is numerical presentation.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The calculation method.",
+        "The target value in the textbook.",
+        "The unit of measurement."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 19,
+      "ask": "What is the immediate difficulty?",
+      "answer": "The laptop cannot connect to the projector.",
+      "evidence": "the projector won't connect to my laptop",
+      "reason": "The connection is the immediate problem.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The desktop cannot open the slides.",
+        "The guest arrival time has changed.",
+        "The projector displays the slides with altered formatting."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 20,
+      "ask": "Why bring a PDF?",
+      "answer": "To have a backup if formatting changes.",
+      "evidence": "bring a PDF copy in case the formatting changes",
+      "reason": "The PDF is a formatting backup.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To test connection settings.",
+        "To send an editable version.",
+        "To have a version suitable for updating slides at the last minute."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 21,
+      "ask": "Which task is available on Sunday?",
+      "answer": "Clearing the hall.",
+      "evidence": "we need people to clear the hall on Sunday afternoon",
+      "reason": "Hall clearance is the Sunday task.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Preparing decorations before opening.",
+        "Welcoming visitors at the entrance.",
+        "Checking the equipment for the setup team."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 22,
+      "ask": "What restriction does the student have?",
+      "answer": "Availability ends at five.",
+      "evidence": "I can stay until five",
+      "reason": "The student is available only until five.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Only Saturday morning is possible.",
+        "The student must leave before clearance starts.",
+        "The student is free throughout Sunday evening."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 23,
+      "ask": "What error did B notice?",
+      "answer": "The units in the table do not match the graph.",
+      "evidence": "the vertical scale is in thousands? The table header says individual units.",
+      "reason": "The units of graph and table differ.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The table header repeats the graph scale.",
+        "The values were rounded to thousands.",
+        "The table combines two different graphs."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 24,
+      "ask": "What will A change?",
+      "answer": "The values and unit label.",
+      "evidence": "I'll multiply the values and add the correct label",
+      "reason": "A will adjust both numbers and unit label.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The graph's scale.",
+        "Only the table heading.",
+        "The table's row order and rounding method."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 25,
+      "ask": "What is required to collect another person's certificate?",
+      "answer": "Written permission and identification.",
+      "evidence": "she sends written authorisation and you show your identification",
+      "reason": "Permission and collector identification are required.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A certificate number.",
+        "Verbal permission only.",
+        "Written permission without identification from the collector."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 26,
+      "ask": "What will the student do first?",
+      "answer": "Ask the classmate to send permission.",
+      "evidence": "I'll ask her to email you before I return",
+      "reason": "The first action is asking the classmate for written authorization.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Provide a certificate number.",
+        "Request delivery by post.",
+        "Return with identification before contacting the classmate."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 27,
+      "ask": "What can participants bring?",
+      "answer": "A small non-electrical item.",
+      "evidence": "one small non-electrical item",
+      "reason": "The accepted item is explicitly restricted.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Several small electrical appliances.",
+        "One large item of furniture.",
+        "One appliance requiring mains electricity."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 28,
+      "ask": "Why are electrical appliances excluded?",
+      "answer": "The workshop lacks suitable repair facilities.",
+      "evidence": "the workshop is not equipped for electrical repairs",
+      "reason": "The facilities do not support electrical repairs.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Electrical repairs take longer.",
+        "Participants lack experience.",
+        "The centre is reserved for electrical training on a different day."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 29,
+      "ask": "Why add a departure?",
+      "answer": "To reduce crowding.",
+      "evidence": "It is intended to reduce crowding on the eight o'clock bus",
+      "reason": "Crowding reduction is the reason for the added departure.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To shorten journeys.",
+        "To serve a new area.",
+        "To replace the eight o'clock departure for the whole month."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 30,
+      "ask": "What remains unchanged?",
+      "answer": "The usual route and ticket arrangements.",
+      "evidence": "No extra ticket is required, and the new departure follows the normal route.",
+      "reason": "Ticket arrangements and route remain unchanged.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "All Monday morning departure times.",
+        "Passenger numbers on the eight o'clock bus.",
+        "The number of buses in service this month."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 31,
+      "ask": "What is the group's focus?",
+      "answer": "Organising and planning essays.",
+      "evidence": "The session focuses on planning rather than grammar correction",
+      "reason": "Planning and organisation are the group focus.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Correcting grammar.",
+        "Evaluating finished research projects.",
+        "Formatting research references."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 32,
+      "ask": "Who should book an individual consultation?",
+      "answer": "Students needing sentence-level feedback.",
+      "evidence": "students seeking sentence-level feedback should book an individual consultation",
+      "reason": "Sentence-level feedback requires individual consultation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Students without an outline.",
+        "Students choosing a topic.",
+        "Students who need advice on the overall organisation of an essay."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 33,
+      "ask": "When is water unavailable?",
+      "answer": "Thursday from nine to eleven.",
+      "evidence": "water will be unavailable from nine until eleven on Thursday",
+      "reason": "The outage period is explicit.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Wednesday from nine to eleven.",
+        "Thursday from eleven until one.",
+        "Thursday from seven until nine."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 34,
+      "ask": "What should residents do in advance?",
+      "answer": "Store drinking water.",
+      "evidence": "Please fill drinking water containers beforehand",
+      "reason": "Residents should store drinking water in advance.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Move their laundry.",
+        "Collect water during closure.",
+        "Arrange to have their water containers filled after eleven."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 35,
+      "ask": "What is the central idea?",
+      "answer": "Renewable resources can be depleted if use exceeds recovery.",
+      "evidence": "if people remove fish faster than the population can replace them, its size will decline",
+      "reason": "Renewable does not mean inexhaustible.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Renewable resources recover at a fixed rate.",
+        "Extraction need not be monitored.",
+        "A resource is renewable only if it recovers within one year."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 36,
+      "ask": "Why mention a fish population?",
+      "answer": "To illustrate the balance between removal and reproduction.",
+      "evidence": "A fish population may reproduce each year",
+      "reason": "The fish example contrasts reproduction with removal.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To show that recovery always takes one year.",
+        "To compare fish with groundwater.",
+        "To demonstrate that environmental conditions do not affect reproduction."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 37,
+      "ask": "What does sustainable management compare?",
+      "answer": "Extraction and regeneration rates.",
+      "evidence": "both the rate of extraction and the rate of regeneration",
+      "reason": "Both rates must be considered.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Resource prices.",
+        "National extraction totals.",
+        "The time required for all resources to recover at an identical rate."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 38,
+      "ask": "Why is monitoring needed?",
+      "answer": "Recovery rates can change with environmental conditions.",
+      "evidence": "changes in temperature, habitat or rainfall can affect the rate at which resources recover",
+      "reason": "Changing conditions motivate monitoring.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Extraction is independent of weather.",
+        "Resources recover equally quickly.",
+        "Monitoring can prevent every change in temperature and rainfall."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 39,
+      "ask": "What control is explained?",
+      "answer": "Camera aperture.",
+      "evidence": "When a photographer adjusts an aperture, they change the size of the opening",
+      "reason": "The aperture is the control discussed.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Camera shutter speed.",
+        "Camera sensor size.",
+        "Camera focal length."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 40,
+      "ask": "Why use a larger aperture in dim conditions?",
+      "answer": "It allows more light to enter.",
+      "evidence": "A larger opening allows more light to reach the sensor",
+      "reason": "A larger opening helps in dim light.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It increases focus range.",
+        "It lengthens exposure automatically.",
+        "It reduces the amount of light reaching the sensor."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 41,
+      "ask": "What trade-off accompanies a smaller opening?",
+      "answer": "Greater depth of focus but less incoming light.",
+      "evidence": "A smaller opening generally increases that range but admits less light",
+      "reason": "A smaller aperture trades greater focus range for less light.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Less focus range and more light.",
+        "More focus range and more light.",
+        "Less depth of focus without a change in incoming light."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 42,
+      "ask": "Why mention portraits and landscapes?",
+      "answer": "They may require different focus and lighting choices.",
+      "evidence": "A portrait and a landscape may therefore require different choices",
+      "reason": "Different intended visual results require different settings.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Identical light always requires identical apertures.",
+        "A smaller aperture is always preferable.",
+        "They show how sensor size changes between photographic subjects."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 43,
+      "ask": "What is the lecturer's recommendation?",
+      "answer": "Restate another person's argument before responding.",
+      "evidence": "restate another person's argument before responding to it",
+      "reason": "Restating the other person's argument is the recommendation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Repeat one's own view.",
+        "Avoid explaining disagreements.",
+        "Respond immediately without checking one's interpretation."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 44,
+      "ask": "What benefit does restating provide?",
+      "answer": "Misunderstandings can be identified and corrected.",
+      "evidence": "This makes misunderstandings easier to identify",
+      "reason": "Restating enables clarification and correction.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It guarantees agreement.",
+        "It avoids explaining reasons.",
+        "It eliminates every disagreement about the group's goals."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 45,
+      "ask": "What may participants discover?",
+      "answer": "They share a goal but prefer different methods.",
+      "evidence": "they agree on the goal but disagree about the method",
+      "reason": "The participants may share a goal but differ on methods.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Different goals but identical methods.",
+        "They must abandon their goal.",
+        "They have no reason to explain their different positions."
+      ]
+    },
+    {
+      "form": 8,
+      "pos": 46,
+      "ask": "Does the technique require abandoning one's position?",
+      "answer": "No, it supports more accurate responses.",
+      "evidence": "The technique does not require them to abandon their own view",
+      "reason": "The technique does not demand changing one's position.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Yes, it requires accepting the other argument.",
+        "Yes, disagreement must end.",
+        "Only when the other speaker has more evidence."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 17,
+      "ask": "What is the difficulty?",
+      "answer": "The student's current booking is at the wrong level.",
+      "evidence": "the confirmation shows a different level",
+      "reason": "The booking is at the wrong level.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The classroom has moved.",
+        "The confirmation never arrived.",
+        "The beginner class begins earlier than expected."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 18,
+      "ask": "What option does the student select?",
+      "answer": "A beginner place next month.",
+      "evidence": "I'll take the confirmed place next month",
+      "reason": "The student chooses a confirmed beginner place next month.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Stay in the present class.",
+        "Join the current waiting list.",
+        "A confirmed place in a different level next month."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 19,
+      "ask": "What is missing from the recording?",
+      "answer": "The final decision.",
+      "evidence": "The online meeting recording ends before the final decision.",
+      "reason": "The recording omits the decision.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The earlier discussion.",
+        "The connection problem.",
+        "The date when the meeting began."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 20,
+      "ask": "What does A request?",
+      "answer": "Add the decision to the written minutes.",
+      "evidence": "add that decision to the shared minutes",
+      "reason": "A asks to document the decision.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Attach the recording.",
+        "Arrange another vote.",
+        "Add a summary of the technical connection problem."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 21,
+      "ask": "What has happened to the temporary exhibition?",
+      "answer": "It has ended.",
+      "evidence": "That exhibition ended yesterday",
+      "reason": "The exhibition has ended, not merely closed for the day.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "It is closed only for today.",
+        "It has become part of the permanent collection.",
+        "It reopens tomorrow."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 22,
+      "ask": "What alternative does the guide offer?",
+      "answer": "A permanent collection section and catalogue.",
+      "evidence": "The permanent collection upstairs has a section on historic buildings, and the catalogue from the temporary show is still available.",
+      "reason": "The guide offers a permanent collection section and a catalogue.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "A visit to the temporary show's storage area.",
+        "An unrelated catalogue and a downstairs tour.",
+        "A new temporary exhibition on modern architecture."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 23,
+      "ask": "Why was the practical mark lower?",
+      "answer": "Some safety checks were omitted.",
+      "evidence": "you omitted two safety checks",
+      "reason": "The missing safety checks explain the mark.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The report does not explain the measurement method.",
+        "The wrong instrument was used.",
+        "The recorded measurements were inaccurate."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 24,
+      "ask": "What does the assessment include?",
+      "answer": "Both procedure and outcome.",
+      "evidence": "includes the procedure as well as the outcome",
+      "reason": "Both procedure and outcome count.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Only the accuracy of the outcome.",
+        "The written report and attendance.",
+        "The checklist alone, regardless of results."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 25,
+      "ask": "What was damaged?",
+      "answer": "The outdoor labels.",
+      "evidence": "The rain has damaged several labels on our outdoor display",
+      "reason": "The damaged objects are the labels.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The supporting frame.",
+        "The protective sleeves.",
+        "The printed visitor handouts kept indoors."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 26,
+      "ask": "What improvement do they plan?",
+      "answer": "Protect replacement labels in waterproof sleeves.",
+      "evidence": "put them in waterproof sleeves instead of attaching bare paper",
+      "reason": "The plan protects replacement labels with sleeves.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Laminate the original labels without reprinting.",
+        "Attach new labels directly to the display.",
+        "Keep replacement labels indoors."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 27,
+      "ask": "How can students enter after eight?",
+      "answer": "Use the side door and show a campus card.",
+      "evidence": "enter through the side door and show their campus cards",
+      "reason": "Both side entrance and campus card are required.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Use the main entrance with a campus card.",
+        "Use the side door with any ID.",
+        "Enter through the main entrance before it closes at ten."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 28,
+      "ask": "Who cannot enter late?",
+      "answer": "Visitors without university identification.",
+      "evidence": "visitors without university identification cannot enter after eight",
+      "reason": "Visitors without university identification are excluded.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Students with late classes.",
+        "Students without reservations.",
+        "University students using the computer room for final assessments."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 29,
+      "ask": "Who may attend the open session?",
+      "answer": "Students regardless of musical experience.",
+      "evidence": "You do not need to play an instrument to attend.",
+      "reason": "The open session does not require musical experience.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Only students with previous orchestra experience.",
+        "Only students enrolled in music courses.",
+        "Only prospective orchestra performers."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 30,
+      "ask": "Why must visitors leave after an hour?",
+      "answer": "The orchestra will continue private rehearsal.",
+      "evidence": "after which the musicians will continue working privately on the final programme",
+      "reason": "Private rehearsal follows the first hour.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The room is needed for another public event.",
+        "The rehearsal ends completely.",
+        "Visitors must attend an instrument lesson."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 31,
+      "ask": "What is not required at application?",
+      "answer": "A complete prototype.",
+      "evidence": "A complete prototype is not required.",
+      "reason": "The key is explicitly correct, but the passage supplies only two separate required components. Hold question for redesign rather than approve overlapping distractors.",
+      "decision": "hold-question-redesign",
+      "reviewedDistractors": [
+        "An estimated budget.",
+        "A problem description.",
+        "A one-page summary submitted with the application."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 32,
+      "ask": "What happens to shortlisted applicants?",
+      "answer": "They present their ideas in person.",
+      "evidence": "Shortlisted applicants will be invited to explain their ideas in person",
+      "reason": "Shortlisted applicants present their ideas in person.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They receive funding automatically.",
+        "They submit a complete prototype.",
+        "They must rewrite the proposal in a longer document immediately."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 33,
+      "ask": "When can late Friday parcels usually be collected?",
+      "answer": "Monday.",
+      "evidence": "Parcels that arrive after three will be available on Monday",
+      "reason": "Monday is the stated collection day.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Friday.",
+        "Saturday.",
+        "Tuesday after the inventory is completed."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 34,
+      "ask": "What should urgent recipients do?",
+      "answer": "Contact the mailroom first.",
+      "evidence": "contact the mailroom before travelling there",
+      "reason": "Urgent recipients should contact the mailroom first.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Travel there immediately.",
+        "Wait outside the office.",
+        "Ask the delivery company to arrange collection from the mailroom."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 35,
+      "ask": "What is the purpose of the talk?",
+      "answer": "Explain why bridges need expansion joints.",
+      "evidence": "Engineers often include joints that allow neighbouring sections to move a small distance relative to each other",
+      "reason": "The talk explains expansion joints.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Explain deck selection.",
+        "Describe foundation corrosion.",
+        "Compare the properties of metals used in bridge construction."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 36,
+      "ask": "What can occur if expansion is prevented?",
+      "answer": "Stress may develop in the structure.",
+      "evidence": "expansion could create stress in its structure",
+      "reason": "Prevented expansion may create stress.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Sections become more flexible.",
+        "Traffic cools the metal.",
+        "Gaps between the sections increase as the metal becomes warmer."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 37,
+      "ask": "What role do the joints play?",
+      "answer": "Allow limited movement between sections.",
+      "evidence": "allow neighbouring sections to move a small distance relative to each other",
+      "reason": "Joints permit limited relative movement.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Prevent temperature changes.",
+        "Make sections rigid.",
+        "Allow sections to be removed during normal traffic."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 38,
+      "ask": "Why inspect the joints?",
+      "answer": "Obstructions or corrosion may prevent movement.",
+      "evidence": "debris or corrosion can interfere with movement",
+      "reason": "Obstruction and corrosion justify inspection.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They determine traffic capacity.",
+        "They reveal stopped expansion.",
+        "They show which sections should be joined into a rigid surface."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 39,
+      "ask": "What is the lecturer discussing?",
+      "answer": "Memory as an active reconstruction.",
+      "evidence": "memory is an active reconstruction rather than a perfect recording of experience",
+      "reason": "Memory reconstruction is the main topic.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Story length and reading speed.",
+        "Permanent storage of exact wording.",
+        "The effect of reading a story aloud on its meaning."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 40,
+      "ask": "What tends to be retained well?",
+      "answer": "The overall meaning of a story.",
+      "evidence": "remember the general meaning of a story more accurately than its exact wording",
+      "reason": "General meaning is retained more readily.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Every word's order.",
+        "Exact unfamiliar details.",
+        "The length of every paragraph in the original text."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 41,
+      "ask": "Why might people remember an unpresented detail?",
+      "answer": "It fits their understanding of the story.",
+      "evidence": "include details that fit its meaning even though those details were never presented",
+      "reason": "Fitting the story's meaning can lead to false recall.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They remember every sentence.",
+        "They deliberately alter the story.",
+        "They forget the general meaning but retain all minor facts."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 42,
+      "ask": "How do psychologists study the errors?",
+      "answer": "Compare recall with the original passage.",
+      "evidence": "compare their recollections with the original text",
+      "reason": "The study compares recalled content with the source.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Compare reading speeds.",
+        "Compare recall scores only.",
+        "Ask participants to identify only the longest sentence in a story."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 43,
+      "ask": "What is the main point?",
+      "answer": "Material selection depends on the function of each component.",
+      "evidence": "considering the role of each component rather than seeking one material that is best in every respect",
+      "reason": "Material choice depends on component function.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "One conductive material suits every component.",
+        "Heat resistance is the only factor.",
+        "Components made of different materials cannot perform related functions."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 44,
+      "ask": "Why use a conductive pan base?",
+      "answer": "To distribute heat effectively.",
+      "evidence": "a conductive base that distributes heat",
+      "reason": "Conductive material distributes heat.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To prevent heat spreading.",
+        "To insulate the pan.",
+        "To reduce the transfer of heat from the stove to the base."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 45,
+      "ask": "Why might a handle be insulating?",
+      "answer": "To limit heat reaching the user's hand.",
+      "evidence": "an insulating material so it can be held safely",
+      "reason": "Insulation limits heat reaching the hand.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To conduct heat to fingers.",
+        "To match the base's heat transfer rate.",
+        "To ensure the handle becomes hot before the cooking surface."
+      ]
+    },
+    {
+      "form": 9,
+      "pos": 46,
+      "ask": "What other considerations are mentioned?",
+      "answer": "Cost, strength and durability.",
+      "evidence": "Cost, strength and durability may also influence the final decision.",
+      "reason": "Three other factors are explicitly listed.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Colour, appearance and packaging.",
+        "Thermal conductivity alone.",
+        "The temperature of the food and length of cooking."
+      ]
+    }
+  ]
+}

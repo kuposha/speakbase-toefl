@@ -1,0 +1,3 @@
+# Combined Reading and Listening rehearsal
+
+130 academic Reading questions across the second passage of every form plus two other first-form passages. 70 have exact source excerpts and 60 belong to the earlier pilot. This is coverage of proposals, not independent final approval. Each selected Reading option set is verified against the actual bank, with unchanged keys, prompts, explanations, source texts and answer positions. The underlying Listening candidate and all preceding draft versions remain intact. 96 current adaptive routes and 672 preceding-version route cases are checked. The remaining 230 academic questions, cloze validity, independent semantic and audio acceptance, topic diversity and difficulty calibration are outstanding. No activation or deployment.

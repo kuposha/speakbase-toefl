@@ -1,0 +1,1285 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "sourceCommit": "32496e122ced9670beb2548c1fe1341524786580",
+  "status": "second transcript screen, not independent human or audio acceptance",
+  "activationAllowed": false,
+  "forms": [
+    {
+      "form": 10,
+      "path": "qa/listening-distractor-form-10.json",
+      "blob": "692afb60f3f84e550135bf9cd128d1baa48db551"
+    },
+    {
+      "form": 11,
+      "path": "qa/listening-distractor-form-11.json",
+      "blob": "310fedc2d9c1502013e77283ef3008b10fc8a44f"
+    },
+    {
+      "form": 12,
+      "path": "qa/listening-distractor-form-12.json",
+      "blob": "c4461440855c91c6802ef8c1ef4c7fb6bacbe13a"
+    }
+  ],
+  "items": [
+    {
+      "form": 10,
+      "pos": 17,
+      "ask": "Why is the student concerned?",
+      "answer": "The class may be too difficult.",
+      "evidence": "I struggled with the first class",
+      "reason": "The intermediate class may be too difficult.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The class may be too easy.",
+        "The placement result was lost.",
+        "The intermediate group meets at an inconvenient time."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 18,
+      "ask": "What should the student check?",
+      "answer": "The lower group's schedule.",
+      "evidence": "The lower group uses a different timetable, so check that first.",
+      "reason": "The student should check the lower group's schedule.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The current group's timetable.",
+        "The next test date.",
+        "The transfer deadline before attending another class."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 19,
+      "ask": "What problem is identified?",
+      "answer": "The switch is hard to access.",
+      "evidence": "the switch is difficult to reach when the cover is attached",
+      "reason": "Access, not operation or wiring failure, is the problem.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The switch has failed.",
+        "The cover damages the wires.",
+        "The side panel is difficult to attach."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 20,
+      "ask": "What should they check before moving the switch?",
+      "answer": "Whether the wires are long enough.",
+      "evidence": "whether the wiring is long enough",
+      "reason": "Wiring length must be checked.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The required voltage.",
+        "The cover's size.",
+        "Whether there is room for a second power supply."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 21,
+      "ask": "What difference is mentioned?",
+      "answer": "One chapter has been reorganised.",
+      "evidence": "the chapter on statistics was reorganised",
+      "reason": "One chapter differs in organisation.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The new edition uses different statistics throughout.",
+        "The reading list changed to the newer edition.",
+        "Several chapters have been removed."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 22,
+      "ask": "How should the student find the assigned material?",
+      "answer": "Use section headings.",
+      "evidence": "Compare the section headings rather than relying on page numbers.",
+      "reason": "Section headings identify the material.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Follow chapter numbers without checking headings.",
+        "Use page numbers from the older edition.",
+        "Ask for a different statistics book."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 23,
+      "ask": "Why is preparation time limited?",
+      "answer": "A previous event ends shortly before theirs.",
+      "evidence": "another event finishes there just five minutes before ours starts",
+      "reason": "The prior event leaves little time.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The club booked too little time for its own event.",
+        "The room must be prepared before the previous event.",
+        "The materials will arrive after the event begins."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 24,
+      "ask": "What do they plan to prepare outside?",
+      "answer": "The materials for their event.",
+      "evidence": "prepare the materials in the corridor",
+      "reason": "The materials can be prepared outside.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The earlier event's registration desk.",
+        "Chairs and equipment already inside the room.",
+        "The volunteers' arrival schedule."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 25,
+      "ask": "What alternative is offered?",
+      "answer": "A portfolio review.",
+      "evidence": "You can show me a portfolio instead.",
+      "reason": "A portfolio demonstrates existing skills.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "An interview about the introductory course.",
+        "A trial introductory lesson.",
+        "A reference from an earlier drawing teacher."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 26,
+      "ask": "What will the student do on Monday?",
+      "answer": "Bring examples of previous work.",
+      "evidence": "I'll bring examples on Monday.",
+      "reason": "Examples of previous work are planned.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Attend the introductory class.",
+        "Submit registration without review.",
+        "Bring the course syllabus."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 27,
+      "ask": "What should existing members expect?",
+      "answer": "A password change on their first sign-in.",
+      "evidence": "they will be asked to create a new password",
+      "reason": "Existing accounts stay but passwords must change.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A new membership application.",
+        "No password changes.",
+        "A new account will be created automatically."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 28,
+      "ask": "When will the replacement happen?",
+      "answer": "This weekend.",
+      "evidence": "replacing its online membership system this weekend",
+      "reason": "Replacement is scheduled this weekend.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "During the first sign-in next week.",
+        "At the end of next month.",
+        "During the first new member registration."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 29,
+      "ask": "Why is there a limit of two?",
+      "answer": "To share the plants among more students.",
+      "evidence": "so that supplies reach more people",
+      "reason": "The two-plant limit distributes supplies.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To offer two varieties.",
+        "To fit the available packaging.",
+        "To reserve all remaining seedlings for a later event."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 30,
+      "ask": "What should students bring?",
+      "answer": "A container for carrying plants.",
+      "evidence": "bring a container to carry the seedlings",
+      "reason": "The container is requested.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Proof of eligibility.",
+        "A gardening tool.",
+        "A label explaining where the plants will be grown."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 31,
+      "ask": "What happens at the beginning of the seminar?",
+      "answer": "Discussion of the article.",
+      "evidence": "begin with a short discussion of the assigned article",
+      "reason": "The seminar starts with discussion.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "A lecture on the next assigned article.",
+        "A check of library-copy borrowing.",
+        "An individual written assessment of the reading."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 32,
+      "ask": "What restriction applies to the library copy?",
+      "answer": "It cannot be taken overnight.",
+      "evidence": "it cannot be borrowed overnight",
+      "reason": "The printed reserve copy has an overnight restriction.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "It can only be read during the seminar.",
+        "It must be collected from the lecturer by Wednesday.",
+        "It is available only through an online account."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 33,
+      "ask": "What service is offered?",
+      "answer": "Demonstrations of simple adjustments.",
+      "evidence": "Staff can demonstrate simple adjustments",
+      "reason": "Basic adjustment demonstrations are offered.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Major mechanical repairs.",
+        "Professional shop bookings.",
+        "A complete inspection of every bicycle brought to the station."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 34,
+      "ask": "What is unnecessary for demonstrations?",
+      "answer": "An appointment.",
+      "evidence": "You do not need an appointment for the demonstrations.",
+      "reason": "No appointment is required. Other wrong options about what is unnecessary are not stated as required; hold the negative question for redesign.",
+      "decision": "hold-question-redesign",
+      "reviewedDistractors": [
+        "A staffed session.",
+        "The repair station.",
+        "Major mechanical repairs at the station."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 35,
+      "ask": "What is the main point?",
+      "answer": "Unit prices help comparisons but expected use also matters.",
+      "evidence": "both unit cost and likely use",
+      "reason": "The central argument combines price comparison with actual use.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Large packages always save money.",
+        "Total prices matter more than unit prices.",
+        "Only package weight determines whether a purchase is worthwhile."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 36,
+      "ask": "What does a unit price express?",
+      "answer": "Cost per standard quantity.",
+      "evidence": "expressing cost for a standard quantity",
+      "reason": "Unit price standardises quantity.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Total package cost.",
+        "Weekly consumption.",
+        "The saving achieved by purchasing two packages together."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 37,
+      "ask": "Why mention wasted food?",
+      "answer": "Unused contents can reduce the benefit of bulk buying.",
+      "evidence": "may waste part of the package, reducing the expected savings",
+      "reason": "Waste can negate bulk savings.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Larger packages always have higher unit prices.",
+        "The printed unit price changes after purchase.",
+        "Consumers should never purchase larger packages regardless of need."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 38,
+      "ask": "What should consumers consider besides unit cost?",
+      "answer": "How much they are likely to use.",
+      "evidence": "considering both unit cost and likely use",
+      "reason": "Expected consumption is the second consideration.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The lowest total price.",
+        "The unit of measurement.",
+        "Whether every package contains the same amount."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 39,
+      "ask": "What is the central idea?",
+      "answer": "Clear responsibilities support teamwork.",
+      "evidence": "members understand who is responsible for particular decisions",
+      "reason": "Clear responsibility enables coordination.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Work independently.",
+        "Avoid helping others.",
+        "A shared record removes the need to identify responsibilities."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 40,
+      "ask": "What problem can unclear roles cause?",
+      "answer": "Duplicated effort and neglected tasks.",
+      "evidence": "several people may work on the same task while another task remains unfinished",
+      "reason": "Unclear roles cause overlap and omissions.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Every task is finished independently and on time.",
+        "All workloads turn out equally demanding.",
+        "The team cannot assign any new task."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 41,
+      "ask": "Why maintain a shared task record?",
+      "answer": "To make progress visible and adapt assignments.",
+      "evidence": "A shared task record makes progress visible and allows the team to redistribute work",
+      "reason": "Visibility enables reassignment.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To prevent changes in duties.",
+        "To replace discussions.",
+        "To identify which member has completed the greatest number of unrelated tasks."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 42,
+      "ask": "When is coordination particularly important?",
+      "answer": "When tasks depend on one another.",
+      "evidence": "when tasks depend on the completion of earlier tasks",
+      "reason": "Dependencies make coordination important.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "When tasks can be completed in any order.",
+        "When one member makes every decision.",
+        "When everyone does the same activity."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 43,
+      "ask": "How does the coating protect metal?",
+      "answer": "It limits contact with moisture and oxygen.",
+      "evidence": "separating the surface from moisture and oxygen",
+      "reason": "The coating is a protective barrier.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It changes the metal's composition.",
+        "It removes surrounding oxygen.",
+        "It reduces the temperature of the metal permanently."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 44,
+      "ask": "Why is a scratch important?",
+      "answer": "It may expose the metal to corrosion.",
+      "evidence": "A small scratch may expose metal",
+      "reason": "Scratches allow corrosion to start.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It alters the entire metal component.",
+        "It shows the coating is effective.",
+        "It prevents corrosion from spreading beyond the scratch."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 45,
+      "ask": "What can happen beneath a coating?",
+      "answer": "Corrosion can spread unnoticed.",
+      "evidence": "rust can spread beneath a coating that looks intact from a distance",
+      "reason": "Hidden corrosion may spread.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Rust disappears automatically.",
+        "Only visible gaps corrode.",
+        "The protective layer automatically thickens over damaged areas."
+      ]
+    },
+    {
+      "form": 10,
+      "pos": 46,
+      "ask": "Why inspect the coating regularly?",
+      "answer": "To repair defects before deterioration spreads.",
+      "evidence": "repairing the protective layer before deterioration becomes extensive",
+      "reason": "Inspection supports early repair.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To remove intact coatings.",
+        "To find exposed areas that require no repair.",
+        "To measure the object's appearance without assessing damage."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 17,
+      "ask": "What has the student not received?",
+      "answer": "A response to a reference request.",
+      "evidence": "the teacher hasn't responded",
+      "reason": "A response to the request is missing.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "A confirmation of completed reference submission.",
+        "A copy of the application form.",
+        "A reminder of the application deadline."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 18,
+      "ask": "What should the reminder contain?",
+      "answer": "The submission link and deadline.",
+      "evidence": "send a short reminder with the submission link",
+      "reason": "The student also says the exact date will be included.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A copy of the course timetable.",
+        "The original request alone.",
+        "The application decision and the teacher's reference text."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 19,
+      "ask": "Why is a value missing?",
+      "answer": "A participant did not answer.",
+      "evidence": "That participant didn't answer the question.",
+      "reason": "Nonresponse causes the missing value.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The participant withdrew before the whole survey.",
+        "The original survey omitted the question.",
+        "A recorded answer was deleted during entry."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 20,
+      "ask": "How will they handle it?",
+      "answer": "Mark it missing and omit it from that calculation.",
+      "evidence": "mark it as missing and exclude it from that particular calculation",
+      "reason": "The value is omitted only from that calculation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Estimate a value using the other responses.",
+        "Remove every response from that participant.",
+        "Leave the cell blank and include it as zero in the calculation."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 21,
+      "ask": "Why did the calendar appear full?",
+      "answer": "It included equipment bookings.",
+      "evidence": "Some bookings are for equipment only",
+      "reason": "Equipment reservations make the calendar look full.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The calendar included maintenance slots.",
+        "The filter showed only the largest booths.",
+        "The calendar displayed yesterday's reservations."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 22,
+      "ask": "What can the student now do?",
+      "answer": "Reserve an available booth at three.",
+      "evidence": "there's a space at three",
+      "reason": "A booth is available at three.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reserve equipment alone.",
+        "Join a waiting list.",
+        "Use a booth after the final booking ends."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 23,
+      "ask": "What difficulty did the audience have?",
+      "answer": "Reading the slide text.",
+      "evidence": "The audience couldn't read the small text on the last slide",
+      "reason": "Slide readability is the problem.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reading the handout.",
+        "Following the first slide.",
+        "Recognizing which speaker was presenting."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 24,
+      "ask": "Where will the full explanation be available?",
+      "answer": "In the handout.",
+      "evidence": "put the full explanation in the handout",
+      "reason": "The handout contains full details.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "In the slide keywords.",
+        "In a later talk.",
+        "Only in the spoken explanation."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 25,
+      "ask": "What causes the difficulty?",
+      "answer": "The certificate will arrive after the application deadline.",
+      "evidence": "my test results won't arrive until April",
+      "reason": "Results come after March application.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The test is after final selection.",
+        "The certificate arrives before applications open.",
+        "The application deadline is later than the final selection date."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 26,
+      "ask": "What can the student submit in March?",
+      "answer": "Proof of test registration.",
+      "evidence": "submit the application in March with proof of your test registration",
+      "reason": "Registration proof is temporarily accepted.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A promise to take the test.",
+        "A provisional certificate.",
+        "The language test result without registration evidence."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 27,
+      "ask": "What will change?",
+      "answer": "Disposable bags will no longer be supplied in the shop.",
+      "evidence": "will stop providing disposable bags next month",
+      "reason": "The shop stops supplying disposable bags.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reusable bags will no longer be sold.",
+        "Stationery purchases will require disposable bags.",
+        "Online delivery packaging will become reusable."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 28,
+      "ask": "What is unaffected?",
+      "answer": "Online delivery packaging.",
+      "evidence": "does not affect online delivery packaging",
+      "reason": "Online packaging is unchanged.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Stationery bags.",
+        "Disposable bags at the till.",
+        "The requirement to bring a bag when shopping in person."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 29,
+      "ask": "Why arrive at nine?",
+      "answer": "To confirm teams.",
+      "evidence": "arrive by nine to confirm their teams",
+      "reason": "Team confirmation precedes the first round.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To begin debates.",
+        "To practise debating.",
+        "To receive the results of the first round."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 30,
+      "ask": "What should late team members do?",
+      "answer": "Notify the organiser beforehand.",
+      "evidence": "must notify the organiser in advance",
+      "reason": "Advance notice is required.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Arrive at ten without giving notice.",
+        "Ask another team to register after the first round.",
+        "Withdraw and join a later competition."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 31,
+      "ask": "What advantage has the new room?",
+      "answer": "More natural light.",
+      "evidence": "The new studio has more natural light",
+      "reason": "More natural light is the explicit benefit.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "More storage lockers.",
+        "A larger range of repair equipment.",
+        "A longer opening schedule."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 32,
+      "ask": "What should participants normally do with unfinished projects?",
+      "answer": "Take them home after class.",
+      "evidence": "take unfinished projects home after each session",
+      "reason": "This is the default unless storage is arranged.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Leave them in any locker.",
+        "Move them downstairs.",
+        "Finish them before the end of every class."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 33,
+      "ask": "What is the purpose of the practice tasks?",
+      "answer": "Illustrate question types.",
+      "evidence": "intended to illustrate the question types",
+      "reason": "Practice illustrates types, not actual questions.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Predict exact assessment topics.",
+        "Provide answers to actual forthcoming exam questions.",
+        "Rank students by practice results."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 34,
+      "ask": "When are explanations released?",
+      "answer": "After Friday's review session.",
+      "evidence": "Answers and explanations will be released after Friday's review session.",
+      "reason": "Release follows the review session.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "When tasks are published.",
+        "Before Friday's session.",
+        "Only after the forthcoming assessment has ended."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 35,
+      "ask": "What distinction is explained?",
+      "answer": "Stiffness versus strength.",
+      "evidence": "Stiffness describes how much a material deforms under a given load, while strength concerns the stress it can withstand before failing.",
+      "reason": "The two properties are distinguished.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Hardness and cost.",
+        "Flexibility and weight.",
+        "The strength of a load versus its duration."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 36,
+      "ask": "What can a stiff component still do?",
+      "answer": "Fail if its strength limit is exceeded.",
+      "evidence": "A component can be quite stiff yet fail suddenly when a limit is exceeded.",
+      "reason": "Stiffness does not guarantee strength.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Bend without limit.",
+        "Grow stronger under every load.",
+        "Resist failure regardless of the stress imposed."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 37,
+      "ask": "Why mention a measuring instrument?",
+      "answer": "Low deformation can be important for accuracy.",
+      "evidence": "A measuring instrument may require very little deformation for accuracy",
+      "reason": "Small deformation helps measurement accuracy.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Accuracy improves with substantial deformation.",
+        "Strength must be measured only after failure.",
+        "Low stiffness is always desirable."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 38,
+      "ask": "What does the lecturer recommend?",
+      "answer": "Consider both properties for the intended use.",
+      "evidence": "understanding both properties rather than using the terms interchangeably",
+      "reason": "Both properties matter for intended use.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Choose stiffness alone.",
+        "Consider strength only for flexible parts.",
+        "Assume stiffness and strength describe the same property."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 39,
+      "ask": "What is the central issue?",
+      "answer": "Actual accessibility of urban parks.",
+      "evidence": "ensuring that people can actually use it",
+      "reason": "The focus is real accessibility.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Total park area.",
+        "Straight-line distance calculation.",
+        "The effect of parks on the value of nearby property."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 40,
+      "ask": "Why is straight-line distance limited?",
+      "answer": "Physical barriers may lengthen the actual route.",
+      "evidence": "A railway, busy road or river can make a nearby park difficult to reach.",
+      "reason": "Barriers complicate actual walking routes.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It accounts for walking speed.",
+        "It overestimates every walking route.",
+        "It takes into account the location of every accessible entrance."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 41,
+      "ask": "What additional factor is mentioned?",
+      "answer": "Accessibility of entrances for different users.",
+      "evidence": "whether entrances are accessible to people with different mobility needs",
+      "reason": "Entrance accessibility is an additional factor.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The number of trees.",
+        "Playground area.",
+        "The cost of maintaining paths that run through a park."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 42,
+      "ask": "What can differ between neighbourhoods with equal park area?",
+      "answer": "How easily residents can reach and use parks.",
+      "evidence": "Two neighbourhoods with similar amounts of park area may therefore have very different access.",
+      "reason": "Equal area does not imply equal access.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Their total park area.",
+        "The definition of distance.",
+        "The total distance across the city as measured on a map."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 43,
+      "ask": "What is the main idea?",
+      "answer": "Scientific explanations should be testable and open to revision.",
+      "evidence": "A scientific explanation is more useful when it can be tested against observations.",
+      "reason": "Testability and openness to revision are central.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Collect only confirming observations.",
+        "Treat predictions as sufficient evidence.",
+        "Scientists should keep an explanation unchanged if an experiment fails."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 44,
+      "ask": "Why compare samples under different conditions?",
+      "answer": "To investigate whether the condition affects deterioration.",
+      "evidence": "compare them with samples kept under different conditions",
+      "reason": "Comparison tests the effect of conditions.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To ensure equal deterioration rates.",
+        "To keep sample conditions identical.",
+        "To determine the outcome without observing deterioration."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 45,
+      "ask": "What can an unexpected result indicate?",
+      "answer": "The explanation or test may need reconsideration.",
+      "evidence": "whether their explanation is incomplete or whether the test was unsuitable",
+      "reason": "Unexpected findings may challenge theory or method.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The explanation is necessarily false.",
+        "All samples must be identical.",
+        "The experiment should be discarded without considering its design."
+      ]
+    },
+    {
+      "form": 11,
+      "pos": 46,
+      "ask": "How does contrary evidence contribute?",
+      "answer": "It can reveal the need to revise an explanation.",
+      "evidence": "evidence that might require it to be revised",
+      "reason": "Contrary evidence can motivate revision.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It confirms the original explanation.",
+        "It makes observation unnecessary.",
+        "It allows scientists to ignore the conditions used in the test."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 17,
+      "ask": "What is the discrepancy?",
+      "answer": "A payment is shown as overdue despite being made.",
+      "evidence": "my payment is overdue, although my bank shows it went through",
+      "reason": "Payment records disagree.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The fee was deducted twice.",
+        "The bank has not processed it.",
+        "The system assigned a reduced fee to the student's account."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 18,
+      "ask": "What does the administrator need?",
+      "answer": "A transaction confirmation.",
+      "evidence": "Send the transaction confirmation",
+      "reason": "The confirmation is requested.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A new reference number.",
+        "The overdue message alone.",
+        "A copy of the student's course registration."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 19,
+      "ask": "What possible cause is suggested?",
+      "answer": "Poor signal transmission through the wall.",
+      "evidence": "behind a thick wall",
+      "reason": "A wall may weaken signal transmission.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The sensor's battery ran out.",
+        "The receiver was exposed to outdoor temperatures.",
+        "Indoor readings were recorded at the wrong interval."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 20,
+      "ask": "What will they investigate?",
+      "answer": "Signal performance at various distances.",
+      "evidence": "test the connection at different distances",
+      "reason": "Distance-dependent connection performance is the planned test.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Battery life.",
+        "Outdoor temperature effects.",
+        "The number of readings stored before the sensor stops."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 21,
+      "ask": "What is the student's difficulty?",
+      "answer": "No device for playing discs.",
+      "evidence": "I don't have a disc drive",
+      "reason": "The student lacks playback equipment.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Access is restricted to students.",
+        "The discs contain another course.",
+        "The student cannot obtain the recordings through a website."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 22,
+      "ask": "What alternative is offered?",
+      "answer": "Online recordings using a temporary code.",
+      "evidence": "You can obtain a temporary code from the course desk.",
+      "reason": "The code accesses the publisher's recordings.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "An external disc drive.",
+        "A permanent subscription.",
+        "A set of newly issued discs with a different recording."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 23,
+      "ask": "What concern is raised?",
+      "answer": "Personal names are present in shared data.",
+      "evidence": "The participants' names appear in the spreadsheet we're about to share.",
+      "reason": "The spreadsheet contains identifying names.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Response numbers are duplicated.",
+        "Hidden columns prevent opening the file.",
+        "The participants' names were omitted from the original survey."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 24,
+      "ask": "What does B plan to inspect?",
+      "answer": "Hidden columns for identifying information.",
+      "evidence": "check the hidden columns too",
+      "reason": "Hidden columns may contain identifiers.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The response number sequence.",
+        "The spreadsheet's formatting.",
+        "Whether the spreadsheet contains every survey question."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 25,
+      "ask": "Why does the visitor choose the audio guide?",
+      "answer": "The later tour is too late for them.",
+      "evidence": "I'll use the audio guide because I leave at three",
+      "reason": "The four o'clock tour is too late.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The visitor prefers the two o'clock live tour.",
+        "The audio guide covers another exhibition.",
+        "The visitor has already attended the four o'clock tour."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 26,
+      "ask": "What alternative live tour exists?",
+      "answer": "A four o'clock tour.",
+      "evidence": "There's another live tour at four",
+      "reason": "Four is the alternative live time.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A second two o'clock tour.",
+        "A three o'clock tour.",
+        "A guided tour immediately after the exhibition closes."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 27,
+      "ask": "What is the session about?",
+      "answer": "General part-time work requirements.",
+      "evidence": "explaining part-time work regulations for international students",
+      "reason": "The session explains general work requirements.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Individual immigration decisions.",
+        "Campus job vacancies.",
+        "A review of each student's employment contract."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 28,
+      "ask": "What should students with individual cases do?",
+      "answer": "Arrange a specialist appointment.",
+      "evidence": "arrange an appointment with the appropriate specialist",
+      "reason": "Individual cases require specialist appointments.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Request a decision in the group.",
+        "Wait for written instructions.",
+        "Arrange a meeting with the employment office to apply for a campus job."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 29,
+      "ask": "What is unavailable?",
+      "answer": "The self-service machine.",
+      "evidence": "self-service return machine is currently out of order",
+      "reason": "The machine, not other return facilities, is unavailable.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The staffed desk.",
+        "The outside return box.",
+        "All book-return facilities until the next working day."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 30,
+      "ask": "When are after-hours returns processed?",
+      "answer": "The next working day.",
+      "evidence": "will not be processed until the next working day",
+      "reason": "Processing occurs on the next working day.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Immediately on return.",
+        "At closing time.",
+        "As soon as the self-service machine is repaired."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 31,
+      "ask": "Why limit the group size?",
+      "answer": "The session has capacity for eight at a time.",
+      "evidence": "Places are limited to eight participants at a time",
+      "reason": "Eight is the capacity per session.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The instructor plans exactly eight sessions.",
+        "The entire course accepts only eight registrations.",
+        "At least eight people are needed to begin."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 32,
+      "ask": "What will happen if demand is higher?",
+      "answer": "A second session will be arranged.",
+      "evidence": "A second session will be arranged if registrations exceed eight.",
+      "reason": "Excess registrations trigger another session.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Enlarge the first group.",
+        "Cancel the demonstration.",
+        "Only the first eight participants will be allowed to attend."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 33,
+      "ask": "What is being tested?",
+      "answer": "An earlier opening time.",
+      "evidence": "trialling an earlier opening time",
+      "reason": "The trial is of earlier opening.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "A later closing time.",
+        "Earlier opening and earlier closing together.",
+        "A permanent change to the whole weekly schedule."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 34,
+      "ask": "How will staff evaluate the change?",
+      "answer": "Review customer demand after four weeks.",
+      "evidence": "The trial will last four weeks, after which staff will review customer demand.",
+      "reason": "Demand is reviewed after four weeks.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Count demand on day one.",
+        "Compare closing times.",
+        "Ask customers to choose a new closing time before the trial begins."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 35,
+      "ask": "What is the purpose of structural monitoring?",
+      "answer": "Provide evidence to guide inspection and maintenance.",
+      "evidence": "Monitoring supports maintenance decisions rather than replacing professional inspection.",
+      "reason": "Monitoring provides maintenance and inspection evidence.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Replace physical inspections.",
+        "Determine safe vehicle speeds.",
+        "Measure the temperature of a bridge without assessing its condition."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 36,
+      "ask": "Why might one unusual reading be misleading?",
+      "answer": "Several factors besides damage can affect it.",
+      "evidence": "It may reflect temperature, a temporary load or a measurement problem.",
+      "reason": "A single reading can reflect factors besides damage.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Sensors always measure identical quantities.",
+        "Damage always becomes visible first.",
+        "An unusual reading always means that the load has decreased."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 37,
+      "ask": "What do engineers compare?",
+      "answer": "Patterns across sensors and time periods.",
+      "evidence": "compare patterns across several sensors and periods",
+      "reason": "Engineers compare multiple sensors over time.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "One sensor's readings.",
+        "Bridge designs alone.",
+        "The maximum recorded load without considering other readings."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 38,
+      "ask": "What role does monitoring play?",
+      "answer": "It supports rather than replaces inspection.",
+      "evidence": "rather than replacing professional inspection",
+      "reason": "Monitoring supports inspection.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "It determines maintenance actions without expert judgement.",
+        "It makes professional inspection unnecessary.",
+        "It is used instead of maintenance during heavy traffic."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 39,
+      "ask": "What is the topic?",
+      "answer": "How context affects the meaning of expressions.",
+      "evidence": "The meaning of a word can vary according to the situation in which it is used.",
+      "reason": "Context can change expression meaning.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "How dictionaries choose spellings.",
+        "Why expressions have fixed meanings.",
+        "How speakers communicate by avoiding all contextual clues."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 40,
+      "ask": "Why mention that's interesting?",
+      "answer": "It can have different communicative meanings.",
+      "evidence": "can express genuine curiosity, polite acknowledgement or even uncertainty",
+      "reason": "The same phrase can convey different meanings.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "It always expresses uncertainty.",
+        "Its meaning never changes with the situation.",
+        "It is used only when people have no real interest."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 41,
+      "ask": "What clues help listeners interpret meaning?",
+      "answer": "Intonation, relationships and previous speech.",
+      "evidence": "intonation, the relationship between speakers and what has been said previously",
+      "reason": "The three contextual cues are explicit.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Spelling and expression length.",
+        "Vocabulary size and reading speed.",
+        "The dictionary definition alone, regardless of earlier remarks."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 42,
+      "ask": "Why observe entire conversations?",
+      "answer": "To understand how expressions function in context.",
+      "evidence": "observing whole conversations rather than studying isolated phrases alone",
+      "reason": "Whole conversations reveal contextual function.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "To memorise every word's dictionary meaning.",
+        "To learn that isolated expressions always have the same intention.",
+        "To avoid noticing indirect speech."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 43,
+      "ask": "What is the main subject?",
+      "answer": "Functional overlap and resilience in ecosystems.",
+      "evidence": "This overlap can sometimes make an ecosystem more resilient.",
+      "reason": "Functional overlap can support ecological resilience.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Complete interchangeability of species.",
+        "Species size and decomposition speed.",
+        "Identifying every insect that pollinates a plant."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 44,
+      "ask": "How can overlapping functions increase resilience?",
+      "answer": "Another species may partly maintain a process.",
+      "evidence": "another may partly maintain the same process",
+      "reason": "Other species may partially maintain functions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "All species perform the same functions.",
+        "Other populations always increase.",
+        "An ecosystem stops needing the process when a species declines."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 45,
+      "ask": "Why are species not fully interchangeable?",
+      "answer": "They may function under different conditions.",
+      "evidence": "They may operate at different temperatures, visit different flowers or respond differently to disturbances.",
+      "reason": "Species function differently under different conditions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They compete for identical resources.",
+        "They have identical functions in every habitat.",
+        "They can carry out their functions only when other species disappear."
+      ]
+    },
+    {
+      "form": 12,
+      "pos": 46,
+      "ask": "What should researchers examine?",
+      "answer": "Both diversity and species functions.",
+      "evidence": "both diversity and the specific functions of species",
+      "reason": "Researchers should consider both diversity and roles.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Species count alone.",
+        "The largest population.",
+        "The average temperature without assessing ecological processes."
+      ]
+    }
+  ]
+}

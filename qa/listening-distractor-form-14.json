@@ -1,0 +1,549 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "form": 14,
+  "section": "Listening",
+  "status": "review-only; not active",
+  "scope": "30 comprehension items; all source, prompts, keys, audio and explanations unchanged. Author-reviewed alternatives; independent calibration pending.",
+  "items": [
+    {
+      "form": 13,
+      "pos": 17,
+      "source": "Student: I have two courses with similar names, and I accidentally submitted the assignment to the wrong one.\nTutor: Send the confirmation showing the original submission time. We'll verify the file before moving it to the correct course.\nStudent: I can forward the email.",
+      "ask": "What mistake occurred?",
+      "answer": "The assignment was uploaded to the wrong course.",
+      "originalDistractors": [
+        "The student uploaded the wrong assignment to the correct course.",
+        "The assignment was uploaded twice to the same course.",
+        "The student selected the right course but the wrong submission deadline."
+      ],
+      "distractors": [
+        "The wrong file was uploaded.",
+        "The assignment was uploaded twice.",
+        "The student selected the right course but the wrong submission deadline."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student confused two similarly named courses and uploaded the assignment under the wrong course rather than failing to complete it."
+    },
+    {
+      "form": 13,
+      "pos": 18,
+      "source": "Student: I have two courses with similar names, and I accidentally submitted the assignment to the wrong one.\nTutor: Send the confirmation showing the original submission time. We'll verify the file before moving it to the correct course.\nStudent: I can forward the email.",
+      "ask": "What evidence does the tutor request?",
+      "answer": "The original submission confirmation.",
+      "originalDistractors": [
+        "A fresh submission timestamp from the correct course.",
+        "A copy of the assignment feedback from the other course.",
+        "An email explaining the mistake without the upload record."
+      ],
+      "distractors": [
+        "A new timestamp.",
+        "The assignment feedback.",
+        "An email explaining the mistake without the upload record."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor requests the confirmation showing the original submission time, which can establish when the file was actually submitted before it is moved."
+    },
+    {
+      "form": 13,
+      "pos": 19,
+      "source": "A: The instructions for assembling the display show the old frame design.\nB: The supplier sent updated diagrams yesterday. We should download them before attaching the panels.\nA: I'll check the model number to make sure they're the right diagrams.",
+      "ask": "Why should they not use the current instructions?",
+      "answer": "They refer to an older design.",
+      "originalDistractors": [
+        "They describe a frame that has not yet been delivered.",
+        "The current instructions omit the model number of the panels.",
+        "They are the supplier's updated diagrams for a different product."
+      ],
+      "distractors": [
+        "The frame has not arrived.",
+        "The model number is missing.",
+        "They are the supplier's updated diagrams for a different product."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A identifies the instructions as belonging to the old frame design, and B confirms that updated diagrams have since been supplied."
+    },
+    {
+      "form": 13,
+      "pos": 20,
+      "source": "A: The instructions for assembling the display show the old frame design.\nB: The supplier sent updated diagrams yesterday. We should download them before attaching the panels.\nA: I'll check the model number to make sure they're the right diagrams.",
+      "ask": "What will A verify?",
+      "answer": "That the diagrams match the model.",
+      "originalDistractors": [
+        "That the supplier received the correct number of panels.",
+        "That the diagrams were sent before the frame was delivered.",
+        "That the updated diagrams contain the same steps as the old ones."
+      ],
+      "distractors": [
+        "The number of panels.",
+        "The date of delivery.",
+        "That the updated diagrams contain the same steps as the old ones."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A plans to compare the model number to ensure the replacement instructions apply to their particular display frame."
+    },
+    {
+      "form": 13,
+      "pos": 21,
+      "source": "Student: I'm working on a group essay, but one member edits the document while I'm writing in the same section.\nTutor: Agree on which sections each person will draft, then use comments for suggestions rather than rewriting each other's work immediately.\nStudent: I'll propose that at our next meeting.",
+      "ask": "What problem does the student describe?",
+      "answer": "Simultaneous conflicting edits.",
+      "originalDistractors": [
+        "Group members are drafting different sections without agreement on the topic.",
+        "A group member is refusing to share their written section.",
+        "The student cannot view changes made to the document."
+      ],
+      "distractors": [
+        "Unshared drafts.",
+        "Missing change history.",
+        "Group members are drafting different sections without agreement on the topic."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The student describes another member editing the same section at the same time, creating interfering changes while the student drafts."
+    },
+    {
+      "form": 13,
+      "pos": 22,
+      "source": "Student: I'm working on a group essay, but one member edits the document while I'm writing in the same section.\nTutor: Agree on which sections each person will draft, then use comments for suggestions rather than rewriting each other's work immediately.\nStudent: I'll propose that at our next meeting.",
+      "ask": "What does the tutor suggest?",
+      "answer": "Divide drafting responsibilities and use comments.",
+      "originalDistractors": [
+        "Assign a single person to draft the entire essay and accept all suggestions.",
+        "Have everyone submit a complete version before choosing one.",
+        "Divide the sections but let members directly rewrite each other's drafts."
+      ],
+      "distractors": [
+        "Assign one writer to the whole essay.",
+        "Have everyone submit a complete version.",
+        "Divide the sections but let members directly rewrite each other's drafts."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The tutor advises allocating sections to individual drafters and using comments for suggested revisions instead of immediately editing the same text."
+    },
+    {
+      "form": 13,
+      "pos": 23,
+      "source": "Customer: I bought a lamp last week, but the light flickers even with a new bulb.\nEmployee: It may be a faulty connection. Don't keep using it. Bring it back with your receipt and we'll inspect it.\nCustomer: I'll do that today.",
+      "ask": "What has the customer already tried?",
+      "answer": "Replacing the bulb.",
+      "originalDistractors": [
+        "Returning the lamp for a new one.",
+        "Testing the lamp with a different electrical connection.",
+        "Taking the lamp to the shop for inspection."
+      ],
+      "distractors": [
+        "Returning the lamp.",
+        "Changing the connection.",
+        "Taking the lamp to the shop for inspection."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The customer says the lamp flickers even with a new bulb, indicating that replacing the bulb has already failed to resolve the problem."
+    },
+    {
+      "form": 13,
+      "pos": 24,
+      "source": "Customer: I bought a lamp last week, but the light flickers even with a new bulb.\nEmployee: It may be a faulty connection. Don't keep using it. Bring it back with your receipt and we'll inspect it.\nCustomer: I'll do that today.",
+      "ask": "What does the employee advise?",
+      "answer": "Stop using it and return it for inspection.",
+      "originalDistractors": [
+        "Bring in the old bulb to check whether it is defective.",
+        "Request a replacement without bringing the lamp back.",
+        "Arrange a home inspection before returning the lamp."
+      ],
+      "distractors": [
+        "Bring back only the old bulb.",
+        "Request a replacement without returning the lamp.",
+        "Arrange a home inspection before returning the lamp."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The employee says to stop using the flickering lamp and return it with the receipt so the suspected faulty connection can be inspected."
+    },
+    {
+      "form": 13,
+      "pos": 25,
+      "source": "A: The audience survey asks people to rate the event and its refreshments in a single question.\nB: Those are separate issues. Someone might enjoy the talk but dislike the refreshments.\nA: I'll split the question into two.",
+      "ask": "Why is the original question problematic?",
+      "answer": "It combines two different aspects.",
+      "originalDistractors": [
+        "It treats everyone as having attended the refreshments only.",
+        "It asks respondents to explain rather than rate their experience.",
+        "It uses different rating scales for the two aspects."
+      ],
+      "distractors": [
+        "It excludes some attendees.",
+        "It uses different rating scales.",
+        "It asks respondents to explain rather than rate their experience."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The survey combines the event and refreshments in one rating, although a respondent may have very different opinions about them."
+    },
+    {
+      "form": 13,
+      "pos": 26,
+      "source": "A: The audience survey asks people to rate the event and its refreshments in a single question.\nB: Those are separate issues. Someone might enjoy the talk but dislike the refreshments.\nA: I'll split the question into two.",
+      "ask": "How will A revise it?",
+      "answer": "Create separate questions.",
+      "originalDistractors": [
+        "Keep one question and add a single overall rating.",
+        "Provide examples of how respondents should rate the refreshments.",
+        "Replace the two topics with a question about attendance."
+      ],
+      "distractors": [
+        "Add an overall rating.",
+        "Provide rating examples.",
+        "Replace the two topics with a question about attendance."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A agrees to split the combined rating into two separate questions so the event and refreshments can be assessed independently."
+    },
+    {
+      "form": 13,
+      "pos": 27,
+      "source": "The language centre will run a special session on understanding connected speech. It is intended for students who can read English fairly well but find everyday conversations difficult to follow. Please bring headphones and a device that can open the online exercises.",
+      "ask": "Who is the session intended for?",
+      "answer": "Students struggling to understand spoken conversations.",
+      "originalDistractors": [
+        "Students who can converse but have difficulty reading.",
+        "Students preparing written academic essays.",
+        "Students practising how to produce individual sounds clearly."
+      ],
+      "distractors": [
+        "Students struggling with reading.",
+        "Students preparing essays.",
+        "Students practising how to produce individual sounds clearly."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The session targets learners whose reading is fairly strong but who struggle to follow everyday speech, especially connected speech."
+    },
+    {
+      "form": 13,
+      "pos": 28,
+      "source": "The language centre will run a special session on understanding connected speech. It is intended for students who can read English fairly well but find everyday conversations difficult to follow. Please bring headphones and a device that can open the online exercises.",
+      "ask": "What should participants bring?",
+      "answer": "Headphones and a suitable device.",
+      "originalDistractors": [
+        "A printed transcript and a dictionary.",
+        "A microphone and a completed writing exercise.",
+        "A notebook and a copy of the course textbook."
+      ],
+      "distractors": [
+        "A transcript and dictionary.",
+        "A microphone and exercise.",
+        "A notebook and a copy of the course textbook."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The notice asks learners to bring headphones and a device capable of opening the online exercises used in the session."
+    },
+    {
+      "form": 13,
+      "pos": 29,
+      "source": "The central library's newspaper archive will move to a new digital platform next week. Saved searches from the previous platform will not transfer automatically. Users should export any search lists they wish to keep before Friday evening.",
+      "ask": "What will not transfer automatically?",
+      "answer": "Saved searches.",
+      "originalDistractors": [
+        "Digitised newspaper articles.",
+        "The names of the publications in the archive.",
+        "The newspaper archive's main catalogue."
+      ],
+      "distractors": [
+        "Newspaper articles.",
+        "Publication names.",
+        "The main archive catalogue."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Saved searches belong to the previous platform and are specifically excluded from automatic transfer to the new one."
+    },
+    {
+      "form": 13,
+      "pos": 30,
+      "source": "The central library's newspaper archive will move to a new digital platform next week. Saved searches from the previous platform will not transfer automatically. Users should export any search lists they wish to keep before Friday evening.",
+      "ask": "What should users do before Friday?",
+      "answer": "Export search lists they want to retain.",
+      "originalDistractors": [
+        "Create a new account on the replacement platform.",
+        "Print the articles returned by every search.",
+        "Wait until the new platform imports their lists."
+      ],
+      "distractors": [
+        "Create a new account.",
+        "Print the search results.",
+        "Wait until the new platform imports their lists."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Users who want to retain saved search lists must export them before Friday evening, ahead of the platform move."
+    },
+    {
+      "form": 13,
+      "pos": 31,
+      "source": "The campus food market will be held indoors this Sunday due to planned roadworks near its usual site. Stallholders should use the loading entrance from eight in the morning. Visitors may enter through the main doors from ten.",
+      "ask": "Why has the location changed?",
+      "answer": "Roadworks are planned near the usual site.",
+      "originalDistractors": [
+        "The usual site has insufficient space for visitors.",
+        "The market's loading entrance is being repaired.",
+        "Stallholders requested an earlier opening indoors."
+      ],
+      "distractors": [
+        "The site lacks space.",
+        "The loading entrance needs repairs.",
+        "Stallholders requested an earlier opening indoors."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The market is moving indoors because planned roadworks are near its normal location, not because of a change in visitor demand."
+    },
+    {
+      "form": 13,
+      "pos": 32,
+      "source": "The campus food market will be held indoors this Sunday due to planned roadworks near its usual site. Stallholders should use the loading entrance from eight in the morning. Visitors may enter through the main doors from ten.",
+      "ask": "When may visitors enter?",
+      "answer": "From ten.",
+      "originalDistractors": [
+        "From eight, through the loading entrance.",
+        "From eight, through the main doors.",
+        "From ten, through the loading entrance."
+      ],
+      "distractors": [
+        "From eight.",
+        "From nine.",
+        "From eleven."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The eight o'clock access applies to stallholders using the loading entrance; visitors use the main doors starting at ten."
+    },
+    {
+      "form": 13,
+      "pos": 33,
+      "source": "The department is replacing old laboratory coats. Students should return their previous coats to the equipment desk before collecting new ones. If a coat has been lost, inform the equipment manager rather than borrowing another student's coat.",
+      "ask": "What should most students do first?",
+      "answer": "Return their old coat.",
+      "originalDistractors": [
+        "Collect a replacement and return the old coat later.",
+        "Borrow a coat from a classmate to exchange.",
+        "Register their new coat before visiting the desk."
+      ],
+      "distractors": [
+        "Collect the replacement first.",
+        "Borrow a classmate's coat.",
+        "Register their new coat before visiting the desk."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Students normally have to hand in their previous coat at the equipment desk before receiving a replacement."
+    },
+    {
+      "form": 13,
+      "pos": 34,
+      "source": "The department is replacing old laboratory coats. Students should return their previous coats to the equipment desk before collecting new ones. If a coat has been lost, inform the equipment manager rather than borrowing another student's coat.",
+      "ask": "What should someone with a lost coat do?",
+      "answer": "Tell the equipment manager.",
+      "originalDistractors": [
+        "Exchange a classmate's coat temporarily.",
+        "Submit a replacement request to another department.",
+        "Wait until the new coats have all been distributed."
+      ],
+      "distractors": [
+        "Borrow a coat to exchange.",
+        "Contact another department.",
+        "Wait until the new coats have all been distributed."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The notice gives a specific exception for a lost coat: contact the equipment manager instead of borrowing another student's coat."
+    },
+    {
+      "form": 13,
+      "pos": 35,
+      "source": "One way to assess whether a communication channel is reliable is to examine what happens when information is lost. In a digital system, a message can be divided into smaller units and transmitted separately. If a unit is damaged or missing, the receiver may request that particular part again rather than repeat the entire transfer. Additional information can also help the receiver detect errors. These features improve reliability, but they require some extra time and data. Designers balance the cost of checking with the consequences of undetected mistakes. A system sending a photograph may tolerate different errors from one transmitting critical measurements.",
+      "ask": "What is the main topic?",
+      "answer": "Trade-offs in reliable digital communication.",
+      "originalDistractors": [
+        "Increasing the speed of a digital transfer regardless of accuracy.",
+        "How to choose the image resolution of a photograph.",
+        "The physical construction of devices used to transmit messages."
+      ],
+      "distractors": [
+        "Maximising transmission speed.",
+        "Selecting image resolution.",
+        "The physical construction of devices used to transmit messages."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecture describes reliability techniques such as retransmission and error detection, together with the time and data costs they introduce."
+    },
+    {
+      "form": 13,
+      "pos": 36,
+      "source": "One way to assess whether a communication channel is reliable is to examine what happens when information is lost. In a digital system, a message can be divided into smaller units and transmitted separately. If a unit is damaged or missing, the receiver may request that particular part again rather than repeat the entire transfer. Additional information can also help the receiver detect errors. These features improve reliability, but they require some extra time and data. Designers balance the cost of checking with the consequences of undetected mistakes. A system sending a photograph may tolerate different errors from one transmitting critical measurements.",
+      "ask": "Why divide a message into smaller units?",
+      "answer": "Missing parts can be retransmitted separately.",
+      "originalDistractors": [
+        "Each unit can be transmitted without any possibility of error.",
+        "The receiver can reconstruct any missing unit without information.",
+        "A message no longer needs to be checked after being received."
+      ],
+      "distractors": [
+        "Every unit is error-free.",
+        "Receivers can reconstruct any missing part.",
+        "A message no longer needs to be checked after being received."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Dividing a message into units allows a receiver to request a particular missing or damaged part rather than repeat the whole transfer."
+    },
+    {
+      "form": 13,
+      "pos": 37,
+      "source": "One way to assess whether a communication channel is reliable is to examine what happens when information is lost. In a digital system, a message can be divided into smaller units and transmitted separately. If a unit is damaged or missing, the receiver may request that particular part again rather than repeat the entire transfer. Additional information can also help the receiver detect errors. These features improve reliability, but they require some extra time and data. Designers balance the cost of checking with the consequences of undetected mistakes. A system sending a photograph may tolerate different errors from one transmitting critical measurements.",
+      "ask": "What is a cost of additional error checking?",
+      "answer": "Extra time and data.",
+      "originalDistractors": [
+        "It eliminates the receiver's ability to detect damaged units.",
+        "It reduces the amount of data required for every transmission.",
+        "It prevents the sender from retransmitting individual units."
+      ],
+      "distractors": [
+        "Less data.",
+        "Lower accuracy.",
+        "Reduced ability to detect damaged units."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Information used for error detection and requests for retransmission can increase the time and amount of data needed for reliable communication."
+    },
+    {
+      "form": 13,
+      "pos": 38,
+      "source": "One way to assess whether a communication channel is reliable is to examine what happens when information is lost. In a digital system, a message can be divided into smaller units and transmitted separately. If a unit is damaged or missing, the receiver may request that particular part again rather than repeat the entire transfer. Additional information can also help the receiver detect errors. These features improve reliability, but they require some extra time and data. Designers balance the cost of checking with the consequences of undetected mistakes. A system sending a photograph may tolerate different errors from one transmitting critical measurements.",
+      "ask": "Why mention photographs and measurements?",
+      "answer": "Different applications have different error tolerances.",
+      "originalDistractors": [
+        "Photographs and critical measurements use identical error requirements.",
+        "Photographs always contain more units than critical measurements.",
+        "The two applications cannot be transmitted by the same kind of channel."
+      ],
+      "distractors": [
+        "Both require identical accuracy.",
+        "Photographs always contain more units.",
+        "The two applications cannot be transmitted by the same kind of channel."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The lecturer uses the examples to show that acceptable errors and the consequences of undetected mistakes differ across applications."
+    },
+    {
+      "form": 13,
+      "pos": 39,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "What is the main idea?",
+      "answer": "Coastal protection requires consideration of wider shoreline effects.",
+      "originalDistractors": [
+        "Every coastline can be protected using the same kind of barrier.",
+        "Reducing wave energy at one location necessarily prevents all nearby erosion.",
+        "Beach nourishment removes the need to study local conditions."
+      ],
+      "distractors": [
+        "The same barrier works everywhere.",
+        "Local protection prevents all nearby erosion.",
+        "Beach nourishment removes the need to study local conditions."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Coastal protection can affect sediment movement beyond the protected area, so engineers must consider the wider shoreline and local conditions."
+    },
+    {
+      "form": 13,
+      "pos": 40,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "What unintended effect can a barrier have?",
+      "answer": "Alter sediment movement and erosion elsewhere.",
+      "originalDistractors": [
+        "Increase the amount of sediment everywhere along the coast.",
+        "Prevent waves from reaching every part of the shoreline.",
+        "Change the location of nearby buildings without affecting sediment."
+      ],
+      "distractors": [
+        "Increase sediment everywhere.",
+        "Block waves across the entire shoreline.",
+        "Change the location of nearby buildings without affecting sediment."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A barrier can alter sediment transport, potentially producing erosion farther along the coastline even as it reduces wave impacts locally."
+    },
+    {
+      "form": 13,
+      "pos": 41,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "Which alternative is mentioned?",
+      "answer": "Use dunes or beach nourishment.",
+      "originalDistractors": [
+        "Build a continuous rigid barrier along every section of shore.",
+        "Remove dunes so that waves reach the buildings directly.",
+        "Redirect all sediment away from the protected beach."
+      ],
+      "distractors": [
+        "Remove existing dunes.",
+        "Redirect sediment away.",
+        "Build a continuous rigid barrier along every section of shore."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Vegetation, dunes and beach nourishment are mentioned as approaches that can reduce wave impacts while preserving more natural processes."
+    },
+    {
+      "form": 13,
+      "pos": 42,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "Why evaluate each site separately?",
+      "answer": "Local waves, sediment and space differ.",
+      "originalDistractors": [
+        "The same wave conditions exist at all sites, but buildings differ in colour.",
+        "All protective methods have identical effects on sediment.",
+        "Engineers can determine the solution from the length of the coastline alone."
+      ],
+      "distractors": [
+        "All methods have identical effects.",
+        "Only coastline length matters.",
+        "The same wave conditions exist at all sites, but buildings differ in colour."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Wave conditions, sediment transport, available space and assets to protect vary from site to site, influencing the most suitable approach."
+    },
+    {
+      "form": 13,
+      "pos": 43,
+      "source": "A study of human behaviour may use self-reported information, such as the amount of time participants say they spend studying. These reports are convenient to collect, but people may forget details or estimate inaccurately. Direct observations and digital records can provide additional evidence, although they also have limitations. A device might record that a document was open without showing whether the user was paying attention. Researchers often combine methods to build a more complete picture. Agreement among different measurements can increase confidence, while disagreement can reveal a limitation that needs investigation.",
+      "ask": "What is the central point?",
+      "answer": "Different measures of behaviour can complement each other.",
+      "originalDistractors": [
+        "Digital records always provide an exact measure of human attention.",
+        "Self-reported information should be discarded in every behavioural study.",
+        "Behaviour can be measured accurately using a single convenient method."
+      ],
+      "distractors": [
+        "Digital records always measure attention accurately.",
+        "Self-reports should always be discarded.",
+        "A single convenient method is sufficient for accurate measurement."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: The talk recommends combining methods such as self-report, observation and digital records because each offers evidence with different limitations."
+    },
+    {
+      "form": 13,
+      "pos": 44,
+      "source": "A study of human behaviour may use self-reported information, such as the amount of time participants say they spend studying. These reports are convenient to collect, but people may forget details or estimate inaccurately. Direct observations and digital records can provide additional evidence, although they also have limitations. A device might record that a document was open without showing whether the user was paying attention. Researchers often combine methods to build a more complete picture. Agreement among different measurements can increase confidence, while disagreement can reveal a limitation that needs investigation.",
+      "ask": "Why may self-reports be inaccurate?",
+      "answer": "People may forget or misestimate behaviour.",
+      "originalDistractors": [
+        "People always describe more information than researchers request.",
+        "Participants can never remember any of their past actions.",
+        "Self-reports record only behaviour that is directly observed by a device."
+      ],
+      "distractors": [
+        "Participants provide too much detail.",
+        "Participants remember nothing.",
+        "Self-reports record only behaviour that is directly observed by a device."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Participants may forget or inaccurately estimate their behaviour, so the time they report studying may differ from actual study time."
+    },
+    {
+      "form": 13,
+      "pos": 45,
+      "source": "A study of human behaviour may use self-reported information, such as the amount of time participants say they spend studying. These reports are convenient to collect, but people may forget details or estimate inaccurately. Direct observations and digital records can provide additional evidence, although they also have limitations. A device might record that a document was open without showing whether the user was paying attention. Researchers often combine methods to build a more complete picture. Agreement among different measurements can increase confidence, while disagreement can reveal a limitation that needs investigation.",
+      "ask": "Why mention an open document?",
+      "answer": "It illustrates a limitation of digital records.",
+      "originalDistractors": [
+        "To show that opening a document proves active studying.",
+        "To demonstrate that digital records are always less useful than surveys.",
+        "To explain why researchers should measure only the number of documents."
+      ],
+      "distractors": [
+        "It proves active studying.",
+        "It shows surveys are always better.",
+        "To explain why researchers should measure only the number of documents."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: A digital record can show that a document was open without revealing whether the user was paying attention to its contents."
+    },
+    {
+      "form": 13,
+      "pos": 46,
+      "source": "A study of human behaviour may use self-reported information, such as the amount of time participants say they spend studying. These reports are convenient to collect, but people may forget details or estimate inaccurately. Direct observations and digital records can provide additional evidence, although they also have limitations. A device might record that a document was open without showing whether the user was paying attention. Researchers often combine methods to build a more complete picture. Agreement among different measurements can increase confidence, while disagreement can reveal a limitation that needs investigation.",
+      "ask": "What can disagreement between measures reveal?",
+      "answer": "A limitation requiring further investigation.",
+      "originalDistractors": [
+        "That one of the methods must be correct in every situation.",
+        "That all the measurements should be averaged without examination.",
+        "That the participant's behaviour necessarily changed during the study."
+      ],
+      "distractors": [
+        "One method is always correct.",
+        "The results must be averaged.",
+        "The participant's behaviour necessarily changed during the study."
+      ],
+      "rationale": "Compare with the source transcript and existing explanation: Disagreement among measures can expose a limitation in the methods that researchers should investigate instead of accepting any single reading automatically."
+    }
+  ]
+}

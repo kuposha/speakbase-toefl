@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const s=fs.readFileSync('app.js','utf8'),{webcrypto}=require('node:crypto');
+const shift=(k,n)=>new Date(Date.parse(k)+n*86400000).toISOString().slice(0,10);
+const ctx=vm.createContext({crypto:webcrypto,today:'2026-11-28',day:'2026-11-28',db:{plans:{},h:[],course:{reports:[]}},dateObj:k=>new Date(k+'T12:00:00Z'),scheduledUnit:()=>0,units:[['Topic']],shift,fmt:k=>k,esc:String,btn:(l,f)=>`<button onclick="${f}">${l}</button>`,ico:k=>k,intro:(a,b,c)=>a+b+c,section:(a,b)=>a+b,goalProgress:()=>({lessons:1,totalTopics:94})});
+const load=(a,b)=>vm.runInContext(s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1)),ctx);
+load('function planSignature','function startScheduledLesson');load('function validExamDate','function examCountdown');load('function studyActivity','function dashboardDraftCount');load('function openPlan','function rows');
+const k=ctx.day,original=ctx.plan(k),one=original[0];
+ctx.db.h.push({q:{...one,plan:k,index:0},day:k,a:'answer'});assert.equal(ctx.seen(k,0),true);
+const changed=original.map((c,i)=>i===0?{...c,min:c.min+5}:c);ctx.db.plans[k]=ctx.revisedPlan(k,original,changed);assert.equal(ctx.seen(k,0),false);
+ctx.start=x=>ctx.started=x;ctx.openPlan(0);assert.equal(ctx.started.planItemId,ctx.db.plans[k][0].planItemId);ctx.db.h.push({q:ctx.started,day:k,a:'answer'});assert.equal(ctx.seen(k,0),true);
+const stored=ctx.db.plans[k];ctx.db.plans[k]=ctx.revisedPlan(k,stored,stored.map(c=>({...c})));assert.equal(ctx.db.plans[k][0].planItemId,stored[0].planItemId);assert.equal(ctx.seen(k,0),true);
+ctx.db.plans[k]=ctx.revisedPlan(k,ctx.db.plans[k],original);assert.equal(ctx.seen(k,0),false,'return to old content is a new revision');assert.notEqual(ctx.db.plans[k][0].planItemId,stored[0].planItemId);
+ctx.db.h.push({q:{},day:'2026-11-27',a:'x'},{q:{},day:'2026-11-26',correct:false},{q:{},day:'2026-11-26',a:'duplicate'},{q:{},day:'2026-11-25',a:''});
+let a=ctx.streakAchievements();assert.equal(a.best,3);assert.equal(a.streak,3);assert.equal(a.rewards.filter(r=>r.earned).length,2);
+ctx.today='2026-12-01';a=ctx.streakAchievements();assert.equal(a.streak,0);assert.equal(a.best,3);assert.equal(a.rewards.filter(r=>r.earned).length,2);
+assert.match(ctx.streakView(),/Коллекция достижений/);assert.match(ctx.profileStudySummary(),/Мой огонёк/);ctx.db={h:[],plans:{},course:{reports:[]}};assert.equal(ctx.streakAchievements().best,0);assert.equal(ctx.streakAchievements().rewards.filter(r=>r.earned).length,0);
+console.log('PASS stable plan revision IDs, legacy matching, new drafts, retained rewards, no cross-state awards, streak and profile markup (VM).');
