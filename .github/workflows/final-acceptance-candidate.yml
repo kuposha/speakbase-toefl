@@ -55,7 +55,7 @@ jobs:
           node scripts/verify-package42-entry.cjs
           node scripts/test-combined-exam.cjs
           node test-exam-history-fingerprints.cjs
-          node scripts/test-release-export-parity.cjs
+          QA_RELEASE_PARITY_REPORT="$RUNNER_TEMP/parity.json" node scripts/test-release-export-parity.cjs
           node scripts/build-account-candidate.cjs
           cp qa/FINAL-ACCEPTANCE-CANDIDATE-20261201.md candidate-bundle/READ-FIRST.md
           node -e 'const fs=require("fs"),assert=require("assert/strict"),c=require("./candidate-bundle/asset-manifest.json");assert.equal(c.releaseApproved,false);assert.equal(c.commit,process.env.GITHUB_SHA);assert.equal(c.files.filter(x=>x.path.startsWith("audio/exam-listening-topic-20261201/")).length,17);assert.ok(fs.existsSync("candidate-bundle/ai-engine/test_grammar_reconstructed_feedback.py"));console.log("PASS exact isolated bundle",c.files.length,"site files")'

@@ -15,7 +15,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright-core')
    await page.goto(origin);await page.waitForFunction(()=>!document.querySelector('main').inert);
    await page.evaluate(()=>go(3));await page.selectOption('#examMode','adaptive');
    await page.locator('#examChoices button').filter({hasText:section===0?'Reading':'Listening'}).click();
-   assert.equal(await page.evaluate(()=>examStudioState().active.runnerVersion),32);
+   assert.equal(await page.evaluate(()=>examStudioState().active.runnerVersion),36);
+   assert.equal(await page.evaluate(()=>examStudioState().active.bankVersion),'20261201-combined-exam-v1');
    const target=section===0?35:27;
    // Traverse the router using actual answer controls. For Listening the audio
    // control is tested separately; use the answer key only for synthetic responses.
@@ -28,7 +29,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright-core')
     await page.waitForFunction(p=>{const a=examStudioState().active;return a&&a.pos>p},current.pos);
    }
    const first=await page.evaluate(s=>{const a=examStudioState().active;return {route:a.adaptiveRoutes[s],pos:a.pos,deadline:a.deadline,answerCount:Object.keys(a.answers).length,source:examAttemptItems(a,s)[a.pos].source}},section);
-   assert.equal(first.pos,target);assert.equal(first.route.band,strong?'upper':'lower');assert.equal(first.answerCount,strong?target:0);
+   assert.equal(first.pos,target);assert.equal(first.route.version,'speakbase-adaptive-2');assert.equal(first.route.band,strong?'upper':'lower');
+   assert.deepEqual(await page.evaluate(s=>{const a=examStudioState().active,m=examCombinedAdaptiveMap[s][a.adaptiveRoutes[s].band][a.form];return {form:m.form,load:m.load}},section),{form:first.route.form,load:first.route.load});assert.equal(first.answerCount,strong?target:0);
    if(section===0)assert.equal(await page.getByRole('button',{name:'Назад',exact:true}).count(),0,'cannot return to completed router');
    if(section===1){assert.equal(await page.locator('#examPlayOnce').count(),1);assert.equal(await page.locator('#examPromptAudio').getAttribute('controls'),null);}
    await page.reload();await page.waitForFunction(()=>!document.querySelector('main').inert);
