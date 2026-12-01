@@ -24,10 +24,10 @@ def compact_schema(full_schema):
         schema["required"].remove(field)
     return schema
 
-def expand_assessment(raw, schema, response):
+def expand_assessment(raw, schema, response, *, empty_example=False):
     # First reject invalid/missing/extra fields, fake quotes and invalid scores.
     # No coercion, correction of model grades, or deletion of reported errors.
-    validate_assessment(raw, schema, response)
+    validate_assessment(raw, schema, response, empty_example=empty_example)
     result = copy.deepcopy(raw)
     relevance = raw["task_relevance"]
     effective_task = 0 if relevance == "none" else raw["task_fulfilment"]
@@ -178,10 +178,15 @@ def expand_reconstructed_assessment(raw, schema, response):
     infer correctness, change a criterion, or create a missing task answer.
     Only relevant responses may omit the redundant full-text rewrite by
     returning an empty string in the existing improved_version field.
-    Unrelated/meaningless responses must contain a model-generated example.
+    Unrelated/meaningless responses may omit the display example. No invented answer.
     """
     if not isinstance(raw, dict):
         return expand_assessment(raw, schema, response)
+    if raw.get("task_relevance") == "none":
+        # Do not force a second generative task or discard valid assessment.
+        # Only the display field may be exactly empty. All other fields,
+        # exact evidence and the existing relevance score gate stay intact.
+        return expand_assessment(raw, schema, response, empty_example=True)
     if raw.get("task_relevance") not in ("partial", "complete"):
         return expand_assessment(raw, schema, response)
     original = raw.get("improved_version")

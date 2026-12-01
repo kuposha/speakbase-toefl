@@ -84,7 +84,7 @@ def repeat_practice_estimate(reference: str, hypothesis: str, pronunciation_accu
     }
 
 
-def validate_assessment(value, schema: dict, learner_response: str):
+def validate_assessment(value, schema: dict, learner_response: str, *, empty_example=False):
     """Validate the known structured-output schema before publishing a model result."""
     def visit(item, spec, path):
         kind = spec.get("type")
@@ -110,7 +110,8 @@ def validate_assessment(value, schema: dict, learner_response: str):
         elif kind == "string":
             if "enum" in spec and item not in spec["enum"]:
                 raise ValueError(path + ": unexpected category")
-            if not isinstance(item, str) or len(item) > 12000 or not item.strip():
+            allow_empty = (empty_example and path == "assessment.improved_version" and item == "")
+            if not isinstance(item, str) or len(item) > 12000 or (not item.strip() and not allow_empty):
                 raise ValueError(path + ": invalid text")
         else:
             raise ValueError(path + ": unsupported schema type")

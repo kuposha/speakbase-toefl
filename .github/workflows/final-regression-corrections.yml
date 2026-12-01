@@ -1,8 +1,10 @@
 name: Final regression corrections — historical audio and strict CSP
 on:
   push:
-    branches: [review/final-regression-corrections-20261201]
+    branches: [review/ai-optional-example-final-20261201]
     paths:
+      - 'ai-review.js'
+      - 'ai-engine/**'
       - 'test-exam-runner-package31.cjs'
       - 'test-release-package32.cjs'
       - 'database/staging/combined-exam-static-test.cjs'
@@ -17,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: |
           node scripts/verify-package42-entry.cjs
           node test-exam-runner-package31.cjs

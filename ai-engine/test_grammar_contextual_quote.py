@@ -31,7 +31,9 @@ class ContextualQuoteProtocol(unittest.TestCase):
         self.assertNotIn("at most two strengths",prompt)
         self.assertIn("Judge the explicit task",prompt)
         self.assertIn("Rubric:",prompt)
-        self.assertIn("For no relevance, provide a short nonempty English example",prompt)
+        self.assertIn("For no relevance, also return improved_version as the empty string",prompt)
+        self.assertNotIn("improved_version must be nonempty English",prompt)
+        self.assertIn("A major error in the required target construction",prompt)
     @patch.object(app.requests,"post")
     def test_ambiguous_still_rejected(self,post):
         post.return_value=self.reply("has finished","have finished")

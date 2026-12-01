@@ -40,15 +40,32 @@ class ReconstructedFeedback(unittest.TestCase):
                 with self.assertRaises(app.HTTPException) as e:app.evaluate_curriculum(self.answer("I has finished. She has seen it."),"test")
                 self.assertEqual(e.exception.status_code,502);self.assertEqual(p.call_count,2)
     @patch.object(app.requests,"post")
-    def test_irrelevant_needs_model_example(self,p):
+    def test_irrelevant_example_optional_not_grade_bypass(self,p):
         raw=self.raw(task_relevance="none",task_fulfilment=0)
         p.return_value=self.reply(raw)
-        with self.assertRaises(app.HTTPException) as e:app.evaluate_curriculum(self.answer("Water freezes."),"test")
-        self.assertEqual(e.exception.status_code,502)
+        out=app.evaluate_curriculum(self.answer("Water freezes."),"test")
+        self.assertEqual(out["improved_version"],"")
+        self.assertEqual(out["task_fulfilment"],0)
+        self.assertEqual(out["task_relevance"],"none")
+        self.assertEqual(out["grammar_accuracy"],raw["grammar_accuracy"])
+        self.assertEqual(out["issues"],raw["issues"])
+        p.assert_called_once()
         p.return_value=self.reply({**raw,"improved_version":"I have studied English for two years."})
         out=app.evaluate_curriculum(self.answer("Water freezes."),"test")
         self.assertEqual(out["improved_version"],"I have studied English for two years.")
         self.assertEqual(out["task_fulfilment"],0)
+    @patch.object(app.requests,"post")
+    def test_empty_example_cannot_hide_invalid_assessment(self,p):
+        raw=self.raw(task_relevance="none",task_fulfilment=0)
+        for bad in [{k:v for k,v in raw.items() if k!="improved_version"}, {**raw,"improved_version":" "}, {**raw,"grammar_accuracy":6}, {**raw,"issues":[self.issue("unquoted","fixed")]}, {**raw,"issues":[{**self.issue("Water freezes.","Water can freeze."),"explanation":""}]}]:
+            p.reset_mock();p.return_value=self.reply(bad)
+            with self.assertRaises(app.HTTPException) as e:app.evaluate_curriculum(self.answer("Water freezes."),"test")
+            self.assertEqual(e.exception.status_code,502)
+            self.assertEqual(p.call_count,2)
+        p.reset_mock();p.return_value=self.reply(raw)
+        with patch.object(app,"GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT",False):
+            with self.assertRaises(app.HTTPException) as e:app.evaluate_curriculum(self.answer("Water freezes."),"test")
+            self.assertEqual(e.exception.status_code,502)
     @patch.object(app.requests,"post")
     def test_off_switch(self,p):
         p.return_value=self.reply(self.raw())

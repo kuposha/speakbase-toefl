@@ -249,7 +249,7 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
             elif attempt:
                 repair = {
                     "ambiguous_span": "Use the complete affected original clause or sentence, including surrounding words if a fragment repeats. Return its entire corrected counterpart. Combine overlapping errors into one quote. Keep scores honest; never invent an error.",
-                    "invalid_example": "Follow the improved_version schema and the latest display-field instructions. A relevant response may use an empty display rewrite only when the instructions explicitly permit it; an unrelated response needs a short nonempty English example.",
+                    "invalid_example": "Follow the improved_version schema and the latest display-field instructions. An empty improved_version is allowed only when the latest task-specific instructions explicitly permit it; otherwise provide a short English example.",
                     "invalid_text": "Every required explanation, quote, rule and correction must be nonempty text. Do not output blank strings except the improved_version display field when explicitly permitted. Use genuine exact quotes only.",
                     "semantic_negation": "Never and not yet have different meanings. Do not exchange these expressions as grammar corrections. Preserve intended meaning, evaluate other grammatical forms, and report only actual errors in the quoted text.",
                     "contradicted_clause": "Read the exact quoted clause, not other sentences. A claim of redundant not with never requires never and not in the same clause. Re-evaluate the entire original answer independently. Have not + past participle + yet can be correct. Do not invent errors.",
@@ -787,8 +787,10 @@ def assess_grammar_response(payload, lesson=None, item=None):
                        "Do not replace one with the other to satisfy a requirement already demonstrated elsewhere. "
                        "The prohibition on redundant not applies with never in the same clause, not to other clauses. "
                        "Have/has not + past participle + yet is grammatical; haven't is merely its contraction.")
+    reconstruct = bool(item) and COMPACT_GRAMMAR_SUMMARY_EXPERIMENT and task_kind == "guided_production" and GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT
     def validate(parsed):
-        validate_assessment(parsed, schema, payload.response)
+        omit_example = reconstruct and isinstance(parsed, dict) and parsed.get("task_relevance") == "none" and parsed.get("improved_version") == ""
+        validate_assessment(parsed, schema, payload.response, empty_example=omit_example)
         if item:
             # Deterministic consistency with the model's explicit relevance
             # classification, not a keyword rule or an invented grammar grade.
@@ -821,7 +823,7 @@ def assess_grammar_response(payload, lesson=None, item=None):
                     raise ValueError("Expected an English correction")
             if not all(re.search("[А-Яа-яЁё]", value) for value in explanations):
                 raise ValueError("Expected Russian feedback")
-            if not re.search("[a-zA-Z]", parsed["improved_version"]):
+            if not omit_example and not re.search("[a-zA-Z]", parsed["improved_version"]):
                 raise ValueError("Expected an English example")
     compact = bool(item) and COMPACT_GRAMMAR_SUMMARY_EXPERIMENT
     model_schema = compact_schema(schema) if compact else schema
@@ -848,7 +850,6 @@ def assess_grammar_response(payload, lesson=None, item=None):
             "If no genuine error can be identified, use issues=[]. Never turn an unrelated answer into a fabricated language error. "
             "improved_version must be nonempty English; for a relevant answer preserve the learner's meaning, for an unrelated answer supply a short task-relevant example without claiming it was the learner's text. "
         )
-    reconstruct = compact and task_kind == "guided_production" and GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT
     if reconstruct:
         # Keep the original assessment rubric, but remove contradictory
         # presentation instructions. Repeated short quotes caused an
@@ -857,8 +858,9 @@ def assess_grammar_response(payload, lesson=None, item=None):
         system = system.replace("Return JSON only. Russian overall_feedback, strengths, explanations and next_step; English improved_version. ", "Return JSON only. Concise Russian issue explanations. ")
         system = system.replace("Keep feedback to one short sentence per field; at most two strengths. ", "")
         system = system.replace("For improved_version preserve the learner's ideas, correct real errors, and do not invent facts.", "")
+        system = system.replace("improved_version must be nonempty English; for a relevant answer preserve the learner's meaning, for an unrelated answer supply a short task-relevant example without claiming it was the learner's text. ", "")
         system += ("\nFor a relevant response (partial or complete), return improved_version as the empty string. "
-                   "For no relevance, provide a short nonempty English example instead. "
+                   "For no relevance, also return improved_version as the empty string; the student should attempt the actual task rather than receive an invented response. "
                    "For each real language error, quote enough original context to identify its location uniquely. "
                    "Prefer the complete affected clause or sentence; copy all punctuation and underscore marks exactly. "
                    "If the same short fragment occurs elsewhere, extend the quote using the surrounding original words. "
@@ -866,7 +868,9 @@ def assess_grammar_response(payload, lesson=None, item=None):
                    "Combine related errors within one quote; different issue quotes must not overlap. "
                    "Do not replace an otherwise correct phrase just to make a unique quote. "
                    "If there is no real language error, issues is an empty array. "
-                   "Scores and issues are independent of the display rewrite.")
+                   "Scores and issues are independent of the display rewrite. "
+                   "A major error in the required target construction means target_control cannot be 5; a major grammar error means grammar_accuracy cannot be 5. "
+                   "A fully grammatical short response can meet a short task completely; length alone is not a deficiency.")
     def expand_model_result(parsed):
         if reconstruct:
             return expand_reconstructed_assessment(parsed, model_schema, payload.response)

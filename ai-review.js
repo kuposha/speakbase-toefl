@@ -149,12 +149,15 @@
   function normalizeGrammarReview(raw,response,item){
     const fields=['task_fulfilment','grammar_accuracy','target_control','naturalness'];
     const kind=item.topicProduction?'toefl_'+item.grammarItemId:'guided_production';
+    // Only the guided-production protocol may omit an unrelated example.
+    // Never accept a missing or blank example for relevant/unknown reviews.
+    const omittedExample=kind==='guided_production'&&raw?.task_relevance==='none'&&raw?.task_fulfilment===0&&raw?.improved_version==='';
     const validIssue=i=>i && ['major','minor'].includes(i.severity) &&
       [i.quote,i.rule,i.correction,i.explanation].every(textOK) && response.includes(i.quote);
     if(!raw || raw.lesson_id!==item.grammarId || raw.item_id!==item.grammarItemId ||
        raw.task_type!==kind || raw.rubric_version!=='grammar-curriculum-1' ||
        !fields.every(k=>scoreOK(raw[k])) || !textList(raw.strengths,5) ||
-       ![raw.overall_feedback,raw.next_step,raw.improved_version].every(textOK) ||
+       ![raw.overall_feedback,raw.next_step].every(textOK) || (!omittedExample&&!textOK(raw.improved_version)) ||
        !Array.isArray(raw.issues) || raw.issues.length>8 || !raw.issues.every(validIssue) ||
        (raw.issues.length && fields.every(k=>raw[k]===5))){
       throw Error('AI вернул неполный или неподтверждённый разбор. Оценка не сохранена.');
