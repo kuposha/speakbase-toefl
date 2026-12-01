@@ -1,0 +1,3 @@
+# Package compatibility for compact AI experiment
+
+The inference code is identical to 94bf0fa86bd288951afe64d832cd1ab01a8697b7, tested by real diagnostic run 46565074014. This follow-up only includes the new module and its synthetic test in the allowlisted local package and the module in the Dockerfile and Docker context. A separate offline workflow verifies exact package bytes, no private config or AI files in the static site, packaged tests, and an isolated small Docker context smoke build. It deliberately does not trigger a duplicate real model run. Default experiment setting remains off. No deployment, no real data, no model weights or user's PC.

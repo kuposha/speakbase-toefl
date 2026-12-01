@@ -2,6 +2,10 @@
 
 **Текущий статус: кандидат в integration/package42; публикация не разрешена.** Этот блок имеет приоритет над историческими записями ниже. Подробные доказательства и даты — в database/staging/FINAL-REVIEW-EVIDENCE.md. Не применять SQL, не менять настоящие роли, не удалять данные и не публиковать main/GitHub Pages на основании прохождения CI.
 
+## Unified review candidate — 1 December 2026
+
+The isolated branch review/final-integration-offline-20261201 combines exact editorial and AI-experiment branch files with disjoint paths. Base editorial SHA d2f587cf003ef7d7f72dfcae1b1cedaa7a1607b3; experimental source SHA fed9888de5cf49608d298bc996cd4d41acee0dea; original application assets and production bank selection remain unchanged. Includes materialized reviewed grammar and technical fixes from common ancestry, all 360 academic Reading proposals, Listening review and preserved 17 new WAV files, and the optional compact AI experiment (OFF by default). Full regression, generated browser and static subpath checks, AI contracts, exact package checks, and review-only exam rehearsal are scheduled independently; no pass is inferred from creating the branch. Proposed exam banks and adaptive mapping remain inactive and excluded from public bundle, pending independent semantic/audio acceptance and difficulty calibration. AI diagnostic run 46565074014: 3/6 pass, two scored failures, one 502 blocked; do not approve model or repeat unchanged diagnostics. No production data, deployment, paid APIs, account changes, or physical-device checks. No change to release gates.
+
 ## Проверено в текущем цикле разработки
 
 | Область | Доказательства | Ограничение |
