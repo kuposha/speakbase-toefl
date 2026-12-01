@@ -18,5 +18,7 @@ function fixture(mark=null){
  f=fixture('A');f.resolve('B');await f.flush();assert.equal(f.state.enters.length,1);assert.equal(f.store.size,0);
  f=fixture();f.send('SIGNED_OUT',null);f.resolve();await f.flush();assert.deepEqual(f.state.forms,[false]);assert.equal(f.state.enters.length,0);
  f=fixture();f.c.cloudUser={id:'A'};f.send('PASSWORD_RECOVERY',{user:{id:'B'}});assert.equal(f.c.cloudUser,null);assert.equal(f.state.reloaded,1);
- console.log('PASS 6 auth event scenarios: delayed initial session, pending identity, recovery reload, owner mismatch, logout, cross-account recovery');
+ f=fixture();f.c.recovery=true;f.resolve(null);await f.flush();
+ assert.deepEqual(f.state.forms,[false]);assert.equal(f.c.recovery,false);assert.equal(f.state.enters.length,0);
+ console.log('PASS 7 auth event scenarios: expired recovery link, delayed initial session, pending identity, recovery reload, owner mismatch, logout, cross-account recovery');
 })().catch(e=>{console.error(e);process.exitCode=1});

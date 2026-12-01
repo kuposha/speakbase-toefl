@@ -377,6 +377,11 @@ cloud.auth.getSession().then(({data,error})=>{
  const session=data?.session,marked=readRecoveryMarker();
  if(session?.user?.id&&marked===session.user.id){recovery=true;recoveryAccount=marked;form(true);return}
  if(marked)markRecovery(null);
+ if(recovery&&!session){
+  recovery=false;form(false);
+  gate.querySelector('#authStatus').textContent='Ссылка восстановления недействительна или устарела. Введи email и нажми «Восстановить пароль», чтобы получить новую.';
+  return;
+ }
  if(recovery){form(true);return}
  if(session)return enter(session.user,()=>bootGeneration===authGeneration&&!recovery);
  form(false);
