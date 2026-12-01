@@ -13,6 +13,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py scoring.py grammar-catalog.json ./
+COPY app.py scoring.py grammar_compact_feedback.py grammar-catalog.json ./
 EXPOSE 8765
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8765"]
