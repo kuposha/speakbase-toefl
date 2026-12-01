@@ -77,7 +77,7 @@ def main():
     provenance={"kitId":d["kitId"],"sourceHash":d["sourceHash"],"model":"Systran/faster-whisper-base.en","modelRevision":"3d3d5dee26484f91867d81cb899cfcf72b96be6c","modelFiles":files,"package":importlib.metadata.version("faster-whisper"),"ctranslate2":importlib.metadata.version("ctranslate2"),"device":"cpu","computeType":"int8","beamSize":5,"language":"en","shard":args.shard,"shards":args.shards,"planned":len(selected),"activationAllowed":False,"naturalnessAssessed":False}
     (out/"provenance.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
     model=WhisperModel(str(modeldir),device="cpu",compute_type="int8",cpu_threads=2,num_workers=1,local_files_only=True)
-    counts=Counter();started=time.monotonic()
+    counts=Counter();started=time.monotonic();consecutive_errors=0
     with (out/"results.jsonl").open("x",encoding="utf-8") as f:
         for i,row in enumerate(selected,1):
             assert re.fullmatch(r"audio/[a-z0-9-]+/[a-z0-9.-]+\.(wav|mp3)",row["path"])
@@ -85,14 +85,19 @@ def main():
             assert sha(path.read_bytes())==row["audioHash"] and sha(row["source"].encode())==row["sourceHash"]
             start=time.monotonic()
             try:
-                segments,info=model.transcribe(str(path),language="en",task="transcribe",beam_size=5,temperature=0,condition_on_previous_text=False,vad_filter=False,initial_prompt=None)
+                segments,info=model.transcribe(str(path),language="en",task="transcribe",beam_size=5,temperature=(0.0,),condition_on_previous_text=False,vad_filter=False,initial_prompt=None)
                 heard=" ".join(s.text.strip() for s in segments).strip()
                 diag=classify(row["source"],heard)
                 result={"id":row["id"],"audioHash":row["audioHash"],"sourceHash":row["sourceHash"],"priority":row["priority"],"uses":row["uses"],"reference":row["source"],"recognized":heard,"seconds":round(time.monotonic()-start,2),**diag}
             except Exception as exc:
-                result={"id":row["id"],"audioHash":row["audioHash"],"sourceHash":row["sourceHash"],"priority":row["priority"],"uses":row["uses"],"label":"error","errorType":type(exc).__name__}
+                result={"id":row["id"],"audioHash":row["audioHash"],"sourceHash":row["sourceHash"],"priority":row["priority"],"uses":row["uses"],"label":"error","errorType":type(exc).__name__,"diagnostic":str(exc)[:300]}
+            if result['label']=='error':
+                consecutive_errors+=1
+                if consecutive_errors==1: print('First ASR error: '+result['errorType']+' '+result['diagnostic'],flush=True)
+            else: consecutive_errors=0
             counts[result["label"]]+=1
             f.write(json.dumps(result,ensure_ascii=False)+"\n");f.flush()
+            if consecutive_errors>=3: break  # Systemic failure; do not loop through the whole bank.
             if i%20==0 or i==len(selected):print(json.dumps({"completed":i,"planned":len(selected),"counts":counts,"seconds":round(time.monotonic()-started,1)}),flush=True)
     summary={"planned":len(selected),"completed":sum(counts.values()),"counts":dict(counts),"activationAllowed":False,"humanListeningRequired":True}
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
