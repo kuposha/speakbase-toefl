@@ -324,6 +324,366 @@
         "Submit the application without ever sending a reference."
       ],
       "reason": "The question asks what to do if a reference is delayed. An alternative that repeats the correct on-time application but weakens the deadline can be misleading, especially as the key does not state five days; replace it with a distinct incorrect action."
+    },
+    {
+      "form": 4,
+      "pos": 19,
+      "source": "Customer: I booked a bicycle for Saturday morning, but the forecast is terrible.\nAssistant: You can move the booking without charge if you do so before Friday noon. Sunday afternoon is still available.\nCustomer: That works. I'll change it online tonight.",
+      "ask": "Why does the customer want to change the booking?",
+      "answer": "Bad weather is expected.",
+      "previousDistractors": [
+        "A different bicycle is needed.",
+        "The shop has cancelled the booking.",
+        "The customer cannot collect the bicycle on Saturday morning."
+      ],
+      "distractors": [
+        "Saturday morning is inconvenient for work.",
+        "Sunday costs less.",
+        "A different bicycle is needed."
+      ],
+      "reason": "Align the proposed alternatives with the original scheduling, price and equipment claims; no two bike-change reasons."
+    },
+    {
+      "form": 4,
+      "pos": 23,
+      "source": "Student: I need to print a booklet with pages in a particular order.\nAssistant: The printer has a booklet setting that arranges the pages automatically. But you need to select double-sided printing first.\nStudent: Could you show me where that option is?",
+      "ask": "What is the student trying to produce?",
+      "answer": "A correctly arranged booklet.",
+      "previousDistractors": [
+        "Individual reader copies.",
+        "A single enlarged photograph.",
+        "A booklet with the pages printed in their original file order."
+      ],
+      "distractors": [
+        "Individual copies for readers.",
+        "A stack of loose, unbound pages.",
+        "A document enlarged to fit larger paper."
+      ],
+      "reason": "An alternative specifying a booklet in original file order partly answers a question about the intended product; remove it rather than rely on that added qualification."
+    },
+    {
+      "form": 4,
+      "pos": 24,
+      "source": "Student: I need to print a booklet with pages in a particular order.\nAssistant: The printer has a booklet setting that arranges the pages automatically. But you need to select double-sided printing first.\nStudent: Could you show me where that option is?",
+      "ask": "Which option must be selected first?",
+      "answer": "Double-sided printing.",
+      "previousDistractors": [
+        "Reverse page order.",
+        "Single-sided printing.",
+        "A manual page-order option in the document."
+      ],
+      "distractors": [
+        "The booklet setting itself.",
+        "Reverse page order.",
+        "A manual page-order setting."
+      ],
+      "reason": "Keep the booklet-setting and reverse-order alternatives in their original slots so mixed selections cannot repeat page ordering claims."
+    },
+    {
+      "form": 4,
+      "pos": 25,
+      "source": "Resident: The kitchen tap keeps dripping even when I turn it firmly.\nCaretaker: It sounds like the washer may need replacing. I can come tomorrow morning, but someone must let me into the apartment.\nResident: I'll be at home until eleven.",
+      "ask": "What problem is reported?",
+      "answer": "A leaking tap.",
+      "previousDistractors": [
+        "A blocked pipe.",
+        "A loose sink.",
+        "A tap that cannot be turned at all."
+      ],
+      "distractors": [
+        "A tap that will not turn.",
+        "A tap that supplies no water.",
+        "A leak from a pipe below the sink."
+      ],
+      "reason": "Keep the original three distinct problems in corresponding slots; avoid repeating an immovable tap."
+    },
+    {
+      "form": 4,
+      "pos": 29,
+      "source": "A reminder to participants in the campus book exchange: bring your books to the collection table on Wednesday, even if you cannot attend the exchange itself. Books should be in readable condition. Any unclaimed items will be donated to the community library on Friday.",
+      "ask": "What can people do if they cannot attend?",
+      "answer": "Drop off books in advance.",
+      "previousDistractors": [
+        "Reserve books online.",
+        "Bring books on Friday.",
+        "Ask the library to collect their books on Friday."
+      ],
+      "distractors": [
+        "Ask the library to collect the books.",
+        "Bring books after the exchange ends.",
+        "Reserve books online instead."
+      ],
+      "reason": "Keep collection, late delivery and online reservation alternatives distinct across slots."
+    },
+    {
+      "form": 4,
+      "pos": 30,
+      "source": "A reminder to participants in the campus book exchange: bring your books to the collection table on Wednesday, even if you cannot attend the exchange itself. Books should be in readable condition. Any unclaimed items will be donated to the community library on Friday.",
+      "ask": "What will happen to unclaimed books?",
+      "answer": "They will be donated.",
+      "previousDistractors": [
+        "They will be sold.",
+        "They will be returned.",
+        "They will be saved for the next campus book exchange."
+      ],
+      "distractors": [
+        "Return them to their owners.",
+        "Sell them to fund the exchange.",
+        "Save them for the next exchange."
+      ],
+      "reason": "Align return and sale alternatives with original slots."
+    },
+    {
+      "form": 4,
+      "pos": 33,
+      "source": "The pedestrian bridge near the music building will be closed from six this evening for an inspection. Use the path beside the administration building as an alternative. The bridge is expected to reopen tomorrow, but further updates will be posted if repairs are required.",
+      "ask": "What is the reason for the closure?",
+      "answer": "An inspection.",
+      "previousDistractors": [
+        "A concert.",
+        "A repair.",
+        "Construction of a new pedestrian route."
+      ],
+      "distractors": [
+        "A confirmed repair.",
+        "Construction of a new route.",
+        "A concert at the music building."
+      ],
+      "reason": "Align repair, construction and event alternatives with corresponding originals; inspection does not mean repairs have been confirmed."
+    },
+    {
+      "form": 4,
+      "pos": 45,
+      "source": "In a market, information about product quality is not always equally available to sellers and buyers. A seller may know whether a used machine has been maintained, while a buyer sees only its appearance. This difference can discourage purchases even when the product is reliable. Sellers can reduce uncertainty by providing service records, independent inspection reports or guarantees. Such evidence does not make every purchase risk-free, but it gives buyers more reason to trust claims that would otherwise be difficult to verify. Economists study these situations because information influences both prices and the willingness of people to trade.",
+      "ask": "What purpose does a service record serve?",
+      "answer": "It provides evidence of past maintenance.",
+      "previousDistractors": [
+        "It guarantees a selling price.",
+        "It predicts repair costs.",
+        "It replaces the need for a buyer to consider product quality."
+      ],
+      "distractors": [
+        "It guarantees the selling price.",
+        "It eliminates the need to assess quality.",
+        "It predicts all future repair costs."
+      ],
+      "reason": "Align the three original distinct claims; avoid two future-cost or quality alternatives in mixed selections."
+    },
+    {
+      "form": 5,
+      "pos": 25,
+      "source": "A: Our hiking group was supposed to meet at the northern car park, but the access road has flooded.\nB: The eastern entrance is open. It adds about fifteen minutes to the walk, but everyone can reach it by bus.\nA: I'll send a new meeting point to the group.",
+      "ask": "Why must the group change its meeting point?",
+      "answer": "The road to the original location is flooded.",
+      "previousDistractors": [
+        "There is no bus service at the car park.",
+        "The bus stops at a different car park.",
+        "The group has been asked to avoid the northern car park during an event."
+      ],
+      "distractors": [
+        "There is no bus service to the car park.",
+        "The original walking route is longer.",
+        "The car park is closed for an event."
+      ],
+      "reason": "Avoid two bus-related options that can imply the same obstacle; preserve the original three distinct explanations."
+    },
+    {
+      "form": 5,
+      "pos": 27,
+      "source": "The mathematics support centre has added a drop-in session on Friday afternoon. Students do not need to book, but should bring a question or an attempted solution. Staff can explain a method and help identify errors; they will not complete graded assignments on a student's behalf.",
+      "ask": "What should students bring?",
+      "answer": "A question or attempted solution.",
+      "previousDistractors": [
+        "A booking confirmation.",
+        "A graded assignment.",
+        "A textbook chapter without a specific problem to discuss."
+      ],
+      "distractors": [
+        "A graded assignment for staff to mark.",
+        "A booking confirmation and topic list.",
+        "A textbook chapter without a question."
+      ],
+      "reason": "Align booking and graded-assignment alternatives with original slots."
+    },
+    {
+      "form": 5,
+      "pos": 29,
+      "source": "All participants in the campus photography competition must submit their images by Sunday evening. Each person may enter up to three photographs. Please include a short caption explaining where each image was taken. Images showing identifiable people require permission from those people before submission.",
+      "ask": "How many photographs can each participant enter?",
+      "answer": "Up to three.",
+      "previousDistractors": [
+        "Exactly three.",
+        "Only one.",
+        "Two photographs and one caption."
+      ],
+      "distractors": [
+        "Unlimited photographs.",
+        "Exactly four photographs.",
+        "A maximum of two photographs."
+      ],
+      "reason": "The question asks the maximum; exactly three and a two-photo entry can be compatible with the limit. Use three distinct incorrect limits, excluding the two misleading originals."
+    },
+    {
+      "form": 5,
+      "pos": 31,
+      "source": "The campus café will introduce a reusable cup scheme on Monday. Customers pay a small deposit when borrowing a cup and receive the deposit back when returning it to any participating café. Cups can be returned without buying another drink. Personal reusable cups are also welcome.",
+      "ask": "How can customers recover their deposit?",
+      "answer": "Return the borrowed cup.",
+      "previousDistractors": [
+        "Buy another drink.",
+        "Show the receipt.",
+        "Exchange the borrowed cup for a personal reusable cup."
+      ],
+      "distractors": [
+        "Buy another drink.",
+        "Exchange it for a personal cup.",
+        "Show the receipt without returning the cup."
+      ],
+      "reason": "Align exchange and receipt alternatives with the original slots; return is the stated condition."
+    },
+    {
+      "form": 5,
+      "pos": 37,
+      "source": "A common misconception about evaporation is that water must reach its boiling point before it can become vapour. In fact, molecules at a liquid's surface have a range of energies. Some have sufficient energy to escape even when the liquid is far below boiling temperature. This is why wet clothes can dry on a cool day. Evaporation tends to become faster when air movement carries moist air away from the surface. High humidity can slow it because the surrounding air already contains considerable water vapour. These factors explain why drying depends on more than temperature alone.",
+      "ask": "How can air movement speed drying?",
+      "answer": "It carries moist air away.",
+      "previousDistractors": [
+        "It raises water temperature.",
+        "It prevents molecules escaping.",
+        "It increases the humidity of the air at the wet surface."
+      ],
+      "distractors": [
+        "It increases humidity at the surface.",
+        "It stops energetic molecules escaping.",
+        "It raises water's boiling point."
+      ],
+      "reason": "Keep three distinct mechanisms aligned; remove a rotated humidity alternative."
+    },
+    {
+      "form": 5,
+      "pos": 45,
+      "source": "When an electrical device operates, some energy may be converted into forms that are not useful for its intended purpose. An electric motor, for instance, produces motion, but it may also become warm because of electrical resistance and friction. The useful output is only part of the total energy supplied. Engineers calculate efficiency by comparing useful output with input. Improving efficiency can reduce the energy required to perform the same task. However, the definition of useful output depends on the device: heat is unwanted in many motors but is the intended output of an electric heater.",
+      "ask": "How is efficiency evaluated?",
+      "answer": "Compare useful output with energy input.",
+      "previousDistractors": [
+        "Compare operating temperatures.",
+        "Measure input alone.",
+        "Compare the energy input of two devices regardless of their output."
+      ],
+      "distractors": [
+        "Compare operating temperatures.",
+        "Compare inputs regardless of output.",
+        "Measure energy consumption alone."
+      ],
+      "reason": "Keep original input comparison and input-only distractors in separate slots; distinguish comparing devices from a single input measurement."
+    },
+    {
+      "form": 6,
+      "pos": 18,
+      "source": "Student: I've been assigned a research topic that overlaps with a project I completed last semester.\nSupervisor: You can build on your earlier work, but this report must investigate a new question. Send me a revised proposal showing what you intend to add.\nStudent: I'll focus on a different group of participants.",
+      "ask": "What does the supervisor request?",
+      "answer": "A proposal explaining the new contribution.",
+      "previousDistractors": [
+        "A report of earlier results.",
+        "A list of alternative topics.",
+        "A proposal that removes every reference to earlier research."
+      ],
+      "distractors": [
+        "A report of earlier results only.",
+        "A proposal excluding all earlier research.",
+        "A list of topics without a new question."
+      ],
+      "reason": "Align the original three different deliverables with corresponding proposed alternatives."
+    },
+    {
+      "form": 6,
+      "pos": 19,
+      "source": "A: The volunteer rota shows me working at the information desk and the equipment table at the same time.\nB: That's a copying error. You are assigned to the information desk until noon, and then you can help with equipment.\nA: I'll make sure the other volunteer knows.",
+      "ask": "What is wrong with the rota?",
+      "answer": "It assigns two duties at once.",
+      "previousDistractors": [
+        "A duty is missing.",
+        "Start times are incorrect.",
+        "The equipment duty has been assigned to no one."
+      ],
+      "distractors": [
+        "A duty refers to a removed desk.",
+        "The same duty has conflicting start times.",
+        "No one is assigned to equipment."
+      ],
+      "reason": "Avoid two alternatives claiming a missing assignment; the stated problem is concurrent duties."
+    },
+    {
+      "form": 6,
+      "pos": 28,
+      "source": "The student health centre will run an information session on managing examination stress next Tuesday. It is an educational workshop rather than an individual counselling appointment. Students seeking personal support can book a separate appointment through the centre's website.",
+      "ask": "How can someone seek individual support?",
+      "answer": "Book a separate appointment online.",
+      "previousDistractors": [
+        "Ask during the workshop.",
+        "Register for the session twice.",
+        "Ask the organiser to convert the group session into a private appointment."
+      ],
+      "distractors": [
+        "Wait for an assessment after the workshop.",
+        "Ask to convert the group session into a private appointment.",
+        "Register for the workshop twice."
+      ],
+      "reason": "Align waiting, conversion and duplicate registration claims by slot."
+    },
+    {
+      "form": 6,
+      "pos": 29,
+      "source": "A collection point for used electronic devices will be available outside the engineering building on Friday. Please remove personal information from devices before bringing them. The collection team accepts small computers, phones and cables, but cannot take large household appliances.",
+      "ask": "What should people do before donating a device?",
+      "answer": "Remove personal data.",
+      "previousDistractors": [
+        "Remove the battery.",
+        "Register the device.",
+        "Separate the device from its cables before arrival."
+      ],
+      "distractors": [
+        "Separate devices from cables.",
+        "Register each device in advance.",
+        "Remove every device's battery."
+      ],
+      "reason": "Align cable, registration and battery alternatives to avoid repeated claims."
+    },
+    {
+      "form": 6,
+      "pos": 34,
+      "source": "Students who wish to attend the visiting researcher's seminar should register by Tuesday. The talk will be streamed for people who cannot attend in person, but questions from online participants must be submitted through the moderator. The recording will be available for one week afterwards.",
+      "ask": "How long will the recording remain available?",
+      "answer": "One week.",
+      "previousDistractors": [
+        "One day.",
+        "One month.",
+        "Until Tuesday."
+      ],
+      "distractors": [
+        "Until the seminar day ends.",
+        "Until Tuesday's registration deadline.",
+        "For one month after the seminar."
+      ],
+      "reason": "Align the day, Tuesday and month duration alternatives with the original slots."
+    },
+    {
+      "form": 6,
+      "pos": 35,
+      "source": "When engineers evaluate the reliability of a component, they often distinguish between a single large force and many smaller forces applied repeatedly. A metal part may survive one load without visible damage, yet develop tiny cracks after thousands of repeated loading cycles. This process is known as fatigue. The cracks may grow gradually until the part can no longer support its usual load. Engineers investigate fatigue by testing specimens under controlled repeated forces and examining where cracks begin. Regular inspection is also important because a component that looks intact from a distance may already contain small defects.",
+      "ask": "What is the topic?",
+      "answer": "Damage caused by repeated loading.",
+      "previousDistractors": [
+        "A single large force.",
+        "Material weight and reliability.",
+        "How engineers select materials based only on visible defects."
+      ],
+      "distractors": [
+        "Damage from a single overload.",
+        "Material selection based only on visible defects.",
+        "The effect of component weight on reliability."
+      ],
+      "reason": "Align three different lecture topics to avoid two weight or material alternatives."
     }
   ]
 }
