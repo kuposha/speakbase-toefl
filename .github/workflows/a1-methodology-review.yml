@@ -44,3 +44,5 @@ jobs:
         run: |
           export EDGE_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
           node --require ./scripts/release-regression-network-guard.cjs test-grammar-curriculum-bulk.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-a101-lesson.cjs
+          node --require ./scripts/release-regression-network-guard.cjs test-grammar-a102-engine.cjs

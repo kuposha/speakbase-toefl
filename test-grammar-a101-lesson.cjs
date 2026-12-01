@@ -89,7 +89,7 @@ const root=__dirname;
    const field=page.locator('#a101Answer');
    if(item.options)await field.selectOption({label:item.answer});
    else if(item.open)await field.fill('I work at home. I study English. I read books. I listen to music in the evening.');
-   else await field.fill((item.accepted||[item.answer])[0]);
+   else await field.fill(({G8:'At home, we study English.',I6:'Every evening I study English.'})[item.id]||(item.accepted||[item.answer])[0]);
    await page.getByRole('button',{name:'Проверить ответ'}).click();
    if(item.open){
     const review=page.locator('.self-review.ai-only-review');await review.waitFor();

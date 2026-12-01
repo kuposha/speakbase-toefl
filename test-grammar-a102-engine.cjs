@@ -113,7 +113,7 @@ const root=__dirname;
    const field=page.locator('#gleAnswer-A1-02');
    if(item.options)await field.selectOption({label:item.answer});
    else if(item.open)await field.fill('I am Marina. My friend is a student. We are from Russia. It is a cold day.');
-   else await field.fill((item.accepted||[item.answer])[0]);
+   else await field.fill(({I7:'She’s my teacher.',E5:"They're at home."})[item.id]||(item.accepted||[item.answer])[0]);
    await page.getByRole('button',{name:'Проверить ответ'}).click();
    if(item.open){
     const review=page.locator('.self-review.ai-only-review');await review.waitFor();

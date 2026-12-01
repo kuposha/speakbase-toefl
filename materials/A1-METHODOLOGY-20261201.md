@@ -33,3 +33,9 @@ Revised explanations and theory for ten additional bulk A1 lessons. All sixteen 
 | A1-19 | I8, I9 |
 
 Supplementary sources consulted: British Council LearnEnglish possessives, frequency, present continuous, stative verbs, can/could, obligations, prepositions, and past simple; Cambridge English Grammar Today adverb forms, imperatives, let/let’s, conjunctions. Full printed-source and learner verification remain pending.
+
+## Third focused pass: separate A1 lessons
+
+Reviewed prompts, keys and options for 78 closed items and read the five open prompts/rubrics across A1-01, A1-02, A1-05. Revised the actual legacy exercise banks and embedded learner theory. A1-01 G8/I6 now accept initial place/time adjuncts; A1-02 I7/E5 accept valid affirmative contractions. A1-05 G3/G7 explanations improved. Primary keys, IDs, choices, open prompts and rubrics unchanged. Corrected an escaped newline in the A1-05 source markdown. Browser regression tests now submit the newly accepted alternatives. References: Cambridge English Grammar Today, Adverbs and adverb phrases: position (https://dictionary.cambridge.org/grammar/british-grammar/adverbs-and-adverb-phrases); Present simple (https://dictionary.cambridge.org/grammar/british-grammar/present-simple); British Council, Present simple: to be (https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be).
+
+Open review finding to resolve before release: A1-01 W1 asks for any two of three sentence models while its rubric specifically requires an SVO sentence and an adverbial. Align prompt/rubric in a coordinated AI catalog revision rather than silently changing the evaluation contract. All 19 A1 lessons have now received focused corrections (38 closed items total); this is not complete methodology acceptance. Existing progress has not been recalculated. Full textbook-page verification, open rubrics, learner acceptance remain pending.
