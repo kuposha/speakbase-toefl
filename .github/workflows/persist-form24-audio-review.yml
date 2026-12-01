@@ -1,0 +1,105 @@
+name: Preserve verified form 24 audio in isolated review branch
+on:
+  push:
+    branches: [review/persist-form24-audio-20261201]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/review/persist-form24-audio-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch exact successful historical audio artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "kuposha/speakbase-toefl"
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15451790064"
+          curl --fail --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api" -o "$RUNNER_TEMP/audio-metadata.json"
+          python - "$RUNNER_TEMP/audio-metadata.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['id']==15451790064 and p['name']=='form24-topic-audio-review-only'
+          assert not p['expired']
+          assert p['workflow_run']['id']==46572726506
+          assert p['workflow_run']['head_sha']=='3fff7b4df1332fbb0984a8bbaa58cc38b1e54a49'
+          assert p['digest']=='sha256:124d8162d9907546c541d4b2847e775ccbaa9a48fc28964c6540f77bd2f6b39f'
+          PY
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api/zip" -o "$RUNNER_TEMP/audio-review.zip"
+          echo "124d8162d9907546c541d4b2847e775ccbaa9a48fc28964c6540f77bd2f6b39f  $RUNNER_TEMP/audio-review.zip" | sha256sum -c -
+      - name: Verify the exact 17 new WAV files against original proposal
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/audio-review.zip" <<'PY'
+          import hashlib,io,json,pathlib,subprocess,sys,wave,zipfile
+          root=pathlib.Path('.')
+          proposal=json.loads((root/'qa/listening-form24-topic-rewrite.json').read_text())
+          assert proposal['candidateVersion']=='qa-listening-form24-topics-20261201'
+          assert proposal['active'] is False and proposal['activationAllowed'] is False
+          assert len(proposal['items'])==17
+          dest=root/'audio/exam-listening-topic-20261201'
+          assert not dest.exists()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              expected={'generation-log.json','LJSPEECH-MODEL-CARD'}|{f'24-{i}.wav' for i in range(1,18)}
+              assert set(z.namelist())==expected and len(z.infolist())==len(expected)
+              assert sum(x.file_size for x in z.infolist())<8*1024*1024
+              log=json.loads(z.read('generation-log.json'))
+              assert log['candidateVersion']==proposal['candidateVersion']
+              assert log['active'] is False and log['activationAllowed'] is False and log['humanListeningReview']=='pending'
+              assert log['modelSha256']=='5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a'
+              assert log['configSha256']=='7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14'
+              assert 'license: public domain' in z.read('LJSPEECH-MODEL-CARD').decode().lower()
+              assert len(log['items'])==17
+              checked={}
+              for i,(r,p) in enumerate(zip(log['items'],proposal['items']),1):
+                  name=f'24-{i}.wav'
+                  assert r['form']==p['form']==24 and r['pos']==p['pos']==i-1
+                  assert r['audio']==p['audio']==str(dest/name)
+                  assert r['source']==p['source'] and sha(r['source'].encode())==r['sourceSha256']
+                  data=z.read(name)
+                  assert sha(data)==r['audioSha256']
+                  with wave.open(io.BytesIO(data),'rb') as w:
+                      assert w.getnchannels()==1 and w.getsampwidth()==2 and w.getframerate()>=16000
+                      seconds=w.getnframes()/w.getframerate()
+                      assert .6<=seconds<=20 and abs(seconds-r['seconds'])<=.002
+                      assert len(w.readframes(w.getnframes()))==w.getnframes()*2
+                  checked[name]=data
+              assert len({sha(b) for b in checked.values()})==17
+              dest.mkdir()
+              for name,data in checked.items():(dest/name).write_bytes(data)
+              (dest/'generation-log.json').write_bytes(z.read('generation-log.json'))
+              (dest/'LJSPEECH-MODEL-CARD').write_bytes(z.read('LJSPEECH-MODEL-CARD'))
+          assert not subprocess.check_output(['git','diff','--name-only','HEAD','--','audio']).strip()
+          print('Verified and staged 17 distinct new WAVs, no historical audio modified.')
+          PY
+      - name: Commit only the verified files to new review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- audio/exam-listening-topic-20261201
+          python - <<'PY'
+          import subprocess
+          expected={f'audio/exam-listening-topic-20261201/24-{i}.wav' for i in range(1,18)}|{'audio/exam-listening-topic-20261201/generation-log.json','audio/exam-listening-topic-20261201/LJSPEECH-MODEL-CARD'}
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().strip('\0').split('\0'))
+          assert actual==expected
+          PY
+          git commit -m "Preserve exact 17 verified review-only form24 recordings"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          target=refs/heads/review/form24-audio-preserved-20261201
+          # Refuse to overwrite any existing remote branch; lease requires absence.
+          GIT_TERMINAL_PROMPT=0 git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push --force-with-lease="$target:" origin HEAD:"$target"
+          echo "AUDIO_REVIEW_COMMIT=$(git rev-parse HEAD)"
