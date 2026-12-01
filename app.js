@@ -330,7 +330,7 @@ function endMediaView(){
 function stopTracks(stream){for(const t of stream?.getTracks?.()||[]){try{t.stop()}catch{}}}
 function captureMessage(c,message){if(c.owner()&&c.message)c.message.textContent=message}
 function settleCapture(c,ok){
- if(c.finished)return;c.finished=true;clearTimeout(c.stopTimer);clearTimeout(c.limitTimer);stopTracks(c.stream);
+ if(c.finished)return;c.finished=true;clearTimeout(c.permissionTimer);clearTimeout(c.stopTimer);clearTimeout(c.limitTimer);stopTracks(c.stream);
  if(mediaCapture===c)mediaCapture=null;
  if(c.owner()){c.button.disabled=false;c.button.textContent='Записать ещё раз'}
  c.resolve(ok);
@@ -359,8 +359,14 @@ async function beginMediaCapture({button,player,message,owner,save}){
  const c={button,player,message,owner,save,phase:'permission',cancelled:false,finished:false};
  c.done=new Promise(resolve=>c.resolve=resolve);mediaCapture=c;button.disabled=true;
  captureMessage(c,'Запрашиваю доступ к микрофону…');
+ c.permissionTimer=setTimeout(()=>{
+  c.cancelled=true;
+  captureMessage(c,'Браузер ещё не разрешил доступ к микрофону. Проверь разрешение и повтори запись.');
+  settleCapture(c,false);
+ },30000);
  try{
   const tracks=await navigator.mediaDevices.getUserMedia({audio:true});
+  clearTimeout(c.permissionTimer);
   if(c.cancelled||!owner()||mediaCapture!==c){stopTracks(tracks);settleCapture(c,false);return false}
   c.stream=tracks;pauseMediaPlayback();const r=new MediaRecorder(tracks),chunks=[];c.recorder=r;
   r.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
@@ -378,7 +384,7 @@ async function beginMediaCapture({button,player,message,owner,save}){
   r.start();c.phase='recording';button.disabled=false;button.textContent='Остановить запись';captureMessage(c,'Идёт запись.');
   c.limitTimer=setTimeout(()=>{if(mediaCapture===c)finishMediaCapture()},120000);
   return true;
- }catch{captureMessage(c,'Микрофон недоступен. Проверь разрешение браузера или введи ответ текстом.');settleCapture(c,false);return false}
+ }catch{if(c.finished)return false;captureMessage(c,'Микрофон недоступен. Проверь разрешение браузера или введи ответ текстом.');settleCapture(c,false);return false}
 }
 window.addEventListener('pagehide',endMediaView);
 function stopMic(){return finishMediaCapture()}

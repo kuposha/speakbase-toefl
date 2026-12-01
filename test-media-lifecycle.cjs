@@ -26,6 +26,14 @@ function makeAI(){
 }
 (async()=>{
  await test('double click during permission starts one permission request',async()=>{const m=makeMedia(),d=defer();m.permit(()=>d.promise);const pending=m.begin();assert.equal(await m.begin(),false);assert.equal(m.calls.permissions,1);d.resolve(m.track());assert.equal(await pending,true);assert.equal(m.calls.records,1);assert.equal(await m.ctx.finishMediaCapture(),true);assert.equal(m.calls.stored.length,1);assert.notEqual(m.saved(),'previous')});
+ await test('unanswered permission releases button and ignores a late stream',async()=>{
+  const m=makeMedia(),permission=defer();m.permit(()=>permission.promise);
+  const old=m.begin();m.kit.fire(30000);assert.equal(m.button.disabled,false);
+  m.permit(async()=>m.track());assert.equal(await m.begin(),true);
+  permission.resolve(m.track());assert.equal(await old,false);
+  assert.equal(m.calls.records,1);assert.ok(m.calls.stops);
+  assert.equal(await m.ctx.finishMediaCapture(),true);
+ });
  await test('late permission after navigation releases tracks without starting recorder',async()=>{const m=makeMedia(),d=defer();m.permit(()=>d.promise);const pending=m.begin();m.ctx.endMediaView();d.resolve(m.track());assert.equal(await pending,false);assert.equal(m.calls.records,0);assert.ok(m.calls.stops);assert.equal(m.saved(),'previous')});
  await test('permission denial releases lock and allows retry',async()=>{const m=makeMedia();m.permit(async()=>{throw Error('denied')});assert.equal(await m.begin(),false);assert.equal(m.button.disabled,false);assert.match(m.message.textContent,/Микрофон недоступен/);m.permit(async()=>m.track());assert.equal(await m.begin(),true);assert.equal(await m.ctx.finishMediaCapture(),true)});
  await test('duplicate stop shares a single save and publishes one audio ID',async()=>{const m=makeMedia();await m.begin();const a=m.ctx.finishMediaCapture(),b=m.ctx.finishMediaCapture();assert.equal(a,b);assert.equal(await a,true);assert.equal(m.calls.persisted,1);assert.equal(m.calls.stored.length,1);assert.ok(m.player.src)});
