@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -40,10 +41,38 @@ class QualificationTests(unittest.TestCase):
                 self.assertTrue(q.cf._QUALIFICATION.get())
                 f.write('{"event":"test-only"}\n')
                 return 0,{"planned":2,"passed":2,"failed":0,"blocked":0,"not_run":0}
-            with patch.object(q.app,"AI_BACKEND","cloudflare-qualification"),patch.object(q.app,"LANGUAGE_MODEL",q.cf.MODEL),patch.object(q.app,"AI_TOKEN","a"*32),patch.object(q.cf,"config",return_value=("account","secret",str(ledger))),patch.object(q,"run",side_effect=fake_run):
+            with patch.object(q.app,"AI_BACKEND","cloudflare-qualification"),patch.object(q.app,"LANGUAGE_MODEL",q.cf.MODEL),patch.object(q.app,"AI_TOKEN","a"*32),patch.dict(os.environ,{"SB_CF_FREE_PLAN_CONFIRMED":"yes","SB_CF_ACCOUNT_ID":"a"*32,"SB_CF_API_TOKEN":"synthetic-only"}),patch.object(q.cf,"config",return_value=("account","secret",str(ledger))),patch.object(q,"run",side_effect=fake_run):
                 q.execute(self.ids,out)
                 with self.assertRaises(FileExistsError):q.execute(self.ids,out)
             rows=[json.loads(line) for line in out.read_text().splitlines()]
             self.assertFalse(rows[0]["modelRevisionVerified"])
             self.assertFalse(rows[-1]["releaseApproved"])
             self.assertFalse(q.cf._QUALIFICATION.get())
+
+    def test_exact_workflow_selection(self):
+        ids=["G-A1-05-E5-alternative","G-A2-05-W1-error","W14-email-model",
+             "W16-email-partial","F01-P07-alternative","F01-P07-irrelevant"]
+        self.assertEqual(len(q.plan(ids)),6)
+
+    def test_preflight_safe_codes_and_real_configuration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); ledger=root/"ledger"; ledger.touch()
+            out=root/"report.jsonl"
+            env={"SB_CF_FREE_PLAN_CONFIRMED":"yes","SB_CF_ACCOUNT_ID":"a"*32,
+                 "SB_CF_API_TOKEN":"synthetic-only","SB_CF_QUOTA_DB":str(ledger)}
+            with patch.object(q.app,"AI_BACKEND","cloudflare-qualification"),patch.object(q.app,"LANGUAGE_MODEL",q.cf.MODEL),patch.object(q.app,"AI_TOKEN","a"*32),patch.dict(os.environ,env,clear=True),patch.object(q.cf,"infer") as infer:
+                selected,token=q.preflight(self.ids,out)
+                self.assertEqual(set(selected),set(self.ids))
+                for key,value,code in [
+                    ("SB_CF_FREE_PLAN_CONFIRMED","no","FREE_PLAN_NOT_CONFIRMED"),
+                    ("SB_CF_ACCOUNT_ID","not-an-account","ACCOUNT_ID_FORMAT"),
+                    ("SB_CF_API_TOKEN","","API_TOKEN_MISSING"),
+                    ("SB_CF_API_TOKEN"," secret ","API_TOKEN_WHITESPACE"),
+                    ("SB_CF_QUOTA_DB","relative-path","QUOTA_CONFIGURATION"),
+                    ("SB_CF_QUOTA_DB",str(root/"absent"),"QUOTA_LEDGER_MISSING"),
+                ]:
+                    with patch.dict(os.environ,{key:value}):
+                        with self.assertRaisesRegex(q.PreflightError,"^"+code+"$"):
+                            q.preflight(self.ids,out)
+                infer.assert_not_called()
+                self.assertFalse(out.exists())
