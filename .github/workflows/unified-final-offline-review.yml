@@ -205,7 +205,8 @@ jobs:
             ${{ runner.temp }}/reading-academic-first-02-07.json
             ${{ runner.temp }}/reading-academic-first-08-24.json
             ${{ runner.temp }}/listening-complete-evidence.json
-          if-no-files-found: error  package:
+          if-no-files-found: error
+  package:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
