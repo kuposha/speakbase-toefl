@@ -1,0 +1,7 @@
+# Expanded release QA — offline, exact candidate
+
+Pinned application source: 23112e269d20db586ac76a258457954053dbcf42. This separate read-only workflow does not modify the source branch, merge a PR, update Pages, contact any hosted account or use model inference. It checks out the pinned application commit (not the workflow commit) and invokes the exact reviewed candidate generator, including the original unmodified 41-entry verifier and the pinned generated grammar runtime hash.
+
+Three independent standard public-runner jobs: all repository Node regressions (excluding the two explicitly manual external acceptance tests), actual generated application with synthetic SDK in both normal and static subpath delivery, and AI engine contract tests without model downloads. Browser execution runs with loopback-only network namespaces. The two visual suites each cover 352 states (two synthetic roles, two themes, eight viewport widths, eleven routes). This checks geometry, navigation and synthetic account sync, not owner acceptance against the original prototype. Screenshot artifacts contain only synthetic accounts. The grammar audit is generated before the full runner so the new migration test uses exact source-derived IDs. No production data, private files, provider credentials or paid API usage.
+
+A failed suite must be triaged, not excluded or labelled approved. Current production release gates and historical acceptance records remain unchanged. Actual device, email, model and restore acceptance remain separate.
