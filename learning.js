@@ -25,9 +25,19 @@ function selfReviewAverage(review){
   return values.length===5&&values.every(value=>Number.isInteger(value)&&value>=0&&value<=2)?values.reduce((sum,value)=>sum+value,0)/5:null;
 }
 function validAiScore(result){const value=result?.aiReview?.practice_estimate;return result?.aiReview?.reliable!==false&&Number.isInteger(value)&&value>=0&&value<=5?value:null;}
+// Historical attempts remain in the raw history. Only exact current grammar contracts feed active scoring and review.
+function grammarQuestionCurrent(item){
+ if(!item?.grammarId||!item.grammarItemId)return true;
+ const config=window.GrammarLessonEngine?.config?.(item.grammarId)||window.grammarPilotLessons?.[item.grammarId];
+ const current=config?.items?.find(x=>x.id===item.grammarItemId);
+ if(!current||current.prompt!==item.ask)return false;
+ if(current.open)return true;
+ const sorted=x=>JSON.stringify([].concat(x||[]).slice().sort());
+ return current.answer===item.model&&sorted(current.options)===sorted(item.opts??item.choices)&&sorted(current.accepted||[current.answer])===sorted(item.accepted||[item.model]);
+}
 // Convert closed exam positions to ordinary guided practice without changing the historical item.
 function reviewPracticeItem(item){
- if(!item||!Number.isInteger(item.skill)||item.skill<0||item.skill>4||!item.ask)return null;
+ if(!item||!Number.isInteger(item.skill)||item.skill<0||item.skill>4||!item.ask||!grammarQuestionCurrent(item))return null;
  const {plan,index,planItemId,mock,retryOf,audioId,reviewKey,...base}=item;
  if(item.type&&item.answer!=null){
   const accepted=[].concat(item.acceptedAnswers||item.answer).filter(x=>typeof x==='string'&&x.trim());
@@ -67,7 +77,7 @@ function scheduledReviewEntries(){
 }
 function dueLearningReviews(){return scheduledReviewEntries().filter(item=>item.nextDue<=Date.now()).sort((a,b)=>a.nextDue-b.nextDue)}
 function updateReviewSchedule(item,result){
-  if(!item||!result)return;
+  if(!item||!result||!grammarQuestionCurrent(item))return;
   if(item.grammarId&&item.grammarItemId){const cfg=window.GrammarLessonEngine?.config(item.grammarId)||window.grammarPilotLessons?.[item.grammarId];const current=cfg?.items.find(x=>x.id===item.grammarItemId);if(!current||(current.open&&validAiScore(result)===null)||current.prompt!==item.ask)return;}
   const score=selfReviewAverage(result.selfReview),aiScore=validAiScore(result);
   const reviewScore=score!==null&&aiScore!==null?(score+aiScore/2.5)/2:score!==null?score:aiScore!==null?aiScore/2.5:null;
@@ -76,14 +86,15 @@ function updateReviewSchedule(item,result){
   if(typeof result.correct!=='boolean'&&reviewScore===null&&!hasIssues)return;
   db.reviewSchedule=db.reviewSchedule||{};
   const key=learningQuestionKey(item),matches=Object.entries(db.reviewSchedule).filter(([storedKey,entry])=>storedKey===key||entry?.question&&learningQuestionKey(entry.question)===key);
-  const previous=matches.sort((a,b)=>Number(b[1]?.eventAt||0)-Number(a[1]?.eventAt||0))[0]?.[1]||{repetitions:0,lapses:0,intervalDays:1};
+  const compatible=matches.filter(([,entry])=>grammarQuestionCurrent(entry?.question));
+  const previous=compatible.sort((a,b)=>Number(b[1]?.eventAt||0)-Number(a[1]?.eventAt||0))[0]?.[1]||{repetitions:0,lapses:0,intervalDays:1};
   if(!result.reviewEvent){db.reviewClock=Math.max(Date.now(),(Number(db.reviewClock)||0)+1);result.reviewEvent={id:String(db.reviewClock)+'-'+Math.random().toString(36).slice(2),at:db.reviewClock};}
   const event=result.reviewEvent,same=previous.eventId===event.id;
   if(!same&&Number(previous.eventAt)>event.at)return;
   const base=same&&previous.eventBase?previous.eventBase:{repetitions:previous.repetitions||0,lapses:previous.lapses||0,intervalDays:previous.intervalDays||1};
   const interval=reviewScore!==null?(reviewScore<.8?1:reviewScore<1.4?3:7):wrong?1:Math.min(21,base.intervalDays*(base.repetitions?2:1));
   // Remove only aliases proven to refer to this exact question. Other legacy cards are retained.
-  for(const [storedKey] of matches)if(storedKey!==key)delete db.reviewSchedule[storedKey];
+  for(const [storedKey] of compatible)if(storedKey!==key)delete db.reviewSchedule[storedKey];
   db.reviewSchedule[key]={key,skill:item.skill,topic:item.topic||item.title||'Повторение',ask:item.ask||'',question:{...item,audioId:null},repetitions:wrong?0:base.repetitions+1,lapses:base.lapses+(wrong?1:0),intervalDays:interval,nextDue:event.at+interval*86400000,lastScore:score,lastAiScore:aiScore,lastCorrect:result.correct,updatedAt:new Date().toISOString(),eventId:event.id,eventAt:event.at,eventBase:base};
   persist();
 }
@@ -91,7 +102,7 @@ window.recordGrammarReview=function(config,item,result){
   if(!config||!item||!result||result.open||typeof result.ok!=='boolean')return;
   updateReviewSchedule({skill:4,topic:config.title,ask:item.prompt,model:item.answer,opts:item.options,exact:true,accepted:item.accepted,tip:item.why,level:config.level,levelSource:'marked',grammarId:config.id,grammarItemId:item.id,min:4},{correct:result.ok});
 };
-function mirrorGrammarAnswer(saved){const q=saved&&saved.q;if(q?.grammarId&&q?.grammarItemId&&typeof saved.correct==='boolean')window.GrammarLessonEngine?.record?.(q.grammarId,q.grammarItemId,saved.a,saved.correct,'review',q.ask)}
+function mirrorGrammarAnswer(saved){const q=saved&&saved.q;if(q?.grammarId&&q?.grammarItemId&&typeof saved.correct==='boolean'&&grammarQuestionCurrent(q))window.GrammarLessonEngine?.record?.(q.grammarId,q.grammarItemId,saved.a,saved.correct,'review',q.ask)}
 // Unknown bank versions remain available in the raw history, never in scored analytics.
 function historicalExamItem(attempt,section,pos){
  if(!attempt||attempt.incompleteVersion)return null;
@@ -104,7 +115,7 @@ function grammarLessonEvidence(history=db.h||[]){
  const practice=new Map();
  for(const row of history){
   const q=row?.q;
-  if(q?.skill!==4||!q.grammarId||!q.grammarItemId||typeof row.correct!=='boolean')continue;
+  if(q?.skill!==4||!q.grammarId||!q.grammarItemId||typeof row.correct!=='boolean'||!grammarQuestionCurrent(q))continue;
   const key=learningQuestionKey(q);
   const eventAt=Number(row.reviewEvent?.at);
   const at=Number.isFinite(eventAt)&&eventAt>0?eventAt:Date.parse(row.day||'');
@@ -130,7 +141,7 @@ function grammarLessonEvidence(history=db.h||[]){
  return rows;
 }
 function learningRecords(){
- const practice=(db.h||[]).map((item,index)=>({source:'practice',record:index,skill:item.q?.skill,item:item.q||{},result:item,date:item.day||'',at:Number(item.reviewEvent?.at)||0}));
+ const practice=(db.h||[]).map((item,index)=>({source:'practice',record:index,skill:item.q?.skill,item:item.q||{},result:item,date:item.day||'',at:Number(item.reviewEvent?.at)||0})).filter(row=>grammarQuestionCurrent(row.item));
  const sectionSkills=[3,1,2,0],catalogCache=new Map();
  const exams=(db.examStudio?.history||[]).flatMap((attempt,attemptIndex)=>{
   if(attempt.incompleteVersion)return [];
@@ -161,7 +172,7 @@ function answerNeedsReview(result){
 function activePracticeMistakes(history=db.h||[]){
  const entries=new Map();
  history.forEach((result,index)=>{
-  if(!result?.q?.ask)return;
+  if(!result?.q?.ask||!grammarQuestionCurrent(result.q))return;
   const key=mistakeQuestionKey(result.q);
   if(answerNeedsReview(result)){
    const previous=entries.get(key);entries.set(key,{result,index,count:(previous?.count||0)+1});

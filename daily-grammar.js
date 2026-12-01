@@ -138,7 +138,7 @@ function reviewWarmItems(lessonId) {
   const add = item => {
     if (out.length >= 2 || !item || !item.ask || seen.has(item.ask) || item.grammarId === lessonId) return;
     if (!item.model || !(item.exact || item.choices)) return;
-    if(item.grammarId&&item.grammarItemId){const current=dailyGrammarConfig(item.grammarId)?.items.find(x=>x.id===item.grammarItemId);if(!current||current.open||current.prompt!==item.ask)return;item={...item,model:current.answer,accepted:current.accepted,choices:current.options,tip:current.why,rationales:current.distractorRationales};}
+    if(item.grammarId&&item.grammarItemId){const current=dailyGrammarConfig(item.grammarId)?.items.find(x=>x.id===item.grammarItemId);if(!current||current.open||current.prompt!==item.ask||(typeof grammarQuestionCurrent==='function'&&!grammarQuestionCurrent(item)))return;item={...item,model:current.answer,accepted:current.accepted,choices:current.options,tip:current.why,rationales:current.distractorRationales};}
     seen.add(item.ask);
     out.push({...item, stage:0, title:'Из прошлых ошибок', warm:true});
   };
