@@ -27,6 +27,7 @@ jobs:
           node test-b2-methodology-20261201.cjs
           node test-b2-methodology-part2-20261201.cjs
           node test-b2-methodology-part3-20261201.cjs
+          node test-c1-methodology-20261201.cjs
           node test-grammar-reviewed.cjs
           node test-grammar-content-integrity.cjs
           node test-grammar-toefl.cjs
