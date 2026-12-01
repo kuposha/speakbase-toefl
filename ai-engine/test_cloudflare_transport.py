@@ -123,5 +123,32 @@ class CloudTransportTests(unittest.TestCase):
             infer.return_value={"message":{"content":value}}
             self.assertEqual(cf.probe(),expected)
 
+    @patch.object(cf.requests,"Session")
+    def test_documented_provider_errors_have_safe_distinct_codes(self,mocked):
+        for status,internal,expected in [(401,999999,"AUTHENTICATION_FAILED"),
+                (403,5035,"PAID_PLAN_REQUIRED"),(403,3023,"ACCOUNT_BLOCKED"),
+                (403,5018,"MODEL_ACCESS_DENIED"),(400,5007,"MODEL_NOT_FOUND"),
+                (429,3036,"PROVIDER_DAILY_LIMIT"),(429,3040,"PROVIDER_BUSY"),
+                (503,999999,"PROVIDER_SERVER_ERROR")]:
+            session=self.mocked_session(mocked,status,{"errors":[{"code":internal,"message":"private response"}]})
+            session.post.reset_mock()
+            self.assertEqual(cf.probe_status(),expected)
+            self.assertEqual(session.post.call_count,1)
+
+    @patch.object(cf,"infer")
+    def test_probe_logs_fixed_status_only(self,infer):
+        infer.side_effect=cf.CloudProviderRejected("secret-looking-upstream-content")
+        with self.assertLogs("speakbase.cloud",level="WARNING") as logs:
+            self.assertFalse(cf.probe())
+        self.assertIn("TRANSPORT_UNAVAILABLE",logs.output[0])
+        self.assertNotIn("secret-looking-upstream-content",logs.output[0])
+        infer.assert_called_once()
+
+    @patch.object(cf.requests,"Session")
+    def test_malformed_provider_error_never_exposes_body(self,mocked):
+        for envelope in (None,{"errors":[{"code":[]}]},{"errors":"raw private text"}):
+            self.mocked_session(mocked,403,envelope)
+            self.assertEqual(cf.probe_status(),"ACCESS_DENIED")
+
 if __name__=="__main__":
     unittest.main()
