@@ -86,10 +86,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install system FFmpeg decoder on the disposable runner
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          command -v ffmpeg
       - name: Check approved audio bytes and test the decoder
         run: |
-          set -e
-          ffmpeg -version | head -n 1
+          set -euo pipefail
+          ffmpeg -version
           node scripts/check-original-audio.cjs
           node scripts/check-speaking29-audio.cjs
           python scripts/test-audio33.py
@@ -97,8 +103,10 @@ jobs:
         id: decode
         run: python scripts/audit-audio33.py --output "$RUNNER_TEMP/audio-full-decode.csv"
       - name: Verify source hashes and prioritise rate/duplicate review
-        if: always() && steps.decode.outcome != 'skipped'
-        run: python scripts/screen-audio-review-priority.py --csv "$RUNNER_TEMP/audio-full-decode.csv" --output "$RUNNER_TEMP/audio-review-priority.json"
+        if: always() && (steps.decode.outcome == 'success' || steps.decode.outcome == 'failure')
+        run: |
+          test -s "$RUNNER_TEMP/audio-full-decode.csv"
+          python scripts/screen-audio-review-priority.py --csv "$RUNNER_TEMP/audio-full-decode.csv" --output "$RUNNER_TEMP/audio-review-priority.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
