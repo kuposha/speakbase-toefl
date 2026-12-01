@@ -49,3 +49,32 @@ class EvidenceAuditTests(unittest.TestCase):
                             ("approval",lambda r:r[-1].update(releaseApproved=True))]:
             with self.subTest(name=name),self.assertRaises(ValueError):
                 audit.audit([self.report(name,modify=change)])
+
+    def test_next_batch_balances_skills_and_excludes_passed(self):
+        available=q.original_cases()
+        result=audit.audit([self.report("one")])
+        ids=result["nextBatch"]
+        self.assertEqual(len(ids),q.MAX_CASES)
+        self.assertEqual(len(set(ids)),len(ids))
+        self.assertNotIn(self.key,ids)
+        self.assertEqual({available[key][0] for key in ids},{"grammar","writing","speaking"})
+        self.assertEqual(ids,audit.audit([self.report("again")])["nextBatch"])
+
+    def test_next_batch_prioritizes_unseen_and_never_repeats_passes(self):
+        available=q.original_cases()
+        attempts={key:["pass"] for key in available}
+        unresolved=list(available)[:3]
+        attempts.pop(unresolved[0])
+        attempts[unresolved[1]]=["fail"]
+        attempts[unresolved[2]]=["blocked"]
+        result=audit.next_batch(available,attempts)
+        self.assertEqual(result[0],unresolved[0])
+        self.assertEqual(set(result),set(unresolved))
+        self.assertEqual(audit.next_batch(available,{key:["pass"] for key in available}),[])
+
+    def test_failed_ids_are_not_counted_as_passed(self):
+        result=audit.audit([self.report("failed","fail")])
+        self.assertEqual(result["failedIds"],[self.key])
+        self.assertEqual(result["blockedIds"],[])
+        self.assertEqual(result["passed"],0)
+        self.assertFalse(result["machineChecksComplete"])
