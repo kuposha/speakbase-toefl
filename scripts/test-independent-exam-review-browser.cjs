@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
+(async()=>{const dir=process.env.QA_INDEPENDENT_REVIEW_DIR,data=JSON.parse(fs.readFileSync(path.join(dir,'review-data.json'),'utf8'));const browser=await chromium.launch({headless:true});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',req=>{if(/^https?:/.test(req.url()))requests.push(req.url());});
+ await page.goto(pathToFileURL(path.join(dir,'index.html')).href);
+ await page.locator('#reviewer').fill('Synthetic browser QA');await page.locator('#reviewer').blur();
+ assert.match(await page.locator('#progress').innerText(),/0\/2880/);
+ await page.locator('#section').selectOption('Reading');await page.locator('#changed').check();
+ const row=data.items.find(x=>x.section==='Reading'&&x.changed);assert.ok(row.item.options);
+ await page.getByRole('button',{name:'Показать ключ и материалы для сверки'}).click();assert.match(await page.locator('#message').innerText(),/Сначала/);
+ await page.locator('[name=review-choice]').nth(row.item.options.indexOf(row.item.answer)).check();
+ await page.getByRole('button',{name:'Показать ключ и материалы для сверки'}).click();await page.locator('textarea').fill('Synthetic browser check only');
+ await page.getByRole('button',{name:'Принять задание'}).click();assert.match(await page.locator('#progress').innerText(),/1\/2880/);
+ await page.locator('#mode').selectOption('audio');await page.locator('#section').selectOption('');const media=page.locator('audio');
+ await media.evaluate(async el=>{await el.play();el.pause();if(!Number.isFinite(el.duration)||el.duration<=0)throw Error('Audio did not decode');});
+ await page.getByLabel('Подтверждаю, что прослушал(а) запись целиком').check();await page.getByLabel('Точность произнесённого текста').selectOption('pass');await page.getByLabel('Разборчивость и естественность').selectOption('issue');await page.locator('textarea').fill('Synthetic browser check only; not human listening');
+ await page.getByRole('button',{name:'Сохранить проверку аудио'}).click();assert.match(await page.locator('#progress').innerText(),/аудио: 1\//);
+ const event=page.waitForEvent('download');await page.locator('#export').click();const download=await event;const log=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(log.items.length,1);assert.equal(log.audio.length,1);assert.equal(log.activationAllowed,false);
+ await page.locator('#import').setInputFiles(await download.path());await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('загружен'));
+ assert.match(await page.locator('#progress').innerText(),/1\/2880/);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+ console.log('PASS local file UI, blinded choice, audio decode, separate decisions, export/import, 390px, no network');
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
