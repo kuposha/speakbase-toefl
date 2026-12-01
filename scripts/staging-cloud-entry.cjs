@@ -26,6 +26,13 @@ function generate({url,key},base=root){
 // release exporter may supply the exact production origin.
 function generateFromConfig(c,base){
  let cloud=fs.readFileSync(path.join(base,'cloud.js'),'utf8'),html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+ // Neutral startup: no legacy identity, no pre-authentication dashboard rendering.
+ let app=fs.readFileSync(path.join(base,'app.js'),'utf8');
+ app=replaceOnce(app,"let activeProfile=localStorage.getItem('sb.active')==='vladlen'?'vladlen':'marina';","let activeProfile='guest';");
+ app=replaceOnce(app,'function render(){refreshStudyDate();','function render(){if(!window.SpeakBaseBoundAccount)return;refreshStudyDate();');
+ cloud=replaceOnce(cloud,"const gate=document.createElement('div');","const gate=document.getElementById('sb-auth-gate')||document.createElement('div');");
+ html=replaceOnce(html,'<div class="profile"><b>МГ</b><div>Марина Гурина<small>Личный профиль</small></div></div>','<div class="profile"><b>?</b><div>Личный профиль</div></div>');
+ html=replaceOnce(html,'<body>','<style>body>aside[inert],body>main[inert]{display:none!important}#sb-auth-gate{position:fixed;inset:0;z-index:99999;background:var(--page,#f3f7fd);color:var(--ink,#15263e);display:grid;place-items:center}</style><body><div id="sb-auth-gate" class="auth-gate"><div class="panel stack" role="status">Загрузка SpeakBase…</div></div>');
  const client=cloud.split('\n').find(l=>l.startsWith('const cloud = supabase.createClient('));
  if(!client)throw Error('Client anchor missing');
  cloud=replaceOnce(cloud,client,'const cloud = supabase.createClient('+JSON.stringify(c.url)+','+JSON.stringify(c.key)+');');
@@ -53,7 +60,7 @@ function generateFromConfig(c,base){
  html=replaceOnce(html,'</body>',modules.map(n=>'<script src="database/staging/'+n+'"></script>').join('')+'<script src="editorial-candidate.js"></script><script src="cloud.js"></script></body>');
  // HTML5 permits an implicit head; insert the styles before the unique body opening.
  html=replaceOnce(html,'<body>','<link rel="stylesheet" href="database/staging/v5-finish.css"><link rel="stylesheet" href="database/staging/first-run.css"><body>');
- return {html,cloud,grammarEngine:generateGrammarEngine(base),config:c};
+ return {html,cloud,app,grammarEngine:generateGrammarEngine(base),config:c};
 }
 function generateRelease({url,key,approval,sourceSha},base=root){
  // Staging callers remain unable to use production. This creates only static
