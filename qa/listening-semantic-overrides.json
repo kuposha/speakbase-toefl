@@ -1602,6 +1602,294 @@
         "Identifying every insect that pollinates a plant."
       ],
       "reason": "The short 'species interchangeability' could fairly describe the topic; restore the explicitly incorrect absolute claim."
+    },
+    {
+      "form": 13,
+      "pos": 18,
+      "source": "Student: The seminar requires us to discuss a current news article, but mine was published two years ago.\nTutor: It can be useful as background, but find a recent report on the same issue. Bring both so you can compare what has changed.\nStudent: I'll look for one today.",
+      "ask": "What does the tutor recommend?",
+      "answer": "Find a newer article and compare the two.",
+      "previousDistractors": [
+        "Find two older reports.",
+        "Predict future developments.",
+        "Replace the old article without comparing it with anything else."
+      ],
+      "distractors": [
+        "Compare older reports on different issues.",
+        "Replace the old article without comparing it.",
+        "Use the older article to predict future events."
+      ],
+      "reason": "Align replacement and prediction alternatives."
+    },
+    {
+      "form": 13,
+      "pos": 20,
+      "source": "A: The workshop registration page shows a fee, but our invitation says students attend free.\nB: There is a student code in the invitation. Enter it before the payment step, and the charge disappears.\nA: I overlooked the code. Thanks.",
+      "ask": "When should the code be entered?",
+      "answer": "Before payment.",
+      "previousDistractors": [
+        "After payment.",
+        "At the entrance.",
+        "When the registration confirmation arrives."
+      ],
+      "distractors": [
+        "When registration confirmation arrives.",
+        "At the workshop entrance.",
+        "After completing payment."
+      ],
+      "reason": "Align confirmation and payment stages."
+    },
+    {
+      "form": 13,
+      "pos": 22,
+      "source": "Student: The audio in my presentation is much louder than my speaking voice.\nTechnician: Reduce the clip's volume in the presentation settings. Also test both sources using the actual room speakers, not just your headphones.\nStudent: Can I come in fifteen minutes early?",
+      "ask": "Where should the student test the sound?",
+      "answer": "Through the room's speakers.",
+      "previousDistractors": [
+        "Through headphones.",
+        "Through laptop speakers.",
+        "Through the microphone without playing the recorded clip."
+      ],
+      "distractors": [
+        "Through laptop speakers in a quiet room.",
+        "Through headphones at home.",
+        "Through the microphone alone."
+      ],
+      "reason": "Align laptop and headphone alternatives."
+    },
+    {
+      "form": 13,
+      "pos": 24,
+      "source": "A: The experiment instructions say to wait for a stable temperature, but our reading keeps changing slowly.\nB: Let's record several readings at one-minute intervals. If the variation becomes small enough, we can proceed.\nA: I'll make a table for the readings.",
+      "ask": "What will they do next?",
+      "answer": "Record readings over time.",
+      "previousDistractors": [
+        "Take a single reading.",
+        "Adjust the temperature.",
+        "Repeat the entire experiment at a different temperature."
+      ],
+      "distractors": [
+        "Adjust the temperature to its first value.",
+        "Take only one reading after a minute.",
+        "Restart at a different temperature."
+      ],
+      "reason": "Align adjustment and single-reading alternatives."
+    },
+    {
+      "form": 13,
+      "pos": 29,
+      "source": "The department will offer a mock examination on Saturday. The practice paper will use the same question types as the assessment, but the results will not count toward final grades. Students should arrive fifteen minutes before the start to receive instructions.",
+      "ask": "What is true of the result?",
+      "answer": "It does not affect the final grade.",
+      "previousDistractors": [
+        "It replaces the next assessment.",
+        "It determines exam eligibility.",
+        "It contributes to the final grade only if it is higher."
+      ],
+      "distractors": [
+        "It replaces the next graded assessment.",
+        "It counts toward the grade if higher.",
+        "It determines eligibility for the final exam."
+      ],
+      "reason": "Align grade effect and eligibility claims."
+    },
+    {
+      "form": 13,
+      "pos": 30,
+      "source": "The department will offer a mock examination on Saturday. The practice paper will use the same question types as the assessment, but the results will not count toward final grades. Students should arrive fifteen minutes before the start to receive instructions.",
+      "ask": "Why arrive early?",
+      "answer": "To receive instructions.",
+      "previousDistractors": [
+        "To collect graded papers.",
+        "To choose questions.",
+        "To complete the first section before others arrive."
+      ],
+      "distractors": [
+        "To complete the first section early.",
+        "To collect graded practice papers.",
+        "To choose assessment questions."
+      ],
+      "reason": "Align three separate purposes of early arrival."
+    },
+    {
+      "form": 13,
+      "pos": 31,
+      "source": "The campus's south car park will become a temporary delivery area on Monday. Permit holders can use the east car park without an additional charge that day. Please do not leave vehicles in the south area overnight on Sunday.",
+      "ask": "Where may permit holders park on Monday?",
+      "answer": "The east car park.",
+      "previousDistractors": [
+        "The south car park.",
+        "The delivery area.",
+        "A different car park requiring a new permit."
+      ],
+      "distractors": [
+        "The south car park after deliveries end.",
+        "The east car park only with a new permit.",
+        "The delivery area beside the south entrance."
+      ],
+      "reason": "Keep the explicit permit restriction; avoid a vague different car park or duplicate south location claims."
+    },
+    {
+      "form": 14,
+      "pos": 21,
+      "source": "Student: I'm working on a group essay, but one member edits the document while I'm writing in the same section.\nTutor: Agree on which sections each person will draft, then use comments for suggestions rather than rewriting each other's work immediately.\nStudent: I'll propose that at our next meeting.",
+      "ask": "What problem does the student describe?",
+      "answer": "Simultaneous conflicting edits.",
+      "previousDistractors": [
+        "Unshared drafts.",
+        "Missing change history.",
+        "Group members are drafting different sections without agreement on the topic."
+      ],
+      "distractors": [
+        "Different sections are being drafted without agreement on the topic.",
+        "A member refuses to share a draft.",
+        "The student cannot view document changes."
+      ],
+      "reason": "Align drafting, sharing and visibility alternatives."
+    },
+    {
+      "form": 14,
+      "pos": 25,
+      "source": "A: The audience survey asks people to rate the event and its refreshments in a single question.\nB: Those are separate issues. Someone might enjoy the talk but dislike the refreshments.\nA: I'll split the question into two.",
+      "ask": "Why is the original question problematic?",
+      "answer": "It combines two different aspects.",
+      "previousDistractors": [
+        "It excludes some attendees.",
+        "It uses different rating scales.",
+        "It asks respondents to explain rather than rate their experience."
+      ],
+      "distractors": [
+        "It treats everyone as attending only the refreshments.",
+        "It asks for explanations instead of ratings.",
+        "It uses different rating scales."
+      ],
+      "reason": "Align the original three distinct problems."
+    },
+    {
+      "form": 14,
+      "pos": 32,
+      "source": "The campus food market will be held indoors this Sunday due to planned roadworks near its usual site. Stallholders should use the loading entrance from eight in the morning. Visitors may enter through the main doors from ten.",
+      "ask": "When may visitors enter?",
+      "answer": "From ten.",
+      "previousDistractors": [
+        "From eight.",
+        "From nine.",
+        "From eleven."
+      ],
+      "distractors": [
+        "From eight.",
+        "From nine.",
+        "From eleven."
+      ],
+      "reason": "The old alternatives repeat eight and one includes the correct time ten with a wrong entrance. For a time-only question, exclude all three old combinations and use distinct incorrect times."
+    },
+    {
+      "form": 14,
+      "pos": 37,
+      "source": "One way to assess whether a communication channel is reliable is to examine what happens when information is lost. In a digital system, a message can be divided into smaller units and transmitted separately. If a unit is damaged or missing, the receiver may request that particular part again rather than repeat the entire transfer. Additional information can also help the receiver detect errors. These features improve reliability, but they require some extra time and data. Designers balance the cost of checking with the consequences of undetected mistakes. A system sending a photograph may tolerate different errors from one transmitting critical measurements.",
+      "ask": "What is a cost of additional error checking?",
+      "answer": "Extra time and data.",
+      "previousDistractors": [
+        "Less data.",
+        "Lower accuracy.",
+        "Reduced ability to detect damaged units."
+      ],
+      "distractors": [
+        "It eliminates detection of damaged units.",
+        "It reduces the data needed for every transfer.",
+        "It prevents retransmission of individual units."
+      ],
+      "reason": "Restore distinct detection, data-volume and retransmission claims; avoid two synonymous accuracy alternatives."
+    },
+    {
+      "form": 14,
+      "pos": 41,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "Which alternative is mentioned?",
+      "answer": "Use dunes or beach nourishment.",
+      "previousDistractors": [
+        "Remove existing dunes.",
+        "Redirect sediment away.",
+        "Build a continuous rigid barrier along every section of shore."
+      ],
+      "distractors": [
+        "Build a continuous rigid barrier.",
+        "Remove dunes so waves reach buildings.",
+        "Redirect sediment away from the beach."
+      ],
+      "reason": "Align three distinct coastal interventions."
+    },
+    {
+      "form": 14,
+      "pos": 42,
+      "source": "Some coastal communities build structures to protect buildings from waves. A barrier can reduce wave energy immediately behind it, but it may also affect the movement of sediment along the coast. In some places, this change leads to erosion farther along the shoreline. Alternative approaches use vegetation, dunes or beach nourishment to reduce wave impacts while preserving more natural processes. No single method suits every site. Coastal engineers consider local wave conditions, sediment movement, available space and the assets that need protection before recommending an approach.",
+      "ask": "Why evaluate each site separately?",
+      "answer": "Local waves, sediment and space differ.",
+      "previousDistractors": [
+        "All methods have identical effects.",
+        "Only coastline length matters.",
+        "The same wave conditions exist at all sites, but buildings differ in colour."
+      ],
+      "distractors": [
+        "Waves are identical but buildings differ in colour.",
+        "All methods have identical sediment effects.",
+        "Coastline length alone determines the solution."
+      ],
+      "reason": "Align the three claims about site selection."
+    },
+    {
+      "form": 15,
+      "pos": 33,
+      "source": "The sports hall will introduce an online booking system for badminton courts. Existing paper reservations for next week will remain valid. For later dates, players should create an online booking rather than visit the reception desk in person.",
+      "ask": "What happens to existing reservations?",
+      "answer": "They remain valid.",
+      "previousDistractors": [
+        "They are cancelled.",
+        "They need confirmation.",
+        "They must be entered again through the online system."
+      ],
+      "distractors": [
+        "They must be entered again online.",
+        "They are valid only after reception confirms them.",
+        "They will be cancelled."
+      ],
+      "reason": "Align re-entry, confirmation and cancellation alternatives."
+    },
+    {
+      "form": 15,
+      "pos": 34,
+      "source": "The sports hall will introduce an online booking system for badminton courts. Existing paper reservations for next week will remain valid. For later dates, players should create an online booking rather than visit the reception desk in person.",
+      "ask": "How should later bookings be made?",
+      "answer": "Through the online system.",
+      "previousDistractors": [
+        "At reception.",
+        "On paper.",
+        "By reserving a court when arriving to play."
+      ],
+      "distractors": [
+        "Submit a paper form to reception.",
+        "Ask reception to transfer an old reservation.",
+        "Reserve a court upon arriving to play."
+      ],
+      "reason": "Avoid two equivalent paper/reception alternatives; align original mechanisms."
+    },
+    {
+      "form": 15,
+      "pos": 42,
+      "source": "In some workplaces, a written procedure describes the steps required to complete a task safely and consistently. However, a procedure can become outdated when equipment or working conditions change. Workers who notice a mismatch should report it rather than silently developing their own incompatible routines. Reviewing the procedure with the people who actually perform the task can reveal practical difficulties that were not considered when it was written. After revision, training helps ensure that everyone understands the new version. A procedure is most useful when it reflects current practice and remains open to improvement.",
+      "ask": "What supports implementation after revision?",
+      "answer": "Training on the updated procedure.",
+      "previousDistractors": [
+        "Independent interpretation.",
+        "Keep the instructions unavailable.",
+        "Retain training materials from the original procedure only."
+      ],
+      "distractors": [
+        "Keep revised instructions unavailable.",
+        "Let each worker interpret revised steps independently.",
+        "Use only the original training materials."
+      ],
+      "reason": "Align availability and independent interpretation alternatives."
     }
   ]
 }
