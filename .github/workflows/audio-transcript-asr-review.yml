@@ -35,7 +35,9 @@ jobs:
           python -m unittest discover -s scripts -p 'test_review_audio_asr.py' -v
       - name: Install recognition engine and download fixed public model only
         run: |
-          python -m pip install --disable-pip-version-check faster-whisper==1.2.1 ctranslate2==4.6.0 huggingface-hub==0.34.4
+          command -v ffmpeg
+          ffmpeg -version | head -n 1
+          python -m pip install --disable-pip-version-check faster-whisper==1.2.1 ctranslate2==4.6.0 huggingface-hub==0.34.4 av==14.4.0 numpy==2.2.6
           mkdir "$RUNNER_TEMP/asr-model"
           python - "$RUNNER_TEMP/asr-model" <<'PY'
           import sys,hashlib

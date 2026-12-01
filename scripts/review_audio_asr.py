@@ -3,7 +3,7 @@
 A discrepancy is a review flag, not proof of wrong audio. No naturalness,
 accent or phoneme scores, no student data, no network during recognition.
 """
-import argparse, hashlib, json, os, re, sys, time, unicodedata
+import argparse, hashlib, json, os, re, sys, time, unicodedata, subprocess, shutil
 from pathlib import Path
 from collections import Counter
 
@@ -65,6 +65,10 @@ def main():
     assert 0<=args.shard<args.shards
     assert os.environ.get("HF_HUB_OFFLINE")=="1"
     from faster_whisper import WhisperModel
+    import numpy as np
+    ffmpeg=shutil.which('ffmpeg')
+    assert ffmpeg, 'ffmpeg executable required'
+    ffmpeg_version=subprocess.check_output([ffmpeg,'-version'],text=True).splitlines()[0]
     import importlib.metadata
     modeldir=args.model.resolve()
     files={x.name:sha(x.read_bytes()) for x in sorted(modeldir.iterdir()) if x.is_file()}
@@ -74,7 +78,7 @@ def main():
     rows=sorted(d["audio"],key=lambda x:(not x["priority"],x["id"]))
     selected=rows[args.shard::args.shards]
     out=args.out;out.mkdir(parents=True,exist_ok=False)
-    provenance={"kitId":d["kitId"],"sourceHash":d["sourceHash"],"model":"Systran/faster-whisper-base.en","modelRevision":"3d3d5dee26484f91867d81cb899cfcf72b96be6c","modelFiles":files,"package":importlib.metadata.version("faster-whisper"),"ctranslate2":importlib.metadata.version("ctranslate2"),"device":"cpu","computeType":"int8","beamSize":5,"language":"en","shard":args.shard,"shards":args.shards,"planned":len(selected),"activationAllowed":False,"naturalnessAssessed":False}
+    provenance={"kitId":d["kitId"],"sourceHash":d["sourceHash"],"model":"Systran/faster-whisper-base.en","modelRevision":"3d3d5dee26484f91867d81cb899cfcf72b96be6c","modelFiles":files,"package":importlib.metadata.version("faster-whisper"),"ctranslate2":importlib.metadata.version("ctranslate2"),"device":"cpu","computeType":"int8","decoder":ffmpeg_version,"sampleRate":16000,"beamSize":5,"language":"en","shard":args.shard,"shards":args.shards,"planned":len(selected),"activationAllowed":False,"naturalnessAssessed":False}
     (out/"provenance.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
     model=WhisperModel(str(modeldir),device="cpu",compute_type="int8",cpu_threads=2,num_workers=1,local_files_only=True)
     counts=Counter();started=time.monotonic();consecutive_errors=0
@@ -85,7 +89,12 @@ def main():
             assert sha(path.read_bytes())==row["audioHash"] and sha(row["source"].encode())==row["sourceHash"]
             start=time.monotonic()
             try:
-                segments,info=model.transcribe(str(path),language="en",task="transcribe",beam_size=5,temperature=(0.0,),condition_on_previous_text=False,vad_filter=False,initial_prompt=None)
+                # Decode with the independent system FFmpeg; newer PyAV removed
+                # the metadata_errors argument used by this Whisper wrapper.
+                pcm=subprocess.run([ffmpeg,"-nostdin","-v","error","-i",str(path),"-map","0:a:0","-ac","1","-ar","16000","-f","f32le","pipe:1"],check=True,capture_output=True,timeout=60).stdout
+                samples=np.frombuffer(pcm,dtype="<f4").copy()
+                assert 0<samples.size<=16000*600 and np.isfinite(samples).all(), "Invalid decoded PCM"
+                segments,info=model.transcribe(samples,language="en",task="transcribe",beam_size=5,temperature=(0.0,),condition_on_previous_text=False,vad_filter=False,initial_prompt=None)
                 heard=" ".join(s.text.strip() for s in segments).strip()
                 diag=classify(row["source"],heard)
                 result={"id":row["id"],"audioHash":row["audioHash"],"sourceHash":row["sourceHash"],"priority":row["priority"],"uses":row["uses"],"reference":row["source"],"recognized":heard,"seconds":round(time.monotonic()-start,2),**diag}
