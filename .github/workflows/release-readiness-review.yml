@@ -1,0 +1,44 @@
+name: Consolidated release-readiness evidence and QA compatibility (review only)
+on:
+  push:
+    branches: [review/release-readiness-20261201]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify unchanged source application and current release safeguards
+        run: |
+          node scripts/verify-package42-entry.cjs
+          node database/staging/release-generation-test.cjs
+          node database/staging/release-cutover-builder-test.cjs
+          node scripts/grammar-review-catalog.cjs --check
+          node scripts/audit-grammar-contracts.cjs
+      - name: Rehearse exact static export without network
+        run: |
+          node_path="$(command -v node)"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" QA_RELEASE_PARITY_REPORT="$3" "$4" scripts/test-release-export-parity.cjs' _ "$HOME" "$PATH" "$RUNNER_TEMP/release-export-parity.json" "$node_path"
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-exam-review-kit
+          run-id: 46716215498
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/kit
+      - name: Verify original kit against merged v2-compatible QA source
+        run: QA_INDEPENDENT_REVIEW_DIR="$RUNNER_TEMP/kit" node scripts/test-independent-exam-review.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-readiness-hash-proof
+          path: ${{ runner.temp }}/release-export-parity.json
+          if-no-files-found: error
+          retention-days: 30
