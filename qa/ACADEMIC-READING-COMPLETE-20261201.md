@@ -1,3 +1,11 @@
 # Academic Reading completion candidate
 
 85 authored first-passage review proposals (forms 8–24). Correct answers, prompts, explanations, passages and historical option positions are preserved. Combined rehearsal covers all 360 academic items; technical validation is pending at commit creation. Independent semantic acceptance, audio naturalness and difficulty calibration remain pending. No production activation, no account changes. The rank screen is a heuristic, not evidence of psychometric validity.
+
+## Verified full-bank rehearsal
+
+Run 46707633381 succeeded at 1c82cf5743501993db1c727376137c97d5825dc7. All 360 proposals, 225 actually changed questions, 2,880 fixed items in 96 sections, 96 adaptive routes, 864 historical route checks. Correct-answer longest-option rank cue 56.3% -> 30.2% (ties weighted). Final 85 proposals selected 41 actual option changes. Generated review source SHA-256 b9f466ba7cf19ef9857a6a6af264667382e047f8e83223cfc5e09928c27e8ad1. Artifact 15518389274 is temporary; the reviewed inputs and deterministic generator are committed for reproduction.
+
+## Erosion correction
+
+Form 12, third passage (positions 45–49), replace the ungrammatical list “by water, wind.” with “by water or wind.” A separate rehearsal version preserves the previous 360-question candidate, earlier historical banks, all keys/options/explanations and all other source text. Validation of the new source version pending at commit creation. Independent semantic review, naturalness of recordings, difficulty calibration and final release approval remain pending.

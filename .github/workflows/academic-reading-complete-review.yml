@@ -89,6 +89,8 @@ jobs:
         run: QA_READING_FIRST_08_24_REPORT="$RUNNER_TEMP/reading-academic-first-08-24.json" node scripts/review-reading-academic-first-08-24.cjs
       - name: Rehearse all 360 academic questions and preceding versions
         run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" QA_READING_FIRST_02_07_REPORT="$RUNNER_TEMP/reading-academic-first-02-07.json" QA_READING_FIRST_08_24_REPORT="$RUNNER_TEMP/reading-academic-first-08-24.json" node scripts/rehearse-academic-360.cjs
+      - name: Verify the erosion passage correction and historical versions
+        run: QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-academic-source-fix.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: exam-editorial-screen
