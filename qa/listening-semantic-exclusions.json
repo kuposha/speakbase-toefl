@@ -84,6 +84,24 @@
       "pos": 29,
       "original": "The ability to read an already downloaded document.",
       "reason": "The original choices repeat the downloaded-reading distractor or conflate retention and availability. Replace with three distinct claims."
+    },
+    {
+      "form": 2,
+      "pos": 31,
+      "original": "Near the west gate outside the closed rack.",
+      "reason": "The source identifies the temporary rack behind the gym; a claim about a different place near the west gate could imply permissible overflow outside the closed rack. Replace it with a distinct unsupported location."
+    },
+    {
+      "form": 3,
+      "pos": 28,
+      "original": "Students who need a collaborative workspace for several people.",
+      "reason": "The original first and third choices both identify in-person collaborative groups. Exclude the third original and keep three distinct incorrect groups."
+    },
+    {
+      "form": 3,
+      "pos": 34,
+      "original": "Submit the application on time and provide the reference at any future date.",
+      "reason": "The question asks what to do if a reference is delayed. An alternative that repeats the correct on-time application but weakens the deadline can be misleading, especially as the key does not state five days; replace it with a distinct incorrect action."
     }
   ]
 }

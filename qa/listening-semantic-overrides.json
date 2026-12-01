@@ -126,6 +126,204 @@
         "Storage of earlier progress records."
       ],
       "reason": "The original choices repeat the downloaded-reading distractor or conflate retention and availability. Replace with three distinct claims."
+    },
+    {
+      "form": 1,
+      "pos": 22,
+      "source": "Jon: I came to pick up a camera for the documentary workshop. I booked one for the weekend.\nAssistant: I see your reservation. Have you completed the equipment induction?\nJon: I did the online safety module yesterday.\nAssistant: That covers general rules, but you also need a brief in-person demonstration. We have one at eleven today. It lasts fifteen minutes.\nJon: I have class until eleven twenty. Is there another option?\nAssistant: There's a demonstration at two. I'll hold your camera until then.\nJon: Great. I'll come back after lunch.",
+      "ask": "Why does Jon reject the eleven o'clock session?",
+      "answer": "He has a class at that time.",
+      "previousDistractors": [
+        "His module is unfinished.",
+        "He needs more time to complete the online module.",
+        "He wants to attend a longer demonstration."
+      ],
+      "distractors": [
+        "His online safety module is unfinished.",
+        "He has another equipment reservation.",
+        "He wants a longer demonstration."
+      ],
+      "reason": "The old/proposed pools could select two equivalent online-module distractors. Align the meaning per option slot so every combination remains distinct."
+    },
+    {
+      "form": 1,
+      "pos": 24,
+      "source": "Leah: Are you still coming to the language exchange on Wednesday?\nMateo: I want to, but I'm worried my English isn't good enough for the discussion group.\nLeah: The first thirty minutes are organised in pairs. The host gives you question cards, so you don't have to invent a topic.\nMateo: That sounds manageable. What happens afterwards?\nLeah: There's an informal group conversation, but you can stay with a partner if you prefer.\nMateo: In that case, I'll join the paired session and decide later whether to stay.",
+      "ask": "How do question cards help participants?",
+      "answer": "They provide topics for the paired conversation.",
+      "previousDistractors": [
+        "They assign conversation partners.",
+        "They indicate when participants should change partners.",
+        "They let the host select participants by proficiency."
+      ],
+      "distractors": [
+        "They indicate when to change partners.",
+        "They explain the rules of the later group conversation.",
+        "They let the host select participants by proficiency."
+      ],
+      "reason": "Align the partner-change and later-session distractors with the original slots; prevent selecting the same partner-change claim twice."
+    },
+    {
+      "form": 2,
+      "pos": 19,
+      "source": "A: Have you finished the introduction to our podcast?\nB: Almost. I recorded it twice, but there is a constant hum in the background.\nA: The microphone was next to the computer fan. Try the smaller studio upstairs; it has quieter equipment.\nB: I'll reserve it for tomorrow.",
+      "ask": "What is wrong with the recording?",
+      "answer": "Background noise is audible.",
+      "previousDistractors": [
+        "The speech is incomplete.",
+        "The introduction is out of order.",
+        "The microphone cuts out during pauses."
+      ],
+      "distractors": [
+        "The introduction is out of order.",
+        "The microphone cuts out during pauses.",
+        "The second recording is incomplete."
+      ],
+      "reason": "The new alternatives had been rotated across old slots, allowing repeated claims about missing speech, order or microphone interruptions. Align all three by meaning."
+    },
+    {
+      "form": 2,
+      "pos": 20,
+      "source": "A: Have you finished the introduction to our podcast?\nB: Almost. I recorded it twice, but there is a constant hum in the background.\nA: The microphone was next to the computer fan. Try the smaller studio upstairs; it has quieter equipment.\nB: I'll reserve it for tomorrow.",
+      "ask": "What does A suggest?",
+      "answer": "Use another recording room.",
+      "previousDistractors": [
+        "Edit the existing recordings.",
+        "Move the microphone away.",
+        "Switch off the computer and record in the same room."
+      ],
+      "distractors": [
+        "Switch off the computer and record in the same room.",
+        "Move the microphone away from the speaker.",
+        "Edit the hum out of the recording."
+      ],
+      "reason": "Keep three distinct alternative solutions; align the switching-off and editing alternatives with their corresponding original slots."
+    },
+    {
+      "form": 2,
+      "pos": 29,
+      "source": "Students travelling to the regional exhibition should collect their train tickets from the department office on Thursday. If you have already purchased your own ticket, bring the receipt instead. The department will reimburse the standard fare, but cannot cover first-class upgrades.",
+      "ask": "What should students with their own tickets bring?",
+      "answer": "Proof of payment.",
+      "previousDistractors": [
+        "Their ticket only.",
+        "The department's receipt.",
+        "A new ticket from the department."
+      ],
+      "distractors": [
+        "Their ticket without payment evidence.",
+        "A new ticket from the department.",
+        "The department's receipt."
+      ],
+      "reason": "Align ticket-only, replacement ticket and department-receipt options to prevent semantically identical choices after balancing."
+    },
+    {
+      "form": 2,
+      "pos": 31,
+      "source": "Please note that the bicycle parking area near the west gate will be closed this weekend. A temporary rack has been installed behind the gym. Security staff will remove any bicycles left in the closed area before maintenance begins on Saturday morning.",
+      "ask": "Where can bicycles be parked during the closure?",
+      "answer": "Behind the gym.",
+      "previousDistractors": [
+        "By the west gate.",
+        "Beside reception.",
+        "In the regular parking area before maintenance starts."
+      ],
+      "distractors": [
+        "Beside the library.",
+        "Beside reception.",
+        "In the closed bicycle area."
+      ],
+      "reason": "The source identifies the temporary rack behind the gym; a claim about a different place near the west gate could imply permissible overflow outside the closed rack. Replace it with a distinct unsupported location."
+    },
+    {
+      "form": 2,
+      "pos": 39,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "What is the main topic?",
+      "answer": "The role of context in understanding speech.",
+      "previousDistractors": [
+        "How people speak in crowds.",
+        "The effects of noise on speaking volume.",
+        "Why listeners remember familiar words longer than unfamiliar words."
+      ],
+      "distractors": [
+        "How noise changes the sounds speakers produce.",
+        "How long people remember familiar words.",
+        "How speakers adjust their volume in crowds."
+      ],
+      "reason": "The first two new choices overlapped with the original volume-related alternative, and the general crowd-speech option was too broad. Preserve distinct production, memory and volume themes."
+    },
+    {
+      "form": 2,
+      "pos": 41,
+      "source": "When people hear a word in a crowded room, they may not hear every sound clearly. The brain uses context to fill in some missing information. For example, if someone says, Please pass me the salt, a partially obscured final word may be predictable from the situation. This process is useful, but it can also introduce mistakes when an unexpected word is spoken. Researchers test this effect by presenting sentences with different levels of background noise. They compare familiar and unfamiliar contexts to see how expectations influence recognition. The findings help explain why listening comprehension involves more than simply detecting sounds.",
+      "ask": "What possible disadvantage of expectations is described?",
+      "answer": "They can lead listeners to misidentify unexpected words.",
+      "previousDistractors": [
+        "They may distract listeners.",
+        "Listeners may become more sensitive to unexpected sounds.",
+        "Listeners may ignore context whenever sentences are familiar."
+      ],
+      "distractors": [
+        "Listeners may stop using context in familiar sentences.",
+        "Listeners may become more sensitive to unexpected sounds.",
+        "Listeners may identify the context without hearing a word."
+      ],
+      "reason": "Avoid the vague 'They may distract listeners' and prevent two variants about abandoning context in familiar sentences from appearing together."
+    },
+    {
+      "form": 3,
+      "pos": 24,
+      "source": "Visitor: Is the museum café open during the renovation?\nEmployee: The main café is closed, but there's a temporary kiosk in the courtyard. It serves drinks and sandwiches, not hot meals.\nVisitor: That's fine. We just need something light before the tour.",
+      "ask": "What can the visitor purchase?",
+      "answer": "A sandwich at the courtyard kiosk.",
+      "previousDistractors": [
+        "A cooked meal at the kiosk.",
+        "A drink in the main café.",
+        "A hot lunch inside the renovated main café."
+      ],
+      "distractors": [
+        "A hot lunch in the main café.",
+        "A cooked meal at the kiosk.",
+        "A sandwich inside the closed main café."
+      ],
+      "reason": "Keep the closed-café hot-meal, kiosk hot-meal and closed-café sandwich claims in the same slots as the originals; do not allow duplicate hot-lunch choices."
+    },
+    {
+      "form": 3,
+      "pos": 28,
+      "source": "The library is introducing a quiet study floor during examination week. On the fourth floor, phone calls and group discussions will not be permitted. Collaborative workspaces on the ground floor will remain available without reservation. Students who need to attend online meetings should use the small booths near reception.",
+      "ask": "Who should use the small booths?",
+      "answer": "Students attending online meetings.",
+      "previousDistractors": [
+        "Individual readers.",
+        "Students working in groups.",
+        "Students who need a collaborative workspace for several people."
+      ],
+      "distractors": [
+        "Students doing group work in person.",
+        "Students reading independently.",
+        "Students returning borrowed books."
+      ],
+      "reason": "The original first and third choices both identify in-person collaborative groups. Exclude the third original and keep three distinct incorrect groups."
+    },
+    {
+      "form": 3,
+      "pos": 34,
+      "source": "Applications for the summer volunteering programme close on the fifteenth. Please submit one reference from a teacher or employer together with your application. If the reference is delayed, submit the application on time and ask the referee to send the document separately within five days.",
+      "ask": "What should someone do if a reference is delayed?",
+      "answer": "Apply on time and arrange later delivery.",
+      "previousDistractors": [
+        "Wait for the reference.",
+        "Submit only the reference first.",
+        "Submit the application on time and provide the reference whenever convenient."
+      ],
+      "distractors": [
+        "Wait for the reference.",
+        "Submit only the reference first.",
+        "Submit the application without ever sending a reference."
+      ],
+      "reason": "The question asks what to do if a reference is delayed. An alternative that repeats the correct on-time application but weakens the deadline can be misleading, especially as the key does not state five days; replace it with a distinct incorrect action."
     }
   ]
 }
