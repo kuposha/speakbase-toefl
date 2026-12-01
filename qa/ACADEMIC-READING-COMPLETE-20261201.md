@@ -9,3 +9,5 @@ Run 46707633381 succeeded at 1c82cf5743501993db1c727376137c97d5825dc7. All 360 p
 ## Erosion correction
 
 Form 12, third passage (positions 45–49), replace the ungrammatical list “by water, wind.” with “by water or wind.” A separate rehearsal version preserves the previous 360-question candidate, earlier historical banks, all keys/options/explanations and all other source text. Validation of the new source version pending at commit creation. Independent semantic review, naturalness of recordings, difficulty calibration and final release approval remain pending.
+
+Run 46708058831 exposed a real coupling: adding `or` alters the lexical-load ranking for form 12 and therefore can alter a new adaptive route. Historical banks are unchanged. The revised test independently builds the candidate pool for new attempts, checks the selected route and full expected items, and checks exact historical routes as before. Route changes are explicitly reported rather than silently treated as identical. No change to production routing or activation status.

@@ -30,14 +30,22 @@ for(const v of [originalVersion,...Object.keys(versions)])assert.deepEqual(all(n
 const expected=JSON.parse(JSON.stringify(before));for(const p of positions)expected[form][0][p].source=correctedSource;
 assert.deepEqual(after,expected);assert.equal(after.flat(2).length,2880);
 const run=(c,a,s)=>ev(c,'(()=>{const a='+JSON.stringify(a)+';return {route:examAdaptiveSelect(a,'+s+'),items:examAttemptItems(a,'+s+'),attempt:a}})()');
-let routes=0,historicRoutes=0,affectedRoutes=0;
+let routes=0,historicRoutes=0,affectedRoutes=0,changedRoutes=0;
+const rankChanges=[];
+// A source correction changes lexical load; new attempts must route using the corrected bank.
+// Historical versions must keep their exact previous routes and items.
 for(let f=0;f<24;f++)for(const s of [0,1])for(const upper of [false,true]){
  const a={form:f,bankVersion:priorVersion,runnerVersion:32,answers:{},sections:[s],section:0,pos:0};
  if(upper)for(let i=0;i<(s===0?35:27);i++)a.answers[s+'-'+i]={correct:true};
  const b=run(base,a,s);
  for(const v of [originalVersion,...Object.keys(versions)]){const old={...a,bankVersion:v};assert.deepEqual(run(next,old,s),run(base,old,s));historicRoutes++;}
- const n=run(next,{...a,bankVersion:version},s);assert.deepEqual(n.route,b.route);
- const exp=JSON.parse(JSON.stringify(b.items));if(s===0&&b.route.form===form){for(const p of positions)exp[p].source=correctedSource;affectedRoutes++;}
+ const n=run(next,{...a,bankVersion:version},s);
+ const size=s===0?35:27,router=expected[f][s].slice(0,size);
+ const pool=expected.map((sections,form)=>({form,items:sections[s].slice(size)})).filter(x=>x.form!==f&&x.items.length===expected[f][s].length-size&&!x.items.some(y=>router.some(z=>z.source===y.source||(z.audio&&z.audio===y.audio)))).map(x=>({form:x.form,load:ev(next,'examAdaptiveLoad('+JSON.stringify(x.items)+')')})).sort((x,y)=>x.load-y.load||x.form-y.form);
+ const count=Math.min(4,Math.floor(pool.length/2)),chosen=(upper?pool.slice(-count).reverse():pool.slice(0,count))[f%count];
+ assert.deepEqual(n.route,{...b.route,form:chosen.form,load:chosen.load});
+ if(JSON.stringify(n.route)!==JSON.stringify(b.route)){assert.equal(s,0);assert.ok(b.route.form===form||n.route.form===form||pool.some(x=>x.form===form));changedRoutes++;rankChanges.push({routerForm:f+1,band:n.route.band,before:b.route,after:n.route});}
+ const exp=router.concat(expected[n.route.form][s].slice(size));if(s===0&&n.route.form===form)affectedRoutes++;
  assert.deepEqual(n.items,exp);assert.deepEqual(ev(next,'examAttemptItems('+JSON.stringify(n.attempt)+','+s+')'),n.items);routes++;
 }
 assert.ok(affectedRoutes>0);
@@ -50,6 +58,6 @@ const reviewRows=priorReport.reviewRows.map(row=>{
  if(evidence)assert.ok(correctedSource.includes(evidence));
  return {...row,source:correctedSource,evidence,priorSourceHash:sha(originalSource),sourceCorrection:'grammar-only coordination; independent semantic acceptance pending',independentSemanticAcceptance:'pending'};
 });
-const proof={...priorReport.proof,version,sourceHash:sha(generated),priorSourceHash:sha(prior),sourceCorrections:1,sourceChangedItems:5,sourceForm:12,adaptiveRoutes:routes,precedingVersionRoutes:historicRoutes,affectedRoutes,active:false,activationAllowed:false,semanticAcceptance:'pending'};
+const proof={...priorReport.proof,version,sourceHash:sha(generated),priorSourceHash:sha(prior),sourceCorrections:1,sourceChangedItems:5,sourceForm:12,adaptiveRoutes:routes,precedingVersionRoutes:historicRoutes,affectedRoutes,changedRoutes,rankChanges,active:false,activationAllowed:false,semanticAcceptance:'pending'};
 for(const [name,value] of [['qa-academic-360-source-fix.js',generated],['academic-360-source-fix-proof.json',JSON.stringify(proof,null,2)+'\n'],['academic-360-source-fix-review.json',JSON.stringify({proof,reviewRows},null,2)+'\n']])fs.writeFileSync(path.join(dir,name),value,{flag:'wx'});
 console.log(JSON.stringify(proof,null,2));
