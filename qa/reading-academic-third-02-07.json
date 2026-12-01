@@ -1,0 +1,669 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "status": "source-grounded review proposals",
+  "semanticAcceptance": "pending",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 2,
+      "pos": 45,
+      "title": "Archaeological layers",
+      "kind": "detail",
+      "source": "Archaeologists often learn about a site by examining the layers of material beneath its surface. In an undisturbed sequence, a layer deposited earlier usually lies below one deposited later. This principle helps researchers establish a relative order of events even when the exact dates are unknown. However, the depth of an object alone is not sufficient evidence of its age. People digging pits, animals making burrows and later construction can all move materials between layers.\n\nDuring excavation, archaeologists record the position of objects and the boundaries between deposits before removing anything. They may notice that a dark layer containing charcoal cuts through several lighter layers. Such a feature could indicate that a pit was dug into older deposits and subsequently filled. An ancient fragment found in the fill might have come from the soil displaced during digging rather than from an activity that occurred when the pit was filled.\n\nTo investigate these relationships, researchers combine field records with laboratory analysis and comparisons of objects from different contexts. A dated piece of wood, for example, may help establish when a deposit could have formed, but it does not necessarily reveal the date of every activity represented there. Excavation is irreversible, so detailed documentation enables later scholars to reconsider the original interpretation.",
+      "ask": "Why is an object's depth alone insufficient to determine its age?",
+      "answer": "Later activities can move objects between deposits.",
+      "originalDistractors": [
+        "The age of every deposit can be determined from its colour.",
+        "Excavation always removes older layers before younger ones.",
+        "Laboratory analysis measures depth rather than age."
+      ],
+      "distractors": [
+        "The age of a deposit depends mainly on the shade of its soil.",
+        "Earlier layers are usually removed before more recent ones.",
+        "Laboratory dating requires objects of equal depth."
+      ],
+      "why": "The first paragraph identifies pits, burrows and construction as processes that disturb the original sequence.",
+      "evidence": "People digging pits, animals making burrows and later construction can all move materials between layers.",
+      "rationale": "Later disturbance separates age from depth. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 46,
+      "title": "Archaeological layers",
+      "kind": "vocab",
+      "source": "Archaeologists often learn about a site by examining the layers of material beneath its surface. In an undisturbed sequence, a layer deposited earlier usually lies below one deposited later. This principle helps researchers establish a relative order of events even when the exact dates are unknown. However, the depth of an object alone is not sufficient evidence of its age. People digging pits, animals making burrows and later construction can all move materials between layers.\n\nDuring excavation, archaeologists record the position of objects and the boundaries between deposits before removing anything. They may notice that a dark layer containing charcoal cuts through several lighter layers. Such a feature could indicate that a pit was dug into older deposits and subsequently filled. An ancient fragment found in the fill might have come from the soil displaced during digging rather than from an activity that occurred when the pit was filled.\n\nTo investigate these relationships, researchers combine field records with laboratory analysis and comparisons of objects from different contexts. A dated piece of wood, for example, may help establish when a deposit could have formed, but it does not necessarily reveal the date of every activity represented there. Excavation is irreversible, so detailed documentation enables later scholars to reconsider the original interpretation.",
+      "ask": "The word \"subsequently\" in the passage is closest in meaning to:",
+      "answer": "Afterwards.",
+      "originalDistractors": [
+        "Deliberately.",
+        "Gradually.",
+        "Separately."
+      ],
+      "distractors": [
+        "On purpose.",
+        "Little by little.",
+        "Independently."
+      ],
+      "why": "The pit is dug first and filled afterwards, so the word indicates the order of events.",
+      "evidence": "subsequently filled",
+      "rationale": "Afterwards. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 47,
+      "title": "Archaeological layers",
+      "kind": "inference",
+      "source": "Archaeologists often learn about a site by examining the layers of material beneath its surface. In an undisturbed sequence, a layer deposited earlier usually lies below one deposited later. This principle helps researchers establish a relative order of events even when the exact dates are unknown. However, the depth of an object alone is not sufficient evidence of its age. People digging pits, animals making burrows and later construction can all move materials between layers.\n\nDuring excavation, archaeologists record the position of objects and the boundaries between deposits before removing anything. They may notice that a dark layer containing charcoal cuts through several lighter layers. Such a feature could indicate that a pit was dug into older deposits and subsequently filled. An ancient fragment found in the fill might have come from the soil displaced during digging rather than from an activity that occurred when the pit was filled.\n\nTo investigate these relationships, researchers combine field records with laboratory analysis and comparisons of objects from different contexts. A dated piece of wood, for example, may help establish when a deposit could have formed, but it does not necessarily reveal the date of every activity represented there. Excavation is irreversible, so detailed documentation enables later scholars to reconsider the original interpretation.",
+      "ask": "What can be inferred about an old fragment recovered from the fill of a later pit?",
+      "answer": "It may be older than the event that produced the fill.",
+      "originalDistractors": [
+        "It must have been made when the pit was filled.",
+        "It proves that the surrounding layers are younger than the pit.",
+        "Its age can be established solely by measuring the pit's depth."
+      ],
+      "distractors": [
+        "It is likely to have been manufactured specifically for use in the pit.",
+        "It establishes that the soil surrounding the pit was deposited later.",
+        "It can be dated from the depth of the pit without other evidence."
+      ],
+      "why": "The second paragraph explains that displaced soil can contain older material incorporated into a later deposit.",
+      "evidence": "might have come from the soil displaced during digging",
+      "rationale": "The fragment can predate the pit filling. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 48,
+      "title": "Archaeological layers",
+      "kind": "purpose",
+      "source": "Archaeologists often learn about a site by examining the layers of material beneath its surface. In an undisturbed sequence, a layer deposited earlier usually lies below one deposited later. This principle helps researchers establish a relative order of events even when the exact dates are unknown. However, the depth of an object alone is not sufficient evidence of its age. People digging pits, animals making burrows and later construction can all move materials between layers.\n\nDuring excavation, archaeologists record the position of objects and the boundaries between deposits before removing anything. They may notice that a dark layer containing charcoal cuts through several lighter layers. Such a feature could indicate that a pit was dug into older deposits and subsequently filled. An ancient fragment found in the fill might have come from the soil displaced during digging rather than from an activity that occurred when the pit was filled.\n\nTo investigate these relationships, researchers combine field records with laboratory analysis and comparisons of objects from different contexts. A dated piece of wood, for example, may help establish when a deposit could have formed, but it does not necessarily reveal the date of every activity represented there. Excavation is irreversible, so detailed documentation enables later scholars to reconsider the original interpretation.",
+      "ask": "Why does the author mention a dark layer cutting through lighter layers?",
+      "answer": "To illustrate how relationships between deposits reveal a sequence of activities.",
+      "originalDistractors": [
+        "To explain why dark soil preserves objects better than light soil.",
+        "To identify charcoal as the only reliable dating material.",
+        "To describe a technique for distinguishing ancient objects from modern ones by colour."
+      ],
+      "distractors": [
+        "To explain why charcoal changes the colour of buried objects.",
+        "To show that the presence of charcoal makes further dating unnecessary.",
+        "To describe how archaeologists classify objects by their appearance."
+      ],
+      "why": "The example shows how the shape and boundaries of a deposit can indicate that it was created after the surrounding layers.",
+      "evidence": "cuts through several lighter layers",
+      "rationale": "Cross-cutting relationships indicate event sequence. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 2,
+      "pos": 49,
+      "title": "Archaeological layers",
+      "kind": "main",
+      "source": "Archaeologists often learn about a site by examining the layers of material beneath its surface. In an undisturbed sequence, a layer deposited earlier usually lies below one deposited later. This principle helps researchers establish a relative order of events even when the exact dates are unknown. However, the depth of an object alone is not sufficient evidence of its age. People digging pits, animals making burrows and later construction can all move materials between layers.\n\nDuring excavation, archaeologists record the position of objects and the boundaries between deposits before removing anything. They may notice that a dark layer containing charcoal cuts through several lighter layers. Such a feature could indicate that a pit was dug into older deposits and subsequently filled. An ancient fragment found in the fill might have come from the soil displaced during digging rather than from an activity that occurred when the pit was filled.\n\nTo investigate these relationships, researchers combine field records with laboratory analysis and comparisons of objects from different contexts. A dated piece of wood, for example, may help establish when a deposit could have formed, but it does not necessarily reveal the date of every activity represented there. Excavation is irreversible, so detailed documentation enables later scholars to reconsider the original interpretation.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Interpreting archaeological layers requires attention to their relationships, disturbances and documentation.",
+      "originalDistractors": [
+        "Archaeologists can reliably date individual objects by arranging them according to depth.",
+        "Laboratory dating is generally unnecessary when the colour of deposits differs.",
+        "The most important goal of excavation is to remove objects without disturbing them."
+      ],
+      "distractors": [
+        "A site's sequence of deposits can be established from the depth of individual objects alone.",
+        "Differences in the colour of archaeological layers can make laboratory analysis unnecessary.",
+        "Excavation techniques are designed primarily to preserve all objects in their original positions."
+      ],
+      "why": "All three paragraphs describe how contextual evidence and careful recording support interpretation of a site's history.",
+      "evidence": "combine field records with laboratory analysis and comparisons of objects from different contexts",
+      "rationale": "Depth alone insufficient; context and documentation matter. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 45,
+      "title": "Wetland water treatment",
+      "kind": "detail",
+      "source": "Constructed wetlands are engineered areas designed to improve water quality by recreating some of the processes found in natural wetlands. Water entering such a system moves through vegetation, soil or other porous materials. As its movement slows, suspended particles can settle or become trapped among the plants. This physical process is particularly useful for removing material that would otherwise travel downstream.\n\nOther changes occur at a smaller scale. Microorganisms attached to surfaces can transform certain dissolved substances. For instance, under suitable conditions, bacteria convert nitrate into gases that escape into the atmosphere. The presence or absence of oxygen strongly influences which transformations are possible. Plants also take up nutrients as they grow, although nutrients stored in their tissues may return to the water when the plants decay. Harvesting some vegetation can therefore help remove nutrients from the system.\n\nA wetland's performance depends on its design and operation. If water flows too quickly, particles have less time to settle and microorganisms have less opportunity to act. Conversely, an unnecessarily large wetland may occupy land needed for other purposes. Engineers therefore consider the volume and composition of incoming water, seasonal temperatures and the area available. Constructed wetlands can complement conventional treatment methods, but their suitability must be assessed for each particular application.",
+      "ask": "What physical process removes some suspended material in a constructed wetland?",
+      "answer": "Particles settle or become trapped as water moves slowly.",
+      "originalDistractors": [
+        "Plant roots convert all suspended particles into dissolved nutrients.",
+        "Bacteria release particles from the soil into flowing water.",
+        "Water is heated until suspended material evaporates."
+      ],
+      "distractors": [
+        "Roots dissolve suspended particles as water passes through them.",
+        "Microorganisms return settled particles to the flowing water.",
+        "Water movement separates suspended particles through evaporation."
+      ],
+      "why": "The first paragraph links slower movement with settling and trapping of suspended particles.",
+      "evidence": "suspended particles can settle or become trapped among the plants",
+      "rationale": "Slow flow enables settling and trapping. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 46,
+      "title": "Wetland water treatment",
+      "kind": "vocab",
+      "source": "Constructed wetlands are engineered areas designed to improve water quality by recreating some of the processes found in natural wetlands. Water entering such a system moves through vegetation, soil or other porous materials. As its movement slows, suspended particles can settle or become trapped among the plants. This physical process is particularly useful for removing material that would otherwise travel downstream.\n\nOther changes occur at a smaller scale. Microorganisms attached to surfaces can transform certain dissolved substances. For instance, under suitable conditions, bacteria convert nitrate into gases that escape into the atmosphere. The presence or absence of oxygen strongly influences which transformations are possible. Plants also take up nutrients as they grow, although nutrients stored in their tissues may return to the water when the plants decay. Harvesting some vegetation can therefore help remove nutrients from the system.\n\nA wetland's performance depends on its design and operation. If water flows too quickly, particles have less time to settle and microorganisms have less opportunity to act. Conversely, an unnecessarily large wetland may occupy land needed for other purposes. Engineers therefore consider the volume and composition of incoming water, seasonal temperatures and the area available. Constructed wetlands can complement conventional treatment methods, but their suitability must be assessed for each particular application.",
+      "ask": "The word \"porous\" in the passage is closest in meaning to:",
+      "answer": "Containing spaces through which water can pass.",
+      "originalDistractors": [
+        "Made primarily of living organisms.",
+        "Resistant to changes in temperature.",
+        "Capable of producing dissolved nutrients."
+      ],
+      "distractors": [
+        "Containing living tissues.",
+        "Able to withstand temperature change.",
+        "Containing readily available nutrients."
+      ],
+      "why": "Water moves through porous materials, which in this context must contain connected spaces that permit flow.",
+      "evidence": "vegetation, soil or other porous materials",
+      "rationale": "Porous permits water passage. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 47,
+      "title": "Wetland water treatment",
+      "kind": "inference",
+      "source": "Constructed wetlands are engineered areas designed to improve water quality by recreating some of the processes found in natural wetlands. Water entering such a system moves through vegetation, soil or other porous materials. As its movement slows, suspended particles can settle or become trapped among the plants. This physical process is particularly useful for removing material that would otherwise travel downstream.\n\nOther changes occur at a smaller scale. Microorganisms attached to surfaces can transform certain dissolved substances. For instance, under suitable conditions, bacteria convert nitrate into gases that escape into the atmosphere. The presence or absence of oxygen strongly influences which transformations are possible. Plants also take up nutrients as they grow, although nutrients stored in their tissues may return to the water when the plants decay. Harvesting some vegetation can therefore help remove nutrients from the system.\n\nA wetland's performance depends on its design and operation. If water flows too quickly, particles have less time to settle and microorganisms have less opportunity to act. Conversely, an unnecessarily large wetland may occupy land needed for other purposes. Engineers therefore consider the volume and composition of incoming water, seasonal temperatures and the area available. Constructed wetlands can complement conventional treatment methods, but their suitability must be assessed for each particular application.",
+      "ask": "Why might removing some vegetation improve nutrient removal?",
+      "answer": "It can prevent some nutrients stored in plant tissues from returning during decay.",
+      "originalDistractors": [
+        "It guarantees that bacteria receive enough oxygen everywhere in the wetland.",
+        "It increases water speed so that particles settle more readily.",
+        "It stops nutrients from entering the wetland in incoming water."
+      ],
+      "distractors": [
+        "Removing plants ensures that oxygen is available throughout the entire wetland.",
+        "Removing vegetation makes water travel quickly enough for particles to settle.",
+        "Harvesting prevents dissolved nutrients from arriving in the incoming water."
+      ],
+      "why": "The second paragraph explains both plant uptake and the potential return of nutrients when plant tissues decay.",
+      "evidence": "nutrients stored in their tissues may return to the water when the plants decay",
+      "rationale": "Harvesting removes stored nutrients before release. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 48,
+      "title": "Wetland water treatment",
+      "kind": "purpose",
+      "source": "Constructed wetlands are engineered areas designed to improve water quality by recreating some of the processes found in natural wetlands. Water entering such a system moves through vegetation, soil or other porous materials. As its movement slows, suspended particles can settle or become trapped among the plants. This physical process is particularly useful for removing material that would otherwise travel downstream.\n\nOther changes occur at a smaller scale. Microorganisms attached to surfaces can transform certain dissolved substances. For instance, under suitable conditions, bacteria convert nitrate into gases that escape into the atmosphere. The presence or absence of oxygen strongly influences which transformations are possible. Plants also take up nutrients as they grow, although nutrients stored in their tissues may return to the water when the plants decay. Harvesting some vegetation can therefore help remove nutrients from the system.\n\nA wetland's performance depends on its design and operation. If water flows too quickly, particles have less time to settle and microorganisms have less opportunity to act. Conversely, an unnecessarily large wetland may occupy land needed for other purposes. Engineers therefore consider the volume and composition of incoming water, seasonal temperatures and the area available. Constructed wetlands can complement conventional treatment methods, but their suitability must be assessed for each particular application.",
+      "ask": "Why does the author discuss a wetland that is unnecessarily large?",
+      "answer": "To illustrate a trade-off between treatment design and competing land uses.",
+      "originalDistractors": [
+        "To show that larger wetlands always remove fewer nutrients.",
+        "To explain why the volume of incoming water cannot be estimated.",
+        "To suggest that vegetation should be replaced by artificial filters."
+      ],
+      "distractors": [
+        "To explain why nutrient removal becomes less effective whenever wetland size increases.",
+        "To illustrate how wetland size prevents engineers measuring incoming water volume.",
+        "To compare the cost of harvesting plants with that of installing artificial filters."
+      ],
+      "why": "The example introduces a cost of increasing area beyond what is needed, alongside the limitations of rapid flow.",
+      "evidence": "an unnecessarily large wetland may occupy land needed for other purposes",
+      "rationale": "Land availability constrains design. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 3,
+      "pos": 49,
+      "title": "Wetland water treatment",
+      "kind": "main",
+      "source": "Constructed wetlands are engineered areas designed to improve water quality by recreating some of the processes found in natural wetlands. Water entering such a system moves through vegetation, soil or other porous materials. As its movement slows, suspended particles can settle or become trapped among the plants. This physical process is particularly useful for removing material that would otherwise travel downstream.\n\nOther changes occur at a smaller scale. Microorganisms attached to surfaces can transform certain dissolved substances. For instance, under suitable conditions, bacteria convert nitrate into gases that escape into the atmosphere. The presence or absence of oxygen strongly influences which transformations are possible. Plants also take up nutrients as they grow, although nutrients stored in their tissues may return to the water when the plants decay. Harvesting some vegetation can therefore help remove nutrients from the system.\n\nA wetland's performance depends on its design and operation. If water flows too quickly, particles have less time to settle and microorganisms have less opportunity to act. Conversely, an unnecessarily large wetland may occupy land needed for other purposes. Engineers therefore consider the volume and composition of incoming water, seasonal temperatures and the area available. Constructed wetlands can complement conventional treatment methods, but their suitability must be assessed for each particular application.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Wetlands improve water quality through physical and biological processes whose effectiveness depends on design and conditions.",
+      "originalDistractors": [
+        "Constructed wetlands work mainly by storing nutrients permanently inside plants.",
+        "The removal of suspended particles is more important than every biological transformation.",
+        "Constructed wetlands should replace conventional treatment wherever land is available."
+      ],
+      "distractors": [
+        "Constructed wetlands remove nutrients primarily by storing them permanently within plant tissues.",
+        "Wetland water quality is determined chiefly by the settling of suspended material rather than biological processes.",
+        "The availability of land is sufficient to justify replacing conventional water treatment with constructed wetlands."
+      ],
+      "why": "The passage connects particle removal, microbial and plant processes, and the factors engineers consider when designing a wetland.",
+      "evidence": "their suitability must be assessed for each particular application",
+      "rationale": "Several processes and context-specific design. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 45,
+      "title": "Visual attention",
+      "kind": "detail",
+      "source": "The human visual system receives more information than it can examine. Attention allows people to prioritise some parts of a scene over others. This selection is influenced by both the features of the environment and the observer's goals. A brightly coloured object may attract attention because it differs from its surroundings, while a person searching for a lost key may give priority to objects that resemble keys.\n\nResearchers study these influences using visual search tasks. Participants may be asked to find a red circle among green circles or to find a red circle among a mixture of red squares and green circles. In the first task, colour alone distinguishes the target. In the second, the observer must identify a particular combination of colour and shape. Search time often increases with the number of surrounding objects in the second condition more than in the first.\n\nAttention can also affect what people notice when they are not actively searching. A person concentrating on a demanding task may fail to report an unexpected object that appears in view. This does not necessarily mean that the object's image never reached the eyes. Rather, it demonstrates a difference between the availability of visual information and conscious awareness. This explains why careful observation is an active process rather than a complete recording of a scene.",
+      "ask": "What distinguishes the target in the first visual search task?",
+      "answer": "Its colour alone.",
+      "originalDistractors": [
+        "Its shape alone.",
+        "Its combination of size and location.",
+        "Its movement relative to other objects."
+      ],
+      "distractors": [
+        "Only its outline.",
+        "Its size and position.",
+        "Its relative speed."
+      ],
+      "why": "The first task uses only circles, and the passage explicitly states that colour distinguishes the target.",
+      "evidence": "In the first task, colour alone distinguishes the target.",
+      "rationale": "Only colour. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 46,
+      "title": "Visual attention",
+      "kind": "vocab",
+      "source": "The human visual system receives more information than it can examine. Attention allows people to prioritise some parts of a scene over others. This selection is influenced by both the features of the environment and the observer's goals. A brightly coloured object may attract attention because it differs from its surroundings, while a person searching for a lost key may give priority to objects that resemble keys.\n\nResearchers study these influences using visual search tasks. Participants may be asked to find a red circle among green circles or to find a red circle among a mixture of red squares and green circles. In the first task, colour alone distinguishes the target. In the second, the observer must identify a particular combination of colour and shape. Search time often increases with the number of surrounding objects in the second condition more than in the first.\n\nAttention can also affect what people notice when they are not actively searching. A person concentrating on a demanding task may fail to report an unexpected object that appears in view. This does not necessarily mean that the object's image never reached the eyes. Rather, it demonstrates a difference between the availability of visual information and conscious awareness. This explains why careful observation is an active process rather than a complete recording of a scene.",
+      "ask": "The word \"prioritise\" in the passage is closest in meaning to:",
+      "answer": "Give greater importance to.",
+      "originalDistractors": [
+        "Compare the size of.",
+        "Keep separate from memory.",
+        "Record at equal intervals."
+      ],
+      "distractors": [
+        "Estimate the dimensions of.",
+        "Exclude from stored information.",
+        "Measure at regular intervals."
+      ],
+      "why": "The opening paragraph describes selection of certain parts of a scene for greater attention.",
+      "evidence": "give priority to objects that resemble keys",
+      "rationale": "Prioritise means assign importance. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 47,
+      "title": "Visual attention",
+      "kind": "inference",
+      "source": "The human visual system receives more information than it can examine. Attention allows people to prioritise some parts of a scene over others. This selection is influenced by both the features of the environment and the observer's goals. A brightly coloured object may attract attention because it differs from its surroundings, while a person searching for a lost key may give priority to objects that resemble keys.\n\nResearchers study these influences using visual search tasks. Participants may be asked to find a red circle among green circles or to find a red circle among a mixture of red squares and green circles. In the first task, colour alone distinguishes the target. In the second, the observer must identify a particular combination of colour and shape. Search time often increases with the number of surrounding objects in the second condition more than in the first.\n\nAttention can also affect what people notice when they are not actively searching. A person concentrating on a demanding task may fail to report an unexpected object that appears in view. This does not necessarily mean that the object's image never reached the eyes. Rather, it demonstrates a difference between the availability of visual information and conscious awareness. This explains why careful observation is an active process rather than a complete recording of a scene.",
+      "ask": "Why is the second search condition likely to be more affected by additional objects?",
+      "answer": "The observer must distinguish a combination of features shared individually by other objects.",
+      "originalDistractors": [
+        "Every object in the second condition differs from the target in both features.",
+        "Additional objects make the target physically smaller.",
+        "The observer can no longer use colour or shape to guide the search."
+      ],
+      "distractors": [
+        "Objects surrounding the target differ from it in both colour and shape.",
+        "An increase in the number of objects reduces the target's physical dimensions.",
+        "Neither colour nor shape supplies useful information about the target's identity."
+      ],
+      "why": "In the second condition neither colour nor shape alone identifies the target, making additional distractors more consequential.",
+      "evidence": "the observer must identify a particular combination of colour and shape",
+      "rationale": "Individual features shared by distractors. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 48,
+      "title": "Visual attention",
+      "kind": "purpose",
+      "source": "The human visual system receives more information than it can examine. Attention allows people to prioritise some parts of a scene over others. This selection is influenced by both the features of the environment and the observer's goals. A brightly coloured object may attract attention because it differs from its surroundings, while a person searching for a lost key may give priority to objects that resemble keys.\n\nResearchers study these influences using visual search tasks. Participants may be asked to find a red circle among green circles or to find a red circle among a mixture of red squares and green circles. In the first task, colour alone distinguishes the target. In the second, the observer must identify a particular combination of colour and shape. Search time often increases with the number of surrounding objects in the second condition more than in the first.\n\nAttention can also affect what people notice when they are not actively searching. A person concentrating on a demanding task may fail to report an unexpected object that appears in view. This does not necessarily mean that the object's image never reached the eyes. Rather, it demonstrates a difference between the availability of visual information and conscious awareness. This explains why careful observation is an active process rather than a complete recording of a scene.",
+      "ask": "Why does the author mention an unexpected object appearing during a demanding task?",
+      "answer": "To distinguish available visual information from conscious awareness.",
+      "originalDistractors": [
+        "To demonstrate that the eyes stop receiving images during concentration.",
+        "To explain how researchers change the colours of target objects.",
+        "To show that unexpected objects are usually more noticeable than expected ones."
+      ],
+      "distractors": [
+        "To illustrate how concentration temporarily prevents the eyes receiving images.",
+        "To explain how experimental search targets are selected according to colour.",
+        "To show why an unfamiliar object is normally noticed before familiar objects."
+      ],
+      "why": "The example illustrates that an object can be visible without being noticed or reported by the observer.",
+      "evidence": "a difference between the availability of visual information and conscious awareness",
+      "rationale": "Attention affects awareness. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 4,
+      "pos": 49,
+      "title": "Visual attention",
+      "kind": "main",
+      "source": "The human visual system receives more information than it can examine. Attention allows people to prioritise some parts of a scene over others. This selection is influenced by both the features of the environment and the observer's goals. A brightly coloured object may attract attention because it differs from its surroundings, while a person searching for a lost key may give priority to objects that resemble keys.\n\nResearchers study these influences using visual search tasks. Participants may be asked to find a red circle among green circles or to find a red circle among a mixture of red squares and green circles. In the first task, colour alone distinguishes the target. In the second, the observer must identify a particular combination of colour and shape. Search time often increases with the number of surrounding objects in the second condition more than in the first.\n\nAttention can also affect what people notice when they are not actively searching. A person concentrating on a demanding task may fail to report an unexpected object that appears in view. This does not necessarily mean that the object's image never reached the eyes. Rather, it demonstrates a difference between the availability of visual information and conscious awareness. This explains why careful observation is an active process rather than a complete recording of a scene.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Visual attention selects information according to stimulus features and goals, influencing search and awareness.",
+      "originalDistractors": [
+        "The visual system records all objects accurately but forgets them immediately.",
+        "Colour is the only environmental feature that influences visual attention.",
+        "Conscious awareness depends mainly on the number of objects present in a scene."
+      ],
+      "distractors": [
+        "Visual search depends on recording every object before deciding which ones to remember.",
+        "The importance of objects in a scene depends primarily on their colour rather than the observer's goals.",
+        "The number of surrounding objects is sufficient to explain what observers consciously notice."
+      ],
+      "why": "The passage presents goal-directed and stimulus-driven selection, then explains their effects on search and noticing.",
+      "evidence": "This selection is influenced by both the features of the environment and the observer's goals.",
+      "rationale": "Selection affects search and awareness. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 45,
+      "title": "Tidal energy",
+      "kind": "detail",
+      "source": "Tidal energy systems exploit the movement of seawater associated with the gravitational interaction of the Earth, Moon and Sun. Unlike many weather-dependent energy sources, the timing of tides can be predicted well in advance. However, the amount of electricity generated by a particular installation still depends on local geography and the type of equipment used. A predictable tide does not imply a constant supply of power throughout the day.\n\nOne approach uses turbines placed in channels where tidal currents are strong. Moving water turns the blades, which drive a generator. The power available from a current increases rapidly as its speed rises, making the selection of suitable locations especially important. A different approach uses a barrier to maintain a difference in water level between two areas. Water passing through turbines in the barrier can generate electricity while that difference is sufficiently large.\n\nBoth approaches require attention to the marine environment. Turbines may interact with marine organisms, while barriers can alter the movement of sediment and the areas exposed at low tide. The importance of these effects varies between sites. Engineers and environmental researchers therefore use measurements of currents and ecological conditions before deciding where and how a system should operate. Predictability is a valuable feature of tidal energy, but it is only one part of evaluating a proposed installation.",
+      "ask": "Why is location especially important for turbines driven by tidal currents?",
+      "answer": "The available power increases rapidly with the speed of the current.",
+      "originalDistractors": [
+        "The timing of the Moon's motion changes from channel to channel.",
+        "The blades can operate only where sediment is completely absent.",
+        "The generators require a difference in air temperature between two areas."
+      ],
+      "distractors": [
+        "The timing of the tides differs according to the gravitational source in each channel.",
+        "Turbines require locations where sediment never passes between the blades.",
+        "The generator depends on temperature differences between the sea and surrounding air."
+      ],
+      "why": "The second paragraph directly connects current speed with available power and the choice of location.",
+      "evidence": "The power available from a current increases rapidly as its speed rises",
+      "rationale": "Current speed governs available power. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 46,
+      "title": "Tidal energy",
+      "kind": "vocab",
+      "source": "Tidal energy systems exploit the movement of seawater associated with the gravitational interaction of the Earth, Moon and Sun. Unlike many weather-dependent energy sources, the timing of tides can be predicted well in advance. However, the amount of electricity generated by a particular installation still depends on local geography and the type of equipment used. A predictable tide does not imply a constant supply of power throughout the day.\n\nOne approach uses turbines placed in channels where tidal currents are strong. Moving water turns the blades, which drive a generator. The power available from a current increases rapidly as its speed rises, making the selection of suitable locations especially important. A different approach uses a barrier to maintain a difference in water level between two areas. Water passing through turbines in the barrier can generate electricity while that difference is sufficiently large.\n\nBoth approaches require attention to the marine environment. Turbines may interact with marine organisms, while barriers can alter the movement of sediment and the areas exposed at low tide. The importance of these effects varies between sites. Engineers and environmental researchers therefore use measurements of currents and ecological conditions before deciding where and how a system should operate. Predictability is a valuable feature of tidal energy, but it is only one part of evaluating a proposed installation.",
+      "ask": "The word \"exploit\" in the passage is closest in meaning to:",
+      "answer": "Make use of.",
+      "originalDistractors": [
+        "Measure precisely.",
+        "Protect against.",
+        "Move away from."
+      ],
+      "distractors": [
+        "Determine the rate of.",
+        "Guard against.",
+        "Travel away from."
+      ],
+      "why": "Tidal systems make use of moving seawater to generate electricity.",
+      "evidence": "exploit the movement of seawater",
+      "rationale": "Make use of. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 47,
+      "title": "Tidal energy",
+      "kind": "inference",
+      "source": "Tidal energy systems exploit the movement of seawater associated with the gravitational interaction of the Earth, Moon and Sun. Unlike many weather-dependent energy sources, the timing of tides can be predicted well in advance. However, the amount of electricity generated by a particular installation still depends on local geography and the type of equipment used. A predictable tide does not imply a constant supply of power throughout the day.\n\nOne approach uses turbines placed in channels where tidal currents are strong. Moving water turns the blades, which drive a generator. The power available from a current increases rapidly as its speed rises, making the selection of suitable locations especially important. A different approach uses a barrier to maintain a difference in water level between two areas. Water passing through turbines in the barrier can generate electricity while that difference is sufficiently large.\n\nBoth approaches require attention to the marine environment. Turbines may interact with marine organisms, while barriers can alter the movement of sediment and the areas exposed at low tide. The importance of these effects varies between sites. Engineers and environmental researchers therefore use measurements of currents and ecological conditions before deciding where and how a system should operate. Predictability is a valuable feature of tidal energy, but it is only one part of evaluating a proposed installation.",
+      "ask": "Why might an electricity network need other energy sources alongside tidal energy?",
+      "answer": "Tidal power output varies over the course of the tidal cycle.",
+      "originalDistractors": [
+        "The timing of tides cannot be predicted until a storm occurs.",
+        "Marine turbines can generate electricity only once a year.",
+        "Tidal systems produce electricity only when the water level stays unchanged."
+      ],
+      "distractors": [
+        "The tidal cycle can be predicted only after local weather conditions are known.",
+        "Marine generators produce electricity during only one tidal cycle each year.",
+        "The turbines require a constant water level to provide power throughout the day."
+      ],
+      "why": "The opening paragraph distinguishes predictable timing from continuous, constant power generation.",
+      "evidence": "A predictable tide does not imply a constant supply of power throughout the day.",
+      "rationale": "Variable output requires complementary supply. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 48,
+      "title": "Tidal energy",
+      "kind": "purpose",
+      "source": "Tidal energy systems exploit the movement of seawater associated with the gravitational interaction of the Earth, Moon and Sun. Unlike many weather-dependent energy sources, the timing of tides can be predicted well in advance. However, the amount of electricity generated by a particular installation still depends on local geography and the type of equipment used. A predictable tide does not imply a constant supply of power throughout the day.\n\nOne approach uses turbines placed in channels where tidal currents are strong. Moving water turns the blades, which drive a generator. The power available from a current increases rapidly as its speed rises, making the selection of suitable locations especially important. A different approach uses a barrier to maintain a difference in water level between two areas. Water passing through turbines in the barrier can generate electricity while that difference is sufficiently large.\n\nBoth approaches require attention to the marine environment. Turbines may interact with marine organisms, while barriers can alter the movement of sediment and the areas exposed at low tide. The importance of these effects varies between sites. Engineers and environmental researchers therefore use measurements of currents and ecological conditions before deciding where and how a system should operate. Predictability is a valuable feature of tidal energy, but it is only one part of evaluating a proposed installation.",
+      "ask": "Why does the author mention sediment movement and areas exposed at low tide?",
+      "answer": "To give examples of possible environmental changes caused by tidal barriers.",
+      "originalDistractors": [
+        "To identify the two main causes of gravitational tides.",
+        "To explain why tidal currents are stronger in open oceans than in channels.",
+        "To describe how marine organisms generate electrical power."
+      ],
+      "distractors": [
+        "To explain two features of the gravitational forces responsible for tides.",
+        "To compare the speed of tidal currents in different types of channels.",
+        "To describe processes that allow marine organisms to power generators."
+      ],
+      "why": "These examples illustrate how barriers may affect processes beyond electricity production.",
+      "evidence": "barriers can alter the movement of sediment and the areas exposed at low tide",
+      "rationale": "Examples of barrier effects. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 5,
+      "pos": 49,
+      "title": "Tidal energy",
+      "kind": "main",
+      "source": "Tidal energy systems exploit the movement of seawater associated with the gravitational interaction of the Earth, Moon and Sun. Unlike many weather-dependent energy sources, the timing of tides can be predicted well in advance. However, the amount of electricity generated by a particular installation still depends on local geography and the type of equipment used. A predictable tide does not imply a constant supply of power throughout the day.\n\nOne approach uses turbines placed in channels where tidal currents are strong. Moving water turns the blades, which drive a generator. The power available from a current increases rapidly as its speed rises, making the selection of suitable locations especially important. A different approach uses a barrier to maintain a difference in water level between two areas. Water passing through turbines in the barrier can generate electricity while that difference is sufficiently large.\n\nBoth approaches require attention to the marine environment. Turbines may interact with marine organisms, while barriers can alter the movement of sediment and the areas exposed at low tide. The importance of these effects varies between sites. Engineers and environmental researchers therefore use measurements of currents and ecological conditions before deciding where and how a system should operate. Predictability is a valuable feature of tidal energy, but it is only one part of evaluating a proposed installation.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Tidal energy offers predictable opportunities for generation, but technology, location and environmental effects matter.",
+      "originalDistractors": [
+        "Predicting tide times is sufficient to determine the best location for a tidal power system.",
+        "Tidal barriers and current turbines operate through exactly the same mechanism.",
+        "Marine energy installations are useful primarily for controlling sediment movement."
+      ],
+      "distractors": [
+        "The ability to predict tidal timing provides enough information to choose a suitable generating site.",
+        "Tidal energy technologies depend on maintaining a difference in water level between two areas.",
+        "The environmental value of marine installations is mainly their ability to change sediment movement."
+      ],
+      "why": "The passage connects predictable tidal movement with two generation methods and their site-specific constraints.",
+      "evidence": "Predictability is a valuable feature of tidal energy, but it is only one part of evaluating a proposed installation.",
+      "rationale": "Predictability, technologies, local effects. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 45,
+      "title": "Plant dormancy",
+      "kind": "detail",
+      "source": "Many plants survive periods of unfavourable conditions by entering a state of reduced growth known as dormancy. A dormant seed or bud may remain alive without developing immediately, even when some requirements for growth appear to be met. This delay can be useful because a brief period of warm weather or rainfall does not always signal the arrival of a suitable growing season. The ability to respond to longer patterns can reduce the risk of damage to new growth.\n\nIn some temperate plants, buds must experience an extended period of cold before they can grow readily in warmer conditions. Exposure to cold gradually changes internal processes that regulate development. Once this requirement is met, temperature may become a major influence on the timing of growth. Other plants respond to different combinations of signals, including light or moisture. These requirements vary among species and even among populations.\n\nResearchers investigate dormancy by exposing seeds or buds to controlled sequences of environmental conditions. If a group exposed to cold develops earlier in warmth than a group that did not receive cold exposure, the difference provides evidence about the role of chilling. However, experiments must account for other factors, such as the initial condition of the plants. Understanding dormancy helps growers plan cultivation and researchers predict how plants may respond to changing seasons.",
+      "ask": "What may occur after a temperate plant bud has received sufficient cold exposure?",
+      "answer": "Warm temperatures can strongly influence the timing of its growth.",
+      "originalDistractors": [
+        "The bud becomes unable to respond to temperature.",
+        "The plant necessarily loses its ability to survive dry conditions.",
+        "Light and moisture requirements disappear in every species."
+      ],
+      "distractors": [
+        "The bud becomes less responsive to subsequent changes in temperature.",
+        "The plant is then unable to tolerate periods of low moisture.",
+        "Every species stops responding to changes in light and moisture."
+      ],
+      "why": "The second paragraph states that temperature may become a major influence after the cold requirement is satisfied.",
+      "evidence": "Once this requirement is met, temperature may become a major influence on the timing of growth.",
+      "rationale": "After sufficient cold, temperature influences growth timing. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 46,
+      "title": "Plant dormancy",
+      "kind": "vocab",
+      "source": "Many plants survive periods of unfavourable conditions by entering a state of reduced growth known as dormancy. A dormant seed or bud may remain alive without developing immediately, even when some requirements for growth appear to be met. This delay can be useful because a brief period of warm weather or rainfall does not always signal the arrival of a suitable growing season. The ability to respond to longer patterns can reduce the risk of damage to new growth.\n\nIn some temperate plants, buds must experience an extended period of cold before they can grow readily in warmer conditions. Exposure to cold gradually changes internal processes that regulate development. Once this requirement is met, temperature may become a major influence on the timing of growth. Other plants respond to different combinations of signals, including light or moisture. These requirements vary among species and even among populations.\n\nResearchers investigate dormancy by exposing seeds or buds to controlled sequences of environmental conditions. If a group exposed to cold develops earlier in warmth than a group that did not receive cold exposure, the difference provides evidence about the role of chilling. However, experiments must account for other factors, such as the initial condition of the plants. Understanding dormancy helps growers plan cultivation and researchers predict how plants may respond to changing seasons.",
+      "ask": "The word \"unfavourable\" in the passage is closest in meaning to:",
+      "answer": "Unsuitable.",
+      "originalDistractors": [
+        "Unexpected.",
+        "Unchanging.",
+        "Unmeasured."
+      ],
+      "distractors": [
+        "Unanticipated.",
+        "Constant.",
+        "Unrecorded."
+      ],
+      "why": "Dormancy helps plants survive conditions unsuitable for active growth, such as periods when new growth could be damaged.",
+      "evidence": "periods of unfavourable conditions",
+      "rationale": "Unsuitable conditions. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 47,
+      "title": "Plant dormancy",
+      "kind": "inference",
+      "source": "Many plants survive periods of unfavourable conditions by entering a state of reduced growth known as dormancy. A dormant seed or bud may remain alive without developing immediately, even when some requirements for growth appear to be met. This delay can be useful because a brief period of warm weather or rainfall does not always signal the arrival of a suitable growing season. The ability to respond to longer patterns can reduce the risk of damage to new growth.\n\nIn some temperate plants, buds must experience an extended period of cold before they can grow readily in warmer conditions. Exposure to cold gradually changes internal processes that regulate development. Once this requirement is met, temperature may become a major influence on the timing of growth. Other plants respond to different combinations of signals, including light or moisture. These requirements vary among species and even among populations.\n\nResearchers investigate dormancy by exposing seeds or buds to controlled sequences of environmental conditions. If a group exposed to cold develops earlier in warmth than a group that did not receive cold exposure, the difference provides evidence about the role of chilling. However, experiments must account for other factors, such as the initial condition of the plants. Understanding dormancy helps growers plan cultivation and researchers predict how plants may respond to changing seasons.",
+      "ask": "Why could a short warm period in winter be risky for a plant without appropriate dormancy regulation?",
+      "answer": "New growth might develop before conditions are suitable for its survival.",
+      "originalDistractors": [
+        "It would necessarily prevent the plant from receiving light later in the year.",
+        "It would remove the differences in requirements among plant populations.",
+        "It could cause all seeds in the soil to become permanently dormant."
+      ],
+      "distractors": [
+        "A short warm period would stop buds from responding to changes in light later in the season.",
+        "Early warmth would cause plants from different populations to develop identical growth requirements.",
+        "Seeds exposed to brief warmth would lose the ability to respond to all later environmental signals."
+      ],
+      "why": "The opening paragraph explains that brief favourable signals can occur before a genuinely suitable growing season.",
+      "evidence": "a brief period of warm weather or rainfall does not always signal the arrival of a suitable growing season",
+      "rationale": "Premature growth is vulnerable. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 48,
+      "title": "Plant dormancy",
+      "kind": "purpose",
+      "source": "Many plants survive periods of unfavourable conditions by entering a state of reduced growth known as dormancy. A dormant seed or bud may remain alive without developing immediately, even when some requirements for growth appear to be met. This delay can be useful because a brief period of warm weather or rainfall does not always signal the arrival of a suitable growing season. The ability to respond to longer patterns can reduce the risk of damage to new growth.\n\nIn some temperate plants, buds must experience an extended period of cold before they can grow readily in warmer conditions. Exposure to cold gradually changes internal processes that regulate development. Once this requirement is met, temperature may become a major influence on the timing of growth. Other plants respond to different combinations of signals, including light or moisture. These requirements vary among species and even among populations.\n\nResearchers investigate dormancy by exposing seeds or buds to controlled sequences of environmental conditions. If a group exposed to cold develops earlier in warmth than a group that did not receive cold exposure, the difference provides evidence about the role of chilling. However, experiments must account for other factors, such as the initial condition of the plants. Understanding dormancy helps growers plan cultivation and researchers predict how plants may respond to changing seasons.",
+      "ask": "Why does the author describe groups receiving different cold treatments?",
+      "answer": "To illustrate an experimental method for investigating the role of chilling.",
+      "originalDistractors": [
+        "To demonstrate that cold exposure produces identical results in all plants.",
+        "To explain how researchers measure the moisture content of seeds.",
+        "To recommend a single cultivation schedule for every temperate species."
+      ],
+      "distractors": [
+        "To demonstrate that differences in the initial condition of plants cannot affect the experimental result.",
+        "To describe the technique used to determine how much water seeds contain.",
+        "To establish a cold-treatment schedule applicable to all plants in temperate regions."
+      ],
+      "why": "The comparison of two groups isolates cold exposure as a potential explanation for differences in subsequent growth.",
+      "evidence": "If a group exposed to cold develops earlier in warmth than a group that did not receive cold exposure",
+      "rationale": "Comparison isolates chilling effect. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 6,
+      "pos": 49,
+      "title": "Plant dormancy",
+      "kind": "main",
+      "source": "Many plants survive periods of unfavourable conditions by entering a state of reduced growth known as dormancy. A dormant seed or bud may remain alive without developing immediately, even when some requirements for growth appear to be met. This delay can be useful because a brief period of warm weather or rainfall does not always signal the arrival of a suitable growing season. The ability to respond to longer patterns can reduce the risk of damage to new growth.\n\nIn some temperate plants, buds must experience an extended period of cold before they can grow readily in warmer conditions. Exposure to cold gradually changes internal processes that regulate development. Once this requirement is met, temperature may become a major influence on the timing of growth. Other plants respond to different combinations of signals, including light or moisture. These requirements vary among species and even among populations.\n\nResearchers investigate dormancy by exposing seeds or buds to controlled sequences of environmental conditions. If a group exposed to cold develops earlier in warmth than a group that did not receive cold exposure, the difference provides evidence about the role of chilling. However, experiments must account for other factors, such as the initial condition of the plants. Understanding dormancy helps growers plan cultivation and researchers predict how plants may respond to changing seasons.",
+      "ask": "Which statement best expresses the main idea?",
+      "answer": "Dormancy regulates the timing of plant development in response to environmental signals and can be studied experimentally.",
+      "originalDistractors": [
+        "Plant growth is determined by warm temperature regardless of earlier conditions.",
+        "All dormant plants require exactly the same amount of cold before developing.",
+        "Controlled experiments can replace observation of seasonal plant behaviour entirely."
+      ],
+      "distractors": [
+        "Plant development can be predicted mainly from current temperatures without considering earlier environmental conditions.",
+        "An extended cold treatment is a universal prerequisite for the growth of dormant plants.",
+        "Dormancy experiments are useful primarily for determining the initial condition of individual plants."
+      ],
+      "why": "The passage explains the protective role of dormancy, variation in environmental requirements and methods for investigating it.",
+      "evidence": "Understanding dormancy helps growers plan cultivation and researchers predict how plants may respond to changing seasons.",
+      "rationale": "Environmental cues and controlled research. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 45,
+      "title": "Demand forecasting",
+      "kind": "detail",
+      "source": "Organisations use demand forecasts to estimate how much customers will require in the future. A shop, for example, must decide how many items to order before it knows how many will be sold. Ordering too little can result in missed sales, while ordering too much may lead to storage expenses or waste. Forecasting aims to improve this decision rather than to eliminate uncertainty altogether.\n\nA simple method estimates future demand using an average of recent sales. This may work reasonably well when demand is stable. However, sales data can also contain patterns that such an average does not capture. A shop selling school supplies might experience a regular increase near the beginning of the academic year. A method that accounts for seasonality can distinguish this recurring change from a longer-term upward or downward trend.\n\nForecasts need to be evaluated using observations that were not available when the forecasts were produced. A model fitted closely to past sales may perform poorly on new data if it has learned accidental fluctuations rather than useful patterns. Furthermore, the cost of errors can differ depending on the product. For perishable goods, excess stock may be particularly expensive; for essential supplies, a shortage may be more serious. A useful forecast is therefore judged in relation to both predictive accuracy and the decision it supports.",
+      "ask": "Why should a forecast be evaluated using observations unavailable when it was produced?",
+      "answer": "To assess how well it predicts new data rather than merely fits past data.",
+      "originalDistractors": [
+        "To ensure that historical seasonal patterns are excluded from the model.",
+        "To calculate the average without considering recent sales.",
+        "To determine which products were cheapest to manufacture."
+      ],
+      "distractors": [
+        "To exclude recurring sales patterns that were present when the forecast was developed.",
+        "To calculate an average of future sales without using the historical data.",
+        "To determine whether manufacturing costs contributed to earlier stock shortages."
+      ],
+      "why": "The last paragraph contrasts fitting past data with performance on observations not used to produce the forecast.",
+      "evidence": "A model fitted closely to past sales may perform poorly on new data if it has learned accidental fluctuations rather than useful patterns.",
+      "rationale": "Independent data tests generalisation. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 46,
+      "title": "Demand forecasting",
+      "kind": "vocab",
+      "source": "Organisations use demand forecasts to estimate how much customers will require in the future. A shop, for example, must decide how many items to order before it knows how many will be sold. Ordering too little can result in missed sales, while ordering too much may lead to storage expenses or waste. Forecasting aims to improve this decision rather than to eliminate uncertainty altogether.\n\nA simple method estimates future demand using an average of recent sales. This may work reasonably well when demand is stable. However, sales data can also contain patterns that such an average does not capture. A shop selling school supplies might experience a regular increase near the beginning of the academic year. A method that accounts for seasonality can distinguish this recurring change from a longer-term upward or downward trend.\n\nForecasts need to be evaluated using observations that were not available when the forecasts were produced. A model fitted closely to past sales may perform poorly on new data if it has learned accidental fluctuations rather than useful patterns. Furthermore, the cost of errors can differ depending on the product. For perishable goods, excess stock may be particularly expensive; for essential supplies, a shortage may be more serious. A useful forecast is therefore judged in relation to both predictive accuracy and the decision it supports.",
+      "ask": "The word \"recurring\" in the passage is closest in meaning to:",
+      "answer": "Happening repeatedly.",
+      "originalDistractors": [
+        "Increasing without interruption.",
+        "Difficult to observe.",
+        "Occurring unexpectedly."
+      ],
+      "distractors": [
+        "Rising continuously.",
+        "Hard to detect.",
+        "Taking place by chance."
+      ],
+      "why": "The school supplies example describes an increase that happens regularly near the start of the academic year.",
+      "evidence": "this recurring change",
+      "rationale": "Repeated pattern. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 47,
+      "title": "Demand forecasting",
+      "kind": "inference",
+      "source": "Organisations use demand forecasts to estimate how much customers will require in the future. A shop, for example, must decide how many items to order before it knows how many will be sold. Ordering too little can result in missed sales, while ordering too much may lead to storage expenses or waste. Forecasting aims to improve this decision rather than to eliminate uncertainty altogether.\n\nA simple method estimates future demand using an average of recent sales. This may work reasonably well when demand is stable. However, sales data can also contain patterns that such an average does not capture. A shop selling school supplies might experience a regular increase near the beginning of the academic year. A method that accounts for seasonality can distinguish this recurring change from a longer-term upward or downward trend.\n\nForecasts need to be evaluated using observations that were not available when the forecasts were produced. A model fitted closely to past sales may perform poorly on new data if it has learned accidental fluctuations rather than useful patterns. Furthermore, the cost of errors can differ depending on the product. For perishable goods, excess stock may be particularly expensive; for essential supplies, a shortage may be more serious. A useful forecast is therefore judged in relation to both predictive accuracy and the decision it supports.",
+      "ask": "Why might a business tolerate extra stock of essential supplies more readily than extra stock of perishable goods?",
+      "answer": "The consequences of shortages may outweigh the costs of keeping extra essential stock.",
+      "originalDistractors": [
+        "Essential supplies are always easier to forecast than perishable goods.",
+        "Seasonal demand patterns are absent for essential supplies.",
+        "Perishable goods never have storage expenses."
+      ],
+      "distractors": [
+        "Predicting demand for essential goods usually requires fewer observations than forecasting sales of perishable products.",
+        "Demand for essential items remains constant during changes in the seasons.",
+        "The cost of excess perishable goods is unaffected by storage or waste."
+      ],
+      "why": "The final paragraph contrasts costly excess perishable stock with potentially serious shortages of essential supplies.",
+      "evidence": "for essential supplies, a shortage may be more serious",
+      "rationale": "Relative costs of shortages and excess. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 48,
+      "title": "Demand forecasting",
+      "kind": "purpose",
+      "source": "Organisations use demand forecasts to estimate how much customers will require in the future. A shop, for example, must decide how many items to order before it knows how many will be sold. Ordering too little can result in missed sales, while ordering too much may lead to storage expenses or waste. Forecasting aims to improve this decision rather than to eliminate uncertainty altogether.\n\nA simple method estimates future demand using an average of recent sales. This may work reasonably well when demand is stable. However, sales data can also contain patterns that such an average does not capture. A shop selling school supplies might experience a regular increase near the beginning of the academic year. A method that accounts for seasonality can distinguish this recurring change from a longer-term upward or downward trend.\n\nForecasts need to be evaluated using observations that were not available when the forecasts were produced. A model fitted closely to past sales may perform poorly on new data if it has learned accidental fluctuations rather than useful patterns. Furthermore, the cost of errors can differ depending on the product. For perishable goods, excess stock may be particularly expensive; for essential supplies, a shortage may be more serious. A useful forecast is therefore judged in relation to both predictive accuracy and the decision it supports.",
+      "ask": "Why does the author mention a shop selling school supplies?",
+      "answer": "To illustrate a predictable seasonal pattern that a simple average may not capture.",
+      "originalDistractors": [
+        "To show that school supplies have no long-term demand trend.",
+        "To explain how shops calculate the cost of storing unsold goods.",
+        "To argue that forecasts are needed only at the beginning of an academic year."
+      ],
+      "distractors": [
+        "To establish that sales of school supplies do not show longer-term changes.",
+        "To demonstrate how retailers estimate storage costs from historical sales figures.",
+        "To explain why a shop needs to prepare forecasts only once each year."
+      ],
+      "why": "The example makes the distinction between recurring seasonal changes and long-term trends concrete.",
+      "evidence": "a regular increase near the beginning of the academic year",
+      "rationale": "Example of seasonality missed by simple average. Proposed alternatives remain subject to independent review."
+    },
+    {
+      "form": 7,
+      "pos": 49,
+      "title": "Demand forecasting",
+      "kind": "main",
+      "source": "Organisations use demand forecasts to estimate how much customers will require in the future. A shop, for example, must decide how many items to order before it knows how many will be sold. Ordering too little can result in missed sales, while ordering too much may lead to storage expenses or waste. Forecasting aims to improve this decision rather than to eliminate uncertainty altogether.\n\nA simple method estimates future demand using an average of recent sales. This may work reasonably well when demand is stable. However, sales data can also contain patterns that such an average does not capture. A shop selling school supplies might experience a regular increase near the beginning of the academic year. A method that accounts for seasonality can distinguish this recurring change from a longer-term upward or downward trend.\n\nForecasts need to be evaluated using observations that were not available when the forecasts were produced. A model fitted closely to past sales may perform poorly on new data if it has learned accidental fluctuations rather than useful patterns. Furthermore, the cost of errors can differ depending on the product. For perishable goods, excess stock may be particularly expensive; for essential supplies, a shortage may be more serious. A useful forecast is therefore judged in relation to both predictive accuracy and the decision it supports.",
+      "ask": "Which statement best summarises the passage?",
+      "answer": "Effective demand forecasting considers patterns in sales, predictive performance and the consequences of errors.",
+      "originalDistractors": [
+        "The most reliable forecast is the one that matches historical sales most closely.",
+        "Averages of recent sales are sufficient whenever storage is inexpensive.",
+        "Businesses should choose forecasting methods solely according to the number of items they sell."
+      ],
+      "distractors": [
+        "The best forecasting model is the one that reproduces historical sales with the smallest possible error.",
+        "A simple sales average is sufficient whenever the cost of keeping additional items is low.",
+        "The amount of stock sold is the primary factor in choosing a forecasting method, regardless of the costs of errors."
+      ],
+      "why": "The three paragraphs connect forecasting with ordering decisions, seasonal patterns and evaluation based on real consequences.",
+      "evidence": "both predictive accuracy and the decision it supports",
+      "rationale": "Forecast patterns, out-of-sample testing, asymmetric costs. Proposed alternatives remain subject to independent review."
+    }
+  ]
+}
