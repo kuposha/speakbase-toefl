@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from urllib.error import HTTPError
 
@@ -62,16 +63,41 @@ def transport_for(selected):
             raise HTTPError(path,error.status_code,"Assessment rejected",None,None) from None
     return transport
 
-def execute(ids,output):
-    selected=plan(ids)
+class PreflightError(ValueError):
+    """Fixed diagnostic codes only; never includes credential values."""
+
+def preflight(ids,output):
+    try:
+        selected=plan(ids)
+    except ValueError:
+        raise PreflightError("INVALID_SYNTHETIC_SELECTION") from None
     if app.AI_BACKEND!="cloudflare-qualification" or app.LANGUAGE_MODEL!=cf.MODEL:
-        raise ValueError("Explicit cloud qualification backend required")
-    _,_,ledger=cf.config()
+        raise PreflightError("BACKEND_NOT_CONFIGURED")
+    if os.getenv("SB_CF_FREE_PLAN_CONFIRMED")!="yes":
+        raise PreflightError("FREE_PLAN_NOT_CONFIRMED")
+    if not re.fullmatch(r"[a-fA-F0-9]{32}",os.getenv("SB_CF_ACCOUNT_ID","")):
+        raise PreflightError("ACCOUNT_ID_FORMAT")
+    if not os.getenv("SB_CF_API_TOKEN","").strip():
+        raise PreflightError("API_TOKEN_MISSING")
+    if os.getenv("SB_CF_API_TOKEN","")!=os.getenv("SB_CF_API_TOKEN","").strip():
+        raise PreflightError("API_TOKEN_WHITESPACE")
+    try:
+        _,_,ledger=cf.config()
+    except cf.CloudUnavailable:
+        raise PreflightError("QUOTA_CONFIGURATION") from None
     if not Path(ledger).is_file():
-        raise ValueError("Initialize a private persistent quota ledger first")
+        raise PreflightError("QUOTA_LEDGER_MISSING")
     token=app.AI_TOKEN
     if not token or len(token)<32:
-        raise ValueError("Configure a separate private random service token")
+        raise PreflightError("SERVICE_TOKEN_MISSING")
+    if output.exists():
+        raise FileExistsError("New output required")
+    if not output.parent.is_dir():
+        raise PreflightError("OUTPUT_PARENT_MISSING")
+    return selected,token
+
+def execute(ids,output):
+    selected,token=preflight(ids,output)
     with output.open("x",encoding="utf-8") as f, cf.qualification_session():
         meta={"event":"cloud_qualification","provider":"cloudflare-workers-ai",
               "model":cf.MODEL,"modelRevisionVerified":False,"syntheticOnly":True,
@@ -97,8 +123,10 @@ def main():
     if not args.output: parser.error("A new private output file is required")
     try:
         code,counts=execute(args.case_id,args.output)
+    except PreflightError as error:
+        parser.exit(2,"Qualification preflight failed: "+str(error)+" (no inference started).\n")
     except (ValueError,OSError,cf.CloudUnavailable):
-        parser.exit(2,"Qualification not started or interrupted; verify private configuration and output path.\n")
+        parser.exit(2,"Qualification interrupted; verify local output or quota state.\n")
     print(json.dumps(counts,sort_keys=True))
     return code
 
