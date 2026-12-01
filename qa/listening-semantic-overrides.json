@@ -684,6 +684,438 @@
         "The effect of component weight on reliability."
       ],
       "reason": "Align three different lecture topics to avoid two weight or material alternatives."
+    },
+    {
+      "form": 7,
+      "pos": 25,
+      "source": "Customer: I ordered a desk with drawers, but the delivered model has shelves instead.\nEmployee: The order number matches the drawer model. I'll arrange an exchange. Please keep the packaging so the driver can collect it safely.\nCustomer: That's fine.",
+      "ask": "What mistake occurred?",
+      "answer": "The wrong desk model arrived.",
+      "previousDistractors": [
+        "The desk lacks a shelf.",
+        "The order was delayed.",
+        "The order record specifies a different model from the customer's request."
+      ],
+      "distractors": [
+        "The ordered desk was not dispatched.",
+        "The desk arrived with a missing shelf.",
+        "The order record specifies a different model."
+      ],
+      "reason": "Align delayed dispatch and missing-part alternatives; the order record actually matches the requested drawer model."
+    },
+    {
+      "form": 7,
+      "pos": 28,
+      "source": "The sports centre will host a beginner climbing session on Saturday. All necessary equipment is provided, but participants should wear flexible clothing and arrive fifteen minutes early for a safety introduction. Anyone under eighteen must bring the required guardian permission form.",
+      "ask": "Why arrive early?",
+      "answer": "For a safety introduction.",
+      "previousDistractors": [
+        "To collect clothing.",
+        "To reserve equipment.",
+        "To complete a preliminary climbing exercise without instruction."
+      ],
+      "distractors": [
+        "To collect suitable clothing.",
+        "To practise climbing before instruction.",
+        "To reserve equipment."
+      ],
+      "reason": "Align the practice and reservation alternatives to avoid repeated claims."
+    },
+    {
+      "form": 7,
+      "pos": 29,
+      "source": "The language laboratory computers will be unavailable on Friday morning for an update. Students can still access the online exercises from their own devices. Headsets may be borrowed from reception, but must be returned before closing time.",
+      "ask": "What remains accessible?",
+      "answer": "Online exercises from personal devices.",
+      "previousDistractors": [
+        "Remote laboratory computers.",
+        "Offline exercises only.",
+        "The laboratory computers during the update if students bring headsets."
+      ],
+      "distractors": [
+        "The laboratory computers through a remote connection.",
+        "The laboratory computers if students bring headsets.",
+        "Only downloaded exercises without internet access."
+      ],
+      "reason": "Preserve distinct remote access, conditional laboratory access and offline-only claims."
+    },
+    {
+      "form": 7,
+      "pos": 31,
+      "source": "A careers workshop next Wednesday will focus on writing a concise CV. Bring a draft if you have one, but attendance is open to students who have not started. Individual feedback sessions will be offered separately after the workshop through the booking system.",
+      "ask": "Who can attend?",
+      "answer": "Students with or without a draft.",
+      "previousDistractors": [
+        "Students with finished drafts.",
+        "Students with feedback bookings.",
+        "Students who have already received feedback on a CV."
+      ],
+      "distractors": [
+        "Only students with a finished CV draft.",
+        "Only students with an individual consultation booking.",
+        "Only students who have received CV feedback."
+      ],
+      "reason": "The question is about eligibility; an unrestricted subgroup is compatible with the inclusive key. Mark the wrong eligibility restrictions explicitly and exclude the original third choice."
+    },
+    {
+      "form": 7,
+      "pos": 32,
+      "source": "A careers workshop next Wednesday will focus on writing a concise CV. Bring a draft if you have one, but attendance is open to students who have not started. Individual feedback sessions will be offered separately after the workshop through the booking system.",
+      "ask": "How can students obtain individual feedback?",
+      "answer": "Book a separate session.",
+      "previousDistractors": [
+        "Submit a CV draft.",
+        "Wait for written comments.",
+        "Ask the workshop leader to review each draft during the group workshop."
+      ],
+      "distractors": [
+        "Request a draft review during the group workshop.",
+        "Submit a draft with workshop registration.",
+        "Wait for automatic written feedback."
+      ],
+      "reason": "Align the group review, registration and automatic feedback alternatives."
+    },
+    {
+      "form": 7,
+      "pos": 33,
+      "source": "The main entrance to the exhibition closes at seven tonight, one hour before the exhibition itself ends. Visitors already inside may stay until eight. Anyone arriving after seven should return during tomorrow's opening hours rather than use the staff entrance.",
+      "ask": "When does the exhibition end?",
+      "answer": "Eight tonight.",
+      "previousDistractors": [
+        "Seven tonight.",
+        "Eight tomorrow.",
+        "Seven tomorrow evening."
+      ],
+      "distractors": [
+        "Seven tonight.",
+        "Seven tomorrow evening.",
+        "One hour after tomorrow's opening."
+      ],
+      "reason": "Align the different times so tomorrow at seven is not duplicated."
+    },
+    {
+      "form": 7,
+      "pos": 36,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "What happens when cargo is added?",
+      "answer": "The ship displaces more water and sits lower.",
+      "previousDistractors": [
+        "The ship rises and displaces less water.",
+        "It rises because density decreases.",
+        "It sits at the same height but displaces heavier water."
+      ],
+      "distractors": [
+        "The ship displaces less water and rises.",
+        "It stays at the same height but displaces heavier water.",
+        "It rises as its average density decreases."
+      ],
+      "reason": "Align different incorrect physical claims; avoid two indistinguishable rise-only alternatives by retaining the distinct claimed mechanisms."
+    },
+    {
+      "form": 7,
+      "pos": 37,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "What does the lecturer say about displaced water?",
+      "answer": "Its weight relates to the upward force.",
+      "previousDistractors": [
+        "Its volume alone determines total weight.",
+        "Its weight decreases during loading.",
+        "Its weight is unrelated to the force acting on the hull."
+      ],
+      "distractors": [
+        "Its volume alone determines the ship's total weight.",
+        "Its weight is unrelated to the upward force.",
+        "Its weight decreases as cargo is added."
+      ],
+      "reason": "Align the weight-force and loading claims."
+    },
+    {
+      "form": 7,
+      "pos": 38,
+      "source": "An object floating in water pushes some water aside. The weight of the displaced water corresponds to the upward force acting on the object. A steel ship can float even though solid steel is denser than water, because its shape encloses a large volume of air. The average density of the ship and its contents can be low enough for it to displace the required amount of water before sinking. Loading additional cargo makes the ship sit lower. Designers calculate safe loading limits to leave sufficient space between the water and the deck.",
+      "ask": "Why calculate loading limits?",
+      "answer": "To maintain a safe margin above the water.",
+      "previousDistractors": [
+        "To maximise cargo weight.",
+        "To keep the ship at constant depth.",
+        "To ensure the ship displaces the smallest volume of water possible."
+      ],
+      "distractors": [
+        "To maximise cargo regardless of deck height.",
+        "To minimise the displaced water volume.",
+        "To maintain constant depth regardless of load."
+      ],
+      "reason": "Align the three different purposes of a loading limit."
+    },
+    {
+      "form": 7,
+      "pos": 40,
+      "source": "A newspaper's headline and its article serve different purposes. A headline must convey a topic quickly within a limited space, while the article can explain qualifications and context. Readers who rely only on headlines may form conclusions that the full article does not support. For instance, a headline describing a study as a breakthrough may omit that the experiment involved a small sample. Media researchers examine how presentation influences readers' interpretation. They may compare reactions to the same article with different headlines to isolate the effect of wording.",
+      "ask": "Why mention a small sample?",
+      "answer": "To illustrate an important qualification a headline may omit.",
+      "previousDistractors": [
+        "To show that small experiments are never useful.",
+        "To connect headline length with study quality.",
+        "To show how readers calculate a study's sample size from its headline."
+      ],
+      "distractors": [
+        "To claim small experiments are never useful.",
+        "To show how readers calculate sample size from headlines.",
+        "To link headline length to study quality."
+      ],
+      "reason": "Align the sample-size calculation and headline-length alternatives."
+    },
+    {
+      "form": 8,
+      "pos": 18,
+      "source": "Student: The online exercise says my answer is incorrect, but the textbook gives the same result.\nTutor: The system expects the answer rounded to two decimal places. Try entering three point one four rather than the longer value.\nStudent: I see; the method was correct.",
+      "ask": "What should the student change?",
+      "answer": "The numerical format.",
+      "previousDistractors": [
+        "The calculation method.",
+        "The measurement unit.",
+        "The target value in the textbook."
+      ],
+      "distractors": [
+        "The calculation method.",
+        "The target value in the textbook.",
+        "The unit of measurement."
+      ],
+      "reason": "Keep calculation, value and unit distinct across old and new option slots."
+    },
+    {
+      "form": 8,
+      "pos": 21,
+      "source": "Student: I volunteered to help with the festival, but I'm only free on Sunday.\nOrganiser: Most setup happens Saturday, but we need people to clear the hall on Sunday afternoon. Would that work?\nStudent: Yes, I can stay until five.",
+      "ask": "Which task is available on Sunday?",
+      "answer": "Clearing the hall.",
+      "previousDistractors": [
+        "Preparing the hall.",
+        "Welcoming visitors.",
+        "Helping the Saturday setup team."
+      ],
+      "distractors": [
+        "Preparing decorations before opening.",
+        "Welcoming visitors at the entrance.",
+        "Checking the equipment for the setup team."
+      ],
+      "reason": "The original first and third both describe preparation before the festival. Exclude the third original and distinguish specific activities."
+    },
+    {
+      "form": 8,
+      "pos": 22,
+      "source": "Student: I volunteered to help with the festival, but I'm only free on Sunday.\nOrganiser: Most setup happens Saturday, but we need people to clear the hall on Sunday afternoon. Would that work?\nStudent: Yes, I can stay until five.",
+      "ask": "What restriction does the student have?",
+      "answer": "Availability ends at five.",
+      "previousDistractors": [
+        "Availability ends at noon.",
+        "Only Saturday is possible.",
+        "The student must leave before the hall clearance begins."
+      ],
+      "distractors": [
+        "Only Saturday morning is possible.",
+        "The student must leave before clearance starts.",
+        "The student is free throughout Sunday evening."
+      ],
+      "reason": "Align availability restrictions to avoid duplicate before-clearance claims."
+    },
+    {
+      "form": 8,
+      "pos": 23,
+      "source": "A: I copied the figures from the graph into our table.\nB: Did you notice the vertical scale is in thousands? The table header says individual units.\nA: Good catch. I'll multiply the values and add the correct label.",
+      "ask": "What error did B notice?",
+      "answer": "The units in the table do not match the graph.",
+      "previousDistractors": [
+        "The values were rounded to thousands.",
+        "The table combines two graphs.",
+        "The graph's vertical scale was copied into the table header."
+      ],
+      "distractors": [
+        "The table header repeats the graph scale.",
+        "The values were rounded to thousands.",
+        "The table combines two different graphs."
+      ],
+      "reason": "Align original table-header, rounding and data-source alternatives."
+    },
+    {
+      "form": 8,
+      "pos": 27,
+      "source": "The workshop on repairing household items starts at eleven in the community centre. Participants may bring one small non-electrical item, such as a torn bag or loose chair joint. Please do not bring appliances requiring mains electricity; the workshop is not equipped for electrical repairs.",
+      "ask": "What can participants bring?",
+      "answer": "A small non-electrical item.",
+      "previousDistractors": [
+        "A small electrical appliance.",
+        "Several household items.",
+        "One large piece of furniture needing a structural repair."
+      ],
+      "distractors": [
+        "Several small electrical appliances.",
+        "One large item of furniture.",
+        "One appliance requiring mains electricity."
+      ],
+      "reason": "Align the three original alternatives; the question restricts both size/count and electrical type."
+    },
+    {
+      "form": 8,
+      "pos": 30,
+      "source": "The university bus service will operate an additional departure at seven thirty on Monday mornings this month. It is intended to reduce crowding on the eight o'clock bus. No extra ticket is required, and the new departure follows the normal route.",
+      "ask": "What remains unchanged?",
+      "answer": "The usual route and ticket arrangements.",
+      "previousDistractors": [
+        "All departure times.",
+        "The number of buses.",
+        "The number of passengers on the eight o'clock departure."
+      ],
+      "distractors": [
+        "All Monday morning departure times.",
+        "Passenger numbers on the eight o'clock bus.",
+        "The number of buses in service this month."
+      ],
+      "reason": "Align schedule, passenger count and fleet count; only the route and tickets are stated unchanged."
+    },
+    {
+      "form": 8,
+      "pos": 31,
+      "source": "The writing centre has introduced a group session on organising research essays. Participants should bring an outline or a research question. The session focuses on planning rather than grammar correction, so students seeking sentence-level feedback should book an individual consultation.",
+      "ask": "What is the group's focus?",
+      "answer": "Organising and planning essays.",
+      "previousDistractors": [
+        "Correcting grammar.",
+        "Formatting references.",
+        "Evaluating completed research projects against marking criteria."
+      ],
+      "distractors": [
+        "Correcting grammar.",
+        "Evaluating finished research projects.",
+        "Formatting research references."
+      ],
+      "reason": "Align assessment and reference alternatives."
+    },
+    {
+      "form": 9,
+      "pos": 21,
+      "source": "Visitor: I'm looking for the exhibition on local architecture.\nGuide: That exhibition ended yesterday. The permanent collection upstairs has a section on historic buildings, and the catalogue from the temporary show is still available.\nVisitor: I'll look upstairs first.",
+      "ask": "What has happened to the temporary exhibition?",
+      "answer": "It has ended.",
+      "previousDistractors": [
+        "It is temporarily closed.",
+        "It reopens tomorrow.",
+        "It has become part of the permanent collection."
+      ],
+      "distractors": [
+        "It is closed only for today.",
+        "It has become part of the permanent collection.",
+        "It reopens tomorrow."
+      ],
+      "reason": "Align the different status claims."
+    },
+    {
+      "form": 9,
+      "pos": 22,
+      "source": "Visitor: I'm looking for the exhibition on local architecture.\nGuide: That exhibition ended yesterday. The permanent collection upstairs has a section on historic buildings, and the catalogue from the temporary show is still available.\nVisitor: I'll look upstairs first.",
+      "ask": "What alternative does the guide offer?",
+      "answer": "A permanent collection section and catalogue.",
+      "previousDistractors": [
+        "A visit to storage.",
+        "An unrelated exhibition.",
+        "A catalogue of unrelated exhibits and a tour downstairs."
+      ],
+      "distractors": [
+        "A visit to the temporary show's storage area.",
+        "An unrelated catalogue and a downstairs tour.",
+        "A new temporary exhibition on modern architecture."
+      ],
+      "reason": "Align storage, catalogue/tour and new exhibition alternatives."
+    },
+    {
+      "form": 9,
+      "pos": 23,
+      "source": "Student: I don't understand why my practical mark is lower than my report mark.\nInstructor: Your measurements were accurate, but you omitted two safety checks. The practical assessment includes the procedure as well as the outcome.\nStudent: I'll practise the checklist before the next session.",
+      "ask": "Why was the practical mark lower?",
+      "answer": "Some safety checks were omitted.",
+      "previousDistractors": [
+        "The instrument was wrong.",
+        "The values were inaccurate.",
+        "The report did not explain how the measurements were taken."
+      ],
+      "distractors": [
+        "The report does not explain the measurement method.",
+        "The wrong instrument was used.",
+        "The recorded measurements were inaccurate."
+      ],
+      "reason": "Align the report, instrument and accuracy explanations."
+    },
+    {
+      "form": 9,
+      "pos": 24,
+      "source": "Student: I don't understand why my practical mark is lower than my report mark.\nInstructor: Your measurements were accurate, but you omitted two safety checks. The practical assessment includes the procedure as well as the outcome.\nStudent: I'll practise the checklist before the next session.",
+      "ask": "What does the assessment include?",
+      "answer": "Both procedure and outcome.",
+      "previousDistractors": [
+        "Only the result.",
+        "Only the safety checklist.",
+        "The written report and attendance at the next session."
+      ],
+      "distractors": [
+        "Only the accuracy of the outcome.",
+        "The written report and attendance.",
+        "The checklist alone, regardless of results."
+      ],
+      "reason": "Align the three assessment criterion claims."
+    },
+    {
+      "form": 9,
+      "pos": 26,
+      "source": "A: The rain has damaged several labels on our outdoor display.\nB: I saved the original files. We can print them again and put them in waterproof sleeves instead of attaching bare paper.\nA: Let's do that before the next visitor group arrives.",
+      "ask": "What improvement do they plan?",
+      "answer": "Protect replacement labels in waterproof sleeves.",
+      "previousDistractors": [
+        "Laminate the original labels.",
+        "Keep new labels indoors.",
+        "Print replacements and attach them directly to the display again."
+      ],
+      "distractors": [
+        "Laminate the original labels without reprinting.",
+        "Attach new labels directly to the display.",
+        "Keep replacement labels indoors."
+      ],
+      "reason": "Align lamination, unprotected replacements and indoor collection."
+    },
+    {
+      "form": 9,
+      "pos": 29,
+      "source": "The campus orchestra invites students to an open rehearsal on Friday. You do not need to play an instrument to attend. Visitors may observe the first hour, after which the musicians will continue working privately on the final programme.",
+      "ask": "Who may attend the open session?",
+      "answer": "Students regardless of musical experience.",
+      "previousDistractors": [
+        "Experienced musicians.",
+        "Music students only.",
+        "Students who plan to join the orchestra as performers."
+      ],
+      "distractors": [
+        "Only students with previous orchestra experience.",
+        "Only students enrolled in music courses.",
+        "Only prospective orchestra performers."
+      ],
+      "reason": "Subsets of students also qualify under the inclusive answer, so explicitly restrict each alternative and ban the two unrestricted original subsets."
+    },
+    {
+      "form": 9,
+      "pos": 30,
+      "source": "The campus orchestra invites students to an open rehearsal on Friday. You do not need to play an instrument to attend. Visitors may observe the first hour, after which the musicians will continue working privately on the final programme.",
+      "ask": "Why must visitors leave after an hour?",
+      "answer": "The orchestra will continue private rehearsal.",
+      "previousDistractors": [
+        "The rehearsal ends.",
+        "The room is needed elsewhere.",
+        "Visitors must take part in an instrument lesson in another room."
+      ],
+      "distractors": [
+        "The room is needed for another public event.",
+        "The rehearsal ends completely.",
+        "Visitors must attend an instrument lesson."
+      ],
+      "reason": "Align room use, rehearsal ending and lessons."
     }
   ]
 }

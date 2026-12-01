@@ -1,0 +1,43 @@
+name: Listening transcript follow-up forms 7–9 (review only)
+on:
+  push:
+    branches: [review/listening-transcript-screen-07-09-20261201]
+permissions:
+  contents: read
+jobs:
+  screen:
+    if: github.ref == 'refs/heads/review/listening-transcript-screen-07-09-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Screen actual active bank without editing content
+        run: QA_EXAM_REPORT="$RUNNER_TEMP/exam-editorial.json" node scripts/audit-exam-editorial.cjs
+      - name: Verify the balanced six-form selection (review only)
+        run: node scripts/check-listening-balanced.cjs
+      - name: Rebuild and verify all current review-only selections
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/balance-listening-proposals.cjs
+      - name: Verify the 90 exact transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-07-09.cjs
+      - name: Recheck previous 90 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-01-03.cjs
+      - name: Recheck forms 4–6 transcript screen records
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" node scripts/check-listening-transcript-screen-04-06.cjs
+      - name: Rehearse full proposed bank with exact original and adaptive histories
+        run: QA_LISTENING_BALANCED_REPORT="$RUNNER_TEMP/listening-balanced-all.json" QA_LISTENING_REHEARSAL_DIR="$RUNNER_TEMP/listening-editorial-rehearsal" node scripts/rehearse-listening-editorial.cjs
+      - name: Validate source-grounded Reading pilot and rank cue
+        run: QA_READING_PILOT_REPORT="$RUNNER_TEMP/reading-academic-pilot.json" node scripts/review-reading-academic-pilot.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exam-editorial-screen
+          path: |
+            ${{ runner.temp }}/exam-editorial.json
+            ${{ runner.temp }}/listening-balanced-all.json
+            ${{ runner.temp }}/listening-editorial-rehearsal/
+            ${{ runner.temp }}/reading-academic-pilot.json
+          if-no-files-found: error

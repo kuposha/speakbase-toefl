@@ -120,6 +120,30 @@
       "pos": 29,
       "original": "Two photographs and one caption.",
       "reason": "The question asks the maximum; exactly three and a two-photo entry can be compatible with the limit. Use three distinct incorrect limits, excluding the two misleading originals."
+    },
+    {
+      "form": 7,
+      "pos": 31,
+      "original": "Students who have already received feedback on a CV.",
+      "reason": "The question is about eligibility; an unrestricted subgroup is compatible with the inclusive key. Mark the wrong eligibility restrictions explicitly and exclude the original third choice."
+    },
+    {
+      "form": 8,
+      "pos": 21,
+      "original": "Helping the Saturday setup team.",
+      "reason": "The original first and third both describe preparation before the festival. Exclude the third original and distinguish specific activities."
+    },
+    {
+      "form": 9,
+      "pos": 29,
+      "original": "Students who have played in an orchestra before.",
+      "reason": "Subsets of students also qualify under the inclusive answer, so explicitly restrict each alternative and ban the two unrestricted original subsets."
+    },
+    {
+      "form": 9,
+      "pos": 29,
+      "original": "Students who plan to join the orchestra as performers.",
+      "reason": "Subsets of students also qualify under the inclusive answer, so explicitly restrict each alternative and ban the two unrestricted original subsets."
     }
   ]
 }
