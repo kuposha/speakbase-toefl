@@ -1,0 +1,35 @@
+name: A1 methodology review (offline, no deployment)
+on:
+  push:
+    branches: [methodology-review]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate actual browser bank from canonical reviewed snapshots
+        run: node build-grammar-curriculum.cjs
+      - name: Test generated runtime and ensure open AI catalogue unchanged
+        run: |
+          set -e
+          node test-a1-methodology-20261201.cjs
+          node test-grammar-reviewed.cjs
+          node test-grammar-content-integrity.cjs
+          node test-grammar-curriculum-bulk.cjs
+          node test-grammar-toefl.cjs
+          node test-grammar-fill-integrity.cjs
+          node scripts/grammar-review-catalog.cjs --check
+          git diff --exit-code -- materials/grammar-lessons ai-engine/grammar-catalog.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-a1-generated-runtime
+          path: grammar-curriculum-bulk-data.js
+          if-no-files-found: error
+          retention-days: 7
