@@ -25,7 +25,7 @@ jobs:
           node test-grammar-toefl.cjs
           node test-grammar-fill-integrity.cjs
           node scripts/grammar-review-catalog.cjs --check
-          git diff --exit-code -- materials/grammar-lessons ai-engine/grammar-catalog.json
+          git diff --ignore-cr-at-eol --exit-code -- materials/grammar-lessons ai-engine/grammar-catalog.json
       - name: Export regenerated browser data and integration patch
         run: git diff --binary -- grammar-curriculum-bulk-data.js > "${RUNNER_TEMP}/a1-generated-runtime.patch"
       - uses: actions/upload-artifact@v4
