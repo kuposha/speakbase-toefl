@@ -2430,6 +2430,150 @@
         "Compare recordings with other students."
       ],
       "reason": "Distinguish repeated attempt from certificate request."
+    },
+    {
+      "form": 22,
+      "pos": 23,
+      "source": "A: Our team has spent most of the budget on equipment, leaving little for testing materials.\nB: We can borrow some equipment for the second phase and redirect the remaining funds to consumables.\nA: I'll update the budget before making further purchases.",
+      "ask": "What is the budget concern?",
+      "answer": "Too little money remains for testing materials.",
+      "previousDistractors": [
+        "Most funds went to testing materials.",
+        "No money remains for initial equipment.",
+        "The equipment costs less than anticipated but supplies have already been ordered."
+      ],
+      "distractors": [
+        "Equipment was cheaper than expected, but supplies were already ordered.",
+        "No money is available for the initial equipment.",
+        "Most funds were spent on testing materials."
+      ],
+      "reason": "Align the first and third alternatives with their original meanings."
+    },
+    {
+      "form": 22,
+      "pos": 26,
+      "source": "Student: The recorded lecture pauses every few minutes when I watch it from home.\nTechnician: Try selecting a lower video quality. The audio and slides will still be available, and it should require less bandwidth.\nStudent: I'll see whether that stops the interruptions.",
+      "ask": "Why select lower video quality?",
+      "answer": "It requires less bandwidth.",
+      "previousDistractors": [
+        "It increases storage.",
+        "It reduces course content.",
+        "It allows the video to download higher-resolution slides separately."
+      ],
+      "distractors": [
+        "It downloads higher-resolution slides separately.",
+        "It increases account storage capacity.",
+        "It reduces the course content to watch."
+      ],
+      "reason": "Align all three alternatives to avoid mixed-slot overlap."
+    },
+    {
+      "form": 22,
+      "pos": 27,
+      "source": "The library's interlibrary loan service is experiencing longer delivery times this month. Requests for printed books may take up to two weeks. Electronic article requests are unaffected. Students with urgent deadlines should check whether an electronic alternative exists before requesting a printed book.",
+      "ask": "Which requests are delayed?",
+      "answer": "Printed book requests.",
+      "previousDistractors": [
+        "Electronic article requests.",
+        "All loan requests.",
+        "Only urgent requests for electronic articles."
+      ],
+      "distractors": [
+        "Electronic article requests submitted this month.",
+        "All printed and digital requests.",
+        "Renewals of books already on loan."
+      ],
+      "reason": "Remove the overlapping electronic-only subgroup; use an unrelated loan action."
+    },
+    {
+      "form": 22,
+      "pos": 28,
+      "source": "The library's interlibrary loan service is experiencing longer delivery times this month. Requests for printed books may take up to two weeks. Electronic article requests are unaffected. Students with urgent deadlines should check whether an electronic alternative exists before requesting a printed book.",
+      "ask": "What should students with urgent deadlines do?",
+      "answer": "Look for an electronic alternative.",
+      "previousDistractors": [
+        "Request a shorter printed book.",
+        "Cancel electronic requests.",
+        "Wait two weeks before checking the electronic catalogue."
+      ],
+      "distractors": [
+        "Submit a second printed-book request.",
+        "Wait two weeks before checking the electronic catalogue.",
+        "Cancel electronic article requests."
+      ],
+      "reason": "Align waiting and cancelling with their original slots."
+    },
+    {
+      "form": 23,
+      "pos": 19,
+      "source": "A: Our lesson schedule introduces new vocabulary every day, but there is no time set aside for older words.\nB: We should include short retrieval exercises on later dates. Otherwise students may recognise words during the lesson but forget them before they need to use them.\nA: I'll add spaced review sessions.",
+      "ask": "What is missing from the schedule?",
+      "answer": "Review of previously learned vocabulary.",
+      "previousDistractors": [
+        "A schedule for new words.",
+        "A way to identify new vocabulary.",
+        "A final review of only the words introduced on the same day."
+      ],
+      "distractors": [
+        "A schedule for introducing the next new words.",
+        "A way to identify vocabulary at the start of lessons.",
+        "A final review limited to the same day's words."
+      ],
+      "reason": "Distinguish introducing, identifying and reviewing words."
+    },
+    {
+      "form": 23,
+      "pos": 36,
+      "source": "When learners practise speaking, the amount of time spent talking is important, but the type of practice also matters. A person who reads a prepared paragraph aloud can work on pronunciation and rhythm. Responding to an unfamiliar question requires additional skills, including selecting vocabulary and organising ideas without a script. Both activities can be valuable because they target different aspects of speech production. A balanced programme might begin with controlled practice, move to guided responses and then include more spontaneous tasks. The progression helps learners apply familiar language in increasingly demanding communication situations.",
+      "ask": "What can reading aloud help develop?",
+      "answer": "Pronunciation and rhythm.",
+      "previousDistractors": [
+        "Selecting unfamiliar vocabulary.",
+        "Developing unscripted ideas.",
+        "Organising a new argument while deciding what to say."
+      ],
+      "distractors": [
+        "Selecting vocabulary for unfamiliar questions.",
+        "Developing an unscripted response.",
+        "Evaluating the accuracy of another speaker's argument."
+      ],
+      "reason": "Replace a third original that overlaps the second's spontaneous idea organisation."
+    },
+    {
+      "form": 24,
+      "pos": 30,
+      "source": "The quality assurance session will use sample accounts and fictional study records. Testers should not enter private student information into the test environment. When reporting a problem, include the relevant action and expected result, but omit passwords and personal contact details.",
+      "ask": "What should be omitted from reports?",
+      "answer": "Passwords and personal contact details.",
+      "previousDistractors": [
+        "The action taken.",
+        "The expected result.",
+        "The steps taken immediately before the error."
+      ],
+      "distractors": [
+        "The action that produced the problem.",
+        "The expected result.",
+        "The application version used in the test."
+      ],
+      "reason": "Original first and third both describe preceding actions. Exclude third and replace with a distinct non-sensitive diagnostic field."
+    },
+    {
+      "form": 24,
+      "pos": 31,
+      "source": "The language centre has released a new practice examination with all four skill sections. It uses a fixed set of questions for familiarisation rather than an adaptive scoring system. Students can review objective answers after completion and use self-review guidance for written and spoken responses.",
+      "ask": "What limitation is explained?",
+      "answer": "The practice test is not adaptive.",
+      "previousDistractors": [
+        "Only Reading is available.",
+        "Objective answers cannot be reviewed.",
+        "The test changes question selection after each response."
+      ],
+      "distractors": [
+        "Only the Reading section is available.",
+        "Objective answers cannot be reviewed.",
+        "There is no guidance for reviewing open responses."
+      ],
+      "reason": "Keep three distinct alleged limitations rather than an alternative describing the opposite of the correct limitation."
     }
   ]
 }

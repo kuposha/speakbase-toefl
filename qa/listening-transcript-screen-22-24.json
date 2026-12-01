@@ -1,0 +1,1285 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "sourceCommit": "bee91132d4783251ea11bfea090ebe00f82f11e4",
+  "status": "second transcript screen, not independent human or audio acceptance",
+  "activationAllowed": false,
+  "forms": [
+    {
+      "form": 22,
+      "path": "qa/listening-distractor-form-22.json",
+      "blob": "c7a53e31257b2bb1366fedfa45c99bea007d7c35"
+    },
+    {
+      "form": 23,
+      "path": "qa/listening-distractor-form-23.json",
+      "blob": "13e083b517f3a90c6fc6df23b361975d3b5a059f"
+    },
+    {
+      "form": 24,
+      "path": "qa/listening-distractor-form-24.json",
+      "blob": "520c7855eeeccbb596a557afd55ea19d3d2ecf4c"
+    }
+  ],
+  "items": [
+    {
+      "form": 22,
+      "pos": 17,
+      "ask": "Why is the student confused?",
+      "answer": "Two documents are required but only one upload is allowed.",
+      "evidence": "allows only one document upload, but the instructions mention both a transcript and a certificate",
+      "reason": "Two documents, one upload.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The two documents require different upload systems.",
+        "The form provides two uploads but requires only one document.",
+        "The certificate must use a different file format."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 18,
+      "ask": "What should the student do?",
+      "answer": "Combine the documents into a readable PDF.",
+      "evidence": "Combine both documents into one PDF",
+      "reason": "Readable combined PDF.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Email the certificate separately.",
+        "Use a compressed archive.",
+        "Merge the pages without checking whether the text is readable."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 19,
+      "ask": "What causes the suspected problem?",
+      "answer": "The layout uses fixed widths.",
+      "evidence": "The layout uses fixed widths.",
+      "reason": "Fixed widths cause overlap.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Longer button labels.",
+        "Different page content.",
+        "The small screen changes the order of the application's cards."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 20,
+      "ask": "What does B recommend?",
+      "answer": "Use flexible layout and test different widths.",
+      "evidence": "allow the cards to wrap and test a range of screen sizes",
+      "reason": "Flexible wrapping and viewport tests.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Test only on desktop.",
+        "Reduce text size alone.",
+        "Use a separate fixed layout for the one phone where the issue occurs."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 21,
+      "ask": "Where should the student look?",
+      "answer": "The organisation's original publication.",
+      "evidence": "Follow the link to the organisation's original publication.",
+      "reason": "Original publication.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A cached search summary.",
+        "A later article's bibliography.",
+        "The search engine's list of related queries."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 22,
+      "ask": "Why check the source page?",
+      "answer": "Search descriptions may be incomplete.",
+      "evidence": "Search results can provide incomplete descriptions",
+      "reason": "Incomplete search summaries.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To check citation frequency.",
+        "To compare search rankings.",
+        "To find a personal author even if the organization issued the report itself."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 23,
+      "ask": "What is the budget concern?",
+      "answer": "Too little money remains for testing materials.",
+      "evidence": "leaving little for testing materials",
+      "reason": "Insufficient testing budget.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Equipment was cheaper than expected, but supplies were already ordered.",
+        "No money is available for the initial equipment.",
+        "Most funds were spent on testing materials."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 24,
+      "ask": "What solution is proposed?",
+      "answer": "Borrow equipment and use funds for consumables.",
+      "evidence": "borrow some equipment for the second phase and redirect the remaining funds to consumables",
+      "reason": "Borrow and redirect funds.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Purchase equipment and borrow consumables.",
+        "Split the funds equally.",
+        "Postpone all testing until every equipment purchase has been completed."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 25,
+      "ask": "What problem occurs?",
+      "answer": "The recording repeatedly pauses.",
+      "evidence": "pauses every few minutes",
+      "reason": "Repeated interruptions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Audio and slides are out of sync.",
+        "The recording stops permanently.",
+        "The video plays continuously but with insufficient image detail."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 26,
+      "ask": "Why select lower video quality?",
+      "answer": "It requires less bandwidth.",
+      "evidence": "require less bandwidth",
+      "reason": "Lower bandwidth.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "It downloads higher-resolution slides separately.",
+        "It increases account storage capacity.",
+        "It reduces the course content to watch."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 27,
+      "ask": "Which requests are delayed?",
+      "answer": "Printed book requests.",
+      "evidence": "Requests for printed books may take up to two weeks.",
+      "reason": "Printed books delayed.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Electronic article requests submitted this month.",
+        "All printed and digital requests.",
+        "Renewals of books already on loan."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 28,
+      "ask": "What should students with urgent deadlines do?",
+      "answer": "Look for an electronic alternative.",
+      "evidence": "check whether an electronic alternative exists",
+      "reason": "Electronic alternative.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Submit a second printed-book request.",
+        "Wait two weeks before checking the electronic catalogue.",
+        "Cancel electronic article requests."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 29,
+      "ask": "What will participants practise?",
+      "answer": "A short spoken introduction.",
+      "evidence": "practise a short introduction in small groups",
+      "reason": "Short introduction.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A complete slide deck.",
+        "A full research lecture.",
+        "Writing a detailed conclusion for an essay."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 30,
+      "ask": "What should they bring?",
+      "answer": "A topic they can briefly explain.",
+      "evidence": "bring a topic you can explain in a few sentences",
+      "reason": "Briefly explainable topic.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Finished slides.",
+        "An entire lecture transcript.",
+        "A list of feedback from previous presentations."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 31,
+      "ask": "When is internet access likely to be interrupted?",
+      "answer": "Thursday from seven to nine in the evening.",
+      "evidence": "scheduled internet maintenance on Thursday evening. Access may be interrupted between seven and nine.",
+      "reason": "Thursday evening, seven to nine.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Thursday morning, from seven to nine.",
+        "Wednesday evening, from seven to nine.",
+        "Throughout the entire day on Thursday."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 32,
+      "ask": "Who should contact the accommodation office?",
+      "answer": "Students with online assessments during maintenance.",
+      "evidence": "Students taking an online assessment during that period",
+      "reason": "Assessments during maintenance.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "All residents online after nine.",
+        "Students with assessments on another day.",
+        "Students who want faster internet for downloading files."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 33,
+      "ask": "What affects whether a book is accepted?",
+      "answer": "Condition and edition.",
+      "evidence": "assess their condition and current edition",
+      "reason": "Condition and edition.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Original price.",
+        "Number of books.",
+        "The date the seller last used the book."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 34,
+      "ask": "Why may offers vary?",
+      "answer": "Demand for particular books differs.",
+      "evidence": "amount offered may vary according to demand",
+      "reason": "Demand affects price.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Offers are fixed percentages.",
+        "The seller's study year determines the price.",
+        "All books in the same edition receive identical offers."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 35,
+      "ask": "What is the main idea?",
+      "answer": "Varied examples can help learners transfer knowledge.",
+      "evidence": "create variation that supports transfer of learning to unfamiliar tasks",
+      "reason": "Variation supports transfer.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "More routine exercises are sufficient.",
+        "Practise grammar in a single context.",
+        "Students learn general rules by memorising complete model sentences alone."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 36,
+      "ask": "What limitation of routine-only examples is described?",
+      "answer": "Learners may struggle to apply the rule elsewhere.",
+      "evidence": "struggle when the same rule appears in a different situation",
+      "reason": "Routine-only examples restrict transfer.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "They cannot recognise familiar patterns.",
+        "They automatically transfer every rule.",
+        "Learners can understand only the vocabulary associated with a rule."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 37,
+      "ask": "Why contrast correct and incorrect examples?",
+      "answer": "To make relevant differences more visible.",
+      "evidence": "Contrasting correct and incorrect examples can also make important differences visible.",
+      "reason": "Contrasting examples reveal differences.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To show rules have no stable features.",
+        "To increase the number of errors reproduced.",
+        "To encourage learners to memorise both examples as equally valid."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 38,
+      "ask": "What is the educational goal?",
+      "answer": "Apply knowledge to unfamiliar tasks.",
+      "evidence": "transfer of learning to unfamiliar tasks",
+      "reason": "Unfamiliar tasks.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Recall model wording.",
+        "Complete more routine exercises.",
+        "Identify the most frequently repeated example in a bank."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 39,
+      "ask": "What is the central topic?",
+      "answer": "The relationship between building design and occupant behaviour.",
+      "evidence": "depends on both the physical building and the way people use its systems",
+      "reason": "Design and use.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Insulation thickness and building age.",
+        "Design predictions without measurement.",
+        "The effect of heating systems independently of how occupants operate them."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 40,
+      "ask": "Why mention open windows during heating?",
+      "answer": "To illustrate how operation can reduce efficiency.",
+      "evidence": "windows remain open while heating is running",
+      "reason": "Occupant behaviour can increase consumption.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To show heating requires no energy.",
+        "To demonstrate better insulation from open windows.",
+        "To explain why occupants cannot influence heating consumption."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 41,
+      "ask": "What can a difference between predicted and measured use reveal?",
+      "answer": "Incorrect assumptions about occupancy or operation.",
+      "evidence": "assumptions about occupancy or operation that were inaccurate",
+      "reason": "Incorrect assumptions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The model is necessarily correct.",
+        "Physical design cannot affect energy use.",
+        "The energy meter must be inaccurate whenever predictions differ."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 42,
+      "ask": "What influences real energy efficiency?",
+      "answer": "Both physical design and actual use.",
+      "evidence": "both the physical building and the way people use its systems",
+      "reason": "Physical and operational factors.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Insulation alone.",
+        "Occupants alone.",
+        "Only the amount of energy predicted by the design model."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 43,
+      "ask": "What is the main purpose of a limited trial?",
+      "answer": "Learn about practical difficulties and demand before expansion.",
+      "evidence": "observe practical difficulties and estimate demand before committing resources to a wider rollout",
+      "reason": "Trial before rollout.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Commit resources before collecting evidence.",
+        "Choose the most populous location.",
+        "Establish a final service design that requires no later adjustment."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 44,
+      "ask": "Why may results not transfer directly?",
+      "answer": "Neighbourhood conditions can differ.",
+      "evidence": "different transport connections, population density or existing services",
+      "reason": "Neighbourhood differences.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Trial costs are always higher.",
+        "Transport conditions are identical.",
+        "Results depend only on the date when the trial begins."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 45,
+      "ask": "What should planners record?",
+      "answer": "Conditions under which the results were obtained.",
+      "evidence": "record the conditions under which results were obtained",
+      "reason": "Record trial conditions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The trial location's name.",
+        "Only the expansion date.",
+        "Only the total budget spent during the trial."
+      ]
+    },
+    {
+      "form": 22,
+      "pos": 46,
+      "ask": "Why continue monitoring after expansion?",
+      "answer": "To identify whether further adjustments are needed.",
+      "evidence": "further monitoring can reveal whether adjustments are needed",
+      "reason": "Monitor for adjustment.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To prove the initial trial was wrong.",
+        "To prevent wider service provision.",
+        "To ensure that every neighbourhood uses exactly the original design."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 17,
+      "ask": "What does the student assume might establish equivalence?",
+      "answer": "Matching question counts.",
+      "evidence": "with the same number of questions as the official exam",
+      "reason": "Matching counts.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Matching test duration.",
+        "Matching scoring scales.",
+        "Covering identical difficulty levels in both tests."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 18,
+      "ask": "How should the practice score be used?",
+      "answer": "As an informal progress indicator.",
+      "evidence": "I'll treat the result as a progress indicator.",
+      "reason": "Informal progress indicator.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "As an official scaled score.",
+        "As proof of admission eligibility.",
+        "As the only criterion for choosing which official test date to book."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 19,
+      "ask": "What is missing from the schedule?",
+      "answer": "Review of previously learned vocabulary.",
+      "evidence": "there is no time set aside for older words",
+      "reason": "Missing review.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "A schedule for introducing the next new words.",
+        "A way to identify vocabulary at the start of lessons.",
+        "A final review limited to the same day's words."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 20,
+      "ask": "What does B propose?",
+      "answer": "Spaced retrieval practice.",
+      "evidence": "short retrieval exercises on later dates",
+      "reason": "Spaced retrieval.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Immediate rereading only.",
+        "Fewer new words.",
+        "Review all the words in one long session at the end of the course."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 21,
+      "ask": "What difficulty does the student report?",
+      "answer": "Reliance on the model response.",
+      "evidence": "I tend to copy it",
+      "reason": "Reliance on model.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Dependence on the question wording.",
+        "No model available after recording.",
+        "The model uses vocabulary that the student cannot recognize."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 22,
+      "ask": "When should the model be reviewed?",
+      "answer": "After an independent attempt.",
+      "evidence": "recording an independent response first. Then compare it with the model",
+      "reason": "Independent attempt first.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "During the first recording.",
+        "Before composing a response.",
+        "Only after the second attempt, without comparing the first one."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 23,
+      "ask": "What limitation is identified?",
+      "answer": "Completion count alone cannot show skill development.",
+      "evidence": "it cannot represent progress on its own",
+      "reason": "Completion count not sufficient.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Repeated tasks are never counted.",
+        "Easy and difficult tasks earn different totals.",
+        "The dashboard can measure skill improvement but cannot count finished exercises."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 24,
+      "ask": "What additional information is proposed?",
+      "answer": "Performance by skill and recurring errors.",
+      "evidence": "performance by skill and recurring error types",
+      "reason": "Skill and error breakdown.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Dashboard viewing time and repetition count.",
+        "One combined completion percentage.",
+        "The total number of exercises available and the dates they were released."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 25,
+      "ask": "What is the student's constraint?",
+      "answer": "Less available study time than scheduled.",
+      "evidence": "ninety minutes for studying today, but the full lesson is scheduled for two hours",
+      "reason": "Less time than planned.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "More time than scheduled.",
+        "Two lessons in ninety minutes.",
+        "The optional extension is the only activity available today."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 26,
+      "ask": "What should be prioritised?",
+      "answer": "The core activities and main objective.",
+      "evidence": "Complete the core activities first",
+      "reason": "Core objective.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Optional work first.",
+        "Equal time for all activities.",
+        "Only the theory while leaving all core practice for another day."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 27,
+      "ask": "What should students bring?",
+      "answer": "Notes about recurring errors.",
+      "evidence": "Bring notes about recurring errors",
+      "reason": "Recurring errors.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Every completed exercise.",
+        "New vocabulary lists.",
+        "Only notes about rules they already find easy."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 28,
+      "ask": "What will the instructor focus on?",
+      "answer": "Applying difficult rules in new contexts.",
+      "evidence": "apply the relevant rules in new contexts",
+      "reason": "Application to new contexts.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Checking all completed exercises.",
+        "Introducing unrelated grammar.",
+        "Memorising the exact answers to previous exercises."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 29,
+      "ask": "When are transcripts available in timed mode?",
+      "answer": "During the review after the activity.",
+      "evidence": "transcripts will appear in the review afterwards",
+      "reason": "After activity.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Before playback.",
+        "During playback.",
+        "Only in the untimed learning mode."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 30,
+      "ask": "Which mode supports repeated playback?",
+      "answer": "The separate untimed learning mode.",
+      "evidence": "repeated playback can use the separate untimed learning mode",
+      "reason": "Untimed learning.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The timed activity.",
+        "The pre-test review screen.",
+        "An official examination mode with adaptive scoring."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 31,
+      "ask": "What will feedback cover?",
+      "answer": "Relevance, reasoning and language use.",
+      "evidence": "Feedback will focus on relevance, reasoning and language use.",
+      "reason": "Three feedback dimensions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Length and formatting.",
+        "Official scores.",
+        "Only grammatical accuracy, regardless of the argument."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 32,
+      "ask": "What should participants submit?",
+      "answer": "One original discussion response.",
+      "evidence": "submit one original response",
+      "reason": "Original response.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "A rewritten model.",
+        "Several copied sample responses.",
+        "A list of questions without a discussion response."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 33,
+      "ask": "What may no longer work?",
+      "answer": "Bookmarks pointing to the old page.",
+      "evidence": "Existing bookmarks to the old page may no longer work",
+      "reason": "Old bookmarks.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Saved learning materials.",
+        "The new resource menu.",
+        "All links to the four communication skills."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 34,
+      "ask": "How should users find resources now?",
+      "answer": "Use the updated main menu.",
+      "evidence": "Use the main resource menu to find the updated links",
+      "reason": "Updated menu.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Follow old bookmarks.",
+        "Search grammar alone.",
+        "Ask the support team to send a separate link for each page."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 35,
+      "ask": "What distinction is made?",
+      "answer": "Reading prepared speech versus producing spontaneous responses.",
+      "evidence": "Responding to an unfamiliar question requires additional skills",
+      "reason": "Prepared versus spontaneous speech.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Silent reading versus listening.",
+        "Vocabulary versus written grammar.",
+        "The relationship between the length of a speech and its accuracy."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 36,
+      "ask": "What can reading aloud help develop?",
+      "answer": "Pronunciation and rhythm.",
+      "evidence": "reads a prepared paragraph aloud can work on pronunciation and rhythm",
+      "reason": "Pronunciation and rhythm.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Selecting vocabulary for unfamiliar questions.",
+        "Developing an unscripted response.",
+        "Evaluating the accuracy of another speaker's argument."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 37,
+      "ask": "What does an unfamiliar question require?",
+      "answer": "Organising ideas and selecting language independently.",
+      "evidence": "selecting vocabulary and organising ideas without a script",
+      "reason": "Independent formulation.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reading an existing script.",
+        "Repeating a prepared paragraph.",
+        "Identifying the number of words in a recorded question."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 38,
+      "ask": "What progression is suggested?",
+      "answer": "Controlled, guided and then more spontaneous practice.",
+      "evidence": "begin with controlled practice, move to guided responses and then include more spontaneous tasks",
+      "reason": "Controlled, guided, spontaneous.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Start with spontaneous practice and end with controlled work.",
+        "Repeat controlled practice indefinitely.",
+        "Prepared reading alone followed by a written vocabulary test."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 39,
+      "ask": "What is the main issue?",
+      "answer": "Preserving the relationships that give saved learning data meaning.",
+      "evidence": "remember which activity the answer belongs to, whether the activity was completed and which version of the question was used",
+      "reason": "Context gives saved data meaning.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Reducing storage requirements.",
+        "Checking whether the app opens.",
+        "Replacing existing questions whenever a student returns to an activity."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 40,
+      "ask": "What additional information may be needed?",
+      "answer": "Activity identity, completion and question version.",
+      "evidence": "which activity the answer belongs to, whether the activity was completed and which version of the question was used",
+      "reason": "Activity, completion, version.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Response file size.",
+        "Number of device users.",
+        "The current date without identifying the original question."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 41,
+      "ask": "Why use stable identifiers?",
+      "answer": "To maintain relationships when content changes.",
+      "evidence": "Stable identifiers and clear records of completion help maintain consistency when content is updated.",
+      "reason": "Stable identifiers.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To prevent content updates.",
+        "To assign answers randomly.",
+        "To remove the need to retain question-version information."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 42,
+      "ask": "What test is suggested?",
+      "answer": "Leave an unfinished activity and restore it after reload.",
+      "evidence": "beginning an activity, leaving the application and returning after a reload",
+      "reason": "Restore after reload.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Complete a new activity without checking saved state.",
+        "Reload before entering an answer.",
+        "Delete the original activity and verify that a new one opens."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 43,
+      "ask": "What is the central idea?",
+      "answer": "Balance new learning with planned review.",
+      "evidence": "a balance between introducing new material and revisiting previous material",
+      "reason": "New and review balance.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Always introduce new grammar.",
+        "Review only easy items.",
+        "Separate all revision from meaningful language activities."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 44,
+      "ask": "What risk accompanies constant introduction of new topics?",
+      "answer": "Weak retention of earlier material.",
+      "evidence": "without retaining them",
+      "reason": "Weak retention.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Limited development of new skills.",
+        "Excessive review of earlier knowledge.",
+        "Learners may spend every session repeating the same exercise."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 45,
+      "ask": "How can review be adapted?",
+      "answer": "Give more practice to items that remain difficult.",
+      "evidence": "additional practice for items that remain difficult",
+      "reason": "More difficult-item practice.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Use identical review frequencies.",
+        "Remove difficult items.",
+        "Revisit each topic only immediately after it is introduced."
+      ]
+    },
+    {
+      "form": 23,
+      "pos": 46,
+      "ask": "Why combine earlier grammar with newer vocabulary?",
+      "answer": "To practise retention in meaningful communication.",
+      "evidence": "revision part of meaningful communication",
+      "reason": "Meaningful communication.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "To isolate earlier grammar.",
+        "To avoid new vocabulary.",
+        "To measure the number of isolated facts memorised in one sitting."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 17,
+      "ask": "What problem is described?",
+      "answer": "Progress differs between devices.",
+      "evidence": "when I opened the application on my phone it was still marked unfinished",
+      "reason": "Device progress mismatch.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Both devices show unfinished progress.",
+        "The phone incorrectly shows completion.",
+        "The laptop and phone display different lesson content but identical progress."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 18,
+      "ask": "What should the student check?",
+      "answer": "Whether the original device finished synchronising.",
+      "evidence": "whether the laptop showed a successful sync",
+      "reason": "Check original sync.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The phone's earlier connection.",
+        "Whether repeating overwrites the result.",
+        "Whether the phone has downloaded a newer copy of the lesson content."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 19,
+      "ask": "What does the simulated test verify?",
+      "answer": "The recording logic under test conditions.",
+      "evidence": "The simulation verifies the recording logic",
+      "reason": "Simulated recording logic.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Actual microphone permission.",
+        "Physical input clarity.",
+        "Whether audio from the student's computer is uploaded without delay."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 20,
+      "ask": "What additional check is needed?",
+      "answer": "Access to a real microphone and recording input.",
+      "evidence": "physical-device check is needed to confirm permissions and input",
+      "reason": "Physical microphone check.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Run another identical simulation.",
+        "Check only the permission message.",
+        "Test whether a previously recorded audio file can be played through the speakers."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 21,
+      "ask": "What limitation is identified?",
+      "answer": "Exact matching may reject a valid alternative.",
+      "evidence": "An exact-answer system may reject valid alternatives.",
+      "reason": "Exact matching rejects alternatives.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The model display is wrong.",
+        "The model changed after submission.",
+        "The system accepts every grammatical sentence even when it uses different words."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 22,
+      "ask": "What should the student report?",
+      "answer": "The full valid alternative sentence.",
+      "evidence": "I'll include the whole sentence",
+      "reason": "Whole alternative.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Only shared words.",
+        "A list of unordered words.",
+        "The model answer copied into the feedback report."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 23,
+      "ask": "What weakness is identified?",
+      "answer": "Several questions test the same literal detail.",
+      "evidence": "three simply repeat phrases from the same sentence",
+      "reason": "Repeated literal detail.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Questions have similar answer lengths.",
+        "Most questions assess only main ideas.",
+        "The questions require comparing information from several unrelated passages."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 24,
+      "ask": "What improvement is suggested?",
+      "answer": "Assess different comprehension skills.",
+      "evidence": "questions about the main idea, a relationship between paragraphs, or an inference supported by the passage",
+      "reason": "Different comprehension skills.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Ask unsupported opinions.",
+        "Test only the main idea.",
+        "Increase the number of questions that use phrases copied directly from the text."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 25,
+      "ask": "What distinction is made?",
+      "answer": "Learning practice versus timed examination practice.",
+      "evidence": "Repeated playback is helpful during learning. For timed practice",
+      "reason": "Learning versus timed practice.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Transcripts versus written questions.",
+        "New versus reviewed vocabulary.",
+        "Using recordings of conversations versus academic lectures."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 26,
+      "ask": "What restriction is suggested for timed practice?",
+      "answer": "Limit playback and delay transcripts until review.",
+      "evidence": "limits playback and saves transcripts for the review",
+      "reason": "Limited playback; delayed transcripts.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Display transcripts during playback.",
+        "Allow unlimited playback until timeout.",
+        "Delay the recording itself until after the answer review."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 27,
+      "ask": "What should remain unchanged?",
+      "answer": "Existing account progress.",
+      "evidence": "Existing account progress will remain associated with the same accounts.",
+      "reason": "Preserve progress.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "The exam interface.",
+        "The practice bank.",
+        "The order of all examination questions."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 28,
+      "ask": "What should users do if progress unexpectedly disappears?",
+      "answer": "Report the issue before starting another attempt.",
+      "evidence": "report any unexpected loss of progress before starting a new attempt",
+      "reason": "Report before new attempt.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Begin a new attempt.",
+        "Create another account.",
+        "Wait until completing the next examination to report it."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 29,
+      "ask": "What type of records will be used?",
+      "answer": "Fictional study records.",
+      "evidence": "sample accounts and fictional study records",
+      "reason": "Fictional records.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Actual coursework.",
+        "Private contact details.",
+        "Real examination results from the published site."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 30,
+      "ask": "What should be omitted from reports?",
+      "answer": "Passwords and personal contact details.",
+      "evidence": "omit passwords and personal contact details",
+      "reason": "Exclude sensitive information.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "The action that produced the problem.",
+        "The expected result.",
+        "The application version used in the test."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 31,
+      "ask": "What limitation is explained?",
+      "answer": "The practice test is not adaptive.",
+      "evidence": "fixed set of questions for familiarisation rather than an adaptive scoring system",
+      "reason": "Fixed, not adaptive.",
+      "decision": "screened-with-overlay",
+      "reviewedDistractors": [
+        "Only the Reading section is available.",
+        "Objective answers cannot be reviewed.",
+        "There is no guidance for reviewing open responses."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 32,
+      "ask": "How can students review open responses?",
+      "answer": "Use the self-review guidance.",
+      "evidence": "use self-review guidance for written and spoken responses",
+      "reason": "Self-review.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Request an official score.",
+        "Use the objective answer key.",
+        "Repeat the test until every open response receives a mark."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 33,
+      "ask": "What information is useful in a report?",
+      "answer": "Device type, page and preceding steps.",
+      "evidence": "device type, the affected page and the steps taken before the issue appeared",
+      "reason": "Device, page, steps.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Account credentials.",
+        "A screenshot alone.",
+        "The student's overall score and study timetable."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 34,
+      "ask": "What precaution applies to screenshots?",
+      "answer": "Avoid exposing personal information.",
+      "evidence": "ensure they do not reveal personal information",
+      "reason": "Protect personal information.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Include account information.",
+        "Show only expected results.",
+        "Upload a screenshot before describing the problem."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 35,
+      "ask": "What is the main idea?",
+      "answer": "Different test levels provide complementary evidence.",
+      "evidence": "Each level provides useful evidence, but no single test proves every feature works in all circumstances.",
+      "reason": "Complementary tests.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Unit tests prove every journey works.",
+        "Browser tests replace integration tests.",
+        "Release reports should list only tests that passed successfully."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 36,
+      "ask": "What does an integration test examine?",
+      "answer": "Whether multiple components work together.",
+      "evidence": "an integration test examines whether several components work together",
+      "reason": "Component integration.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "An isolated function's result.",
+        "A full journey in a live browser.",
+        "Whether the deployment environment has the same network settings as development."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 37,
+      "ask": "Why test the published application?",
+      "answer": "Its settings and deployment files may differ from development.",
+      "evidence": "network settings and deployment files may differ from those in development",
+      "reason": "Published deployment differs.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Deployment files are always identical.",
+        "Browser tests only work before deployment.",
+        "Network settings never influence whether a feature works."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 38,
+      "ask": "What should a release report distinguish?",
+      "answer": "Completed checks and unverified checks.",
+      "evidence": "distinguish completed checks from checks that remain unverified",
+      "reason": "Separate completed and unverified checks.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Different programming languages.",
+        "Development results alone.",
+        "Features with the greatest number of possible user actions."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 39,
+      "ask": "What is the central idea?",
+      "answer": "Practice assessments should identify useful learning needs.",
+      "evidence": "identify current abilities and plan further study",
+      "reason": "Learning needs.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Larger question banks always improve feedback.",
+        "Report only overall scores.",
+        "Learning needs can be inferred without considering the quality of questions."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 40,
+      "ask": "Why might an overall total conceal weaknesses?",
+      "answer": "Performance can differ across question types.",
+      "evidence": "Reporting only one overall total would conceal this difference.",
+      "reason": "Different performance by type.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Every question measures the same skill.",
+        "Totals explain every mistake.",
+        "Learners with identical scores always have the same learning needs."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 41,
+      "ask": "What can detailed feedback help learners do?",
+      "answer": "Target weaker skills.",
+      "evidence": "direct practice toward the weaker skill",
+      "reason": "Target weak skills.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Ignore difficult questions.",
+        "Practise every skill equally.",
+        "Replace further learning with a larger number of practice tests."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 42,
+      "ask": "What affects the usefulness of the guidance?",
+      "answer": "Question quality and scoring rules.",
+      "evidence": "depends on the quality of the questions and scoring rules",
+      "reason": "Question and scoring quality.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Question count alone.",
+        "Completion time alone.",
+        "Only how frequently learners view their overall results."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 43,
+      "ask": "What is the central argument?",
+      "answer": "Communication quality includes meaning and language accuracy.",
+      "evidence": "success involves more than the absence of errors",
+      "reason": "Meaning and accuracy.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Count grammatical errors alone.",
+        "Relevant answers need no development.",
+        "Accurate grammar automatically ensures a complete response to any question."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 44,
+      "ask": "What problem can an accurate response still have?",
+      "answer": "It may not answer the question fully.",
+      "evidence": "accurate grammar but fail to answer the question fully",
+      "reason": "Incomplete answer.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "It necessarily contains more mistakes.",
+        "It gives too many examples.",
+        "It cannot communicate any relevant idea to the listener."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 45,
+      "ask": "What dimensions are mentioned?",
+      "answer": "Relevance, development, organisation and language control.",
+      "evidence": "relevance, development, organisation and language control",
+      "reason": "Four dimensions.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Response length and speaking speed.",
+        "Pronunciation alone, spelling and reading speed.",
+        "Vocabulary frequency, sentence count, handwriting and presentation format."
+      ]
+    },
+    {
+      "form": 24,
+      "pos": 46,
+      "ask": "What can learners check after recording?",
+      "answer": "Whether their answer includes a position, reason and specific detail.",
+      "evidence": "stated a position, supported it with a reason and provided a specific detail",
+      "reason": "Position, reason, detail.",
+      "decision": "screened-no-new-edit",
+      "reviewedDistractors": [
+        "Whether they repeated the question without responding.",
+        "Whether the answer exactly matches the model.",
+        "Whether they used every grammatical structure from their latest lesson."
+      ]
+    }
+  ]
+}

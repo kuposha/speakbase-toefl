@@ -186,6 +186,30 @@
       "pos": 32,
       "original": "Request the official score from the studio software.",
       "reason": "Distinguish repeated attempt from certificate request."
+    },
+    {
+      "form": 22,
+      "pos": 27,
+      "original": "Only urgent requests for electronic articles.",
+      "reason": "Remove the overlapping electronic-only subgroup; use an unrelated loan action."
+    },
+    {
+      "form": 23,
+      "pos": 36,
+      "original": "Organising a new argument while deciding what to say.",
+      "reason": "Replace a third original that overlaps the second's spontaneous idea organisation."
+    },
+    {
+      "form": 24,
+      "pos": 30,
+      "original": "The steps taken immediately before the error.",
+      "reason": "Original first and third both describe preceding actions. Exclude third and replace with a distinct non-sensitive diagnostic field."
+    },
+    {
+      "form": 24,
+      "pos": 31,
+      "original": "The test changes question selection after each response.",
+      "reason": "Keep three distinct alleged limitations rather than an alternative describing the opposite of the correct limitation."
     }
   ]
 }
