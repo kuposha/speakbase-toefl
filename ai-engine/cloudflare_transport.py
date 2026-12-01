@@ -36,6 +36,39 @@ class CloudUnavailable(requests.RequestException):
 class CloudQuota(CloudUnavailable):
     pass
 
+class CloudProviderRejected(CloudUnavailable):
+    """Only locally defined categories; never an upstream message or body."""
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
+_PROVIDER_CODES = {
+    5007:"MODEL_NOT_FOUND", 5004:"INVALID_REQUEST", 3003:"INVALID_REQUEST",
+    5018:"MODEL_ACCESS_DENIED", 3041:"MODEL_ACCESS_DENIED",
+    5016:"MODEL_AGREEMENT_REQUIRED", 3023:"ACCOUNT_BLOCKED",
+    5035:"PAID_PLAN_REQUIRED", 3036:"PROVIDER_DAILY_LIMIT",
+    3040:"PROVIDER_BUSY",
+}
+_HTTP_CODES = {400:"INVALID_REQUEST",401:"AUTHENTICATION_FAILED",
+               403:"ACCESS_DENIED",404:"MODEL_NOT_FOUND",429:"PROVIDER_RATE_LIMIT"}
+
+def rejection_code(reply):
+    try:
+        envelope=reply.json()
+    except (ValueError,TypeError):
+        envelope=None
+    errors=envelope.get("errors",[]) if isinstance(envelope,dict) else []
+    if isinstance(errors,list):
+        for error in errors:
+            code=error.get("code") if isinstance(error,dict) else None
+            if type(code) is int and code in _PROVIDER_CODES:
+                return _PROVIDER_CODES[code]
+    if reply.status_code in _HTTP_CODES:
+        return _HTTP_CODES[reply.status_code]
+    if 500 <= reply.status_code <= 599:
+        return "PROVIDER_SERVER_ERROR"
+    return "PROVIDER_REJECTED"
+
 def config():
     account = os.getenv("SB_CF_ACCOUNT_ID", "")
     token = os.getenv("SB_CF_API_TOKEN", "")
@@ -97,17 +130,18 @@ def infer(payload, timeout):
             reply = session.post(url, json=body,
                 headers={"Authorization": f"Bearer {token}"},
                 timeout=min(timeout, 60), allow_redirects=False)
-            if reply.status_code == 429:
-                raise CloudQuota("Cloud provider limit reached")
             if reply.status_code != 200:
-                raise CloudUnavailable("Cloud provider rejected request")
+                code=rejection_code(reply)
+                if reply.status_code == 429:
+                    raise CloudQuota(code)
+                raise CloudProviderRejected(code)
             envelope = reply.json()
     except CloudUnavailable:
         raise
     except (requests.RequestException, ValueError):
         raise CloudUnavailable("Cloud provider unavailable") from None
     if not isinstance(envelope, dict) or envelope.get("success") is not True:
-        raise CloudUnavailable("Cloud provider rejected request")
+        raise CloudProviderRejected("PROVIDER_REJECTED")
     result = envelope.get("result")
     if not isinstance(result, dict):
         raise ValueError("Invalid cloud result")
@@ -119,7 +153,7 @@ def infer(payload, timeout):
     # Preserve the existing Ollama-shaped internal interface, not its identity.
     return {"message": {"content": value}}
 
-def probe():
+def probe_status():
     """Real, small synthetic call; never sends user data."""
     schema = {"type":"object","properties":{"ready":{"type":"boolean"}},
               "required":["ready"],"additionalProperties":False}
@@ -128,6 +162,16 @@ def probe():
                "format":schema,"options":{"temperature":0,"num_predict":64}}
     try:
         value = json.loads(infer(payload, 15)["message"]["content"])
-        return isinstance(value, dict) and set(value) == {"ready"} and value["ready"] is True
+        return "READY" if isinstance(value, dict) and set(value) == {"ready"} and value["ready"] is True else "PROBE_SCHEMA_MISMATCH"
+    except CloudProviderRejected as error:
+        return error.code if error.code in set(_PROVIDER_CODES.values()) | set(_HTTP_CODES.values()) | {"PROVIDER_SERVER_ERROR","PROVIDER_REJECTED"} else "TRANSPORT_UNAVAILABLE"
+    except CloudQuota as error:
+        code=str(error)
+        return code if code in {"PROVIDER_DAILY_LIMIT","PROVIDER_BUSY","PROVIDER_RATE_LIMIT"} else "QUOTA_LIMIT"
+    except CloudUnavailable:
+        return "TRANSPORT_UNAVAILABLE"
     except (requests.RequestException, ValueError, KeyError, TypeError):
-        return False
+        return "PROBE_INVALID_RESPONSE"
+
+def probe():
+    return probe_status() == "READY"
