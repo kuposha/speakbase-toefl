@@ -15,6 +15,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install pinned browser QA dependency
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+          echo "EDGE_PATH=$(node -p "require('playwright-core').chromium.executablePath()")" >> "$GITHUB_ENV"
       - name: Confirm exact entry assets and targeted recovery/microphone fixes
         run: |
           set -e
