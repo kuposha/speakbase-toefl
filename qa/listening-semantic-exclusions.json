@@ -168,6 +168,24 @@
       "pos": 25,
       "original": "A website with a written introduction but no PDF.",
       "reason": "Exclude overlapping website formats."
+    },
+    {
+      "form": 20,
+      "pos": 30,
+      "original": "In a shared folder on the public desktop.",
+      "reason": "Exclude overlapping desktop alternative."
+    },
+    {
+      "form": 20,
+      "pos": 34,
+      "original": "To submit a three-minute video before demonstrating.",
+      "reason": "Exclude overlapping video claim."
+    },
+    {
+      "form": 21,
+      "pos": 32,
+      "original": "Request the official score from the studio software.",
+      "reason": "Distinguish repeated attempt from certificate request."
     }
   ]
 }

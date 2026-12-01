@@ -2178,6 +2178,258 @@
         "The calendar shows a different lecturer."
       ],
       "reason": "Align deadline, other lecturer and group prerequisite."
+    },
+    {
+      "form": 19,
+      "pos": 17,
+      "source": "Student: My report compares the performance of two devices, but they were tested using different loads.\nTutor: Then the comparison may be misleading. Try to repeat both tests under the same load, or clearly explain why the conditions differ.\nStudent: I'll check whether the equipment is available.",
+      "ask": "What makes the comparison problematic?",
+      "answer": "The devices were tested under different loads.",
+      "previousDistractors": [
+        "Different development stages.",
+        "Incompatible units.",
+        "The report compares the same device under identical conditions."
+      ],
+      "distractors": [
+        "Different development stages.",
+        "Comparing the same device under identical conditions.",
+        "Incompatible measurement units."
+      ],
+      "reason": "Align same-device and unit claims."
+    },
+    {
+      "form": 19,
+      "pos": 28,
+      "source": "The university's interdisciplinary project fair will take place next month. Teams from different departments may share a display space if their proposals concern a related problem. To request a shared space, both teams should submit their project descriptions and a joint layout before the registration deadline.",
+      "ask": "What must the teams submit together?",
+      "answer": "A joint layout and project descriptions.",
+      "previousDistractors": [
+        "One description alone.",
+        "Two unrelated project descriptions.",
+        "A list of team members and separate budgets."
+      ],
+      "distractors": [
+        "One project description without a layout.",
+        "A list of members and separate budgets.",
+        "Two independent layouts without project descriptions."
+      ],
+      "reason": "Align incomplete submissions."
+    },
+    {
+      "form": 19,
+      "pos": 30,
+      "source": "The learning platform will undergo maintenance on Sunday evening. Students may download reading materials beforehand, but submissions and progress synchronisation will be unavailable during the maintenance period. Previously submitted work will remain stored, and the platform should return to service on Monday morning.",
+      "ask": "What can students do beforehand?",
+      "answer": "Download materials for offline reading.",
+      "previousDistractors": [
+        "Delete earlier submissions.",
+        "Download a backup of all stored submissions.",
+        "Synchronise their progress after the system goes offline."
+      ],
+      "distractors": [
+        "Submit new work during maintenance.",
+        "Synchronise progress after the system goes offline.",
+        "Delete old submissions before Sunday evening."
+      ],
+      "reason": "Align temporal claims."
+    },
+    {
+      "form": 19,
+      "pos": 31,
+      "source": "The department's feedback consultation schedule is now available. Students should book only one initial appointment so that everyone has a chance to receive feedback. Additional appointments may be requested afterwards if a tutor recommends a follow-up.",
+      "ask": "Why limit initial appointments?",
+      "answer": "To give everyone an opportunity.",
+      "previousDistractors": [
+        "To reduce feedback.",
+        "To prevent follow-up.",
+        "To ensure every student receives several appointments at once."
+      ],
+      "distractors": [
+        "To prevent tutors recommending follow-up.",
+        "To reduce the number of students receiving feedback.",
+        "To give each student several appointments at once."
+      ],
+      "reason": "Align follow-up and reduced-access alternatives."
+    },
+    {
+      "form": 19,
+      "pos": 33,
+      "source": "The campus museum will loan selected replica objects to teaching groups. Original historical objects will remain in the museum, but replicas may be handled and used in classroom demonstrations. Lecturers should request the items at least five working days before the planned session.",
+      "ask": "Which objects can be borrowed for handling?",
+      "answer": "Selected replicas.",
+      "previousDistractors": [
+        "Historical originals.",
+        "Every museum object.",
+        "Any original object not currently on display."
+      ],
+      "distractors": [
+        "Original objects approved for temporary handling.",
+        "Original objects not currently on display.",
+        "Every object in the historical collection."
+      ],
+      "reason": "Align scope claims."
+    },
+    {
+      "form": 19,
+      "pos": 36,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "What can a paper interface model help investigate?",
+      "answer": "Whether users understand navigation.",
+      "previousDistractors": [
+        "Online loading speed.",
+        "Memory consumption.",
+        "How accurately the final code stores user records."
+      ],
+      "distractors": [
+        "Online data retrieval speed.",
+        "Accuracy of stored user records.",
+        "Memory consumption of the installed app."
+      ],
+      "reason": "Align storage and memory alternatives."
+    },
+    {
+      "form": 19,
+      "pos": 37,
+      "source": "In many design projects, a prototype is built to answer a specific question rather than to reproduce the finished product in every detail. A paper model of an application interface, for example, can help researchers investigate whether users understand the navigation before any software has been developed. Such a model cannot reveal whether the eventual application will load quickly, but it can expose misunderstandings that are cheaper to correct early. Later prototypes may address technical performance or visual refinement. Designers therefore select a prototype according to the uncertainty they need to reduce at a particular stage.",
+      "ask": "What limitation is mentioned?",
+      "answer": "It cannot establish actual software performance.",
+      "previousDistractors": [
+        "It cannot be revised.",
+        "It cannot represent different layouts.",
+        "It cannot reveal whether users understand visual navigation."
+      ],
+      "distractors": [
+        "It cannot be revised until the app is finished.",
+        "It cannot reveal whether users understand navigation.",
+        "It cannot represent different screen layouts."
+      ],
+      "reason": "Align navigation and layout alternatives."
+    },
+    {
+      "form": 19,
+      "pos": 46,
+      "source": "The effectiveness of an online educational resource depends partly on whether learners can use it when their circumstances change. A lesson designed only for a large desktop screen may be difficult to navigate on a phone. Similarly, an exercise that relies entirely on sound may exclude learners who need captions or transcripts. Accessible design often benefits a wider group than the one initially considered. Clear labels, flexible layouts and multiple ways of presenting essential information can support learners in different environments. Testing with varied devices and users helps identify barriers that may not be apparent to the people who created the resource.",
+      "ask": "Why test with varied users and devices?",
+      "answer": "To identify barriers the creators may overlook.",
+      "previousDistractors": [
+        "To prove identical usage.",
+        "To compare developers' screens.",
+        "To ensure designers need not consider accessibility during development."
+      ],
+      "distractors": [
+        "To prove identical learner usage.",
+        "To show accessibility need not be considered during development.",
+        "To compare only developers' screens."
+      ],
+      "reason": "Align developer screens and accessibility claims."
+    },
+    {
+      "form": 20,
+      "pos": 17,
+      "source": "Student: I wrote the discussion section using the results from our pilot study.\nSupervisor: Make sure you distinguish pilot findings from the main study. The pilot was intended to test the procedure, not to establish the final effect.\nStudent: I'll label the two sets of results separately.",
+      "ask": "What distinction is important?",
+      "answer": "Pilot findings and main study findings.",
+      "previousDistractors": [
+        "Pilot numbers versus observations.",
+        "Results versus procedure.",
+        "The methods used in the pilot versus the methods used in the final report's conclusion."
+      ],
+      "distractors": [
+        "Pilot methods versus methods in the report's conclusion.",
+        "Pilot numerical results versus written observations.",
+        "Discussion of findings versus procedure description."
+      ],
+      "reason": "Align distinctions."
+    },
+    {
+      "form": 20,
+      "pos": 23,
+      "source": "A: The automatic test checks whether a form can be submitted, but it doesn't verify what happens afterwards.\nB: Add a check for the saved record and reload the page to see whether the data persist.\nA: That should catch failures the current test misses.",
+      "ask": "What is missing from the current test?",
+      "answer": "Verification of the result after submission.",
+      "previousDistractors": [
+        "Input acceptance.",
+        "Required fields.",
+        "A check that the user can navigate to the form from the home page."
+      ],
+      "distractors": [
+        "Input acceptance before submission.",
+        "Navigation to the form from the home page.",
+        "Display of required fields."
+      ],
+      "reason": "Align navigation and required-field checks."
+    },
+    {
+      "form": 20,
+      "pos": 28,
+      "source": "The university's research poster session will include a short public presentation by each team. Presenters should explain the research question and main findings without assuming that visitors have specialised knowledge. Detailed methods can be included on the poster for those who want to explore them further.",
+      "ask": "Where can detailed methods be provided?",
+      "answer": "On the poster.",
+      "previousDistractors": [
+        "In a handout.",
+        "In the introduction.",
+        "Only in a separate presentation for researchers."
+      ],
+      "distractors": [
+        "Only in a separate research presentation.",
+        "In a handout before the event.",
+        "In the spoken introduction instead of findings."
+      ],
+      "reason": "Align delivery channels."
+    },
+    {
+      "form": 20,
+      "pos": 30,
+      "source": "Students using the shared data laboratory should save personal project files in their assigned storage areas rather than on the public desktop. The desktop is cleared automatically each night. Files stored in assigned areas will remain available according to the usual retention policy.",
+      "ask": "Where should project files be kept?",
+      "answer": "In assigned storage areas.",
+      "previousDistractors": [
+        "On the public desktop.",
+        "In another team's area.",
+        "In a shared folder on the public desktop."
+      ],
+      "distractors": [
+        "On the public desktop.",
+        "In an unassigned shared network folder.",
+        "In another team's assigned area."
+      ],
+      "reason": "Exclude overlapping desktop alternative."
+    },
+    {
+      "form": 20,
+      "pos": 34,
+      "source": "The campus project showcase will accept demonstrations in person or through a recorded video. Teams choosing video should submit a file no longer than three minutes, with subtitles if speech is essential. In-person teams should arrive early to test their equipment.",
+      "ask": "Why should in-person teams arrive early?",
+      "answer": "To test their equipment.",
+      "previousDistractors": [
+        "To record a video.",
+        "To receive subtitles.",
+        "To submit a three-minute video before demonstrating."
+      ],
+      "distractors": [
+        "To convert the demonstration into a video.",
+        "To receive subtitles for the spoken presentation.",
+        "To collect visitors' evaluations before presenting."
+      ],
+      "reason": "Exclude overlapping video claim."
+    },
+    {
+      "form": 21,
+      "pos": 32,
+      "source": "The language studio has added a self-review feature for recorded answers. Students may replay their recordings and compare them with the suggested criteria. The feature does not provide an official proficiency score, and students seeking individual assessment should arrange feedback with a qualified teacher.",
+      "ask": "How can students obtain individual assessment?",
+      "answer": "Arrange feedback with a qualified teacher.",
+      "previousDistractors": [
+        "Repeat until a score appears.",
+        "Request a software-generated score.",
+        "Compare recordings with other students' results."
+      ],
+      "distractors": [
+        "Repeat recordings until a score appears.",
+        "Ask the software to send an official certificate.",
+        "Compare recordings with other students."
+      ],
+      "reason": "Distinguish repeated attempt from certificate request."
     }
   ]
 }
