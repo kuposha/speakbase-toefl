@@ -22,4 +22,17 @@ function validateApproval(a,sourceSha){
  validateAIOrigin(a.aiOrigin);
  return true;
 }
-module.exports={validateApproval,validateAIOrigin,gates};
+// Personal desktop study launch is a separate, deliberately limited scope.
+// It does not assert public release, AI qualification, or a mobile endpoint.
+// Never fabricate the owner acceptance or backup evidence.
+function validateDesktopApproval(a,sourceSha){
+ if(!validSha(sourceSha)||!a||a.sourceSha!==sourceSha||a.desktopStudyApproved!==true||a.scope!=='personal-desktop-study')throw Error('Exact reviewed commit and explicit desktop study approval required');
+ if(typeof a.ownerAcceptance!=='string'||a.ownerAcceptance.trim().length<10)throw Error('Owner acceptance record required');
+ for(const gate of ['hostedAuthStorage','backupPreserved','cutoverApproved']){
+  const item=a.gates?.[gate];
+  if(item?.status!=='pass'||typeof item.evidence!=='string'||!item.evidence.trim())throw Error('Missing desktop study evidence: '+gate);
+ }
+ if(a.aiMode!=='optional-local-unqualified'||a.mobileAI!==false||a.publicReleaseApproved!==false)throw Error('Desktop study scope must not claim public release or AI qualification');
+ return true;
+}
+module.exports={validateApproval,validateAIOrigin,gates,validateDesktopApproval};

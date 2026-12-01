@@ -63,4 +63,9 @@ function generateRelease({url,key,approval,sourceSha},base=root){
  if(url!==production||typeof key!=='string'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('Release requires exact working project and public publishable key');
  return generateFromConfig({url,key},base);
 }
-module.exports={generate,generateRelease,config,modules,generateGrammarEngine};
+function generateDesktopRelease({url,key,approval,sourceSha},base=root){
+ require('./release-approval.cjs').validateDesktopApproval(approval,sourceSha);
+ if(url!==production||typeof key!=='string'||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('Desktop study requires exact working project and public publishable key');
+ return generateFromConfig({url,key},base);
+}
+module.exports={generate,generateRelease,generateDesktopRelease,config,modules,generateGrammarEngine};

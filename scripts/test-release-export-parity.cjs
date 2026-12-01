@@ -3,12 +3,13 @@
 // and key. Never persist an approval or connect to a real endpoint.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..');
-const {build,buildApprovedRelease,staticPolicy}=require('./build-static-staging.cjs');
-const {gates,validateApproval}=require('./release-approval.cjs');
+const {build,buildApprovedRelease,buildDesktopRelease,staticPolicy}=require('./build-static-staging.cjs');
+const {gates,validateApproval,validateDesktopApproval}=require('./release-approval.cjs');
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const prod='https://arkxkmeqrmtgzkbomdmd.supabase.co',stage='https://example-staging.supabase.co',ai='https://ai.example.test',key='sb_publishable_synthetic_only';
 const commit=cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const fixture={sourceSha:commit,releaseApproved:true,ownerAcceptance:'SYNTHETIC TEST ONLY',qualifiedModel:'fixture-model',aiOrigin:ai,modelDigest:'2'.repeat(64),gates:Object.fromEntries(gates.map(g=>[g,{status:'pass',evidence:'SYNTHETIC TEST ONLY'}]))};
+const desktop={sourceSha:commit,desktopStudyApproved:true,scope:'personal-desktop-study',ownerAcceptance:'SYNTHETIC TEST ONLY',aiMode:'optional-local-unqualified',mobileAI:false,publicReleaseApproved:false,gates:Object.fromEntries(['hostedAuthStorage','backupPreserved','cutoverApproved'].map(g=>[g,{status:'pass',evidence:'SYNTHETIC TEST ONLY'}]))};
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'sb-release-export-parity-'));
 const paths=['stage','release','release-repeat'].map(x=>path.join(temp,x));
 function read(dir,name){return fs.readFileSync(path.join(dir,name));}
@@ -52,6 +53,17 @@ try{
    const m=hrefs.find(x=>x[1]===name);assert.ok(m,name);assert.equal(m[2],hashes[name].slice(0,16),name+' cache bust');
   }
  }
+ const desktopPath=path.join(temp,'desktop');
+ for(const bad of [{...desktop,desktopStudyApproved:false},{...desktop,sourceSha:'0'.repeat(40)},{...desktop,mobileAI:true},{...desktop,publicReleaseApproved:true},{...desktop,gates:{...desktop.gates,backupPreserved:null}}]){
+  assert.throws(()=>buildDesktopRelease({url:prod,key,output:desktopPath,sourceSha:commit,approval:bad}));assert.equal(fs.existsSync(desktopPath),false);
+ }
+ assert.throws(()=>validateApproval(desktop,commit));
+ assert.throws(()=>validateDesktopApproval(fixture,commit));
+ const d=buildDesktopRelease({url:prod,key,output:desktopPath,sourceSha:commit,approval:desktop});
+ assert.equal(d.releaseApproved,false);assert.deepEqual(d.files,b.files);
+ const dh=digest(desktopPath,d.files);assert.deepEqual(d.files.filter(n=>dh[n]!==releaseHashes[n]),['index.html']);
+ const desktopHtml=read(desktopPath,'index.html').toString('utf8');
+ assert.ok(desktopHtml.includes(staticPolicy(prod))&&!desktopHtml.includes(ai));
  assert.throws(()=>buildApprovedRelease({url:prod,key,output:paths[1],sourceSha:commit,approval:fixture}),/Refuse existing/);
  assert.deepEqual(digest(paths[1],b.files),releaseHashes,'Existing output must stay intact');
  const report={sourceSha:commit,sourceApplicationSha:'9535dbb757e2b98e6373636d9f0e2fa2e5ef8a75',syntheticOnly:true,releaseApproved:false,deployed:false,files:b.files.length,unchangedBetweenModes:b.files.length-2,changed,repeatHashesMatch:b.files.length,exactCloudNormalization:true,exactHtmlNormalization:true,externalNetwork:false,releaseHashes,manualAcceptanceRequired:true};

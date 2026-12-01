@@ -2,7 +2,7 @@
 // Delivery rehearsal only: materialize the generated app as ordinary static
 // files, not the legacy index/cloud.js or a Node preview server. No deployment.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
-const {generate,generateRelease,modules}=require('./staging-cloud-entry.cjs');
+const {generate,generateRelease,generateDesktopRelease,modules}=require('./staging-cloud-entry.cjs');
 const {entryAssets,checkedFile,practiceAudio}=require('./public-assets.cjs');
 const {inventory}=require('./exam-audio-inventory.cjs');
 const {preflight}=require('./release-preflight.cjs');
@@ -12,6 +12,9 @@ function build({url,key,output},base=root){
 }
 function buildApprovedRelease({url,key,output,approval,sourceSha},base=root){
  return materialize(generateRelease({url,key,approval,sourceSha},base),output,base,'static-approved-release',approval.aiOrigin);
+}
+function buildDesktopRelease({url,key,output,approval,sourceSha},base=root){
+ return materialize(generateDesktopRelease({url,key,approval,sourceSha},base),output,base,'static-personal-desktop-study');
 }
 function staticPolicy(url,aiOrigin){
  const mobile=aiOrigin?' '+require('./release-approval.cjs').validateAIOrigin(aiOrigin):'';
@@ -66,4 +69,4 @@ if(require.main===module){
  const b=build({url:process.env.SB_STAGING_URL,key:process.env.SB_STAGING_PUBLISHABLE_KEY,output:path.join(root,'_static-staging')});
  console.log('Prepared '+b.files.length+' ordinary static files; no deployment. No production authorization.');
 }
-module.exports={build,buildApprovedRelease,staticPolicy};
+module.exports={build,buildApprovedRelease,buildDesktopRelease,staticPolicy};
