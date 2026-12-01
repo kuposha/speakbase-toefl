@@ -45,6 +45,7 @@ def model_keep_alive_seconds():
 
 MODEL_KEEP_ALIVE = model_keep_alive_seconds()
 # Review-only experiment; the existing production/default protocol is unchanged.
+OPEN_RESPONSE_FEEDBACK_REPAIR_EXPERIMENT = os.getenv("SB_OPEN_RESPONSE_FEEDBACK_REPAIR_EXPERIMENT", "") == "yes"
 GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT = os.getenv('SB_GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT', '') == 'yes'
 COMPACT_GRAMMAR_SUMMARY_EXPERIMENT = os.getenv('SB_GRAMMAR_COMPACT_SUMMARY_EXPERIMENT', '') == 'yes'
 GRAMMAR_EVIDENCE_INDEX_EXPERIMENT = os.getenv('SB_GRAMMAR_EVIDENCE_INDEX_EXPERIMENT', '') == 'yes'
@@ -205,6 +206,18 @@ def grammar_feedback_repair_plan(value):
     return {f"f{i+1}": (path, text) for i, (path, text) in enumerate(missing)}
 
 
+def open_response_feedback_repair_plan(value):
+    """Translate presentation comments only, never language-error evidence."""
+    if any(not re.search("[А-Яа-яЁё]", i["issue"]) for i in value["issues"]):
+        return None
+    paths = [(("strengths", i), text) for i, text in enumerate(value["strengths"])]
+    paths += [(("next_steps", i), text) for i, text in enumerate(value["next_steps"])]
+    missing = [(path, text) for path, text in paths if not re.search("[А-Яа-яЁё]", text)]
+    if not missing or len(missing) > 7 or sum(len(text) for _, text in missing) > 1600:
+        return None
+    return {f"f{i+1}": (path, text) for i, (path, text) in enumerate(missing)}
+
+
 def feedback_translation_request(payload, plan):
     fields = {key: {"type": "string"} for key in plan}
     schema = {"type": "object", "properties": fields,
@@ -231,7 +244,7 @@ def apply_feedback_translation(original, plan, translated, schema):
     return updated
 
 
-def structured_assessment(payload, validator, *, compact_retry=False, repair_feedback=False):
+def structured_assessment(payload, validator, *, compact_retry=False, repair_feedback=False, feedback_plan=grammar_feedback_repair_plan):
     if not LANGUAGE_SLOT.acquire(blocking=False):
         raise HTTPException(429, "Локальная языковая модель занята. Ответ сохранён; повтори проверку.")
     deadline = time.monotonic() + 230
@@ -337,7 +350,7 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                             reason = code
                             break
                 if repair_feedback and attempt == 0 and reason == "feedback_language" and original_assessment is not None:
-                    translation_plan = grammar_feedback_repair_plan(original_assessment)
+                    translation_plan = feedback_plan(original_assessment)
                 LANGUAGE_LOG.warning("Structured assessment rejected, attempt %s/2, reason %s", attempt+1, reason)
         raise HTTPException(502, "Модель не вернула корректный структурированный разбор. Ответ сохранён; можно повторить проверку.") from last_error
     finally:
@@ -595,7 +608,9 @@ def call_ollama(task_type: str, prompt: str, response: str, acoustic_metrics=Non
                         raise ValueError("Expected an English correction")
                     if " ".join(issue["quote"].split()) == " ".join(correction.split()):
                         raise ValueError("Correction repeats the quoted text")
-        parsed = structured_assessment(payload, validate, compact_retry=speaking_v2 or task_type in {"write_email", "academic_discussion"})
+        repair_presentation = OPEN_RESPONSE_FEEDBACK_REPAIR_EXPERIMENT and (speaking_v2 or task_type in {"write_email", "academic_discussion"})
+        parsed = structured_assessment(payload, validate, compact_retry=speaking_v2 or task_type in {"write_email", "academic_discussion"},
+                                       repair_feedback=repair_presentation, feedback_plan=open_response_feedback_repair_plan)
 
     task_criterion = criteria[0]
     if (rubric_version == "speaking-practice-2" and task_type in {"interview", "interview_text"}) or task_type in {"write_email", "academic_discussion"}:

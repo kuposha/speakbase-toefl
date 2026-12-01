@@ -219,4 +219,43 @@ class OpenResponseTests(unittest.TestCase):
         bad={**coverage,'point1':{'status':'absent','evidence':['S2']}}
         with self.assertRaises(ValueError):app.email_coverage_score(app.resolve_email_coverage(bad,segments),answer)
 
+    @patch.object(app, "OPEN_RESPONSE_FEEDBACK_REPAIR_EXPERIMENT", True)
+    @patch.object(app.requests, 'post')
+    def test_translate_only_presentation_and_preserve_grounded_coverage(self, post):
+        prompt="Write an email.\n• Describe the problem.\n• Explain the impact.\n• Request a repair appointment."
+        answer="The radiator is cold. I study in the hall. Could you repair it on Wednesday?"
+        _, fields=app.rubric_for('write_email')
+        raw={'practice_estimate':3,'criteria':{k:4 for k in fields},'strengths':['Clear request.'],'issues':[],
+             'next_steps':['Keep it concise.'],
+             'coverage':{f'point{i+1}':{'status':'fulfilled','evidence':[q]} for i,q in enumerate(['S1','S2','S3'])}}
+        post.side_effect=[self.mocked_reply(raw),self.mocked_reply({'f1':'Ясная просьба.','f2':'Пиши кратко.'})]
+        result=app.call_ollama('write_email',prompt,answer)
+        self.assertEqual(result['strengths'],['Ясная просьба.'])
+        self.assertEqual(result['next_steps'],['Пиши кратко.'])
+        self.assertEqual(result['criteria']['task_fulfilment'],5)
+        self.assertEqual(result['criteria']['grammar'],4)
+        self.assertEqual(result['coverage']['point3']['evidence'],['Could you repair it on Wednesday?'])
+        self.assertEqual(result['issues'],[])
+        request=post.call_args.kwargs['json']
+        self.assertEqual(set(request['format']['required']),{'f1','f2'})
+        self.assertEqual(json.loads(request['messages'][1]['content']),{'f1':'Clear request.','f2':'Keep it concise.'})
+        self.assertEqual(post.call_count,2)
+
+    @patch.object(app, "OPEN_RESPONSE_FEEDBACK_REPAIR_EXPERIMENT", True)
+    @patch.object(app.requests, 'post')
+    def test_translation_rejects_grade_changes_and_non_russian(self,post):
+        _,fields=app.rubric_for('academic_discussion')
+        raw={'practice_estimate':4,'criteria':{k:4 for k in fields},'strengths':['Clear idea.'],'issues':[], 'next_steps':['Добавь пример.']}
+        for translation in ({'f1':'Ясная мысль.','criteria':{'grammar':5}}, {'f1':'Clear idea.'}):
+            post.reset_mock()
+            post.side_effect=[self.mocked_reply(raw),self.mocked_reply(translation)]
+            with self.assertRaises(HTTPException) as e:
+                app.call_ollama('academic_discussion','Choose a topic.','I prefer printed books.')
+            self.assertEqual(e.exception.status_code,502)
+            self.assertEqual(post.call_count,2)
+
+    def test_issue_explanations_are_not_translated_as_presentation(self):
+        raw={'strengths':['Clear idea.'],'next_steps':[],'issues':[{'issue':'This is optional style.'}]}
+        self.assertIsNone(app.open_response_feedback_repair_plan(raw))
+
 if __name__=='__main__':unittest.main()
