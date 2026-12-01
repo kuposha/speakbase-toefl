@@ -45,11 +45,17 @@ fs.writeFileSync(path.join(out,'asset-manifest.json'),JSON.stringify({commit:pro
 fs.copyFileSync(path.join(root,'scripts','serve-account-candidate.cjs'),path.join(out,'serve.cjs'));
 fs.copyFileSync(path.join(root,'RELEASE-ACCEPTANCE.md'),path.join(out,'README.md'));
 // Include the complete local AI service, never private configuration or model/cache files.
-const aiNames=['.env.example','.gitignore','.dockerignore','Dockerfile','LICENSE','README.md','THIRD_PARTY_NOTICES.md','app.py','docker-compose.gpu.yml','docker-compose.preview.yml','docker-compose.yml','grammar-catalog.json','grammar_acceptance.py','requirements.txt','run-acceptance.ps1','run_acceptance.py','screen_real_text.py','screen_real_speech.py','scoring.py','setup-ai.ps1','speaking29-acceptance-cases.json','speaking_acceptance.py','check-ai-hardware.ps1','test_local_limits.py','test_acceptance33.py','test_assessment.py','test_grammar_curriculum.py','test_grammar_pilot.py','test_open_response.py','test_scoring.py','test_speaking_audio29.py','test_speaking_practice29.py','writing-model-cases.json','writing_acceptance.py'];
+const aiNames=['.env.example','.gitignore','.dockerignore','Dockerfile','LICENSE','README.md','THIRD_PARTY_NOTICES.md','app.py','docker-compose.gpu.yml','docker-compose.preview.yml','docker-compose.yml','grammar-catalog.json','grammar_compact_feedback.py','grammar_acceptance.py','requirements.txt','run-acceptance.ps1','run_acceptance.py','screen_real_text.py','screen_real_speech.py','scoring.py','setup-ai.ps1','speaking29-acceptance-cases.json','speaking_acceptance.py','check-ai-hardware.ps1','test_local_limits.py','test_acceptance33.py','test_assessment.py','test_grammar_curriculum.py','test_grammar_compact_feedback.py','test_grammar_pilot.py','test_open_response.py','qa-qwen35-audit.py','test_qwen35_audit.py','test_scoring.py','test_speaking_audio29.py','test_speaking_practice29.py','writing-model-cases.json','writing_acceptance.py'];
 fs.mkdirSync(path.join(out,'ai-engine'));
 for(const name of aiNames){
  const from=path.join(root,'ai-engine',name);const stat=fs.lstatSync(from);assert.ok(stat.isFile()&&!stat.isSymbolicLink(),name);
  fs.copyFileSync(from,path.join(out,'ai-engine',name));
+}
+// Supply the two exact local fixtures required by the bundled audio test.
+// Keep generator and manifest outside the served site and never run synthesis here.
+fs.mkdirSync(path.join(out,'scripts'));
+for(const name of ['scripts/generate-speaking29-audio.py','speaking29-audio-manifest.json']){
+ fs.copyFileSync(checkedFile(root,name),path.join(out,name),fs.constants.COPYFILE_EXCL);
 }
 assert.ok(!fs.existsSync(path.join(out,'ai-engine','.env')));
 fs.writeFileSync(path.join(out,'CHECK-AI-HARDWARE.cmd'),'@echo off\r\ncd /d "%~dp0ai-engine"\r\npowershell -NoProfile -File check-ai-hardware.ps1\r\npause\r\n');
