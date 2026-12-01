@@ -16,16 +16,21 @@ function task(parent,x){
  el('h2',x.id+' · '+x.type,parent);el('p',x.changed?'Изменённый кандидат':'Без изменений относительно действующего банка',parent).className='meta';
  el('p',x.item.source,parent).className='source';el('p',x.item.ask,parent);
  if(x.audioId)audioPlayer(parent,data.audio.find(a=>a.id===x.audioId));
- let choice=old?.choice??null,revealed=false;const answer=el('div',undefined,parent);answer.id='choices';
+ let choice=old?.choice??null,revealed=false,typed=null;const mode=L.mode(x);const answer=el('div',undefined,parent);answer.id='choices';
  if(x.item.options)x.item.options.forEach((v,i)=>{const l=el('label',undefined,answer);l.className='choice';const radio=el('input',undefined,l);radio.type='radio';radio.name='review-choice';radio.checked=choice===i;radio.addEventListener('change',()=>choice=i);l.append(document.createTextNode(' '+v));});
+ if(mode==='sentence'){
+  el('p','Слова в исходном порядке карточек (используй каждое ровно один раз):',answer);
+  const tokens=el('div',undefined,answer);tokens.className='tokens';x.item.tokens.forEach(v=>el('span',v,tokens));
+ }
+ if(mode==='gap'||mode==='sentence'){typed=labelInput(answer,mode==='gap'?'Введи недостающие буквы':'Составь предложение','text',old?.response||'');typed.maxLength=2000;typed.id='typed-answer';}
  const area=el('div',undefined,parent);area.hidden=true;
- const reveal=btn(parent,'Показать ключ и материалы для сверки',()=>{if(x.item.options&&choice===null){msg('Сначала выбери свой ответ, не глядя на ключ.');return;}revealed=true;area.hidden=false;reveal.disabled=true;answer.querySelectorAll('input').forEach(i=>i.disabled=true);});
- const key=x.item.answer!==undefined?x.item.answer:x.item.sampleAnswer!==undefined?x.item.sampleAnswer:'Открытое задание: проверяй корректность инструкции и критериев, а не один обязательный ответ.';
- el('h3','Ключ / образец',area);el('p',typeof key==='string'?key:JSON.stringify(key),area);
+ const reveal=btn(parent,'Показать ключ и материалы для сверки',()=>{if(x.item.options&&choice===null){msg('Сначала выбери свой ответ, не глядя на ключ.');return;}if(typed&&!typed.value.trim()){msg('Сначала введи свой ответ, не глядя на ключ.');return;}revealed=true;area.hidden=false;reveal.disabled=true;answer.querySelectorAll('input').forEach(i=>i.disabled=true);});
+ const key=x.item.answer!==undefined?x.item.answer:x.item.sampleAnswer!==undefined?x.item.sampleAnswer:x.item.model!==undefined?x.item.model:'Открытое задание: проверяй корректность инструкции и критериев, а не один обязательный ответ.';
+ el('h3','Ключ / образец',area);el('p',typeof key==='string'?key:JSON.stringify(key),area);if(x.item.acceptedAnswers)details(area,'Все принимаемые варианты',x.item.acceptedAnswers);
  el('p',x.item.why||'Нет отдельного объяснения в банке.',area);if(x.evidence)el('p','Фрагмент источника: '+x.evidence,area);
  details(area,'Полные параметры задания',x.item);if(x.previous)details(area,'Предыдущая версия',x.previous);
  const n=noteBox(area,old),actions=el('div',undefined,area);actions.className='controls';
- for(const [status,label] of [['pass','Принять задание'],['issue','Есть замечание']])btn(actions,label,()=>{if(!revealed)return;save('items',{id:x.id,itemHash:x.itemHash,choice,status,note:n.value.trim()});});
+ for(const [status,label] of [['pass','Принять задание'],['issue','Есть замечание']])btn(actions,label,()=>{if(!revealed)return;save('items',{id:x.id,itemHash:x.itemHash,choice,response:typed?typed.value.trim():null,status,note:n.value.trim()});});
 }
 function sound(parent,x){
  const old=log.audio.find(d=>d.id===x.id);
