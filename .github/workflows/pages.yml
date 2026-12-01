@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 825b630c1e73786755a3c78a7d6ebb44b82e961c
+          ref: 55cf46e61c06c02b9e3312f4037fc3d6def76beb
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           export SB_APPROVAL_FILE="$RUNNER_TEMP/desktop-study-approval.json"
-          node -e 'const fs=require("node:fs");fs.writeFileSync(process.env.SB_APPROVAL_FILE,JSON.stringify({sourceSha:"825b630c1e73786755a3c78a7d6ebb44b82e961c",desktopStudyApproved:true,scope:"personal-desktop-study",ownerAcceptance:"Owner explicitly authorized launch and assignment of existing accounts on 2026-12-01.",aiMode:"optional-local-unqualified",mobileAI:false,publicReleaseApproved:false,gates:{hostedAuthStorage:{status:"pass",evidence:"Separate hosted staging run 46543694144."},backupPreserved:{status:"pass",evidence:"Operator verified live migration preserved all four legacy progress rows and twelve private object records; prior private backup retained, no physical purge."},cutoverApproved:{status:"pass",evidence:"Owner authorized roles and clean start; production migration personal_desktop_study_cutover_20261201 succeeded and was read-back verified."}}}),{flag:"wx",mode:384});'
+          node -e 'const fs=require("node:fs");fs.writeFileSync(process.env.SB_APPROVAL_FILE,JSON.stringify({sourceSha:"55cf46e61c06c02b9e3312f4037fc3d6def76beb",desktopStudyApproved:true,scope:"personal-desktop-study",ownerAcceptance:"Owner explicitly authorized launch and assignment of existing accounts on 2026-12-01.",aiMode:"optional-local-unqualified",mobileAI:false,publicReleaseApproved:false,gates:{hostedAuthStorage:{status:"pass",evidence:"Separate hosted staging run 46543694144."},backupPreserved:{status:"pass",evidence:"Operator verified live migration preserved all four legacy progress rows and twelve private object records; prior private backup retained, no physical purge."},cutoverApproved:{status:"pass",evidence:"Owner authorized roles and clean start; production migration personal_desktop_study_cutover_20261201 succeeded and was read-back verified."}}}),{flag:"wx",mode:384});'
           node scripts/verify-package42-entry.cjs
           node scripts/build-desktop-study.cjs --personal-desktop-study
           test -f _desktop-study-site/index.html

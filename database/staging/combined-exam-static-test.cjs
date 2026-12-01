@@ -108,14 +108,40 @@ const sdk=`window.supabase={createClient(){
   assert.ok(await page.locator('#profileSelect .profile-label41').textContent()===((await page.evaluate(()=>activeProfile))===A?'Admin fixture':'Student fixture'));
  }
  try{
-  const a=await login(users[A].email,1440),b=await login(users[B].email,390);
+  const a=await login(users[A].email,1440);let b=await login(users[B].email,390);
   await b.getByRole('heading',{name:'Заявка на рассмотрении'}).waitFor();
   assert.ok(!calls.some(c=>c.id===B&&c.table==='learning_progress_v2'));
   await enter(a);
   await a.locator('#profileSelect').click();await a.getByRole('button',{name:'Админ-панель',exact:true}).click();
   await a.getByRole('button',{name:/Пользователи/}).click();a.once('dialog',d=>d.accept());await a.getByRole('button',{name:'Выдать бессрочный доступ'}).click();await a.getByText('Бессрочный доступ',{exact:true}).last().waitFor();
   await a.getByRole('button',{name:'В админ-панель'}).click();await a.getByRole('button',{name:'В учебный кабинет'}).click();await a.locator('main:not([inert])').waitFor({state:'attached'});
-  await b.getByRole('button',{name:'Проверить доступ'}).click();await enter(b);
+  // A new student's onboarding must permit logout before writing settings.
+  const setupIndex=tables.speakbase_initial_setup.findIndex(r=>r.user_id===B);
+  const [savedSetup]=tables.speakbase_initial_setup.splice(setupIndex,1);
+  await b.getByRole('button',{name:'Проверить доступ'}).click();
+  await b.getByRole('heading',{name:'Зачем ты учишь английский?'}).waitFor();
+  const exit=()=>b.getByRole('button',{name:'Выйти из аккаунта',exact:true});
+  assert.equal(await exit().isVisible(),true);
+  await b.getByRole('button',{name:/Общий английский/}).click();
+  await b.getByRole('button',{name:'Продолжить',exact:true}).click();
+  await b.getByRole('heading',{name:'Какой у тебя уровень английского?'}).waitFor();
+  assert.equal(await exit().isVisible(),true);
+  await b.getByRole('button',{name:/Не знаю/}).click();
+  await b.getByRole('button',{name:'Продолжить',exact:true}).click();
+  await b.getByRole('heading',{name:'Диагностика'}).waitFor();
+  assert.equal(await exit().isVisible(),true);
+  await b.getByRole('button',{name:'Назад',exact:true}).click();
+  await b.getByRole('button',{name:'B1',exact:true}).click();
+  await b.getByRole('button',{name:'Продолжить',exact:true}).click();
+  await b.getByRole('heading',{name:'Твой темп обучения'}).waitFor();
+  assert.equal(await exit().isVisible(),true);
+  await exit().click();
+  await b.locator('input[name=email]').waitFor({state:'visible'});
+  assert.equal(tables.speakbase_initial_setup.some(r=>r.user_id===B),false);
+  assert.equal(tables.learning_progress_v2.some(r=>r.user_id===B),false);
+  tables.speakbase_initial_setup.push(savedSetup);
+  b=await login(users[B].email,390);await enter(b);
+  console.log('PASS onboarding logout before saving settings and progress');
   for(const [p,id,level] of [[a,A,'A1'],[b,B,'B1']])assert.deepEqual(await p.evaluate(()=>({id:activeProfile,topic:db.personalPlan.entries[0].grammarId,h:db.h.length})),{id,topic:level+'-01',h:0});
   for(const [p,id] of [[a,A],[b,B]])assert.deepEqual(await p.evaluate(async ({id,project})=>{
    const old='speakbase.account.'+id;

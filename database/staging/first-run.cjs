@@ -8,7 +8,7 @@
   const descriptions={exam:'Четыре навыка, формат экзамена и пробные варианты',general:'Английский для повседневной жизни',study:'Академический и университетский английский',work:'Профессиональное общение'};
   function node(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
   function button(txt,action,cls=''){const b=node('button',txt,cls);b.type='button';b.addEventListener('click',action);return b}
-  function heading(title,desc,step){
+  function heading(title,desc,step,allowExit=true){
    const gen=++generation;container.replaceChildren();container.classList.add('sb-first-run');
    container.dataset.frScreen=step?'onboard':'auth';
    const layout=node('div','','sb-fr-layout'),art=node('div','','sb-fr-art'),panel=node('section','','sb-fr-panel');
@@ -18,7 +18,7 @@
     panel.append(node('p','Настройка обучения · '+step+' из 3','sb-fr-eyebrow'));
     const progress=node('div','','sb-fr-steps');progress.setAttribute('aria-hidden','true');for(let i=1;i<=3;i++)progress.append(node('span','','sb-fr-step'+(i<=Number(step)?' filled':'')));panel.append(progress);
    }
-   const h=node('h1',title);h.tabIndex=-1;panel.append(h,node('p',desc,'sb-fr-muted'));if(!step)layout.append(art);layout.append(panel);container.append(chrome(),layout);h.focus();
+   const h=node('h1',title);h.tabIndex=-1;panel.append(h,node('p',desc,'sb-fr-muted'));if(!step)layout.append(art);layout.append(panel);container.append(chrome(allowExit?()=>{++generation;onSignOut()}:null),layout);h.focus();
    const status=node('p','','sb-fr-status');status.setAttribute('role','status');
    return {gen,panel,status,valid:()=>!disposed&&gen===generation&&container.isConnected};
   }
@@ -37,7 +37,7 @@
    form.addEventListener('submit',e=>{e.preventDefault();run(screen,b,()=>action(form))});screen.panel.append(form);return b;
   }
   function registration(){
-   const screen=heading('Начни учиться','Создай аккаунт за минуту.'),form=node('form');
+   const screen=heading('Начни учиться','Создай аккаунт за минуту.',null,false),form=node('form');
    const name=field(form,'Имя','text','displayName',{required:true,maxLength:80,autocomplete:'name'}),email=field(form,'Электронная почта','email','email',{required:true,autocomplete:'email'}),password=field(form,'Пароль','password','password',{required:true,minLength:8,maxLength:128,autocomplete:'new-password'});
    submit(screen,form,'Создать аккаунт',async()=>{
     const result=await access.register({email:email.value,password:password.value,displayName:name.value});
@@ -48,19 +48,19 @@
    screen.panel.append(button('Уже есть аккаунт? Войти',()=>{++generation;onLogin()},'sb-fr-link'));
   }
   function verify(){
-   const screen=heading('Проверь почту','Если регистрация доступна, на указанный email придёт ссылка. Подтверди адрес и вернись ко входу.');
+   const screen=heading('Проверь почту','Если регистрация доступна, на указанный email придёт ссылка. Подтверди адрес и вернись ко входу.',null,false);
    screen.panel.append(button('Вернуться ко входу',()=>{++generation;onLogin()},'sb-fr-primary'));
   }
   function request(){
    const screen=heading('Запрос доступа','Учебный доступ бесплатный и бессрочный. Администратор подтвердит твою заявку.'),form=node('form');
    const name=field(form,'Как тебя называть?','text','displayName',{required:true,maxLength:80});
    submit(screen,form,'Запросить доступ',async()=>{const info=await access.requestAccess(name.value);if(!screen.valid())return;if(info.id!==identity.id)throw Error('Сессия изменилась.');await start()});
-   screen.panel.append(button('Выйти',()=>{++generation;onSignOut()},'sb-fr-link'));
+
   }
   function pending(){
    const screen=heading('Заявка на рассмотрении','После подтверждения администратором откроется настройка обучения. Платить не нужно.');
    const b=button('Проверить доступ',()=>run(screen,b,()=>start()),'sb-fr-primary');
-   screen.panel.append(b,screen.status,button('Выйти',()=>{++generation;onSignOut()},'sb-fr-link'));
+   screen.panel.append(b,screen.status);
   }
   function choices(screen,label,values,current,changed){
    const fieldset=node('fieldset'),legend=node('legend',label),grid=node('div','','sb-fr-choices');fieldset.append(legend,grid);
@@ -161,7 +161,7 @@
   }
   return {registration,start,dispose(){disposed=true;++generation;container.replaceChildren()}};
  }
- function chrome(){
+ function chrome(onSignOut=null){
   const bar=document.createElement('div');bar.className='sb-fr-top';
   const brand=document.createElement('div');brand.className='sb-fr-brand';
   const mark=document.createElement('span');mark.className='sb-fr-mark';mark.setAttribute('aria-hidden','true');
@@ -171,7 +171,7 @@
   const theme=document.createElement('button');theme.type='button';theme.className='sb-fr-theme';
   const update=()=>{const dark=document.documentElement.dataset.theme==='dark';theme.textContent=dark?'☀ Светлая тема':'☾ Тёмная тема';theme.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему')};
   theme.onclick=()=>{const value=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sb.theme',value)}catch{}if(typeof globalThis.applyTheme==='function')globalThis.applyTheme(value);else document.documentElement.dataset.theme=value;update()};update();
-  bar.append(brand,theme);return bar;
+  bar.append(brand);const actions=document.createElement('div');actions.style.cssText='display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;align-items:center';actions.append(theme);if(typeof onSignOut==='function'){const exit=document.createElement('button');exit.type='button';exit.className='sb-fr-theme';exit.textContent='Выйти из аккаунта';exit.onclick=()=>{exit.disabled=true;onSignOut()};actions.append(exit)}bar.append(actions);return bar;
  }
  return {mount,chrome};
 });
