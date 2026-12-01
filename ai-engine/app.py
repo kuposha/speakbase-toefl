@@ -27,7 +27,7 @@ def assess(*args, **kwargs):
     return backend(*args, **kwargs)
 from scoring import repeat_practice_estimate, validate_assessment, tokens
 from grammar_compact_feedback import (compact_schema, expand_assessment, response_evidence_index,
-    explicit_task_only_issue, explicit_valid_grammar_replacement, optional_that_only_edit, contradicted_never_claim)
+    explicit_task_only_issue, explicit_valid_grammar_replacement, optional_that_only_edit, contradicted_never_claim, unlicensed_temporal_negation_edit)
 import math
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
@@ -48,6 +48,7 @@ MODEL_KEEP_ALIVE = model_keep_alive_seconds()
 COMPACT_GRAMMAR_SUMMARY_EXPERIMENT = os.getenv('SB_GRAMMAR_COMPACT_SUMMARY_EXPERIMENT', '') == 'yes'
 GRAMMAR_EVIDENCE_INDEX_EXPERIMENT = os.getenv('SB_GRAMMAR_EVIDENCE_INDEX_EXPERIMENT', '') == 'yes'
 GRAMMAR_FALSE_CORRECTION_EXPERIMENT = os.getenv('SB_GRAMMAR_FALSE_CORRECTION_EXPERIMENT', '') == 'yes'
+GRAMMAR_SEMANTIC_PRESERVATION_EXPERIMENT = os.getenv('SB_GRAMMAR_SEMANTIC_PRESERVATION_EXPERIMENT', '') == 'yes'
 GRAMMAR_CLAUSE_GROUNDING_EXPERIMENT = os.getenv('SB_GRAMMAR_CLAUSE_GROUNDING_EXPERIMENT', '') == 'yes'
 AI_TOKEN = os.getenv("SPEAKBASE_AI_TOKEN", "")
 CORS_ORIGINS = [value.strip() for value in os.getenv(
@@ -246,6 +247,7 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 request = feedback_translation_request(payload, translation_plan)
             elif attempt:
                 repair = {
+                    "semantic_negation": "Never and not yet have different meanings. Do not exchange these expressions as grammar corrections. Preserve intended meaning, evaluate other grammatical forms, and report only actual errors in the quoted text.",
                     "contradicted_clause": "Read the exact quoted clause, not other sentences. A claim of redundant not with never requires never and not in the same clause. Re-evaluate the entire original answer independently. Have not + past participle + yet can be correct. Do not invent errors.",
                     "ungrounded_quote": "Do not report a suspected issue unless you can copy an exact substring. If no real error, issues must be empty. Never quote the prompt.",
                     "feedback_language": "All feedback, rule, explanation, strengths and next-step strings must be in Russian Cyrillic, not English. English is only for exact quotations and corrections.",
@@ -294,6 +296,8 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 reason = "invalid_structure"
                 if isinstance(exc, json.JSONDecodeError):
                     reason = "invalid_json"
+                elif str(exc) == "Correction changes temporal negation meaning":
+                    reason = "semantic_negation"
                 elif str(exc) == "Issue rationale contradicts quoted clause":
                     reason = "contradicted_clause"
                 elif str(exc) == "Correction does not quote the learner response exactly":
@@ -789,6 +793,8 @@ def assess_grammar_response(payload, lesson=None, item=None):
             explanations = [parsed["overall_feedback"], parsed["next_step"], *parsed["strengths"]]
             for issue in parsed["issues"]:
                 explanations.append(issue["explanation"])
+                if GRAMMAR_SEMANTIC_PRESERVATION_EXPERIMENT and unlicensed_temporal_negation_edit(issue):
+                    raise ValueError("Correction changes temporal negation meaning")
                 if GRAMMAR_CLAUSE_GROUNDING_EXPERIMENT and contradicted_never_claim(issue):
                     raise ValueError("Issue rationale contradicts quoted clause")
                 if GRAMMAR_FALSE_CORRECTION_EXPERIMENT:

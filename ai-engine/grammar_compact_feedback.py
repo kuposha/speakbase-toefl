@@ -143,3 +143,29 @@ def contradicted_never_claim(issue):
     if not re.search(r"\b(?:have|has)\s+not\b|\b(?:haven't|hasn't)\b",quote):return False
     if not re.search(r"\byet\b",quote):return False
     return bool(re.search(r"\b(?:redundant|additional|extra)\s+not\b|(?:лишн\w*|избыточн\w*|дополнительн\w*)\s+(?:отрицани\w*|not\b)|(?:двойн\w*)\s+отрицани\w*",explanation))
+
+
+def unlicensed_temporal_negation_edit(issue):
+    """Reject a meaning-changing swap, not a grammar grade.
+    Not-yet means an expected action has not occurred by now; never means
+    no occurrence. These are not interchangeable grammar corrections.
+    Only reject swaps with the same surrounding lexical content and an
+    explicit perfect auxiliary, leaving other errors for the model.
+    """
+    import re
+    def words(value):
+        s=value.lower().replace("__","").replace("’","'")
+        s=re.sub(r"\b(have|has)n't\b",r"\1 not",s)
+        return re.findall(r"[a-z]+(?:'[a-z]+)?|[^\w\s]",s)
+    a,b=words(issue["quote"]),words(issue["correction"])
+    # Do not silently normalize or alter the actual learner submission.
+    def strip_variant(seq):
+        for i in range(len(seq)-1):
+            if seq[i] not in ("have","has"):continue
+            if seq[i+1]=="not" and seq.count("not")==1 and "never" not in seq and seq.count("yet")==1:
+                return "not-yet",seq[:i+1]+[x for j,x in enumerate(seq[i+1:],i+1) if j!=i+1 and x!="yet"]
+            if seq[i+1]=="never" and seq.count("never")==1 and "not" not in seq and seq.count("yet")<=1:
+                return "never",seq[:i+1]+[x for j,x in enumerate(seq[i+1:],i+1) if j!=i+1 and x!="yet"]
+        return None,seq
+    ak,aw=strip_variant(a);bk,bw=strip_variant(b)
+    return bool(ak and bk and ak!=bk and aw==bw)
