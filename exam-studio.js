@@ -39,8 +39,81 @@ function examSpeaking29Items(form, sectionIndex, legacySpeaking=false) {
 // resolver based on these snapshots; never mutate the original source arrays.
 const examSpeaking29BankVersion='20261128-speaking29';
 const examBankVersion=examSpeaking29BankVersion;
+
+ // QA-only immutable pilot. The normal examStart path still uses speaking29.
+ // No partial bank fallback: unsupported forms/sections are refused.
+const examPhrasePilotBankVersion='20261201-phrase-pilot-f01-v1';
+const examPhrasePilotRows=[{"id":"W01-01","changes":{},"layout":{"id":"W01-01","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"fixed":"where"},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"were kept"},{"id":"t2","text":"showed us"},{"id":"t3","text":"the archived newspapers"},{"id":"t4","text":"The librarian"},{"id":"t5","text":"was kept"}],"end":"."}},{"id":"W01-02","changes":{},"layout":{"id":"W01-02","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"fixed":"tell me"},{"slot":true},{"slot":true},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"is available"},{"id":"t2","text":"you"},{"id":"t3","text":"online"},{"id":"t4","text":"whether"},{"id":"t5","text":"Could"},{"id":"t6","text":"this journal"},{"id":"t7","text":"are available"}],"end":"?"}},{"id":"W01-03","changes":{},"layout":{"id":"W01-03","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"fixed":"every article"},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"that"},{"id":"t2","text":"We"},{"id":"t3","text":"you recommended"},{"id":"t4","text":"has requested"},{"id":"t5","text":"have requested"}],"end":"."}},{"id":"W01-04","changes":{},"layout":{"id":"W01-04","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"is working"},{"id":"t2","text":"of the computers"},{"id":"t3","text":"in the reading room"},{"id":"t4","text":"Neither"},{"id":"t5","text":"is work"}],"end":"."}},{"id":"W01-05","changes":{"answer":["The documents must be returned before the archive closes.","Before the archive closes, the documents must be returned."],"acceptedAnswers":["The documents must be returned before the archive closes.","Before the archive closes, the documents must be returned."]},"layout":{"id":"W01-05","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"must be returned"},{"id":"t2","text":"the archive closes"},{"id":"t3","text":"before"},{"id":"t4","text":"The documents"},{"id":"t5","text":"must returned"}],"end":"."}},{"id":"W01-06","changes":{},"layout":{"id":"W01-06","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"slot":true},{"slot":true},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"if"},{"id":"t2","text":"a desk"},{"id":"t3","text":"I had known"},{"id":"t4","text":"would have reserved"},{"id":"t5","text":"about the event"},{"id":"t6","text":"I"},{"id":"t7","text":"would have reserve"}],"end":"."}},{"id":"W01-07","changes":{},"layout":{"id":"W01-07","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"slot":true},{"fixed":"than"},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"it did"},{"id":"t2","text":"contains"},{"id":"t3","text":"last year"},{"id":"t4","text":"The catalogue"},{"id":"t5","text":"fewer errors"},{"id":"t6","text":"fewest errors"}],"end":"."}},{"id":"W01-08","changes":{},"layout":{"id":"W01-08","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"slot":true},{"slot":true},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"in excellent condition"},{"id":"t2","text":"was old"},{"id":"t3","text":"Although"},{"id":"t4","text":"were"},{"id":"t5","text":"its pages"},{"id":"t6","text":"the book"},{"id":"t7","text":"were be"}],"end":"."}},{"id":"W01-09","changes":{"answer":["Please let me know when the revised schedule becomes available.","When the revised schedule becomes available, please let me know."],"acceptedAnswers":["Please let me know when the revised schedule becomes available.","When the revised schedule becomes available, please let me know."]},"layout":{"id":"W01-09","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"slot":true},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"when"},{"id":"t2","text":"the revised schedule"},{"id":"t3","text":"let me know"},{"id":"t4","text":"becomes available"},{"id":"t5","text":"Please"},{"id":"t6","text":"become available"}],"end":"."}},{"id":"W01-10","changes":{},"layout":{"id":"W01-10","layoutVersion":"phrase-layout-1","parts":[{"slot":true},{"slot":true},{"slot":true},{"slot":true},{"slot":true}],"tiles":[{"id":"t1","text":"the staff"},{"id":"t2","text":"was"},{"id":"t3","text":"found the record"},{"id":"t4","text":"What surprised me most"},{"id":"t5","text":"how quickly"},{"id":"t6","text":"were"}],"end":"."}},{"id":"W01-11","changes":{},"layout":null},{"id":"W01-12","changes":{"ask":"Respond to the professor in your own words. State your view, support it, and add an idea to the discussion. Aim for at least 100 words in a well-developed post."},"layout":null}];
+const examPhraseLayout=(()=>{
+ const VERSION='phrase-layout-1';
+ // Commas are not movable tokens in this specific experimental layout.
+ // Do not change the historical runner's original comparison rules.
+ const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[,]/g,'').replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ');
+ function validate(layout){
+  if(!layout||layout.layoutVersion!==VERSION||typeof layout.id!=='string'||!Array.isArray(layout.parts)||!Array.isArray(layout.tiles)||!['.','?','!'].includes(layout.end))throw Error('Invalid layout version');
+  let n=0;for(const p of layout.parts){if(!p||Object.keys(p).length!==1)throw Error('Invalid part');if(p.slot===true)n++;else if(typeof p.fixed!=='string'||!p.fixed.trim())throw Error('Invalid fixed text');}
+  if(n<2||n>12||layout.tiles.length<n||layout.tiles.length>15)throw Error('Invalid slot/tile count');
+  const ids=new Set();for(const t of layout.tiles){if(!t||!/^t[1-9][0-9]*$/.test(t.id)||ids.has(t.id)||typeof t.text!=='string'||!t.text.trim()||/[.!?]$/.test(t.text))throw Error('Invalid tile');ids.add(t.id);}
+  return n;
+ }
+ function state(layout,saved=null){
+  const n=validate(layout),slots=Array(n).fill(null);if(saved===null)return {layoutVersion:VERSION,itemId:layout.id,slots};
+  if(saved.layoutVersion!==VERSION||saved.itemId!==layout.id||!Array.isArray(saved.slots)||saved.slots.length!==n)throw Error('Wrong saved layout');
+  const ids=new Set(layout.tiles.map(t=>t.id)),seen=new Set();
+  for(let i=0;i<n;i++){const id=saved.slots[i];if(id===null)continue;if(!ids.has(id)||seen.has(id))throw Error('Invalid saved tile');seen.add(id);slots[i]=id;}
+  return {layoutVersion:VERSION,itemId:layout.id,slots};
+ }
+ function place(layout,saved,tile,slot){
+  const s=state(layout,saved);if(!layout.tiles.some(t=>t.id===tile)||!Number.isInteger(slot)||slot<0||slot>=s.slots.length||s.slots.includes(tile)||s.slots[slot]!==null)throw Error('Invalid placement');s.slots[slot]=tile;return s;
+ }
+ function remove(layout,saved,slot){const s=state(layout,saved);if(!Number.isInteger(slot)||slot<0||slot>=s.slots.length)throw Error('Invalid slot');s.slots[slot]=null;return s;}
+ function response(layout,saved){
+  const s=state(layout,saved);let i=0;const words=layout.parts.map(p=>p.fixed??(s.slots[i++]===null?'':layout.tiles.find(t=>t.id===s.slots[i-1]).text));
+  if(!s.slots.some(Boolean))return {text:'',complete:false};
+  const complete=s.slots.every(Boolean);return {text:words.filter(Boolean).join(' ')+(complete?layout.end:''),complete};
+ }
+ function assess(layout,saved,keys){const r=response(layout,saved);return {...r,correct:r.complete&&keys.some(k=>norm(k)===norm(r.text))};}
+ // Find an exact placement of each reviewed key, accounting for fixed spans,
+ // surplus cards, multiword tiles and duplicate visible tokens by identity.
+ function solve(layout,key){
+  validate(layout);const words=norm(key).split(' '),used=new Set();
+  function visit(i,j,slots){
+   if(i===layout.parts.length)return j===words.length?slots:null;
+   const p=layout.parts[i],options=p.fixed!==undefined?[{id:null,text:p.fixed}]:layout.tiles;
+   for(const t of options){if(t.id!==null&&used.has(t.id))continue;const w=norm(t.text).split(' ');if(w.some((x,k)=>words[j+k]!==x))continue;
+    if(t.id!==null)used.add(t.id);const r=visit(i+1,j+w.length,t.id===null?slots:[...slots,t.id]);if(t.id!==null)used.delete(t.id);if(r)return r;
+   }return null;
+  }const slots=visit(0,0,[]);return slots?state(layout,{layoutVersion:VERSION,itemId:layout.id,slots}):null;
+ }
+ return {VERSION,validate,state,place,remove,response,assess,solve,norm};
+})();
+
+function examPhrasePilotItems(form,section){
+ if(form!==0||section!==2)throw examBankUnavailable(examPhrasePilotBankVersion,section);
+ return examSpeaking29Items(form,section).map((old,p)=>{
+  const row=examPhrasePilotRows[p],item={...old,...row.changes};
+  if(p<10){
+   if(row.layout.id!==row.id||item.type!=='Build a Sentence')throw examBankUnavailable(examPhrasePilotBankVersion,section);
+   examPhraseLayout.validate(row.layout);
+   return {...item,phraseLayout:row.layout};
+  }
+  return item;
+ });
+}
+function examPhraseItem(a,item){return a.runnerVersion===33&&a.bankVersion===examPhrasePilotBankVersion&&!!item?.phraseLayout}
+function examPhraseState(a,item){
+ if(!examPhraseItem(a,item))throw examBankUnavailable(a.bankVersion,2);
+ try{
+  if(a.phraseDraft==null&&a.draft)throw Error('Missing layout state');
+  const st=examPhraseLayout.state(item.phraseLayout,a.phraseDraft??null);
+  return st;
+ }catch{throw examBankUnavailable(a.bankVersion,2)}
+}
+function examPhraseKeys(item){return [].concat(item.acceptedAnswers||item.answer)}
+
 const examVersionedBanks=Object.freeze({
- [examSpeaking29BankVersion]:examSpeaking29Items
+ [examSpeaking29BankVersion]:examSpeaking29Items,
+ [examPhrasePilotBankVersion]:examPhrasePilotItems
 });
 function examHasVersionedBank(version){return typeof version==='string'&&Object.hasOwn(examVersionedBanks,version);}
 function examVersionedItems(version,form,section){
@@ -100,6 +173,10 @@ function examAdaptiveLabel(a,s){
 }
 function examAttemptItems(attempt,section){
   const version=attempt.bankVersion;
+  if(version===examPhrasePilotBankVersion||attempt.runnerVersion===33){
+   if(version!==examPhrasePilotBankVersion||attempt.runnerVersion!==33||!Array.isArray(attempt.sections)||attempt.sections.length!==1||attempt.sections[0]!==2)throw examBankUnavailable(version,section);
+   return examVersionedItems(version,attempt.form,section);
+  }
   if(examHasVersionedBank(version)){const base=examVersionedItems(version,attempt.form,section);return examAdaptiveEnabled(attempt,section)?examAdaptiveItems(attempt,section,base):base;}
   if(examAdaptiveEnabled(attempt,section))throw examBankUnavailable(version,section);
   if(version==='20261128-speaking28')return examItems(attempt.form,section,'package28');
@@ -182,9 +259,16 @@ function examStart(form,section,adaptive=false){
   state.active={id:crypto.randomUUID(),bankVersion:examBankVersion,runnerVersion:adaptive?32:31,form,sections,section:0,pos:0,answers:{},playedAudio:{},draft:'',audioId:null,date:today,title:'Вариант '+(form+1)+' · '+(section===-1?'Все секции':examSections[section].name)+(adaptive&&(section===-1||section<2)?' · адаптивный режим':'')};
   examBeginSection();
 }
+// Explicit local QA entry, never offered by examChoices or normal examStart.
+function examStartPhrasePilot(){
+ const state=examStudioState();if(state.active)return false;
+ examPhrasePilotItems(0,2);
+ state.active={id:crypto.randomUUID(),bankVersion:examPhrasePilotBankVersion,runnerVersion:33,form:0,sections:[2],section:0,pos:0,answers:{},playedAudio:{},draft:'',audioId:null,phraseDraft:null,date:today,title:'Вариант 1 · Writing · пилот карточек'};
+ examBeginSection();return true;
+}
 function examBeginSection(){
   const a=examStudioState().active, s=a.sections[a.section];
-  a.pos=0; a.draft=''; a.audioId=null; a.sentenceTiles=null; a.clozeDraft=null; a.responseDeadline=null; examSetDeadline(a);
+  a.pos=0; a.draft=''; a.audioId=null; a.sentenceTiles=null; a.phraseDraft=null; a.clozeDraft=null; a.responseDeadline=null; examSetDeadline(a);
   persist();examShow();
 }
 let examClock=null, examAdvancing=false;
@@ -203,7 +287,7 @@ function examWritingStage(a){
   if(!examUsesTiles(a)||a.sections[a.section]!==2)return null;
   return a.pos<10?{name:'Build a Sentence',minutes:6,end:10}:a.pos===10?{name:'Write an Email',minutes:7,end:11}:{name:'Academic Discussion',minutes:10,end:12};
 }
-function examUsesTiles(a){return a.runnerVersion===30||a.runnerVersion===31||a.runnerVersion===32}
+function examUsesTiles(a){return a.runnerVersion===30||a.runnerVersion===31||a.runnerVersion===32||a.runnerVersion===33}
 // Group ten existing immutable keys into one passage, without changing history IDs.
 function examClozeGroup(a,items){
   if(![31,32].includes(a.runnerVersion)||a.sections[a.section]!==0)return null;
@@ -263,7 +347,14 @@ function examSectionSummary(a,s){
   return {total:items.length,answered:results.filter(Boolean).length,closed:items.filter(i=>i.answer!=null).length,right:results.filter(r=>r?.correct===true).length,openAnswered:results.filter(r=>r&&r.correct===null).length,reviewed:results.filter(r=>r?.correct===null&&r.aiReview).length};
 }
 function examSummaryMarkup(a){return '<div class="exam-result-grid">'+a.sections.map(s=>{const x=examSectionSummary(a,s);return '<div class="exam-result-card"><h3>'+esc(examSections[s].name)+'</h3><b>'+x.answered+' / '+x.total+'</b><small>Сохранено ответов</small>'+(x.closed?'<p>По ключам: '+x.right+' / '+x.closed+'</p>':'')+(x.openAnswered?'<p>Открытых: '+x.openAnswered+' · AI-разборов: '+x.reviewed+'</p>':'')+'<p>Пропущено: '+(x.total-x.answered)+'</p></div>'}).join('')+'</div>'}
+function examPhraseMarkup(item,a){
+ const layout=item.phraseLayout,st=examPhraseState(a,item);a.phraseDraft=st;
+ let i=0;
+ const parts=layout.parts.map(p=>p.fixed!==undefined?'<span class="exam-fixed-word">'+esc(p.fixed)+'</span>':'<button type="button" class="btn exam-slot" data-exam-phrase-slot="'+(i++)+'" aria-label="Пропуск '+i+'">…</button>').join('');
+ return '<div class="exam-sentence" lang="en"><p class="note">Заполни пропуски карточками. Некоторые карточки могут быть лишними. Нажми на заполненный пропуск, чтобы вернуть карточку.</p><div class="exam-sentence-target" aria-label="Собираемое предложение">'+parts+'<span class="exam-fixed-word">'+esc(layout.end)+'</span></div><div class="exam-word-bank" aria-label="Карточки">'+layout.tiles.map(t=>'<button type="button" class="btn" data-exam-phrase-token="'+esc(t.id)+'">'+esc(t.text)+'</button>').join('')+'</div><div class="row"><button type="button" class="btn" id="examClearWords">Очистить</button><span id="examTileCount" class="note" role="status"></span></div><input id="examAnswer" type="hidden" value="'+esc(a.draft||'')+'"></div>';
+}
 function examInput(item,a){
+  if(examPhraseItem(a,item))return examPhraseMarkup(item,a);
   if(item.tokens&&examUsesTiles(a))return examSentenceMarkup(item,a);
   if(item.tokens) return '<div class="exam-word-bank">'+item.tokens.map((word,i)=>'<button type="button" class="btn" data-exam-token="'+i+'">'+esc(word)+'</button>').join(' ')+' <button type="button" class="btn" id="examClearWords">Очистить</button></div><label>Составь предложение, используя слова выше, или введи его вручную.<textarea id="examAnswer" lang="en">'+esc(a.draft)+'</textarea></label>';
   if(item.options) return '<fieldset><legend>Выбери ответ</legend>'+item.options.map((value,i)=>'<label><input name="examAnswer" type="radio" value="'+i+'" '+(a.draft===value?'checked':'')+'> '+esc(value)+'</label>').join('')+'</fieldset>';
@@ -273,8 +364,9 @@ function examShow(){
   const a=examStudioState().active;if(!a)return;
   clearInterval(examClock);examStopPlayback();
   const s=a.sections[a.section];let items;try{items=examAttemptItems(a,s)}catch(error){if(error.code!=='EXAM_BANK_UNAVAILABLE')throw error;examUnavailableActive();return}const item=items[a.pos];
-  if(Date.now()>=a.deadline){examAdvance(true);return}
   if(!item){examUnavailableActive();return}
+  if(examPhraseItem(a,item)){try{examPhraseState(a,item)}catch{examUnavailableActive();return}}
+  if(Date.now()>=a.deadline){examAdvance(true);return}
   const adaptive=examAdaptiveEnabled(a,s),route=examAdaptiveRoute(a,s),moduleStart=adaptive&&route?examRouterSize(s):0;
   const listening=s===1||s===3, full=a.sections.length===4, onePlay=full||(adaptive&&s===1), stage=examWritingStage(a),cloze=examClozeGroup(a,items);
   a.playedAudio??={};
@@ -312,7 +404,19 @@ function examShow(){
     else return;
     persist();
   };
-  if(item.tokens&&examUsesTiles(a)){
+  if(examPhraseItem(a,item)){
+    const layout=item.phraseLayout,slotButtons=[...document.querySelectorAll('[data-exam-phrase-slot]')],tokenButtons=[...document.querySelectorAll('[data-exam-phrase-token]')];
+    const refresh=()=>{
+      const st=examPhraseState(a,item);
+      slotButtons.forEach((b,i)=>{const t=layout.tiles.find(t=>t.id===st.slots[i]);b.textContent=t?.text||'…';b.classList.toggle('filled',!!t);b.setAttribute('aria-label','Пропуск '+(i+1)+(t?': '+t.text+', убрать карточку':', пустой'))});
+      tokenButtons.forEach(b=>b.disabled=st.slots.includes(b.dataset.examPhraseToken)||st.slots.every(Boolean));
+      a.draft=examPhraseLayout.response(layout,st).text;$('#examAnswer').value=a.draft;$('#examTileCount').textContent=st.slots.filter(Boolean).length+' / '+st.slots.length;
+    };
+    const edit=fn=>{if(!owner()||Date.now()>=a.deadline)return;a.phraseDraft=fn(examPhraseState(a,item));refresh();persist()};
+    tokenButtons.forEach(b=>b.onclick=()=>edit(st=>{const n=st.slots.indexOf(null),id=b.dataset.examPhraseToken;return n>=0&&!st.slots.includes(id)?examPhraseLayout.place(layout,st,id,n):st}));
+    slotButtons.forEach((b,i)=>b.onclick=()=>edit(st=>examPhraseLayout.remove(layout,st,i)));
+    $('#examClearWords').onclick=()=>edit(()=>examPhraseLayout.state(layout));refresh();
+  }else if(item.tokens&&examUsesTiles(a)){
     const plan=examSentencePlan(item),slots=a.sentenceTiles,slotButtons=[...document.querySelectorAll('[data-exam-slot]')],tokenButtons=[...document.querySelectorAll('[data-exam-token]')];
     const refresh=()=>{
       slotButtons.forEach((b,i)=>{const t=plan.available.find(t=>t.id===slots[i]);b.textContent=t?.word||'…';b.classList.toggle('filled',!!t);b.setAttribute('aria-label','Пропуск '+(i+1)+(t?': '+t.word+', убрать слово':', пустой'))});
@@ -337,6 +441,12 @@ function examSpeak(){const a=examStudioState().active,item=examAttemptItems(a,a.
 function examKey(section,pos){return section+'-'+pos}
 function examSaveDraft(a){
   const items=examAttemptItems(a,a.sections[a.section]),item=items[a.pos];
+  if(examPhraseItem(a,item)){
+    const st=examPhraseState(a,item),result=examPhraseLayout.assess(item.phraseLayout,st,examPhraseKeys(item)),key=examKey(2,a.pos);
+    if(result.text)a.answers[key]={text:result.text,audioId:null,correct:result.correct,phraseState:st};
+    else delete a.answers[key];
+    return;
+  }
   const cloze=[31,32].includes(a.runnerVersion)?examClozeGroup(a,items):null;
   if(cloze){const values=examClozeValues(a,cloze);values.forEach((value,i)=>{const key=examKey(0,cloze.start+i),text=value.trim();if(!text){delete a.answers[key];return}a.answers[key]={text,audioId:null,correct:text.toLowerCase()===cloze.items[i].answer.toLowerCase()}});return}
   if(a.draft.trim()||a.audioId){
@@ -351,11 +461,13 @@ async function examAdvance(expired,skip=false,responseExpired=false){
   try{
     const recorded=await examStopRecording();if(db!==originalDb||sessionToken!==token||(!recorded&&!expired&&!responseExpired&&Date.now()<a.deadline)||examStudioState().active!==a||!examAttemptMatches(id,section,pos))return;
     expired=expired||Date.now()>=a.deadline;
-    const cloze=examClozeGroup(a,examAttemptItems(a,a.sections[a.section]));
+    let items;try{items=examAttemptItems(a,a.sections[a.section]);if(examPhraseItem(a,items[a.pos]))examPhraseState(a,items[a.pos]);}catch(error){if(error.code!=='EXAM_BANK_UNAVAILABLE')throw error;examUnavailableActive();return}
+    const item=items[a.pos],cloze=examClozeGroup(a,items);
+    if(!expired&&!skip&&examPhraseItem(a,item)&&!examPhraseLayout.response(item.phraseLayout,examPhraseState(a,item)).complete){if($('#examMessage'))$('#examMessage').textContent='Заполни все пропуски или пропусти задание.';return}
     if(!expired&&!skip&&!(cloze?examClozeValues(a,cloze).some(v=>v.trim()):a.draft.trim()||a.audioId)){if($('#examMessage'))$('#examMessage').textContent='Выбери, введи или запиши ответ.';return}
     const stage=examWritingStage(a);
     if(!expired&&!skip&&examUsesTiles(a)&&a.sentenceTiles?.some(id=>id===null)){if($('#examMessage'))$('#examMessage').textContent='Заполни все пропуски или пропусти задание.';return}
-    examSaveDraft(a);a.draft='';a.audioId=null;a.sentenceTiles=null;a.clozeDraft=null;a.responseDeadline=null;if(cloze)a.pos=cloze.end-1;
+    examSaveDraft(a);a.draft='';a.audioId=null;a.sentenceTiles=null;a.phraseDraft=null;a.clozeDraft=null;a.responseDeadline=null;if(cloze)a.pos=cloze.end-1;
     const current=a.sections[a.section];
     if(examAdaptiveEnabled(a,current)&&!examAdaptiveRoute(a,current)&&(expired||a.pos+1>=examRouterSize(current))){
       examAdaptiveSelect(a,current);a.pos=examRouterSize(current);examSetDeadline(a);persist();examShow();return;
@@ -409,6 +521,7 @@ function examReview(i){
   a.sections.map(s=>'<h3>'+examSections[s].name+'</h3>'+(s===3&&typeof selfReviewMarkup==='function'&&Object.keys(a.answers||{}).some(k=>k.startsWith('3-'))?'<div class="row"><button class="btn" type="button" onclick="runExamSpeakingReviews(this,'+i+')">Проверить все неоценённые ответы Speaking</button><span class="note" role="status" data-speaking-review-status></span></div>':'')+examAttemptItems(a,s).map((item,j)=>{
     const result=a.answers[examKey(s,j)];
     return '<details><summary>'+ (j+1)+'. '+esc(item.type)+' · '+(!result?'Пропуск':result.correct===true?'Верно':result.correct===false?'Исправить':'Самопроверка')+'</summary><blockquote lang="en" style="white-space:pre-line">'+esc(item.source||'')+'</blockquote><p>'+esc(item.ask)+'</p>'+
+    (item.phraseLayout?'<p class="note">Карточки этой версии: '+esc(item.phraseLayout.tiles.map(t=>t.text).join(' · '))+'</p>':'')+
     (result?.text?'<p>Твой ответ: '+esc(result.text)+'</p>':'')+(result?.audioId?btn('Моя запись','examReviewAudio(this,'+i+','+s+','+j+')'):'')+
     (item.answer!=null?'<p>Ответ: '+esc([].concat(item.answer).join(' / '))+'</p>':'')+(item.sampleAnswer?'<p><b>Пример ответа (один из возможных)</b></p><blockquote lang="en">'+esc(item.sampleAnswer)+'</blockquote>':'')+'<p>'+esc(String(item.why||'').replace(/([.!?])\s*([.!?])+$/,'$1'))+'</p>'+(s===3&&result&&typeof selfReviewMarkup==='function'?selfReviewMarkup('exam',i,examKey(s,j),{...item,skill:0},result):'')+'</details>';
   }).join('')).join(''));
