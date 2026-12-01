@@ -26,6 +26,7 @@ def assess(*args, **kwargs):
     from openpronounce import assess as backend
     return backend(*args, **kwargs)
 from scoring import repeat_practice_estimate, validate_assessment, tokens
+from grammar_compact_feedback import compact_schema, expand_assessment
 import math
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
@@ -42,6 +43,8 @@ def model_keep_alive_seconds():
     return seconds
 
 MODEL_KEEP_ALIVE = model_keep_alive_seconds()
+# Review-only experiment; the existing production/default protocol is unchanged.
+COMPACT_GRAMMAR_SUMMARY_EXPERIMENT = os.getenv('SB_GRAMMAR_COMPACT_SUMMARY_EXPERIMENT', '') == 'yes'
 AI_TOKEN = os.getenv("SPEAKBASE_AI_TOKEN", "")
 CORS_ORIGINS = [value.strip() for value in os.getenv(
     "SPEAKBASE_CORS_ORIGINS",
@@ -774,12 +777,29 @@ def assess_grammar_response(payload, lesson=None, item=None):
                 raise ValueError("Expected Russian feedback")
             if not re.search("[a-zA-Z]", parsed["improved_version"]):
                 raise ValueError("Expected an English example")
+    compact = bool(item) and COMPACT_GRAMMAR_SUMMARY_EXPERIMENT
+    model_schema = compact_schema(schema) if compact else schema
+    if compact:
+        system = system.replace(
+            "Return JSON only. Russian overall_feedback, strengths, explanations and next_step; English improved_version. "
+            "Keep feedback to one short sentence per field; at most two strengths. ",
+            "Return only the fields in the supplied JSON schema. The application renders the Russian summary and next step; do not generate those fields. "
+            "For each genuine error, explanation must be a short Russian Cyrillic sentence; rule can be a concise grammar label. "
+            "If no genuine error can be identified, use issues=[]. Never turn an unrelated answer into a fabricated language error. "
+            "improved_version must be nonempty English; for a relevant answer preserve the learner's meaning, for an unrelated answer supply a short task-relevant example without claiming it was the learner's text. "
+        )
+    def validate_model(parsed):
+        # The compact protocol does not bypass any full public validator.
+        validate(expand_assessment(parsed, model_schema, payload.response) if compact else parsed)
     parsed = structured_assessment({
         "model": OLLAMA_MODEL,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "format": schema, "stream": False, "think": False, "keep_alive": MODEL_KEEP_ALIVE,
+        "format": model_schema, "stream": False, "think": False, "keep_alive": MODEL_KEEP_ALIVE,
         "options": {"temperature": 0, "num_predict": 1100},
-    }, validate, compact_retry=bool(item), repair_feedback=bool(item))
+    }, validate_model, compact_retry=bool(item), repair_feedback=bool(item) and not compact)
+    if compact:
+        parsed = expand_assessment(parsed, model_schema, payload.response)
+        validate(parsed)
     return {
         **parsed,
         "lesson_id": payload.lesson_id,
