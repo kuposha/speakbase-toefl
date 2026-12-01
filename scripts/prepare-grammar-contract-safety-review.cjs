@@ -6,8 +6,8 @@ const hash=name=>{const b=fs.readFileSync(name);return crypto.createHash('sha1')
 const run=(file,...args)=>cp.execFileSync(process.execPath,[file,...args],{stdio:'inherit'});
 const pinnedSource='4d07436f4741f3dcef0422c6f0bd72b4a5e932a7';
 const expectedReviewFiles=['.github/workflows/grammar-contract-safety-review.yml','database/staging/GRAMMAR-CONTRACT-SAFETY-20261201.md','scripts/prepare-grammar-contract-safety-review.cjs','scripts/audit-grammar-contracts.cjs','test-grammar-contract-safety.cjs','learning.js','daily-grammar.js'];
-assert.equal(git('rev-parse','HEAD^'),pinnedSource,'review must use the exact audited source parent');
-assert.deepEqual(git('diff','--name-only','HEAD^','HEAD').split('\n').sort(),expectedReviewFiles.sort());
+assert.equal(git('rev-parse','HEAD~2'),pinnedSource,'review must descend from the exact audited source parent');
+assert.deepEqual(git('diff','--name-only',pinnedSource,'HEAD').split('\n').sort(),expectedReviewFiles.sort());
 assert.equal(git('status','--porcelain'),'','use a fresh checkout before installing browser dependencies');
 const manifest='scripts/package42-entry.sha1',runtime='grammar-curriculum-bulk-data.js';
 assert.equal(hash(manifest),'ffb5d4628cb70d5f6c19fc4758e6bcabb07f87ff','original manifest must be exact');

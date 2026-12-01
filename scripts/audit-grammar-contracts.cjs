@@ -16,7 +16,7 @@ const contract=x=>({prompt:x.prompt,answer:x.answer,accepted:sort(x.accepted||[x
 const changed=[],openChanges=[];let closed=0,open=0;
 for(const [id,before] of old){
  const after=now.get(id),items=new Map(after.items.map(x=>[x.id,x]));
- assert.deepEqual(before.items.map(x=>x.id),after.items.map(x=>x.id),id+' stable ordered IDs');
+ assert.deepEqual(Array.from(before.items,x=>x.id),Array.from(after.items,x=>x.id),id+' stable ordered IDs');
  for(const item of before.items){
   const next=items.get(item.id),a=contract(item),b=contract(next),fields=Object.keys(a).filter(k=>canonical(a[k])!==canonical(b[k]));
   if(item.open){open++;if(fields.length)openChanges.push({lesson:id,item:item.id,fields});}
