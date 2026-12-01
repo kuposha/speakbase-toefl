@@ -1,0 +1,7 @@
+# Combined grammar and entry-integrity candidate — review only
+
+Source: 74c0cc442dc79698c3111a5910ee997a6293321d. This branch combines the already integrated recovery and microphone changes (same exact app.js/cloud.js blobs documented by draft PR #9) with the completed targeted A1–C1 editorial branch. No merge to integration or main, no production deployment.
+
+The original 41-asset manifest and verifier are pinned. The review script first checks every original entry against the exact reviewed bytes: six pre-existing changed assets (app, cloud and four A1 scripts) and 35 original assets. It regenerates the bulk grammar runtime twice from committed source snapshots, verifies determinism and unchanged source Markdown and AI catalog, then updates exactly seven manifest entries in the disposable runner. The unmodified original verifier must pass all 41 entries; 34 remain unchanged. The resulting runtime and manifest patch is exported, not automatically committed.
+
+All cumulative grammar tests, guarded browser tests, audio checks, package preflight and synthetic staging isolation must pass. Only the patch, hashes and aggregate evidence are uploaded; no real learner data or private configuration. The full candidate is built transiently, not publicly deployed. The AI service remains the original local candidate; cloud AI qualification is not merged. Actual AI evaluation, full source-page review, learner/device acceptance, full service restore, changed closed-task attempt migration/clean start and release approval remain open.
