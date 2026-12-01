@@ -69,7 +69,7 @@ function inputRows(){
 function balance(rows){
  assert.ok(rows.length>0&&rows.length<=720);
  const g=rows.map(r=>({r,opts:candidates(r),keys:keys(r)}));
- assert.ok(g.every(x=>x.opts.length),'No duplicate-free option combination');
+ for(const x of g)assert.ok(x.opts.length,'No duplicate-free permitted option combination: form '+(x.r.form+1)+' position '+x.r.pos);
  const counts=new Map();
  for(const x of g)for(const k of x.keys)counts.set(k,(counts.get(k)||0)+1);
  const score=(a,k)=>{

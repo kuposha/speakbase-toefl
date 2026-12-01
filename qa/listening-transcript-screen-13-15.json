@@ -223,11 +223,11 @@
       "ask": "Where may permit holders park on Monday?",
       "answer": "The east car park.",
       "evidence": "Permit holders can use the east car park without an additional charge",
-      "reason": "The east car park is the permitted alternative.",
+      "reason": "The east car park is the permitted alternative. The previously excluded east location with a new permit is not reused.",
       "decision": "screened-with-overlay",
       "reviewedDistractors": [
         "The south car park after deliveries end.",
-        "The east car park only with a new permit.",
+        "The north car park.",
         "The delivery area beside the south entrance."
       ]
     },
