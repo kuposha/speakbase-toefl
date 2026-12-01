@@ -29,7 +29,7 @@ function materialize(candidate,output,base,mode,aiOrigin){
  for(const name of [...entryAssets(base),...practiceAudio,...inventory(base).map(x=>x.path)])entries.set(name,{file:checkedFile(base,name)});
  for(const n of modules)entries.set('database/staging/'+n.replace(/\.cjs$/,'.js'),{file:checkedFile(base,'database/staging/'+n)});
  for(const name of ['database/staging/first-run.css','database/staging/v5-finish.css'])entries.set(name,{file:checkedFile(base,name)});
- const assets=['cloud.js','grammar-lesson-engine.js','editorial-candidate.js','ai-review.js',...modules.map(n=>'database/staging/'+n.replace(/\.cjs$/,'.js')),'database/staging/first-run.css','database/staging/v5-finish.css'];
+ const assets=['exam-studio.js','cloud.js','grammar-lesson-engine.js','editorial-candidate.js','ai-review.js',...modules.map(n=>'database/staging/'+n.replace(/\.cjs$/,'.js')),'database/staging/first-run.css','database/staging/v5-finish.css'];
  entries.set('cloud.js',{text:candidate.cloud});
  entries.set('grammar-lesson-engine.js',{text:candidate.grammarEngine});
  entries.set('editorial-candidate.js',{text:'window.SpeakBaseEditorialCandidate=null;\n'});

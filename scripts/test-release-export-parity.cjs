@@ -26,6 +26,7 @@ try{
  assert.equal(a.releaseApproved,false);assert.equal(b.releaseApproved,true);assert.equal(c.releaseApproved,true);
  assert.deepEqual(a.files,b.files);assert.deepEqual(b.files,c.files);
  for(let i=0;i<paths.length;i++)assert.deepEqual(actualFiles(paths[i]),a.files);
+ const newAudio=b.files.filter(n=>n.startsWith('audio/exam-listening-topic-20261201/'));assert.equal(newAudio.length,fs.existsSync(path.join(root,'qa/combined-exam-materialization.json'))?17:0);
  const stageHashes=digest(paths[0],a.files),releaseHashes=digest(paths[1],b.files),repeatedHashes=digest(paths[2],c.files);
  assert.deepEqual(releaseHashes,repeatedHashes,'Reproducible output');
  const changed=b.files.filter(n=>stageHashes[n]!==releaseHashes[n]);
@@ -42,12 +43,12 @@ try{
  for(const n of b.files){
   assert.ok(!/(^|\/)(?:\.env|\.git|qa|scripts|ai-engine|staging-schema|generation-log\.json)(\/|$)/.test(n),n);
   assert.ok(!/\.(?:sql|cjs|py|ps1|age)$/i.test(n),n);
-  assert.ok(!n.startsWith('audio/exam-listening-topic-20261201/'),n);
+  if(n.startsWith('audio/exam-listening-topic-20261201/'))assert.match(n,/^audio\/exam-listening-topic-20261201\/24-(?:[1-9]|1[0-7])\.wav$/);
  }
  for(const [html,hashes] of [[sh,stageHashes],[ph,releaseHashes]]){
   const hrefs=[...html.matchAll(/(?:src|href)="([^"?#]+)(?:\?v=([a-f0-9]+))?"/g)];
   const cloud=hrefs.filter(m=>m[1]==='cloud.js');assert.equal(cloud.length,1);assert.equal(cloud[0][2],hashes['cloud.js'].slice(0,16));
-  for(const name of ['grammar-lesson-engine.js','editorial-candidate.js','ai-review.js','database/staging/cloud-entry.js','database/staging/v5-finish.css','database/staging/first-run.css']){
+  for(const name of ['exam-studio.js','grammar-lesson-engine.js','editorial-candidate.js','ai-review.js','database/staging/cloud-entry.js','database/staging/v5-finish.css','database/staging/first-run.css']){
    const m=hrefs.find(x=>x[1]===name);assert.ok(m,name);assert.equal(m[2],hashes[name].slice(0,16),name+' cache bust');
   }
  }

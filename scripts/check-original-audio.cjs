@@ -25,7 +25,7 @@ function hashAudioPaths(root,paths){
  return {sha:treeHash(top),groups:hashes,missing};
 }
 function checkOriginalAudio(root,rows=inventory(root,{manifestOnly:true})){
- const paths=[...practiceAudio,...rows.filter(r=>!r.path.startsWith('audio/exam-speaking-29/')).map(r=>r.path)];
+ const paths=[...practiceAudio,...rows.filter(r=>!r.path.startsWith('audio/exam-speaking-29/')&&!r.path.startsWith('audio/exam-listening-topic-20261201/')).map(r=>r.path)];
  if(paths.length!==968||new Set(paths).size!==968)throw Error('Unexpected original audio inventory');
  const actual=hashAudioPaths(root,paths);
  return {ok:actual.sha===ORIGINAL_TREE&&Object.entries(ORIGINAL_GROUPS).every(([name,sha])=>actual.groups[name]===sha),expected:ORIGINAL_TREE,actual:actual.sha,groups:actual.groups,total:paths.length,missing:actual.missing};
