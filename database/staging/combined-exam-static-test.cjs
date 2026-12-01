@@ -51,18 +51,19 @@ const sdk=`window.supabase={createClient(){
  return {auth,from,storage:{from(){throw Error('Unexpected Storage operation in fixture')}}};
 }};`;
 (async()=>{
- const releaseMode=process.argv.includes('--synthetic-release'),staticMode=releaseMode||process.argv.includes('--static-rehearsal'),prefix=staticMode?'/speakbase-toefl':'';
- const project=releaseMode?'arkxkmeqrmtgzkbomdmd':'example-staging';
+ const desktopMode=process.argv.includes('--synthetic-desktop'),releaseMode=process.argv.includes('--synthetic-release'),staticMode=desktopMode||releaseMode||process.argv.includes('--static-rehearsal'),prefix=staticMode?'/speakbase-toefl':'';
+ const project=(releaseMode||desktopMode)?'arkxkmeqrmtgzkbomdmd':'example-staging';
  let tmp=null,server;
  if(staticMode){
   const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
-  const {build,buildApprovedRelease,staticPolicy}=require('../../scripts/build-static-staging.cjs'),{handler}=require('../../scripts/account-preview.cjs');
+  const {build,buildApprovedRelease,buildDesktopRelease,staticPolicy}=require('../../scripts/build-static-staging.cjs'),{handler}=require('../../scripts/account-preview.cjs');
   const {gates}=require('../../scripts/release-approval.cjs');
   tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sb-static-test-'));
   const cloudUrl='https://'+project+'.supabase.co',key='sb_publishable_synthetic_only',output=path.join(tmp,'site');
   const sourceSha='1'.repeat(40),aiOrigin='https://ai.example.test';
   const fixture={sourceSha,releaseApproved:true,ownerAcceptance:'SYNTHETIC TEST ONLY',qualifiedModel:'fixture-model',aiOrigin,modelDigest:'2'.repeat(64),gates:Object.fromEntries(gates.map(g=>[g,{status:'pass',evidence:'Synthetic fixture only'}]))};
-  const b=releaseMode?buildApprovedRelease({url:cloudUrl,key,output,sourceSha,approval:fixture}):build({url:cloudUrl,key,output});
+  const desktopFixture={sourceSha,desktopStudyApproved:true,scope:'personal-desktop-study',ownerAcceptance:'SYNTHETIC TEST ONLY',aiMode:'optional-local-unqualified',mobileAI:false,publicReleaseApproved:false,gates:Object.fromEntries(['hostedAuthStorage','backupPreserved','cutoverApproved'].map(g=>[g,{status:'pass',evidence:'Synthetic fixture only'}]))};
+  const b=desktopMode?buildDesktopRelease({url:cloudUrl,key,output,sourceSha,approval:desktopFixture}):releaseMode?buildApprovedRelease({url:cloudUrl,key,output,sourceSha,approval:fixture}):build({url:cloudUrl,key,output});
   assert.equal(b.releaseApproved,releaseMode);assert.ok(b.files.includes('database/staging/cloud-entry.js')&&!b.files.includes('database/staging/cloud-entry.cjs'));
   const forbidden=new Set(['scripts','ai-engine','.env','.git','staging-schema','generation-log.json']);
   assert.ok(b.files.every(n=>!n.split('/').some(part=>forbidden.has(part))&&!n.endsWith('.sql')&&!n.endsWith('.cjs')));
@@ -74,7 +75,21 @@ const sdk=`window.supabase={createClient(){
  async function login(email,width){
   const page=await browser.newPage({viewport:{width,height:900}});pages.push(page);page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('fixtureRpc',rpc);
   await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/')){external.push(url);return route.abort();}if(new URL(url).pathname===prefix+'/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
-  await page.goto(origin+'/');
+  // Deliberately pause cloud.js: verify the shell is hidden even before Auth boot.
+  let resumeCloud;const delayed=new Promise(ok=>resumeCloud=ok);
+  await page.route('**/cloud.js*',async route=>{await delayed;await route.continue()});
+  try{
+   await page.goto(origin+'/',{waitUntil:'commit'});
+   await page.locator('#sb-auth-gate').waitFor({state:'visible'});
+   await page.locator('main').waitFor({state:'hidden'});
+   await page.locator('aside').waitFor({state:'hidden'});
+   assert.equal(await page.locator('body').innerText().then(s=>/Марина Гурина|Владлен/.test(s)),false);
+  }finally{resumeCloud()}
+  await page.locator('input[name=email]').waitFor({state:'visible'});
+  assert.equal(await page.evaluate(()=>activeProfile),'guest');
+  assert.equal(await page.locator('#app').innerHTML(),'');
+  assert.equal(await page.locator('main').isVisible(),false);
+  assert.equal(await page.locator('aside').isVisible(),false);
   const oldId=email.startsWith('admin')?A:B;
   // A pre-release dirty cache and upload queue must remain preserved but never
   // be adopted or retried under the existing UUID in the new release.
@@ -89,7 +104,8 @@ const sdk=`window.supabase={createClient(){
  }
  async function enter(page){
   await page.getByRole('button',{name:'Перейти к обучению'}).click();
-  await page.locator('main:not([inert])').waitFor({state:'attached'});
+  await page.locator('main:not([inert])').waitFor({state:'visible'});
+  assert.ok(await page.locator('#profileSelect .profile-label41').textContent()===((await page.evaluate(()=>activeProfile))===A?'Admin fixture':'Student fixture'));
  }
  try{
   const a=await login(users[A].email,1440),b=await login(users[B].email,390);

@@ -29,7 +29,7 @@ focusPageContent=function(){
 };
 function stageClear(){++stagedAdminGeneration;stagedComponent?.dispose();stagedComponent=null;gate.replaceChildren();gate.classList.remove('sb-first-run');delete gate.dataset.frScreen}
 function stageLock(){if(document.querySelector('#modal')?.open)closeModal();endMediaView();lock()}
-function stageReveal(){stageClear();gate.remove();document.querySelector('main').inert=false;document.querySelector('aside').inert=false;render()}
+function stageReveal(){if(!cloudUser||!window.SpeakBaseBoundAccount||window.SpeakBaseBoundAccount.id!==cloudUser.id)throw Error('Сессия не подтверждена.');render();stageClear();document.querySelector('main').inert=false;document.querySelector('aside').inert=false;gate.remove()}
 function stageError(error,retry){
  stageLock();stageClear();gate.classList.add('sb-first-run');
  const panel=document.createElement('section'),h=document.createElement('h1'),p=document.createElement('p'),b=document.createElement('button');

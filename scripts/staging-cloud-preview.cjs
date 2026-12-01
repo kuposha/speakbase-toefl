@@ -18,10 +18,10 @@ function start({url,key,port=4175,editorialCandidate=null}){
  const serve=staticHandler(root,names,{policy,mimeTypes:mime});
  return http.createServer((req,res)=>{
   let name;try{name=new URL(req.url,'http://127.0.0.1').pathname}catch{res.writeHead(400).end();return}
-  if(!['/','/index.html','/cloud.js','/editorial-candidate.js','/grammar-lesson-engine.js'].includes(name))return serve(req,res);
+  if(!['/','/index.html','/cloud.js','/app.js','/editorial-candidate.js','/grammar-lesson-engine.js'].includes(name))return serve(req,res);
   if(req.headers.host!==`127.0.0.1:${req.socket.localPort}`){res.writeHead(403).end();return}
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return}
-  const isScript=name.endsWith('.js'),data=name==='/editorial-candidate.js'?editorialScript:name==='/grammar-lesson-engine.js'?candidate.grammarEngine:isScript?candidate.cloud:candidate.html;
+  const isScript=name.endsWith('.js'),data=name==='/editorial-candidate.js'?editorialScript:name==='/grammar-lesson-engine.js'?candidate.grammarEngine:name==='/app.js'?candidate.app:isScript?candidate.cloud:candidate.html;
   res.writeHead(200,{'Content-Type':isScript?mime['.js']:mime['.html'],'Content-Security-Policy':policy,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});
   res.end(req.method==='HEAD'?'':data);
  }).listen(port,'127.0.0.1');
