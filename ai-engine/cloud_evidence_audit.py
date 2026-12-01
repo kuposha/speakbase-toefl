@@ -6,6 +6,24 @@ import json
 from pathlib import Path
 import cloud_qualification as q
 
+def next_batch(available, attempts):
+    """Select only unresolved original cases; no inference or quota changes."""
+    selected=[]
+    # Fresh coverage first, failed/blocked evidence second. Rotate skills
+    # to avoid spending all early batches on only one rubric.
+    for missing in (True,False):
+        pools={skill:[] for skill in ("grammar","writing","speaking")}
+        for key,row in available.items():
+            history=attempts.get(key,[])
+            if "pass" in history or (not history)!=missing:
+                continue
+            pools[row[0]].append(key)
+        while len(selected)<q.MAX_CASES and any(pools.values()):
+            for skill in pools:
+                if pools[skill] and len(selected)<q.MAX_CASES:
+                    selected.append(pools[skill].pop(0))
+    return selected
+
 def audit(paths):
     available=q.original_cases()
     identity=q.qualification_fingerprint()
@@ -70,6 +88,9 @@ def audit(paths):
     blocked=sum(history[-1]=="blocked" for history in attempts.values())
     return {"planned":112,"passed":passed,"failed":failed,"blocked":blocked,
             "missing":sorted(set(available)-set(attempts)),
+            "failedIds":sorted(key for key,history in attempts.items() if history[-1]=="fail"),
+            "blockedIds":sorted(key for key,history in attempts.items() if history[-1]=="blocked"),
+            "nextBatch":next_batch(available,attempts),
             "retested":sum(len(history)>1 for history in attempts.values()),
             "machineChecksComplete":passed==112,
             "modelRevisionVerified":False,"humanReviewRequired":True,"releaseApproved":False}
