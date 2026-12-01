@@ -169,3 +169,46 @@ def unlicensed_temporal_negation_edit(issue):
         return None,seq
     ak,aw=strip_variant(a);bk,bw=strip_variant(b)
     return bool(ak and bk and ak!=bk and aw==bw)
+
+
+def expand_reconstructed_assessment(raw, schema, response):
+    """Render a relevant answer using only validated literal corrections.
+
+    The model still owns relevance, scores and specific corrections. Never
+    infer correctness, change a criterion, or create a missing task answer.
+    Only relevant responses may omit the redundant full-text rewrite by
+    returning an empty string in the existing improved_version field.
+    Unrelated/meaningless responses must contain a model-generated example.
+    """
+    if not isinstance(raw, dict):
+        return expand_assessment(raw, schema, response)
+    if raw.get("task_relevance") not in ("partial", "complete"):
+        return expand_assessment(raw, schema, response)
+    original = raw.get("improved_version")
+    if not isinstance(original, str) or len(original) > 12000:
+        raise ValueError("assessment.improved_version: invalid text")
+    if "improved_version" not in raw:
+        raise ValueError("assessment: missing required fields")
+    # Validate all model-produced fields and issue evidence before deriving
+    # the display text. A redundant rewrite is not a score-bearing field.
+    copy_raw = copy.deepcopy(raw)
+    copy_raw["improved_version"] = response
+    validate_assessment(copy_raw, schema, response)
+    spans = []
+    for issue in copy_raw["issues"]:
+        q = issue["quote"]
+        start = response.find(q)
+        if start < 0 or response.find(q, start + 1) != -1:
+            raise ValueError("Ambiguous correction span")
+        end = start + len(q)
+        if any(start < prev_end and prev_start < end for prev_start, prev_end, _ in spans):
+            raise ValueError("Overlapping correction spans")
+        spans.append((start, end, issue["correction"]))
+    improved = response
+    for start, end, corrected in sorted(spans, reverse=True):
+        improved = improved[:start] + corrected + improved[end:]
+    copy_raw["improved_version"] = improved
+    result = expand_assessment(copy_raw, schema, response)
+    if result["task_fulfilment"] < 4:
+        result["next_step"] += " Вариант показывает только языковые исправления; недостающие части задания дополни самостоятельно."
+    return result
