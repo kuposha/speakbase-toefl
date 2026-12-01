@@ -26,7 +26,8 @@ def assess(*args, **kwargs):
     from openpronounce import assess as backend
     return backend(*args, **kwargs)
 from scoring import repeat_practice_estimate, validate_assessment, tokens
-from grammar_compact_feedback import compact_schema, expand_assessment
+from grammar_compact_feedback import (compact_schema, expand_assessment, expand_reconstructed_assessment, response_evidence_index,
+    explicit_task_only_issue, explicit_valid_grammar_replacement, optional_that_only_edit, contradicted_never_claim, unlicensed_temporal_negation_edit)
 import math
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://ollama:11434").rstrip("/")
@@ -44,7 +45,12 @@ def model_keep_alive_seconds():
 
 MODEL_KEEP_ALIVE = model_keep_alive_seconds()
 # Review-only experiment; the existing production/default protocol is unchanged.
+GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT = os.getenv('SB_GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT', '') == 'yes'
 COMPACT_GRAMMAR_SUMMARY_EXPERIMENT = os.getenv('SB_GRAMMAR_COMPACT_SUMMARY_EXPERIMENT', '') == 'yes'
+GRAMMAR_EVIDENCE_INDEX_EXPERIMENT = os.getenv('SB_GRAMMAR_EVIDENCE_INDEX_EXPERIMENT', '') == 'yes'
+GRAMMAR_FALSE_CORRECTION_EXPERIMENT = os.getenv('SB_GRAMMAR_FALSE_CORRECTION_EXPERIMENT', '') == 'yes'
+GRAMMAR_SEMANTIC_PRESERVATION_EXPERIMENT = os.getenv('SB_GRAMMAR_SEMANTIC_PRESERVATION_EXPERIMENT', '') == 'yes'
+GRAMMAR_CLAUSE_GROUNDING_EXPERIMENT = os.getenv('SB_GRAMMAR_CLAUSE_GROUNDING_EXPERIMENT', '') == 'yes'
 AI_TOKEN = os.getenv("SPEAKBASE_AI_TOKEN", "")
 CORS_ORIGINS = [value.strip() for value in os.getenv(
     "SPEAKBASE_CORS_ORIGINS",
@@ -242,6 +248,11 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 request = feedback_translation_request(payload, translation_plan)
             elif attempt:
                 repair = {
+                    "ambiguous_span": "Use distinct exact quotes from the original response. Each quote must occur once, and issue spans must not overlap. Correct a larger unique phrase if necessary; never invent an error.",
+                    "invalid_example": "Follow the improved_version schema and the latest display-field instructions. A relevant response may use an empty display rewrite only when the instructions explicitly permit it; an unrelated response needs a short nonempty English example.",
+                    "invalid_text": "Every required explanation, quote, rule and correction must be nonempty text. Do not output blank strings except the improved_version display field when explicitly permitted. Use genuine exact quotes only.",
+                    "semantic_negation": "Never and not yet have different meanings. Do not exchange these expressions as grammar corrections. Preserve intended meaning, evaluate other grammatical forms, and report only actual errors in the quoted text.",
+                    "contradicted_clause": "Read the exact quoted clause, not other sentences. A claim of redundant not with never requires never and not in the same clause. Re-evaluate the entire original answer independently. Have not + past participle + yet can be correct. Do not invent errors.",
                     "ungrounded_quote": "Do not report a suspected issue unless you can copy an exact substring. If no real error, issues must be empty. Never quote the prompt.",
                     "feedback_language": "All feedback, rule, explanation, strengths and next-step strings must be in Russian Cyrillic, not English. English is only for exact quotations and corrections.",
                     "coverage": "For each numbered requirement select existing learner segment IDs (S1, S2, etc.) as evidence. Absent has no evidence; partial and fulfilled require one or two distinct valid IDs. Never invent or paraphrase an evidence ID.",
@@ -289,6 +300,14 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                 reason = "invalid_structure"
                 if isinstance(exc, json.JSONDecodeError):
                     reason = "invalid_json"
+                elif str(exc) in ("Ambiguous correction span", "Overlapping correction spans"):
+                    reason = "ambiguous_span"
+                elif str(exc) == "assessment.improved_version: invalid text":
+                    reason = "invalid_example"
+                elif str(exc) == "Correction changes temporal negation meaning":
+                    reason = "semantic_negation"
+                elif str(exc) == "Issue rationale contradicts quoted clause":
+                    reason = "contradicted_clause"
                 elif str(exc) == "Correction does not quote the learner response exactly":
                     reason = "ungrounded_quote"
                 elif str(exc) in ("Coverage does not quote the learner response exactly", "Contradictory task coverage", "Invalid coverage evidence ID") or str(exc).startswith("assessment.coverage"):
@@ -305,6 +324,11 @@ def structured_assessment(payload, validator, *, compact_retry=False, repair_fee
                     reason = "task_content_issue"
                 elif str(exc) == "Perfect scores conflict with reported errors":
                     reason = "contradictory_scores"
+                elif str(exc).startswith("assessment"):
+                    for suffix, code in ((": missing required fields", "missing_fields"), (": unexpected fields", "extra_fields"), (": invalid list", "invalid_list"), (": invalid score", "invalid_score"), (": invalid text", "invalid_text"), (": unexpected category", "invalid_category"), (": expected object", "invalid_object")):
+                        if str(exc).endswith(suffix):
+                            reason = code
+                            break
                 if repair_feedback and attempt == 0 and reason == "feedback_language" and original_assessment is not None:
                     translation_plan = grammar_feedback_repair_plan(original_assessment)
                 LANGUAGE_LOG.warning("Structured assessment rejected, attempt %s/2, reason %s", attempt+1, reason)
@@ -750,6 +774,19 @@ def assess_grammar_response(payload, lesson=None, item=None):
             "If there are no errors, return an empty issues array. improved_version should preserve the learner's ideas "
             "and only improve grammar, clarity and task fulfilment."
         )
+    if item and GRAMMAR_FALSE_CORRECTION_EXPERIMENT:
+        system += ("\nAssess the entire response against task requirements; requirements may be satisfied in different sentences. "
+                   "Do not require every sentence to contain every requested feature. "
+                   "Relevance concerns requested subject matter, not grammar quality: a relevant answer with wrong grammar can be partial. "
+                   "A grammatical off-topic statement can receive zero fulfilment without a language issue. "
+                   "Keep content advice separate from language corrections. "
+                   "In ordinary finite object clauses after verbs such as say, think, know or show, omission of optional that is valid. "
+                   "Never report insertion/removal of optional that as an error.")
+        if payload.lesson_id == "A2-05":
+            system += (" Present Perfect with never and Present Perfect negative with not ... yet are DIFFERENT valid constructions. "
+                       "Do not replace one with the other to satisfy a requirement already demonstrated elsewhere. "
+                       "The prohibition on redundant not applies with never in the same clause, not to other clauses. "
+                       "Have/has not + past participle + yet is grammatical; haven't is merely its contraction.")
     def validate(parsed):
         validate_assessment(parsed, schema, payload.response)
         if item:
@@ -764,6 +801,15 @@ def assess_grammar_response(payload, lesson=None, item=None):
             explanations = [parsed["overall_feedback"], parsed["next_step"], *parsed["strengths"]]
             for issue in parsed["issues"]:
                 explanations.append(issue["explanation"])
+                if GRAMMAR_SEMANTIC_PRESERVATION_EXPERIMENT and unlicensed_temporal_negation_edit(issue):
+                    raise ValueError("Correction changes temporal negation meaning")
+                if GRAMMAR_CLAUSE_GROUNDING_EXPERIMENT and contradicted_never_claim(issue):
+                    raise ValueError("Issue rationale contradicts quoted clause")
+                if GRAMMAR_FALSE_CORRECTION_EXPERIMENT:
+                    if explicit_task_only_issue(issue):
+                        raise ValueError("Task content advice is not a language issue")
+                    if explicit_valid_grammar_replacement(issue) or optional_that_only_edit(issue):
+                        raise ValueError("Optional alternative is not a language error")
                 if optional_language_edit(issue["explanation"]):
                     raise ValueError("Optional alternative is not a language error")
                 # Underline markers are presentation, not grammatical errors.
@@ -779,6 +825,20 @@ def assess_grammar_response(payload, lesson=None, item=None):
                 raise ValueError("Expected an English example")
     compact = bool(item) and COMPACT_GRAMMAR_SUMMARY_EXPERIMENT
     model_schema = compact_schema(schema) if compact else schema
+    # Opt-in research only. Never infer task fulfilment or correctness from the index.
+    if item and task_kind == 'guided_production' and GRAMMAR_EVIDENCE_INDEX_EXPERIMENT:
+        evidence_index = response_evidence_index(payload.response)
+        if evidence_index is not None:
+            evidence_user = json.loads(user)
+            evidence_user['literal_response_index'] = evidence_index
+            user = json.dumps(evidence_user, ensure_ascii=False)
+            system += ('\nThe literal_response_index is an exact navigation aid, not additional learner content. '
+                       'Judge the original response against every actual requirement; inspect the numbered spans to locate evidence. '
+                       'Do not count spans as sentences automatically: abbreviations, line breaks and punctuation may split or join them. '
+                       'If a question and a short answer are requested, evaluate both; a short answer can be a valid separate sentence. '
+                       'Double underscores are formatting, not errors; check the underlying English and do not assume marked words are correct. '
+                       'Distinguish missing task content from a real language error. Do not penalize a valid alternative, and do not invent facts or errors. '
+                       'Use exact original quotes, not span IDs, in issues. Return only the specified schema.')
     if compact:
         system = system.replace(
             "Return JSON only. Russian overall_feedback, strengths, explanations and next_step; English improved_version. "
@@ -788,9 +848,20 @@ def assess_grammar_response(payload, lesson=None, item=None):
             "If no genuine error can be identified, use issues=[]. Never turn an unrelated answer into a fabricated language error. "
             "improved_version must be nonempty English; for a relevant answer preserve the learner's meaning, for an unrelated answer supply a short task-relevant example without claiming it was the learner's text. "
         )
+    reconstruct = compact and task_kind == "guided_production" and GRAMMAR_RECONSTRUCTED_FEEDBACK_EXPERIMENT
+    if reconstruct:
+        system += ("\nFor a relevant response (partial or complete), return improved_version as the empty string; "
+                   "the application reconstructs that display field from the exact quoted corrections. "
+                   "For no relevance, provide a short nonempty English example instead. "
+                   "Each issue must identify a distinct exact quote occurring only once in the original response; "
+                   "avoid overlapping issue spans and never invent a correction. Scores and issues are independent of this display field.")
+    def expand_model_result(parsed):
+        if reconstruct:
+            return expand_reconstructed_assessment(parsed, model_schema, payload.response)
+        return expand_assessment(parsed, model_schema, payload.response)
     def validate_model(parsed):
         # The compact protocol does not bypass any full public validator.
-        validate(expand_assessment(parsed, model_schema, payload.response) if compact else parsed)
+        validate(expand_model_result(parsed) if compact else parsed)
     parsed = structured_assessment({
         "model": OLLAMA_MODEL,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -798,7 +869,7 @@ def assess_grammar_response(payload, lesson=None, item=None):
         "options": {"temperature": 0, "num_predict": 1100},
     }, validate_model, compact_retry=bool(item), repair_feedback=bool(item) and not compact)
     if compact:
-        parsed = expand_assessment(parsed, model_schema, payload.response)
+        parsed = expand_model_result(parsed)
         validate(parsed)
     return {
         **parsed,
