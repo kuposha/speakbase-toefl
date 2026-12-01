@@ -1,0 +1,87 @@
+name: Full candidate audio transcript cross-check (offline ASR; no deployment)
+on:
+  push:
+    branches: [review/audio-transcript-asr-20261201]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  asr:
+    if: github.ref == 'refs/heads/review/audio-transcript-asr-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact previously verified offline kit
+        uses: actions/download-artifact@v4
+        with:
+          name: independent-exam-review-kit
+          run-id: 46716215498
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/kit
+      - name: Validate full kit and ASR alignment tests
+        run: |
+          QA_INDEPENDENT_REVIEW_DIR="$RUNNER_TEMP/kit" node scripts/test-independent-exam-review.cjs
+          python -m unittest discover -s scripts -p 'test_review_audio_asr.py' -v
+      - name: Install recognition engine and download fixed public model only
+        run: |
+          python -m pip install --disable-pip-version-check faster-whisper==1.2.1 ctranslate2==4.6.0 huggingface-hub==0.34.4
+          mkdir "$RUNNER_TEMP/asr-model"
+          python - "$RUNNER_TEMP/asr-model" <<'PY'
+          import sys,hashlib
+          from pathlib import Path
+          from huggingface_hub import hf_hub_download
+          root=Path(sys.argv[1])
+          for name in ('config.json','model.bin','tokenizer.json','vocabulary.txt'):
+              hf_hub_download(repo_id='Systran/faster-whisper-base.en',revision='3d3d5dee26484f91867d81cb899cfcf72b96be6c',filename=name,local_dir=root)
+          assert hashlib.sha256((root/'model.bin').read_bytes()).hexdigest()=='2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef'
+          PY
+      - name: Independently transcribe exact public practice recordings without network
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python_path="$(command -v python)"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 "$3" scripts/review_audio_asr.py --kit "$4" --model "$5" --shard "$6" --out "$7"' _ "$HOME" "$PATH" "$python_path" "$RUNNER_TEMP/kit" "$RUNNER_TEMP/asr-model" "$SHARD" "$RUNNER_TEMP/asr-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asr-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/asr-result/
+          if-no-files-found: warn
+          retention-days: 30
+  consolidate:
+    needs: asr
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-exam-review-kit
+          run-id: 46716215498
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/kit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: asr-shard-*
+          path: ${{ runner.temp }}/shards
+      - name: Verify all 960 distinct audio hashes and consolidate exact discrepancy queue
+        run: python scripts/consolidate_audio_asr.py "$RUNNER_TEMP/kit" "$RUNNER_TEMP/shards" "$RUNNER_TEMP/asr-consolidated"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr-consolidated-review
+          path: ${{ runner.temp }}/asr-consolidated/
+          if-no-files-found: error
+          retention-days: 30
