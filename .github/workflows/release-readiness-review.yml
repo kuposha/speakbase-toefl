@@ -1,7 +1,7 @@
 name: Consolidated release-readiness evidence and QA compatibility (review only)
 on:
   push:
-    branches: [review/release-readiness-20261201]
+    branches: [review/astra-text-integration-20261201]
 permissions:
   contents: read
   actions: read
@@ -34,8 +34,31 @@ jobs:
           run-id: 46716215498
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/kit
-      - name: Verify original kit against merged v2-compatible QA source
-        run: QA_INDEPENDENT_REVIEW_DIR="$RUNNER_TEMP/kit" node scripts/test-independent-exam-review.cjs
+      - name: Upgrade exact original reviewer kit before v2 validation
+        run: |
+          export QA_INDEPENDENT_REVIEW_DIR="$RUNNER_TEMP/kit"
+          node scripts/upgrade-independent-exam-review.cjs
+          node scripts/test-independent-exam-review.cjs
+      - name: Verify Astra's exact reviewed text overlay and all historical runner regressions
+        run: |
+          node qa/writing-speaking-final/check.cjs
+          node scripts/verify-writing-model-evidence.cjs
+          node test-writing-package23.cjs
+          node test-speaking-package28.cjs
+          node test-speaking-package29.cjs
+          node test-exam-history.cjs
+          node test-exam-history-fingerprints.cjs
+          node test-exam-methodology.cjs
+          node test-exam-runner-package30.cjs
+          node test-exam-runner-package31.cjs
+          node qa/writing-speaking-final/check.cjs --export > "$RUNNER_TEMP/writing-speaking-text-candidate.json"
+          node scripts/check-astra-text-overlay.cjs "$RUNNER_TEMP/writing-speaking-text-candidate.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: writing-speaking-text-candidate
+          path: ${{ runner.temp }}/writing-speaking-text-candidate.json
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: release-readiness-hash-proof
