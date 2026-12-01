@@ -39,24 +39,29 @@ const sdk=`window.supabase={createClient(){
  return {auth,from,storage:{from(){throw Error('Unexpected Storage operation in fixture')}}};
 }};`;
 (async()=>{
- const staticMode=process.argv.includes('--static-rehearsal'),prefix=staticMode?'/speakbase-toefl':'';
+ const releaseMode=process.argv.includes('--synthetic-release'),staticMode=releaseMode||process.argv.includes('--static-rehearsal'),prefix=staticMode?'/speakbase-toefl':'';
+ const project=releaseMode?'arkxkmeqrmtgzkbomdmd':'example-staging';
  let tmp=null,server;
  if(staticMode){
   const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
-  const {build}=require('../../scripts/build-static-staging.cjs'),{handler}=require('../../scripts/account-preview.cjs');
+  const {build,buildApprovedRelease,staticPolicy}=require('../../scripts/build-static-staging.cjs'),{handler}=require('../../scripts/account-preview.cjs');
+  const {gates}=require('../../scripts/release-approval.cjs');
   tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sb-static-test-'));
-  const b=build({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',output:path.join(tmp,'site')});
-  assert.equal(b.releaseApproved,false);assert.ok(b.files.includes('database/staging/cloud-entry.js')&&!b.files.includes('database/staging/cloud-entry.cjs'));
+  const cloudUrl='https://'+project+'.supabase.co',key='sb_publishable_synthetic_only',output=path.join(tmp,'site');
+  const sourceSha='1'.repeat(40),aiOrigin='https://ai.example.test';
+  const fixture={sourceSha,releaseApproved:true,ownerAcceptance:'SYNTHETIC TEST ONLY',qualifiedModel:'fixture-model',aiOrigin,modelDigest:'2'.repeat(64),gates:Object.fromEntries(gates.map(g=>[g,{status:'pass',evidence:'Synthetic fixture only'}]))};
+  const b=releaseMode?buildApprovedRelease({url:cloudUrl,key,output,sourceSha,approval:fixture}):build({url:cloudUrl,key,output});
+  assert.equal(b.releaseApproved,releaseMode);assert.ok(b.files.includes('database/staging/cloud-entry.js')&&!b.files.includes('database/staging/cloud-entry.cjs'));
   const forbidden=new Set(['scripts','ai-engine','.env','.git','staging-schema','generation-log.json']);
   assert.ok(b.files.every(n=>!n.split('/').some(part=>forbidden.has(part))&&!n.endsWith('.sql')&&!n.endsWith('.cjs')));
-  const serve=handler(b.output,b.files,{policy:"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src https://example-staging.supabase.co http://127.0.0.1:8765; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"});
+  const serve=handler(b.output,b.files,{policy:staticPolicy(cloudUrl,releaseMode?aiOrigin:undefined)});
   server=http.createServer((req,res)=>{if(!req.url.startsWith(prefix+'/')){res.writeHead(404).end();return}req.url=req.url.slice(prefix.length);return serve(req,res)}).listen(0,'127.0.0.1');
  }else server=start({url:'https://example-staging.supabase.co',key:'sb_publishable_synthetic_only',port:0});
  await new Promise(ok=>server.once('listening',ok));
- const origin='http://127.0.0.1:'+server.address().port+prefix,browser=await chromium.launch(),errors=[],pages=[];
+ const origin='http://127.0.0.1:'+server.address().port+prefix,browser=await chromium.launch(),errors=[],pages=[],external=[];
  async function login(email,width){
   const page=await browser.newPage({viewport:{width,height:900}});pages.push(page);page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('fixtureRpc',rpc);
-  await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/'))return route.abort();if(new URL(url).pathname===prefix+'/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
+  await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(origin+'/')){external.push(url);return route.abort();}if(new URL(url).pathname===prefix+'/vendor/supabase.js')return route.fulfill({contentType:'text/javascript',body:sdk});return route.continue()});
   await page.goto(origin+'/');
   const oldId=email.startsWith('admin')?A:B;
   // A pre-release dirty cache and upload queue must remain preserved but never
@@ -84,15 +89,15 @@ const sdk=`window.supabase={createClient(){
   await a.getByRole('button',{name:'В админ-панель'}).click();await a.getByRole('button',{name:'В учебный кабинет'}).click();await a.locator('main:not([inert])').waitFor({state:'attached'});
   await b.getByRole('button',{name:'Проверить доступ'}).click();await enter(b);
   for(const [p,id,level] of [[a,A,'A1'],[b,B,'B1']])assert.deepEqual(await p.evaluate(()=>({id:activeProfile,topic:db.personalPlan.entries[0].grammarId,h:db.h.length})),{id,topic:level+'-01',h:0});
-  for(const [p,id] of [[a,A],[b,B]])assert.deepEqual(await p.evaluate(async id=>{
+  for(const [p,id] of [[a,A],[b,B]])assert.deepEqual(await p.evaluate(async ({id,project})=>{
    const old='speakbase.account.'+id;
    const preserved=JSON.parse(localStorage.getItem(old));
    const previousBlob=await localReleaseBlobGet(id+'/old-audio.wav');
    return {oldPreserved:preserved.h[0].synthetic==='old progress'&&localStorage.getItem(old+'.pending')==='1',
     oldQueuePreserved:JSON.parse(localStorage.getItem(old+'.uploads')).length===1,
     newQueue:uploads(id).length,oldBlobPreserved:!!previousBlob,newBlob:!!await loadLocalBlob(id+'/old-audio.wav'),
-    oldTopicInNew:db.topics.includes('old progress must never return'),namespace:accountKey(id).startsWith('speakbase.release-v2.example-staging.account.')};
-  },id),{oldPreserved:true,oldQueuePreserved:true,newQueue:0,oldBlobPreserved:true,newBlob:false,oldTopicInNew:false,namespace:true});
+    oldTopicInNew:db.topics.includes('old progress must never return'),namespace:accountKey(id).startsWith('speakbase.release-v2.'+project+'.account.')};
+  },{id,project}),{oldPreserved:true,oldQueuePreserved:true,newQueue:0,oldBlobPreserved:true,newBlob:false,oldTopicInNew:false,namespace:true});
   console.log('PASS old dirty progress and queued audio retained locally, new generation starts clean under same UUID');
   // Run the actual generated candidate after verified enrollment. Both
   // identities are synthetic; use the real navigation for all 11 routes.
@@ -162,7 +167,8 @@ const sdk=`window.supabase={createClient(){
   await b.locator('#profileSelect').click();assert.equal(await b.getByRole('button',{name:'Админ-панель',exact:true}).count(),0);
   assert.equal(await b.getByRole('button',{name:'Скачать именную копию прогресса (JSON)'}).count(),1);
   await b.getByRole('button',{name:'Выйти / сменить аккаунт'}).click();await b.locator('input[name=email]').waitFor();
-  assert.deepEqual(errors,[]);
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[],'No external request attempted');
+  if(releaseMode)console.log('PASS production-shaped static bytes with synthetic SDK/key, correct production namespace, zero external requests; not release approval');
  }catch(e){for(const p of pages)console.error('Synthetic UI:',(await p.locator('body').innerText()).slice(-1800));console.error('Synthetic page errors:',errors);throw e}finally{await browser.close();await new Promise(ok=>server.close(ok));if(tmp)require('node:fs').rmSync(tmp,{recursive:true,force:true})}
  console.log('PASS generated cloud candidate with synthetic SDK: entitlement gate, admin grant, UUID onboarding, actual sync code, second device, role menu, logout');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,52 @@
+name: Final static export parity and production-shaped browser review (synthetic only)
+on:
+  push:
+    branches: [review/release-export-parity-20261201]
+permissions:
+  contents: read
+jobs:
+  export-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact source and byte-for-byte export rehearsal without network
+        run: |
+          node scripts/verify-package42-entry.cjs
+          node_path="$(command -v node)"
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" QA_RELEASE_PARITY_REPORT="$3" "$4" scripts/test-release-export-parity.cjs' _ "$HOME" "$PATH" "$RUNNER_TEMP/release-export-parity.json" "$node_path"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-export-hash-proof
+          path: ${{ runner.temp }}/release-export-parity.json
+          if-no-files-found: error
+          retention-days: 30
+  release-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          npx playwright-core install --with-deps chromium
+      - name: Production-shaped output, synthetic SDK, isolated network
+        run: |
+          sudo unshare --net bash -c 'ip link set lo up; exec sudo -u "$SUDO_USER" -- env HOME="$1" PATH="$2" QA_CANDIDATE_VISUAL_DIR="$3" node database/staging/cloud-candidate-browser-test.cjs --synthetic-release' _ "$HOME" "$PATH" "$RUNNER_TEMP/release-visual"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-shaped-visual-review
+          path: ${{ runner.temp }}/release-visual
+          if-no-files-found: error
+          retention-days: 30
