@@ -1,0 +1,1947 @@
+{
+  "baseBankVersion": "20261128-speaking29",
+  "sourceCommit": "305c73f371c42620ed91036c3cde58627b2c95b0",
+  "status": "second text-based pragmatic screen, not independent human/audio acceptance",
+  "active": false,
+  "activationAllowed": false,
+  "items": [
+    {
+      "form": 7,
+      "pos": 0,
+      "source": "Have you finished with the scanner?",
+      "answer": "Yes, it's all yours.",
+      "originalDistractors": [
+        "The scanner is beside the printer.",
+        "It can scan both sides of a page.",
+        "The technician installed it yesterday."
+      ],
+      "distractors": [
+        "The scanner is beside the printer.",
+        "It can scan both sides of a page.",
+        "The technician installed it yesterday."
+      ],
+      "pragmaticRationale": "Asks whether scanner is free; reply confirms completion and permits use.",
+      "alternativeRationale": "Location, capabilities and installation do not indicate availability.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 1,
+      "source": "Which platform does the train leave from?",
+      "answer": "Platform six, I believe.",
+      "originalDistractors": [
+        "The journey takes about forty minutes.",
+        "The ticket includes a seat reservation.",
+        "There is a café in the main station."
+      ],
+      "distractors": [
+        "The journey takes about forty minutes.",
+        "The ticket includes a seat reservation.",
+        "There is a café in the main station."
+      ],
+      "pragmaticRationale": "Platform question; key gives platform six.",
+      "alternativeRationale": "Duration, ticket reservation and café do not give platform.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 2,
+      "source": "Do you think we should ask for an extension?",
+      "answer": "Yes, we're unlikely to finish by Monday.",
+      "originalDistractors": [
+        "The assignment counts for half our grade.",
+        "The instructions are on the course website.",
+        "The last assignment was a group project."
+      ],
+      "distractors": [
+        "The assignment counts for half our grade.",
+        "The instructions are on the course website.",
+        "The last assignment was a group project."
+      ],
+      "pragmaticRationale": "Suggestion to ask extension; key agrees and gives reason.",
+      "alternativeRationale": "Grade weight, website and previous project do not accept or reject the suggestion.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 3,
+      "source": "Is there a dress code for the interview?",
+      "answer": "Smart casual should be fine.",
+      "originalDistractors": [
+        "The interview will last half an hour.",
+        "The panel consists of three people.",
+        "The reception desk opens at eight."
+      ],
+      "distractors": [
+        "The interview will last half an hour.",
+        "The panel consists of three people.",
+        "The reception desk opens at eight."
+      ],
+      "pragmaticRationale": "Dress-code inquiry; key specifies attire.",
+      "alternativeRationale": "Duration, panel size and reception hours are distinct interview details.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 4,
+      "source": "Would you mind signing here?",
+      "answer": "Certainly. Do you need today's date too?",
+      "originalDistractors": [
+        "The signature on this form is quite faint.",
+        "The document contains three pages.",
+        "The office keeps the original copy."
+      ],
+      "distractors": [
+        "The signature on this form is quite faint.",
+        "The document contains three pages.",
+        "The office keeps the original copy."
+      ],
+      "pragmaticRationale": "Signature request; key agrees and asks about date.",
+      "alternativeRationale": "Existing signature, document size and storage are not agreement to sign.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 5,
+      "source": "I can't find the attachment.",
+      "answer": "Sorry, I'll resend the email with the file.",
+      "originalDistractors": [
+        "The subject line contains the project name.",
+        "Your address is in my contact list.",
+        "The email arrived this morning."
+      ],
+      "distractors": [
+        "The subject line contains the project name.",
+        "Your address is in my contact list.",
+        "The email arrived this morning."
+      ],
+      "pragmaticRationale": "Missing attachment; key offers to resend.",
+      "alternativeRationale": "Subject, address and receipt time do not restore attachment.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 6,
+      "source": "What are you up to this weekend?",
+      "answer": "I'm helping at the student fair.",
+      "originalDistractors": [
+        "I usually work on the third floor.",
+        "The fair took place last month.",
+        "My weekend shifts ended yesterday."
+      ],
+      "distractors": [
+        "I usually work on the third floor.",
+        "The fair took place last month.",
+        "My weekend shifts ended yesterday."
+      ],
+      "pragmaticRationale": "Weekend plans; key states activity.",
+      "alternativeRationale": "Work location and past fair or shifts do not specify plans.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 7,
+      "source": "Can we pick this up tomorrow?",
+      "answer": "Sure, let's continue after lunch.",
+      "originalDistractors": [
+        "The discussion started before lunch.",
+        "The printed report is on the table.",
+        "Tomorrow's agenda has already been circulated."
+      ],
+      "distractors": [
+        "The discussion started before lunch.",
+        "The printed report is on the table.",
+        "Tomorrow's agenda has already been circulated."
+      ],
+      "pragmaticRationale": "Request to resume tomorrow; key agrees and specifies time.",
+      "alternativeRationale": "Past start, report location and circulated agenda do not accept postponement.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 8,
+      "source": "How did you hear about the vacancy?",
+      "answer": "A colleague sent me the advertisement.",
+      "originalDistractors": [
+        "The position requires some previous experience.",
+        "The interview is scheduled for next week.",
+        "The successful applicant will start in June."
+      ],
+      "distractors": [
+        "The position requires some previous experience.",
+        "The interview is scheduled for next week.",
+        "The successful applicant will start in June."
+      ],
+      "pragmaticRationale": "How vacancy was discovered; key identifies colleague.",
+      "alternativeRationale": "Requirements, interview date and start date do not identify discovery channel.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 9,
+      "source": "The screen is too bright for me.",
+      "answer": "You can adjust the brightness here.",
+      "originalDistractors": [
+        "The display measures twenty-four inches.",
+        "The screen was replaced last month.",
+        "The keyboard has a backlight."
+      ],
+      "distractors": [
+        "The display measures twenty-four inches.",
+        "The screen was replaced last month.",
+        "The keyboard has a backlight."
+      ],
+      "pragmaticRationale": "Excessive brightness; key gives adjustment.",
+      "alternativeRationale": "Size, replacement and keyboard lighting do not solve screen brightness.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 10,
+      "source": "Do you want to come along?",
+      "answer": "Yes, where are we meeting?",
+      "originalDistractors": [
+        "The meeting lasted nearly an hour.",
+        "The invitation was sent on Friday.",
+        "The venue has recently been renovated."
+      ],
+      "distractors": [
+        "The meeting lasted nearly an hour.",
+        "The invitation was sent on Friday.",
+        "The venue has recently been renovated."
+      ],
+      "pragmaticRationale": "Invitation; key accepts and asks meeting place.",
+      "alternativeRationale": "Past meeting, invitation dispatch and venue renovation do not accept or decline.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 11,
+      "source": "Could I get a refund for this?",
+      "answer": "Certainly, may I see your receipt?",
+      "originalDistractors": [
+        "The receipt shows the purchase date.",
+        "The shop accepts contactless payments.",
+        "The item was on the top shelf."
+      ],
+      "distractors": [
+        "The receipt shows the purchase date.",
+        "The shop accepts contactless payments.",
+        "The item was on the top shelf."
+      ],
+      "pragmaticRationale": "Refund request; key agrees and asks for receipt.",
+      "alternativeRationale": "Receipt date, payment method and shelf location do not indicate refund decision.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 12,
+      "source": "I didn't expect to see you here.",
+      "answer": "Neither did I! What brings you here?",
+      "originalDistractors": [
+        "The event starts at half past six.",
+        "The hall has two entrances.",
+        "The invitation includes a map."
+      ],
+      "distractors": [
+        "The event starts at half past six.",
+        "The hall has two entrances.",
+        "The invitation includes a map."
+      ],
+      "pragmaticRationale": "Unexpected encounter; key reciprocates surprise.",
+      "alternativeRationale": "Event time, entrances and map do not acknowledge surprise.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 13,
+      "source": "Is there somewhere I can charge my phone?",
+      "answer": "There's a socket next to that bench.",
+      "originalDistractors": [
+        "The phone has a new battery.",
+        "The bench was installed last week.",
+        "The café sells phone cases."
+      ],
+      "distractors": [
+        "The phone has a new battery.",
+        "The bench was installed last week.",
+        "The café sells phone cases."
+      ],
+      "pragmaticRationale": "Charging location; key identifies socket.",
+      "alternativeRationale": "Battery, bench age and phone cases do not locate a socket.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 14,
+      "source": "Do you mind taking notes for me?",
+      "answer": "Of course, I'll send them after class.",
+      "originalDistractors": [
+        "The lecture notes cover three chapters.",
+        "The classroom is on the ground floor.",
+        "The class usually ends at four."
+      ],
+      "distractors": [
+        "The lecture notes cover three chapters.",
+        "The classroom is on the ground floor.",
+        "The class usually ends at four."
+      ],
+      "pragmaticRationale": "Request for notes; key agrees.",
+      "alternativeRationale": "Content, location and end time do not respond to request.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 15,
+      "source": "How soon can you deliver the desk?",
+      "answer": "We can bring it on Wednesday.",
+      "originalDistractors": [
+        "The desk is made from solid wood.",
+        "The delivery charge depends on the distance.",
+        "The showroom has several similar models."
+      ],
+      "distractors": [
+        "The desk is made from solid wood.",
+        "The delivery charge depends on the distance.",
+        "The showroom has several similar models."
+      ],
+      "pragmaticRationale": "Delivery timing; key gives Wednesday.",
+      "alternativeRationale": "Material, charge and similar models do not answer delivery time.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 7,
+      "pos": 16,
+      "source": "I owe you an apology.",
+      "answer": "That's all right; let's forget about it.",
+      "originalDistractors": [
+        "The meeting ended early yesterday.",
+        "The original message is still in my inbox.",
+        "The arrangements have been confirmed."
+      ],
+      "distractors": [
+        "The meeting ended early yesterday.",
+        "The original message is still in my inbox.",
+        "The arrangements have been confirmed."
+      ],
+      "pragmaticRationale": "Apology; key accepts.",
+      "alternativeRationale": "Past meeting, message and arrangements do not acknowledge apology.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 0,
+      "source": "Could you spare a few minutes?",
+      "answer": "Yes, what did you want to discuss?",
+      "originalDistractors": [
+        "The discussion took place yesterday.",
+        "The appointment is listed on the noticeboard.",
+        "The meeting room seats six people."
+      ],
+      "distractors": [
+        "The discussion took place yesterday.",
+        "The appointment is listed on the noticeboard.",
+        "The meeting room seats six people."
+      ],
+      "pragmaticRationale": "Request for a few minutes; key agrees.",
+      "alternativeRationale": "Past discussion, noticeboard and room capacity do not establish availability.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 1,
+      "source": "What's the catch?",
+      "answer": "There isn't one, but you must register first.",
+      "originalDistractors": [
+        "Registration opens on the first of May.",
+        "The advertisement is on the front page.",
+        "The offer was announced last week."
+      ],
+      "distractors": [
+        "Registration opens on the first of May.",
+        "The advertisement is on the front page.",
+        "The offer was announced last week."
+      ],
+      "pragmaticRationale": "Idiomatic question about hidden conditions; key denies hidden catch and states registration.",
+      "alternativeRationale": "Registration opening date, advertisement location and announcement date do not answer whether there is a catch.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 2,
+      "source": "Are you coming to the rehearsal?",
+      "answer": "Yes, I'll be there at six.",
+      "originalDistractors": [
+        "The rehearsal room has excellent acoustics.",
+        "The performance is on Saturday.",
+        "The costumes are in the dressing room."
+      ],
+      "distractors": [
+        "The rehearsal room has excellent acoustics.",
+        "The performance is on Saturday.",
+        "The costumes are in the dressing room."
+      ],
+      "pragmaticRationale": "Rehearsal attendance; key confirms.",
+      "alternativeRationale": "Acoustics, performance date and costume location do not indicate attendance.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 3,
+      "source": "Can you send it in a different format?",
+      "answer": "Sure, would a PDF work?",
+      "originalDistractors": [
+        "The file contains several large photographs.",
+        "The original document was written yesterday.",
+        "The folder is shared with the whole group."
+      ],
+      "distractors": [
+        "The file contains several large photographs.",
+        "The original document was written yesterday.",
+        "The folder is shared with the whole group."
+      ],
+      "pragmaticRationale": "Format-change request; key agrees and proposes PDF.",
+      "alternativeRationale": "Images, date and sharing do not confirm conversion.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 4,
+      "source": "Would you like to go over the answers?",
+      "answer": "Yes, especially the ones I got wrong.",
+      "originalDistractors": [
+        "The answer sheet is printed on both sides.",
+        "The results will be published next month.",
+        "The exam contained four sections."
+      ],
+      "distractors": [
+        "The answer sheet is printed on both sides.",
+        "The results will be published next month.",
+        "The exam contained four sections."
+      ],
+      "pragmaticRationale": "Offer to review answers; key accepts.",
+      "alternativeRationale": "Sheet, results date and section count do not accept or decline.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 5,
+      "source": "How do I get to the student centre?",
+      "answer": "Follow this path past the library.",
+      "originalDistractors": [
+        "The student centre offers several services.",
+        "The library is closed on Sundays.",
+        "The path was repaired last summer."
+      ],
+      "distractors": [
+        "The student centre offers several services.",
+        "The library is closed on Sundays.",
+        "The path was repaired last summer."
+      ],
+      "pragmaticRationale": "Directions; key gives route.",
+      "alternativeRationale": "Services, closing day and path maintenance do not give route.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 6,
+      "source": "I'm afraid we're fully booked.",
+      "answer": "Do you have a waiting list?",
+      "originalDistractors": [
+        "The booking confirmation includes a reference number.",
+        "The venue has recently changed its opening hours.",
+        "The standard rate includes breakfast."
+      ],
+      "distractors": [
+        "The booking confirmation includes a reference number.",
+        "The venue has recently changed its opening hours.",
+        "The standard rate includes breakfast."
+      ],
+      "pragmaticRationale": "Fully booked; key asks about waiting list.",
+      "alternativeRationale": "Confirmation, opening hours and rate details do not address unavailable booking.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 7,
+      "source": "Are we on the right track?",
+      "answer": "I think so; our results match the prediction.",
+      "originalDistractors": [
+        "The report contains three separate tables.",
+        "The predicted values are written in the appendix.",
+        "The equipment arrived this morning."
+      ],
+      "distractors": [
+        "The report contains three separate tables.",
+        "The predicted values are written in the appendix.",
+        "The equipment arrived this morning."
+      ],
+      "pragmaticRationale": "Progress toward goal; key confirms using predicted results.",
+      "alternativeRationale": "Tables, prediction location and delivery date do not indicate results agree.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 8,
+      "source": "Could you check my pronunciation?",
+      "answer": "Certainly, read the sentence aloud.",
+      "originalDistractors": [
+        "The sentence contains eight words.",
+        "The dictionary has a pronunciation guide.",
+        "The recording is stored in the course folder."
+      ],
+      "distractors": [
+        "The sentence contains eight words.",
+        "The dictionary uses a different typeface.",
+        "The recording is stored in the course folder."
+      ],
+      "pragmaticRationale": "Pronunciation check request; key offers direct assessment.",
+      "alternativeRationale": "Dictionary guide may be a plausible alternative suggestion; replace with a neutral dictionary detail.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 8,
+      "pos": 9,
+      "source": "It looks like rain.",
+      "answer": "Let's bring an umbrella.",
+      "originalDistractors": [
+        "The forecast is updated every morning.",
+        "The umbrella stand is by the entrance.",
+        "The garden was watered yesterday."
+      ],
+      "distractors": [
+        "The forecast is updated every morning.",
+        "The umbrella stand was bought last week.",
+        "The garden was watered yesterday."
+      ],
+      "pragmaticRationale": "Anticipated rain; key proposes umbrella.",
+      "alternativeRationale": "Forecast frequency and umbrella location may imply preparing to leave; remove the direct umbrella-location cue.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 8,
+      "pos": 10,
+      "source": "Does this bus stop near the museum?",
+      "answer": "Yes, get off at the next stop.",
+      "originalDistractors": [
+        "The museum has a new exhibition.",
+        "The bus fare is two euros.",
+        "The timetable changes every September."
+      ],
+      "distractors": [
+        "The museum has a new exhibition.",
+        "The bus fare is two euros.",
+        "The timetable changes every September."
+      ],
+      "pragmaticRationale": "Bus stop inquiry; key confirms next stop.",
+      "alternativeRationale": "Museum, fare and annual timetable change do not establish route.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 11,
+      "source": "How long is the warranty?",
+      "answer": "Two years from the purchase date.",
+      "originalDistractors": [
+        "The warranty covers manufacturing defects.",
+        "The purchase receipt is in the box.",
+        "The product is available in two colours."
+      ],
+      "distractors": [
+        "The warranty covers manufacturing defects.",
+        "The purchase receipt is in the box.",
+        "The product is available in two colours."
+      ],
+      "pragmaticRationale": "Warranty duration; key states two years.",
+      "alternativeRationale": "Coverage, receipt and colours are not duration.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 12,
+      "source": "Would it be all right to use your desk?",
+      "answer": "Of course, I won't need it until noon.",
+      "originalDistractors": [
+        "The desk has two drawers.",
+        "The office is on the second floor.",
+        "The chair was replaced last week."
+      ],
+      "distractors": [
+        "The desk has two drawers.",
+        "The office is on the second floor.",
+        "The chair was replaced last week."
+      ],
+      "pragmaticRationale": "Permission to use desk; key grants.",
+      "alternativeRationale": "Drawers, office and chair are not permission.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 13,
+      "source": "I forgot to include the reference list.",
+      "answer": "You should add it before submitting.",
+      "originalDistractors": [
+        "The reference list is usually at the end.",
+        "The submission portal uses a password.",
+        "The assignment contains three sections."
+      ],
+      "distractors": [
+        "The reference list uses a smaller font.",
+        "The submission portal uses a password.",
+        "The assignment contains three sections."
+      ],
+      "pragmaticRationale": "Missing references; key advises adding before submission.",
+      "alternativeRationale": "Usual location at end may provide relevant repair advice; replace with unrelated formatting detail.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 8,
+      "pos": 14,
+      "source": "Have you decided which module to take?",
+      "answer": "Yes, I'm choosing applied statistics.",
+      "originalDistractors": [
+        "The modules are taught in different rooms.",
+        "The course guide is available online.",
+        "The registration period lasts two weeks."
+      ],
+      "distractors": [
+        "The modules are taught in different rooms.",
+        "The course guide is available online.",
+        "The registration period lasts two weeks."
+      ],
+      "pragmaticRationale": "Module choice; key identifies applied statistics.",
+      "alternativeRationale": "Rooms, guide and registration do not state choice.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 15,
+      "source": "Could I try these shoes on?",
+      "answer": "Certainly, there's a seat by the mirror.",
+      "originalDistractors": [
+        "The shoes are made of leather.",
+        "The mirror was moved this morning.",
+        "The shop accepts gift cards."
+      ],
+      "distractors": [
+        "The shoes are made of leather.",
+        "The mirror was moved this morning.",
+        "The shop accepts gift cards."
+      ],
+      "pragmaticRationale": "Permission to try shoes; key grants.",
+      "alternativeRationale": "Material, mirror relocation and gift cards do not grant permission.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 8,
+      "pos": 16,
+      "source": "It's been ages since we last met.",
+      "answer": "I know! How have you been?",
+      "originalDistractors": [
+        "The meeting room is available this afternoon.",
+        "The last bus leaves at eleven.",
+        "The café opened two years ago."
+      ],
+      "distractors": [
+        "The meeting room is available this afternoon.",
+        "The last bus leaves at eleven.",
+        "The café opened two years ago."
+      ],
+      "pragmaticRationale": "Long absence; key acknowledges and asks about wellbeing.",
+      "alternativeRationale": "Room, bus and café facts do not acknowledge reunion.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 0,
+      "source": "Would you mind giving me a lift?",
+      "answer": "Sure, where do you need to go?",
+      "originalDistractors": [
+        "The lift in this building serves four floors.",
+        "The car park closes at midnight.",
+        "The fuel gauge shows half a tank."
+      ],
+      "distractors": [
+        "The lift in this building serves four floors.",
+        "The car park closes at midnight.",
+        "The fuel gauge shows half a tank."
+      ],
+      "pragmaticRationale": "Request for ride; key agrees and asks destination.",
+      "alternativeRationale": "Elevator, car park and fuel gauge are not agreement.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 1,
+      "source": "Do you know how this works?",
+      "answer": "Yes, let me demonstrate it.",
+      "originalDistractors": [
+        "The instruction booklet has twelve pages.",
+        "The device comes in a cardboard box.",
+        "The equipment was purchased in March."
+      ],
+      "distractors": [
+        "The instruction booklet has twelve pages.",
+        "The device comes in a cardboard box.",
+        "The equipment was purchased in March."
+      ],
+      "pragmaticRationale": "How device works; key offers demonstration.",
+      "alternativeRationale": "Booklet length, packaging and purchase date do not explain operation.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 2,
+      "source": "I'm going to have to reschedule.",
+      "answer": "That's fine; which day is better?",
+      "originalDistractors": [
+        "The original appointment lasted an hour.",
+        "The booking reference is on the receipt.",
+        "The calendar shows a public holiday next month."
+      ],
+      "distractors": [
+        "The original appointment lasted an hour.",
+        "The booking reference is on the receipt.",
+        "The calendar shows a public holiday next month."
+      ],
+      "pragmaticRationale": "Need to reschedule; key accepts and asks day.",
+      "alternativeRationale": "Prior duration, reference and holiday do not address new appointment.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 3,
+      "source": "Is the price negotiable?",
+      "answer": "We might be able to offer a small discount.",
+      "originalDistractors": [
+        "The price is displayed next to the item.",
+        "The total includes the delivery fee.",
+        "The shop accepts several payment methods."
+      ],
+      "distractors": [
+        "The price is displayed next to the item.",
+        "The total includes the delivery fee.",
+        "The shop accepts several payment methods."
+      ],
+      "pragmaticRationale": "Negotiability; key offers possible discount.",
+      "alternativeRationale": "Displayed price, delivery fee and payment methods do not indicate negotiability.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 4,
+      "source": "Could you save me a seat?",
+      "answer": "Of course, I'll keep the chair next to me free.",
+      "originalDistractors": [
+        "The room has sixty seats.",
+        "The seat numbers appear on the tickets.",
+        "The chairs were arranged this morning."
+      ],
+      "distractors": [
+        "The room has sixty seats.",
+        "The seat numbers appear on the tickets.",
+        "The chairs were arranged this morning."
+      ],
+      "pragmaticRationale": "Request to save seat; key agrees.",
+      "alternativeRationale": "Capacity, ticket numbering and chair arrangement do not reserve a place.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 5,
+      "source": "What did you make of the news?",
+      "answer": "I was surprised by the decision.",
+      "originalDistractors": [
+        "The announcement appeared on the website.",
+        "The article has a photograph at the top.",
+        "The news bulletin starts at six."
+      ],
+      "distractors": [
+        "The announcement appeared on the website.",
+        "The article has a photograph at the top.",
+        "The news bulletin starts at six."
+      ],
+      "pragmaticRationale": "Opinion about news; key expresses surprise.",
+      "alternativeRationale": "Publication location, photograph and bulletin time do not give opinion.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 6,
+      "source": "Can I leave this here for a while?",
+      "answer": "Yes, just collect it before we close.",
+      "originalDistractors": [
+        "The storage shelf is made of metal.",
+        "The opening hours are posted on the wall.",
+        "The parcel was delivered this morning."
+      ],
+      "distractors": [
+        "The storage shelf is made of metal.",
+        "The opening hours are posted on the wall.",
+        "The parcel was delivered this morning."
+      ],
+      "pragmaticRationale": "Permission to leave object; key grants with deadline.",
+      "alternativeRationale": "Shelf material, posted hours and parcel arrival do not grant permission.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 7,
+      "source": "I'd like to withdraw from the course.",
+      "answer": "You'll need to complete a withdrawal form.",
+      "originalDistractors": [
+        "The course includes a final project.",
+        "The next lecture is in room twelve.",
+        "The course handbook lists the assessment dates."
+      ],
+      "distractors": [
+        "The course includes a final project.",
+        "The next lecture is in room twelve.",
+        "The course handbook lists the assessment dates."
+      ],
+      "pragmaticRationale": "Withdrawal intention; key explains required form.",
+      "alternativeRationale": "Course content, lecture room and assessment dates do not explain withdrawal.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 8,
+      "source": "Are you familiar with this software?",
+      "answer": "Yes, I used it during my internship.",
+      "originalDistractors": [
+        "The software licence expires in December.",
+        "The installer is stored on the shared drive.",
+        "The latest version has a different logo."
+      ],
+      "distractors": [
+        "The software licence expires in December.",
+        "The installer is stored on the shared drive.",
+        "The latest version has a different logo."
+      ],
+      "pragmaticRationale": "Software familiarity; key cites experience.",
+      "alternativeRationale": "Licence, installer and logo do not indicate experience.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 9,
+      "source": "Could you let me know when you're ready?",
+      "answer": "Certainly, I'll send you a message.",
+      "originalDistractors": [
+        "The message includes the meeting agenda.",
+        "The preparation materials are on the desk.",
+        "The notification settings changed yesterday."
+      ],
+      "distractors": [
+        "The message includes the meeting agenda.",
+        "The preparation materials are on the desk.",
+        "The notification settings changed yesterday."
+      ],
+      "pragmaticRationale": "Request for readiness notification; key agrees.",
+      "alternativeRationale": "Message content, material location and settings do not promise notification.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 10,
+      "source": "I have mixed feelings about the proposal.",
+      "answer": "Which aspects concern you?",
+      "originalDistractors": [
+        "The proposal is eight pages long.",
+        "The committee met on Tuesday.",
+        "The proposed budget is attached to the email."
+      ],
+      "distractors": [
+        "The proposal is eight pages long.",
+        "The committee met on Tuesday.",
+        "The proposed budget is attached to the email."
+      ],
+      "pragmaticRationale": "Mixed feelings; key asks concerns.",
+      "alternativeRationale": "Length, meeting date and budget attachment do not engage with concerns.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 11,
+      "source": "Is breakfast included in the room rate?",
+      "answer": "Yes, it's served between seven and ten.",
+      "originalDistractors": [
+        "Breakfast is served in the ground-floor restaurant.",
+        "The room rate depends on the season.",
+        "The bill is payable at checkout."
+      ],
+      "distractors": [
+        "The ground-floor restaurant has a separate lunch menu.",
+        "The room rate depends on the season.",
+        "The bill is payable at checkout."
+      ],
+      "pragmaticRationale": "Breakfast inclusion; key explicitly confirms.",
+      "alternativeRationale": "Restaurant location is a potentially indirect confirmation of breakfast service, but not inclusion; replace.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 9,
+      "pos": 12,
+      "source": "What brings you to the library today?",
+      "answer": "I'm looking for sources for my assignment.",
+      "originalDistractors": [
+        "The library has three reading rooms.",
+        "The nearest bus stop is outside the entrance.",
+        "The study desks were replaced last month."
+      ],
+      "distractors": [
+        "The library has three reading rooms.",
+        "The nearest bus stop is outside the entrance.",
+        "The study desks were replaced last month."
+      ],
+      "pragmaticRationale": "Purpose of library visit; key states research.",
+      "alternativeRationale": "Rooms, bus stop and desk replacement do not explain purpose.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 13,
+      "source": "Could you speak a little more slowly?",
+      "answer": "Of course, I'll repeat that last sentence.",
+      "originalDistractors": [
+        "The sentence is printed on the board.",
+        "The lecture was recorded yesterday.",
+        "The speaker's microphone is wireless."
+      ],
+      "distractors": [
+        "The sentence is printed on the board.",
+        "The lecture was recorded yesterday.",
+        "The speaker's microphone is wireless."
+      ],
+      "pragmaticRationale": "Request to slow down; key agrees and offers repetition.",
+      "alternativeRationale": "Board, recording and microphone do not agree to slower speech.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 14,
+      "source": "I've got some good news.",
+      "answer": "Really? Tell me what happened.",
+      "originalDistractors": [
+        "The news site has a new design.",
+        "The announcement is in the afternoon bulletin.",
+        "The newspaper is delivered every morning."
+      ],
+      "distractors": [
+        "The news site has a new design.",
+        "The announcement is in the afternoon bulletin.",
+        "The newspaper is delivered every morning."
+      ],
+      "pragmaticRationale": "Good news; key invites details.",
+      "alternativeRationale": "News website, bulletin and delivery do not respond to personal news.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 15,
+      "source": "How can I reach customer support?",
+      "answer": "Use the chat button on our website.",
+      "originalDistractors": [
+        "The support team handles warranty claims.",
+        "The website was redesigned last month.",
+        "The customer account contains past orders."
+      ],
+      "distractors": [
+        "The support team handles warranty claims.",
+        "The website was redesigned last month.",
+        "The customer account contains past orders."
+      ],
+      "pragmaticRationale": "How to contact support; key specifies chat.",
+      "alternativeRationale": "Scope of support, redesign and order history do not provide channel.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 9,
+      "pos": 16,
+      "source": "Do you want the window open or closed?",
+      "answer": "Closed, please; it's getting cold.",
+      "originalDistractors": [
+        "The window was cleaned this morning.",
+        "The room faces the courtyard.",
+        "The glass is double glazed."
+      ],
+      "distractors": [
+        "The window was cleaned this morning.",
+        "The room faces the courtyard.",
+        "The glass is double glazed."
+      ],
+      "pragmaticRationale": "Preference for open/closed window; key selects closed.",
+      "alternativeRationale": "Cleaning, orientation and glazing do not express preference.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 0,
+      "source": "Have you got a minute to spare?",
+      "answer": "Sure. Is something wrong?",
+      "originalDistractors": [
+        "I'll need about ten more minutes to finish this.",
+        "The meeting is scheduled for a full hour.",
+        "I've already used my break for today."
+      ],
+      "distractors": [
+        "The clock is about ten minutes fast.",
+        "The meeting is scheduled for a full hour.",
+        "My break is listed in the staff timetable."
+      ],
+      "pragmaticRationale": "Request for a minute; key agrees.",
+      "alternativeRationale": "Needing ten more minutes is a natural refusal/postponement; having used break can imply unavailability. Replace both.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 10,
+      "pos": 1,
+      "source": "What did the lecturer mean by that?",
+      "answer": "I think she was distinguishing the two methods.",
+      "originalDistractors": [
+        "She explained it just before the break.",
+        "I took notes on the previous example.",
+        "The slide is available on the course website."
+      ],
+      "distractors": [
+        "She explained it just before the break.",
+        "I took notes on the previous example.",
+        "The slide is available on the course website."
+      ],
+      "pragmaticRationale": "Meaning clarification; key interprets two methods.",
+      "alternativeRationale": "Time, notes and slide location do not explain meaning.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 2,
+      "source": "Could I take a rain check?",
+      "answer": "Of course. Let's arrange it another day.",
+      "originalDistractors": [
+        "The booking includes a second ticket.",
+        "I haven't decided how to get there.",
+        "The event was originally planned for Friday."
+      ],
+      "distractors": [
+        "The booking includes a second ticket.",
+        "I haven't decided how to get there.",
+        "The event was originally planned for Friday."
+      ],
+      "pragmaticRationale": "Rain-check idiom; key agrees to postpone.",
+      "alternativeRationale": "Ticket, transport and original date do not respond to postponement.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 3,
+      "source": "Is this the queue for registration?",
+      "answer": "Yes, the other line is for payments.",
+      "originalDistractors": [
+        "Registration requires a photo ID.",
+        "The payment desk accepts cards.",
+        "I joined the queue about five minutes ago."
+      ],
+      "distractors": [
+        "Registration requires a photo ID.",
+        "The payment desk accepts cards.",
+        "I joined the queue about five minutes ago."
+      ],
+      "pragmaticRationale": "Queue identity; key confirms and distinguishes lines.",
+      "alternativeRationale": "Requirements, payment and arrival do not identify queue.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 4,
+      "source": "How's your project coming along?",
+      "answer": "We've finished the research and started writing.",
+      "originalDistractors": [
+        "We're working with two other students.",
+        "The project is about public transport.",
+        "The final report will be marked by our tutor."
+      ],
+      "distractors": [
+        "We're working with two other students.",
+        "The project is about public transport.",
+        "The final report will be marked by our tutor."
+      ],
+      "pragmaticRationale": "Project progress; key states completed and current stages.",
+      "alternativeRationale": "Team size, topic and grading do not establish progress.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 5,
+      "source": "I think I'll give it a miss.",
+      "answer": "That's fine; perhaps next time.",
+      "originalDistractors": [
+        "The invitation came from my department.",
+        "We usually meet in the main hall.",
+        "I'll check how many people have signed up."
+      ],
+      "distractors": [
+        "The invitation came from my department.",
+        "We usually meet in the main hall.",
+        "I'll check how many people have signed up."
+      ],
+      "pragmaticRationale": "Declining participation; key accepts.",
+      "alternativeRationale": "Invitation origin, usual venue and signups do not acknowledge refusal.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 6,
+      "source": "Would you check these figures?",
+      "answer": "Sure, I'll compare them with the source.",
+      "originalDistractors": [
+        "The figures came from the annual report.",
+        "I'll use a larger font in the chart.",
+        "The total is printed at the bottom of the page."
+      ],
+      "distractors": [
+        "The figures came from the annual report.",
+        "I'll use a larger font in the chart.",
+        "The total is printed at the bottom of the page."
+      ],
+      "pragmaticRationale": "Request to check figures; key agrees to compare source.",
+      "alternativeRationale": "Source, larger font and printed total do not agree to verify.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 7,
+      "source": "Can I get a word in?",
+      "answer": "Of course, go ahead.",
+      "originalDistractors": [
+        "I heard that part of the presentation.",
+        "We've already introduced everyone.",
+        "The discussion is about the budget."
+      ],
+      "distractors": [
+        "I heard that part of the presentation.",
+        "We've already introduced everyone.",
+        "The discussion is about the budget."
+      ],
+      "pragmaticRationale": "Request to speak; key grants turn.",
+      "alternativeRationale": "Prior listening, introductions and topic do not give permission.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 8,
+      "source": "Is there a deadline for applications?",
+      "answer": "Yes, they must arrive by the fifteenth.",
+      "originalDistractors": [
+        "Applications must include a reference.",
+        "The application form is available online.",
+        "The admissions office opens at nine."
+      ],
+      "distractors": [
+        "Applications must include a reference.",
+        "The application form is available online.",
+        "The admissions office opens at nine."
+      ],
+      "pragmaticRationale": "Application deadline; key gives date.",
+      "alternativeRationale": "Reference, form and office hours do not give deadline.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 9,
+      "source": "What's holding things up?",
+      "answer": "We're waiting for the replacement part.",
+      "originalDistractors": [
+        "The delivery is for the main workshop.",
+        "We ordered the original part online.",
+        "The replacement comes with a warranty."
+      ],
+      "distractors": [
+        "The delivery is for the main workshop.",
+        "We ordered the original part online.",
+        "The replacement comes with a warranty."
+      ],
+      "pragmaticRationale": "Cause of delay; key identifies awaited part.",
+      "alternativeRationale": "Delivery destination, order and warranty do not explain delay.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 10,
+      "source": "I haven't heard back from them.",
+      "answer": "Perhaps send a polite follow-up.",
+      "originalDistractors": [
+        "Their office is on the second floor.",
+        "I received a message from another department.",
+        "The original email included the attachment."
+      ],
+      "distractors": [
+        "Their office is on the second floor.",
+        "I received a message from another department.",
+        "The original email included the attachment."
+      ],
+      "pragmaticRationale": "No reply received; key suggests follow-up.",
+      "alternativeRationale": "Office location could suggest visiting but does not state it; other details do not address nonresponse.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 11,
+      "source": "Could you point me in the right direction?",
+      "answer": "Certainly. The office is through that door.",
+      "originalDistractors": [
+        "The office handles student records.",
+        "I submitted my form there yesterday.",
+        "The door needs to be kept unlocked."
+      ],
+      "distractors": [
+        "The office handles student records.",
+        "I submitted my form there yesterday.",
+        "The door needs to be kept unlocked."
+      ],
+      "pragmaticRationale": "Direction request; key gives door.",
+      "alternativeRationale": "Office scope, past submission and door-lock rule do not provide direction.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 12,
+      "source": "Are you sure the figures add up?",
+      "answer": "Let me check the totals again.",
+      "originalDistractors": [
+        "The figures are expressed in percentages.",
+        "I'll put the table in the appendix.",
+        "The spreadsheet contains three worksheets."
+      ],
+      "distractors": [
+        "The figures are expressed in percentages.",
+        "I'll put the table in the appendix.",
+        "The spreadsheet contains three worksheets."
+      ],
+      "pragmaticRationale": "Checking arithmetic; key offers recheck.",
+      "alternativeRationale": "Percentages, appendix and sheet count do not confirm totals.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 13,
+      "source": "I'm afraid I can't lend you my book.",
+      "answer": "No worries, I'll try the library.",
+      "originalDistractors": [
+        "The book has twelve chapters.",
+        "I returned my own copy last week.",
+        "The reading list includes another edition."
+      ],
+      "distractors": [
+        "The book has twelve chapters.",
+        "I returned my own copy last week.",
+        "The reading list includes another edition."
+      ],
+      "pragmaticRationale": "Refusal to lend book; key accepts and offers alternative.",
+      "alternativeRationale": "Chapters, previous return and another edition do not acknowledge refusal.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 14,
+      "source": "Do you want me to go first?",
+      "answer": "Yes, please demonstrate the process.",
+      "originalDistractors": [
+        "The demonstration usually takes five minutes.",
+        "We have enough equipment for both groups.",
+        "The instructions are on the first page."
+      ],
+      "distractors": [
+        "The demonstration usually takes five minutes.",
+        "We have enough equipment for both groups.",
+        "The instructions are on the first page."
+      ],
+      "pragmaticRationale": "Offer to go first; key accepts and requests demonstration.",
+      "alternativeRationale": "Duration, equipment and instructions do not select order.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 15,
+      "source": "How come you changed your topic?",
+      "answer": "I found more useful sources for this one.",
+      "originalDistractors": [
+        "Our tutor assigned the project in September.",
+        "The new topic appears in the course outline.",
+        "We have to submit the report on Friday."
+      ],
+      "distractors": [
+        "Our tutor assigned the project in September.",
+        "The new topic appears in the course outline.",
+        "We have to submit the report on Friday."
+      ],
+      "pragmaticRationale": "Reason for topic change; key cites better sources.",
+      "alternativeRationale": "Assignment date, outline and deadline do not explain motivation.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 10,
+      "pos": 16,
+      "source": "Thanks for bearing with me.",
+      "answer": "No problem; these things take time.",
+      "originalDistractors": [
+        "The appointment was booked online.",
+        "I brought a copy of the receipt.",
+        "The service desk closes at half past four."
+      ],
+      "distractors": [
+        "The appointment was booked online.",
+        "I brought a copy of the receipt.",
+        "The service desk closes at half past four."
+      ],
+      "pragmaticRationale": "Thanks for patience; key acknowledges.",
+      "alternativeRationale": "Booking, receipt and office hours do not acknowledge gratitude.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 0,
+      "source": "Did you get the gist of the article?",
+      "answer": "Yes, it argues for a different approach.",
+      "originalDistractors": [
+        "I read it on the train yesterday.",
+        "The author teaches at a nearby university.",
+        "The journal publishes four issues a year."
+      ],
+      "distractors": [
+        "I read it on the train yesterday.",
+        "The author teaches at a nearby university.",
+        "The journal publishes four issues a year."
+      ],
+      "pragmaticRationale": "Gist inquiry; key summarizes argument.",
+      "alternativeRationale": "Reading on train does not show comprehension; author and publication frequency do not summarize.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 1,
+      "source": "Could you keep me posted?",
+      "answer": "Certainly, I'll let you know when we hear more.",
+      "originalDistractors": [
+        "The contact list is in the shared folder.",
+        "I received the previous announcement yesterday.",
+        "The team meets every Thursday morning."
+      ],
+      "distractors": [
+        "The contact list is in the shared folder.",
+        "I received the previous announcement yesterday.",
+        "The team meets every Thursday morning."
+      ],
+      "pragmaticRationale": "Request for updates; key agrees.",
+      "alternativeRationale": "Contact list, earlier announcement and meeting time do not promise updates.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 2,
+      "source": "How much notice do you need?",
+      "answer": "At least two days would be helpful.",
+      "originalDistractors": [
+        "The work itself takes about two hours.",
+        "I usually send the reminder by email.",
+        "The appointment is in the afternoon."
+      ],
+      "distractors": [
+        "The work itself takes about two hours.",
+        "I usually send the reminder by email.",
+        "The appointment is in the afternoon."
+      ],
+      "pragmaticRationale": "Required notice; key gives two days.",
+      "alternativeRationale": "Work duration, reminder channel and appointment time are not notice.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 3,
+      "source": "Are you happy with the arrangement?",
+      "answer": "Yes, the new timetable suits me.",
+      "originalDistractors": [
+        "The arrangement was discussed at our last meeting.",
+        "The timetable covers the whole semester.",
+        "I printed a copy for each participant."
+      ],
+      "distractors": [
+        "The arrangement was discussed at our last meeting.",
+        "The timetable covers the whole semester.",
+        "I printed a copy for each participant."
+      ],
+      "pragmaticRationale": "Satisfaction question; key states timetable suits.",
+      "alternativeRationale": "Discussion, scope and printed copies do not express satisfaction.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 4,
+      "source": "I may have got the wrong end of the stick.",
+      "answer": "Let's clarify what was actually agreed.",
+      "originalDistractors": [
+        "The agreement was signed on Monday.",
+        "We discussed the second proposal first.",
+        "The meeting took place in the smaller room."
+      ],
+      "distractors": [
+        "The agreement was signed on Monday.",
+        "We discussed the second proposal first.",
+        "The meeting took place in the smaller room."
+      ],
+      "pragmaticRationale": "Misunderstanding idiom; key suggests clarifying.",
+      "alternativeRationale": "Agreement signing and discussion sequence may be relevant facts but do not clarify meaning.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 5,
+      "source": "Would you be able to swap places with me?",
+      "answer": "Sure, I'll move to your seat.",
+      "originalDistractors": [
+        "My ticket includes a reserved seat.",
+        "The seats are numbered from the front.",
+        "I arrived with the first group of passengers."
+      ],
+      "distractors": [
+        "My ticket was printed at the station.",
+        "The seats are numbered from the front.",
+        "I arrived with the first group of passengers."
+      ],
+      "pragmaticRationale": "Request to swap seats; key agrees.",
+      "alternativeRationale": "Reserved-seat ticket could be a valid indirect refusal; replace.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 11,
+      "pos": 6,
+      "source": "Can you remind me how much I owe?",
+      "answer": "Twelve euros for the tickets.",
+      "originalDistractors": [
+        "The tickets were purchased yesterday.",
+        "The receipt includes the booking reference.",
+        "I paid for the tickets by card."
+      ],
+      "distractors": [
+        "The tickets were purchased yesterday.",
+        "The receipt includes the booking reference.",
+        "I paid for the tickets by card."
+      ],
+      "pragmaticRationale": "Amount owed; key gives twelve euros.",
+      "alternativeRationale": "Purchase date, booking reference and payment method are not amount.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 7,
+      "source": "How did you find out about the change?",
+      "answer": "The coordinator sent us an email.",
+      "originalDistractors": [
+        "The change affects the afternoon session.",
+        "The new schedule is effective next week.",
+        "We need to inform the other students."
+      ],
+      "distractors": [
+        "The change affects the afternoon session.",
+        "The new schedule is effective next week.",
+        "We need to inform the other students."
+      ],
+      "pragmaticRationale": "Source of news; key cites email.",
+      "alternativeRationale": "Affected session, effective date and informing others do not identify source.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 8,
+      "source": "Could you make a note of that?",
+      "answer": "Yes, I'll add it to the minutes.",
+      "originalDistractors": [
+        "The minutes are stored in the shared folder.",
+        "I read the notes from the previous meeting.",
+        "The agenda includes three main topics."
+      ],
+      "distractors": [
+        "The minutes are stored in the shared folder.",
+        "I read the notes from the previous meeting.",
+        "The agenda includes three main topics."
+      ],
+      "pragmaticRationale": "Request to record note; key agrees.",
+      "alternativeRationale": "Storage, previous reading and agenda do not agree to record.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 9,
+      "source": "Would you mind giving me a moment?",
+      "answer": "Of course, I'll wait here.",
+      "originalDistractors": [
+        "The appointment is scheduled for tomorrow.",
+        "I arrived a few minutes before you.",
+        "The next customer is waiting outside."
+      ],
+      "distractors": [
+        "The appointment is scheduled for tomorrow.",
+        "I arrived a few minutes before you.",
+        "The waiting area has been repainted."
+      ],
+      "pragmaticRationale": "Request for a moment; key agrees to wait.",
+      "alternativeRationale": "Next customer waiting could be an indirect refusal; replace.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 11,
+      "pos": 10,
+      "source": "I think we've covered everything.",
+      "answer": "Great, shall we finish the meeting?",
+      "originalDistractors": [
+        "The agenda was sent out yesterday.",
+        "We started the meeting at nine.",
+        "The handouts are available at the door."
+      ],
+      "distractors": [
+        "The agenda was sent out yesterday.",
+        "We started the meeting at nine.",
+        "The handouts are available at the door."
+      ],
+      "pragmaticRationale": "Conclusion that everything covered; key proposes ending meeting.",
+      "alternativeRationale": "Dispatch, start time and handout location do not acknowledge completion.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 11,
+      "source": "Is there a way around this problem?",
+      "answer": "We could use the alternative submission link.",
+      "originalDistractors": [
+        "The submission instructions are on the website.",
+        "The error appeared after the update.",
+        "The problem affects several students."
+      ],
+      "distractors": [
+        "The submission instructions are on the website.",
+        "The error appeared after the update.",
+        "The problem affects several students."
+      ],
+      "pragmaticRationale": "Workaround inquiry; key gives alternate link.",
+      "alternativeRationale": "Instructions, error timing and affected population are not workaround.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 12,
+      "source": "I've been looking forward to this.",
+      "answer": "Me too; it should be really interesting.",
+      "originalDistractors": [
+        "The event is listed in the programme.",
+        "I booked the room last week.",
+        "The speakers will arrive before lunch."
+      ],
+      "distractors": [
+        "The event is listed in the programme.",
+        "I booked the room last week.",
+        "The speakers will arrive before lunch."
+      ],
+      "pragmaticRationale": "Anticipation; key reciprocates.",
+      "alternativeRationale": "Programme, booking and arrival do not express anticipation.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 13,
+      "source": "What's the best way to get in touch?",
+      "answer": "Email is easiest for me.",
+      "originalDistractors": [
+        "My office is near the main entrance.",
+        "I received your last message yesterday.",
+        "The contact details were updated recently."
+      ],
+      "distractors": [
+        "My office has a new nameplate.",
+        "I received your last message yesterday.",
+        "The contact details were updated recently."
+      ],
+      "pragmaticRationale": "Preferred communication channel; key names email.",
+      "alternativeRationale": "Office location might imply in-person contact, but does not name best channel; replace with neutral office detail.",
+      "decision": "proposed-revision"
+    },
+    {
+      "form": 11,
+      "pos": 14,
+      "source": "Could I have a little more time?",
+      "answer": "Yes, but please finish by five.",
+      "originalDistractors": [
+        "The task was assigned yesterday.",
+        "I finished the first section before lunch.",
+        "The instructions mention two main steps."
+      ],
+      "distractors": [
+        "The task was assigned yesterday.",
+        "I finished the first section before lunch.",
+        "The instructions mention two main steps."
+      ],
+      "pragmaticRationale": "Request for more time; key grants with deadline.",
+      "alternativeRationale": "Assignment date, earlier progress and instruction count do not grant extension.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 15,
+      "source": "The deadline slipped my mind.",
+      "answer": "You should contact the tutor as soon as possible.",
+      "originalDistractors": [
+        "The assignment counts toward the final grade.",
+        "The deadline was printed in the course guide.",
+        "We submitted our previous assignment online."
+      ],
+      "distractors": [
+        "The assignment counts toward the final grade.",
+        "The deadline was printed in the course guide.",
+        "We submitted our previous assignment online."
+      ],
+      "pragmaticRationale": "Forgotten deadline; key gives next action.",
+      "alternativeRationale": "Grade weight, guide and previous submission do not advise current action.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 11,
+      "pos": 16,
+      "source": "Would you care to join the discussion?",
+      "answer": "Certainly, I'd like to hear the other views.",
+      "originalDistractors": [
+        "The discussion will be recorded for the group.",
+        "The topic was introduced in the previous class.",
+        "I read the background article yesterday."
+      ],
+      "distractors": [
+        "The discussion will be recorded for the group.",
+        "The topic was introduced in the previous class.",
+        "I read the background article yesterday."
+      ],
+      "pragmaticRationale": "Discussion invitation; key accepts.",
+      "alternativeRationale": "Recording, topic and prior reading do not accept.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 0,
+      "source": "What seems to have gone wrong?",
+      "answer": "The payment was taken twice.",
+      "originalDistractors": [
+        "The payment is listed on the bank statement.",
+        "The receipt was emailed to the customer.",
+        "The order was placed through the website."
+      ],
+      "distractors": [
+        "The payment is listed on the bank statement.",
+        "The receipt was emailed to the customer.",
+        "The order was placed through the website."
+      ],
+      "pragmaticRationale": "What went wrong; key identifies duplicate payment.",
+      "alternativeRationale": "Statement entry, receipt and order channel are not faults.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 1,
+      "source": "Could you put that in writing?",
+      "answer": "Certainly, I'll send a confirmation email.",
+      "originalDistractors": [
+        "I have a copy of the earlier agreement.",
+        "The details were discussed this morning.",
+        "The printer is next to the reception desk."
+      ],
+      "distractors": [
+        "I have a copy of the earlier agreement.",
+        "The details were discussed this morning.",
+        "The printer is next to the reception desk."
+      ],
+      "pragmaticRationale": "Request for written confirmation; key agrees to email.",
+      "alternativeRationale": "Earlier agreement, discussion time and printer location do not promise writing.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 2,
+      "source": "Have you made any progress?",
+      "answer": "Yes, we've completed the first two stages.",
+      "originalDistractors": [
+        "The work is divided into four stages.",
+        "The final report is due next month.",
+        "Our team meets twice a week."
+      ],
+      "distractors": [
+        "The work is divided into four stages.",
+        "The final report is due next month.",
+        "Our team meets twice a week."
+      ],
+      "pragmaticRationale": "Progress inquiry; key reports two completed stages.",
+      "alternativeRationale": "Stage count, deadline and meeting frequency do not report completion.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 3,
+      "source": "Do you mind if I join you?",
+      "answer": "Not at all, take a seat.",
+      "originalDistractors": [
+        "The chair belongs to the university.",
+        "We started the meeting at ten.",
+        "I usually sit near the front of the room."
+      ],
+      "distractors": [
+        "The chair belongs to the university.",
+        "We started the meeting at ten.",
+        "I usually sit near the front of the room."
+      ],
+      "pragmaticRationale": "Permission to join; key grants.",
+      "alternativeRationale": "Ownership, start time and usual seat do not grant permission.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 4,
+      "source": "What are the chances of getting a place?",
+      "answer": "Quite good; several seats are still free.",
+      "originalDistractors": [
+        "The application requires a student number.",
+        "The seats are allocated by the coordinator.",
+        "The course takes place on Tuesdays."
+      ],
+      "distractors": [
+        "The application requires a student number.",
+        "The seats are allocated by the coordinator.",
+        "The course takes place on Tuesdays."
+      ],
+      "pragmaticRationale": "Likelihood of place; key cites vacancies.",
+      "alternativeRationale": "Eligibility data, allocator and schedule do not estimate likelihood.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 5,
+      "source": "Would you prefer the original or the copy?",
+      "answer": "The copy will be fine for my notes.",
+      "originalDistractors": [
+        "The original is stored in the archive.",
+        "The copy was made on Friday.",
+        "Both documents have the same title."
+      ],
+      "distractors": [
+        "The original is stored in the archive.",
+        "The copy was made on Friday.",
+        "Both documents have the same title."
+      ],
+      "pragmaticRationale": "Choice original/copy; key selects copy.",
+      "alternativeRationale": "Storage, copying date and title do not express preference.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 6,
+      "source": "I'm not used to this timetable yet.",
+      "answer": "It can take a while to adjust.",
+      "originalDistractors": [
+        "The timetable includes an afternoon break.",
+        "The new schedule was announced on Monday.",
+        "I printed the schedule for the whole week."
+      ],
+      "distractors": [
+        "The timetable includes an afternoon break.",
+        "The new schedule was announced on Monday.",
+        "I printed the schedule for the whole week."
+      ],
+      "pragmaticRationale": "Difficulty adapting; key normalizes adjustment.",
+      "alternativeRationale": "Break, announcement and printed schedule do not acknowledge adjustment.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 7,
+      "source": "How do you feel about the new proposal?",
+      "answer": "I like the idea, but the cost concerns me.",
+      "originalDistractors": [
+        "The proposal will be discussed on Friday.",
+        "The cost estimate is on the last page.",
+        "Our committee received the proposal yesterday."
+      ],
+      "distractors": [
+        "The proposal will be discussed on Friday.",
+        "The cost estimate is on the last page.",
+        "Our committee received the proposal yesterday."
+      ],
+      "pragmaticRationale": "Opinion of proposal; key gives mixed evaluation.",
+      "alternativeRationale": "Discussion date, estimate location and receipt do not evaluate.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 8,
+      "source": "Is there any point in waiting?",
+      "answer": "Probably not; the office has closed.",
+      "originalDistractors": [
+        "The office normally opens at nine.",
+        "The waiting area has several seats.",
+        "I came here to collect a document."
+      ],
+      "distractors": [
+        "The office normally opens at nine.",
+        "The waiting area has several seats.",
+        "I came here to collect a document."
+      ],
+      "pragmaticRationale": "Whether waiting is useful; key says no because closed.",
+      "alternativeRationale": "Opening time, chairs and reason for visit do not establish present usefulness.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 9,
+      "source": "Can you take over for a moment?",
+      "answer": "Sure, I'll handle this until you return.",
+      "originalDistractors": [
+        "The next shift starts at four.",
+        "The instructions are beside the equipment.",
+        "I completed the previous task yesterday."
+      ],
+      "distractors": [
+        "The next shift starts at four.",
+        "The instructions are beside the equipment.",
+        "I completed the previous task yesterday."
+      ],
+      "pragmaticRationale": "Request to take over; key agrees.",
+      "alternativeRationale": "Next shift, instructions and previous task do not agree.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 10,
+      "source": "I couldn't agree more.",
+      "answer": "I'm glad we're on the same page.",
+      "originalDistractors": [
+        "The agreement is available in the shared folder.",
+        "We discussed the issue at the last meeting.",
+        "The proposal has been sent to the committee."
+      ],
+      "distractors": [
+        "The agreement is available in the shared folder.",
+        "We discussed the issue at the last meeting.",
+        "The proposal has been sent to the committee."
+      ],
+      "pragmaticRationale": "Strong agreement; key acknowledges shared view.",
+      "alternativeRationale": "Agreement file, prior discussion and proposal dispatch do not acknowledge concurrence.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 11,
+      "source": "How did the demonstration go?",
+      "answer": "It went smoothly, with no technical problems.",
+      "originalDistractors": [
+        "The demonstration started at eleven.",
+        "We used the equipment in the workshop.",
+        "The audience consisted of twenty students."
+      ],
+      "distractors": [
+        "The demonstration started at eleven.",
+        "We used the equipment in the workshop.",
+        "The audience consisted of twenty students."
+      ],
+      "pragmaticRationale": "Demonstration evaluation; key states success.",
+      "alternativeRationale": "Start time, equipment and audience count do not evaluate outcome.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 12,
+      "source": "Could you tell me what this charge is for?",
+      "answer": "It's the refundable equipment deposit.",
+      "originalDistractors": [
+        "The charge appears on the final statement.",
+        "The payment was processed this morning.",
+        "The receipt includes our contact details."
+      ],
+      "distractors": [
+        "The charge appears on the final statement.",
+        "The payment was processed this morning.",
+        "The receipt includes our contact details."
+      ],
+      "pragmaticRationale": "Purpose of charge; key identifies deposit.",
+      "alternativeRationale": "Statement, processing date and contact details do not explain charge.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 13,
+      "source": "Have we got enough time to finish?",
+      "answer": "Just about, if we work without interruptions.",
+      "originalDistractors": [
+        "We started the task after lunch.",
+        "The deadline is printed on the instruction sheet.",
+        "The project includes three separate sections."
+      ],
+      "distractors": [
+        "We started the task after lunch.",
+        "The deadline is printed on the instruction sheet.",
+        "The project includes three separate sections."
+      ],
+      "pragmaticRationale": "Enough time; key estimates with condition.",
+      "alternativeRationale": "Start, deadline location and section count do not establish sufficiency.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 14,
+      "source": "I'd like to raise a concern.",
+      "answer": "Of course, please explain what's bothering you.",
+      "originalDistractors": [
+        "The meeting is in the conference room.",
+        "The issue is listed on the agenda.",
+        "I have a copy of the previous report."
+      ],
+      "distractors": [
+        "The meeting is in the conference room.",
+        "The issue is listed on the agenda.",
+        "I have a copy of the previous report."
+      ],
+      "pragmaticRationale": "Request to raise concern; key grants turn.",
+      "alternativeRationale": "Room, agenda and report do not explicitly invite concern.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 15,
+      "source": "Can we leave the final decision until tomorrow?",
+      "answer": "Yes, that will give us time to compare the options.",
+      "originalDistractors": [
+        "The options are listed in the report.",
+        "The meeting began at ten this morning.",
+        "The decision will be recorded in the minutes."
+      ],
+      "distractors": [
+        "The options are listed in the report.",
+        "The meeting began at ten this morning.",
+        "The decision will be recorded in the minutes."
+      ],
+      "pragmaticRationale": "Suggestion to defer; key agrees.",
+      "alternativeRationale": "Option location, start and recording decision do not accept postponement.",
+      "decision": "screened-no-new-edit"
+    },
+    {
+      "form": 12,
+      "pos": 16,
+      "source": "How would you like the files organised?",
+      "answer": "Please sort them into folders by date.",
+      "originalDistractors": [
+        "The files are stored on the shared drive.",
+        "There are twelve files in the main folder.",
+        "I downloaded the files this morning."
+      ],
+      "distractors": [
+        "The files are stored on the shared drive.",
+        "There are twelve files in the main folder.",
+        "I downloaded the files this morning."
+      ],
+      "pragmaticRationale": "Organisation preference; key specifies date folders.",
+      "alternativeRationale": "Storage, count and download date do not specify organisation.",
+      "decision": "screened-no-new-edit"
+    }
+  ]
+}
